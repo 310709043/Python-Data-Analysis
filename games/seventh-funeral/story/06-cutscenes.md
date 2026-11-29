@@ -1,6 +1,11 @@
 # 06 劇情動畫：分鏡與 AI 影片提示詞
 
-四段劇情動畫，給 AI 影片工具（Vivideo.ai、可靈 Kling、Runway、Luma 等）生成用。劇情內容見 [05-endings.md](05-endings.md)。
+四段劇情動畫的分鏡。劇情內容見 [05-endings.md](05-endings.md)。
+
+兩條路線可以並行：
+
+- **Remotion（已開始）**：用遊戲截圖＋像素動畫＋程式合成的聲音，直接做成影片。開場「頭七」已完成，見 [`../cutscenes/`](../cutscenes/README.md)。
+- **AI 影片工具**（Vivideo.ai、可靈 Kling、Runway、Luma 等）：下面的提示詞。適合需要寫實運動的鏡頭（煙、水、布料）。
 
 | 段落 | 長度 | 鏡頭數 | 什麼時候播 |
 |---|---|---|---|

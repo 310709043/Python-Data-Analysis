@@ -1,0 +1,119 @@
+// 共用元件：遊戲截圖推鏡、像素角色動畫、紙錢、霧、燭光、膠片顆粒、黑邊、字幕
+import React from 'react';
+import {AbsoluteFill, Img, interpolate, Easing, random, staticFile, useCurrentFrame, useVideoConfig, delayRender, continueRender} from 'remotion';
+
+// 字型：思源宋體（Noto Serif TC），只含影片用到的字，放在 public/fonts（用 Google Fonts 的 text= 子集下載）
+export const SERIF = 'SevenSerif';
+if (typeof document !== 'undefined') {
+  const h = delayRender('font');
+  Promise.all(['400', '900'].map((w) => new FontFace(SERIF, `url(${staticFile(`fonts/serif${w}.ttf`)}) format('truetype')`, {weight: w}).load().then((ff) => document.fonts.add(ff))))
+    .then(() => continueRender(h)).catch((e) => { console.error(e); continueRender(h); });
+}
+
+export const BAR = 131; // 2.35:1 黑邊高度
+export const ease = Easing.bezier(0.45, 0, 0.55, 1);
+const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
+export const lin = (f, a, b, c, d, e = ease) => interpolate(f, [a, b], [c, d], {...clamp, easing: e});
+
+// 一張遊戲截圖，從 from 推到 to（scale、x、y 以畫面百分比計）
+export const Still = ({src, from, to, filter = '', dur}) => {
+  const f = useCurrentFrame();
+  const k = lin(f, 0, dur, 0, 1, Easing.linear);
+  const s = from.s + (to.s - from.s) * k, x = from.x + (to.x - from.x) * k, y = from.y + (to.y - from.y) * k;
+  return (
+    <AbsoluteFill style={{overflow: 'hidden'}}>
+      <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `translate(${x}%, ${y}%) scale(${s})`, filter}} />
+    </AbsoluteFill>
+  );
+};
+
+// 像素角色：讀 Pixelwright 輸出的 pixi JSON，照每格的毫秒數播放
+export const Sprite = ({sheet, data, anim, scale, startMs = 0, x, y, flip = false, loop = true, offsetMs = 0}) => {
+  const f = useCurrentFrame(); const {fps} = useVideoConfig();
+  const fr = data.animations[anim].map((n) => data.frames[n]);
+  const total = fr.reduce((a, b) => a + b.duration, 0);
+  let t = Math.max(0, f / fps * 1000 - startMs + offsetMs); t = loop ? t % total : Math.min(t, total - 1);
+  let i = 0; while (i < fr.length - 1 && t >= fr[i].duration) { t -= fr[i].duration; i++; }
+  const fw = fr[i].frame.w, fh = fr[i].frame.h, W = data.meta.size.w;
+  return (
+    <div style={{position: 'absolute', left: x, top: y, width: fw * scale, height: fh * scale,
+      backgroundImage: `url(${staticFile(sheet)})`, backgroundSize: `${W * scale}px ${fh * scale}px`,
+      backgroundPosition: `${-fr[i].frame.x * scale}px 0px`, imageRendering: 'pixelated', transform: flip ? 'scaleX(-1)' : undefined}} />
+  );
+};
+
+// 紙錢：方形像素紙片，往上飄或往下落
+export const Joss = ({count = 40, seed = 'j', rise = false, speed = 1, opacity = 1}) => {
+  const f = useCurrentFrame(); const {width, height} = useVideoConfig();
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none', opacity}}>
+      {Array.from({length: count}).map((_, i) => {
+        const r = (k) => random(`${seed}-${i}-${k}`);
+        const sz = 8 + r('s') * 14, sp = (40 + r('v') * 90) * speed, sway = 30 + r('w') * 60;
+        const yy = rise ? (height + 100) - ((r('y') * (height + 200) + f * sp / 30 * 3) % (height + 200))
+                        : ((r('y') * (height + 200) + f * sp / 30 * 2.2) % (height + 200)) - 100;
+        const xx = r('x') * width + Math.sin(f / 30 * (0.8 + r('p')) + r('o') * 6) * sway + (rise ? -f * .6 * speed : 0);
+        const col = r('c') < .65 ? '#d9b048' : '#eee6d2';
+        return <div key={i} style={{position: 'absolute', left: ((xx % width) + width) % width, top: yy, width: sz, height: sz * .7, background: col,
+          transform: `rotate(${f * (r('rt') - .5) * 12 + r('r0') * 360}deg) scaleY(${Math.cos(f / 6 + r('fl') * 6)})`, boxShadow: '0 0 6px rgba(255,200,90,.25)'}} />;
+      })}
+    </AbsoluteFill>
+  );
+};
+
+// 霧：兩層慢慢橫移的模糊色塊
+export const Fog = ({opacity = .35, tint = '170,200,190'}) => {
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none', mixBlendMode: 'screen', opacity}}>
+      <div style={{position: 'absolute', left: -400 + f * .8, top: 420, width: 1500, height: 420, borderRadius: '50%', background: `radial-gradient(closest-side, rgba(${tint},.55), rgba(${tint},0))`, filter: 'blur(30px)'}} />
+      <div style={{position: 'absolute', left: 900 - f * .5, top: 560, width: 1400, height: 380, borderRadius: '50%', background: `radial-gradient(closest-side, rgba(${tint},.45), rgba(${tint},0))`, filter: 'blur(40px)'}} />
+    </AbsoluteFill>
+  );
+};
+
+// 燭光閃爍：整體暖色光的強弱變化
+export const Flicker = ({amount = .12, color = '255,150,60', x = '50%', y = '60%'}) => {
+  const f = useCurrentFrame();
+  const v = .5 + .3 * Math.sin(f * .9) + .2 * Math.sin(f * 2.3 + 1) + .15 * (random(`fl${Math.floor(f / 2)}`) - .5);
+  return <AbsoluteFill style={{pointerEvents: 'none', mixBlendMode: 'soft-light', background: `radial-gradient(circle at ${x} ${y}, rgba(${color},${amount * (0.6 + v)}), rgba(0,0,0,0) 60%)`}} />;
+};
+
+export const Vignette = ({k = .75}) => (
+  <AbsoluteFill style={{pointerEvents: 'none', background: `radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 45%, rgba(0,0,0,${k}) 100%)`}} />
+);
+
+export const Grain = ({amount = .07}) => {
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none', opacity: amount, mixBlendMode: 'overlay'}}>
+      <svg width="100%" height="100%"><filter id={`g${f % 6}`}><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed={f % 97} /></filter>
+        <rect width="100%" height="100%" filter={`url(#g${f % 6})`} /></svg>
+    </AbsoluteFill>
+  );
+};
+
+export const Bars = () => (
+  <>
+    <div style={{position: 'absolute', left: 0, top: 0, width: '100%', height: BAR, background: '#000'}} />
+    <div style={{position: 'absolute', left: 0, bottom: 0, width: '100%', height: BAR, background: '#000'}} />
+  </>
+);
+
+// 字幕：放在下方黑邊裡，慢慢淡入淡出
+export const Caption = ({text, from, to, size = 40}) => {
+  const f = useCurrentFrame();
+  const o = Math.min(lin(f, from, from + 18, 0, 1), lin(f, to - 18, to, 1, 0));
+  if (f < from || f > to) return null;
+  return (
+    <div style={{position: 'absolute', left: 0, right: 0, bottom: (BAR - size * 1.4) / 2, textAlign: 'center', fontFamily: SERIF, fontSize: size,
+      color: '#efe8d8', letterSpacing: '.18em', opacity: o, textShadow: '0 0 18px rgba(0,0,0,.9)'}}>{text}</div>
+  );
+};
+
+// 淡入／淡出黑
+export const FadeBlack = ({inF = 0, outF = 0, dur}) => {
+  const f = useCurrentFrame();
+  const a = Math.max(inF ? lin(f, 0, inF, 1, 0) : 0, outF ? lin(f, dur - outF, dur, 0, 1) : 0);
+  return <AbsoluteFill style={{background: '#000', opacity: a, pointerEvents: 'none'}} />;
+};

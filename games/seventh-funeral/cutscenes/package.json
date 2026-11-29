@@ -1,0 +1,18 @@
+{
+  "name": "seventh-funeral-cutscenes",
+  "private": true,
+  "description": "第七次葬禮的劇情動畫（Remotion）",
+  "scripts": {
+    "audio": "python3 audio/opening_audio.py",
+    "studio": "remotion studio src/index.js",
+    "render": "remotion render src/index.js Opening out/opening.mp4 --codec=h264 --crf=20"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.542",
+    "@remotion/cli": "4.0.542",
+    "@remotion/renderer": "4.0.542",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.542"
+  }
+}
