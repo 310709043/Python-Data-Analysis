@@ -24,6 +24,7 @@
 | [03-family.md](03-family.md) | 7 位親族：關係、秘密、對應的祭品派系、台詞、死法、亡魂的喊聲 |
 | [04-fragments.md](04-fragments.md) | 42 片劇情碎片（每區 6 片，分表層／裡層） |
 | [05-endings.md](05-endings.md) | 表結局、第八次葬禮、真結局的觸發條件與完整文本 |
+| [06-cutscenes.md](06-cutscenes.md) | 四段劇情動畫的分鏡，與 AI 影片工具用的提示詞（開場已用 Vivideo.ai 產生完整版） |
 
 ## 章節怎麼推進（給之後寫程式用）
 
