@@ -28,17 +28,17 @@ export const Still = ({src, from, to, filter = '', dur}) => {
 };
 
 // 像素角色：讀 Pixelwright 輸出的 pixi JSON，照每格的毫秒數播放
-export const Sprite = ({sheet, data, anim, scale, startMs = 0, x, y, flip = false, loop = true, offsetMs = 0}) => {
+export const Sprite = ({sheet, data, anim, scale, startMs = 0, x, y, flip = false, loop = true, offsetMs = 0, speed = 1, style = {}}) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig();
   const fr = data.animations[anim].map((n) => data.frames[n]);
   const total = fr.reduce((a, b) => a + b.duration, 0);
-  let t = Math.max(0, f / fps * 1000 - startMs + offsetMs); t = loop ? t % total : Math.min(t, total - 1);
+  let t = Math.max(0, (f / fps * 1000 - startMs) * speed + offsetMs); t = loop ? t % total : Math.min(t, total - 1);
   let i = 0; while (i < fr.length - 1 && t >= fr[i].duration) { t -= fr[i].duration; i++; }
   const fw = fr[i].frame.w, fh = fr[i].frame.h, W = data.meta.size.w;
   return (
     <div style={{position: 'absolute', left: x, top: y, width: fw * scale, height: fh * scale,
       backgroundImage: `url(${staticFile(sheet)})`, backgroundSize: `${W * scale}px ${fh * scale}px`,
-      backgroundPosition: `${-fr[i].frame.x * scale}px 0px`, imageRendering: 'pixelated', transform: flip ? 'scaleX(-1)' : undefined}} />
+      backgroundPosition: `${-fr[i].frame.x * scale}px 0px`, imageRendering: 'pixelated', transform: flip ? 'scaleX(-1)' : undefined, ...style}} />
   );
 };
 
@@ -116,4 +116,26 @@ export const FadeBlack = ({inF = 0, outF = 0, dur}) => {
   const f = useCurrentFrame();
   const a = Math.max(inF ? lin(f, 0, inF, 1, 0) : 0, outF ? lin(f, dur - outF, dur, 0, 1) : 0);
   return <AbsoluteFill style={{background: '#000', opacity: a, pointerEvents: 'none'}} />;
+};
+
+// 160×90 的虛擬像素畫布，放大 12 倍
+export const Px = ({children, shake = [0, 0], style = {}}) => (
+  <svg width={1920} height={1080} viewBox="0 0 160 90" shapeRendering="crispEdges" style={{position: 'absolute', transform: `translate(${shake[0] * 12}px, ${shake[1] * 12}px)`, ...style}}>{children}</svg>
+);
+export const P = ({x, y, w = 1, h = 1, c, o = 1}) => <rect x={x} y={y} width={w} height={h} fill={c} opacity={o} />;
+// 用字串畫像素圖：每個字元查 pal，'.' 是透明
+export const Rows = ({rows, x, y, pal, o = 1}) => (
+  <g opacity={o}>{rows.flatMap((r, j) => [...r].map((ch, i) => (ch === '.' || !pal[ch]) ? null : <rect key={`${i}-${j}`} x={x + i} y={y + j} width={1} height={1} fill={pal[ch]} />))}</g>
+);
+// 倒帶的雜訊：掃描線、橫向抖動、亮度閃
+export const Glitch = ({strength = 1}) => {
+  const f = useCurrentFrame();
+  const bands = Array.from({length: 6}).map((_, i) => ({y: random(`gy${f}-${i}`) * 1080, h: 6 + random(`gh${f}-${i}`) * 40, dx: (random(`gx${f}-${i}`) - .5) * 80 * strength}));
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
+      <AbsoluteFill style={{background: 'repeating-linear-gradient(to bottom, rgba(0,0,0,.35) 0px, rgba(0,0,0,.35) 2px, rgba(0,0,0,0) 2px, rgba(0,0,0,0) 5px)'}} />
+      {bands.map((b, i) => <div key={i} style={{position: 'absolute', left: b.dx, top: b.y, width: '100%', height: b.h, background: 'rgba(255,255,255,.08)', mixBlendMode: 'screen', borderTop: '2px solid rgba(255,60,60,.35)'}} />)}
+      <AbsoluteFill style={{background: `rgba(255,255,255,${random(`gf${f}`) < .15 ? .15 : 0})`}} />
+    </AbsoluteFill>
+  );
 };

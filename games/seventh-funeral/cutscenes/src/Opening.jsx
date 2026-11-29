@@ -168,7 +168,7 @@ const BAND = (() => {
   return out;
 })();
 const EYE = ['......xxxxxxxxxx......', '...xxxxxxxxxxxxxxxx...', '.xxxxxxxxxxxxxxxxxxxx.', '.xxxxxxxxxxxxxxxxxxxx.', '...xxxxxxxxxxxxxxxx...', '......xxxxxxxxxx......'];
-const A8 = () => {
+export const A8 = () => {
   const f = useCurrentFrame();
   const band = lin(f, 15, 60, 0, 1);
   const flick = .85 + .1 * Math.sin(f * .9) + .08 * random(`b${Math.floor(f / 3)}`);
