@@ -9,6 +9,8 @@ https://studio.pixelwright.app/?cloud=prj_af2a1f3a011149e8
 | 殭屍 | 48×48，面向右 | idle、hop、hurt、death | `jiangshi/` |
 | 紙新娘 | 48×48，正面 | float、cast、hurt、death | `paper-bride/` |
 | 抬棺人（Boss） | 64×64，面向右 | idle、walk、slam、charge、stun、death | `coffin-bearer/` |
+| 送葬人偶 | 48×48，面向右 | idle、walk、windup、lunge、hurt、death | `funeral-puppet/` |
+| 紙紮人 | 48×48，正面 | hop、throw、hurt、death | `paper-effigy/` |
 
 - 檔案是 PixiJS 格式：`.png` 是一整排的精靈圖，`.json` 記錄每一格的位置和播放時間。
 - 面向左時，在遊戲裡水平翻轉即可。
@@ -32,4 +34,4 @@ https://studio.pixelwright.app/?cloud=prj_af2a1f3a011149e8
 
 ## 還沒重畫的角色
 
-送葬人偶、紙紮人、金童玉女、道士、娘：目前在原型裡仍是程式畫的單張像素圖。
+金童玉女、道士、娘：目前在原型裡仍是程式畫的單張像素圖。
