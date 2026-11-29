@@ -11,6 +11,10 @@ https://studio.pixelwright.app/?cloud=prj_af2a1f3a011149e8
 | 抬棺人（Boss） | 64×64，面向右 | idle、walk、slam、charge、stun、death | `coffin-bearer/` |
 | 送葬人偶 | 48×48，面向右 | idle、walk、windup、lunge、hurt、death | `funeral-puppet/` |
 | 紙紮人 | 48×48，正面 | hop、throw、hurt、death | `paper-effigy/` |
+| 道士 | 48×48，面向右 | idle（舉鈴輕搖）、ring（說話時搖鈴） | `taoist-priest/` |
+| 娘 | 48×48，面向右 | idle（跪著啜泣）、look（放下手抬頭） | `mother/` |
+| 金童 | 48×48，正面 | idle、idle_painted（點睛：紅眼流血淚） | `paper-boy/` |
+| 玉女 | 48×48，正面 | idle、idle_painted | `paper-girl/` |
 
 - 檔案是 PixiJS 格式：`.png` 是一整排的精靈圖，`.json` 記錄每一格的位置和播放時間。
 - 面向左時，在遊戲裡水平翻轉即可。
@@ -34,4 +38,4 @@ https://studio.pixelwright.app/?cloud=prj_af2a1f3a011149e8
 
 ## 還沒重畫的角色
 
-金童玉女、道士、娘：目前在原型裡仍是程式畫的單張像素圖。
+跪著的弔唁親戚（靈堂右下那群白衣人）仍是程式畫的單張像素圖。其餘角色都已在 Pixelwright 重畫完成。
