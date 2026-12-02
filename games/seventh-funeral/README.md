@@ -10,7 +10,7 @@
 | 目標平台 | Steam（Windows），考慮先上搶先體驗 |
 | 目標售價 | US$17.99～19.99 |
 | 目標遊玩時數 | 首次通關約 15 小時，加上支線與「頭七」模式約 30 小時 |
-| 目前階段 | M0 網頁原型 v0.9（七章二十一關、標題選單、存檔；開路神、紙紮師傅、抬棺人三隻專屬 Boss）→ 其餘章末 Boss 製作中 |
+| 目前階段 | M0 網頁原型 v0.10（七章二十一關、標題選單、存檔；開路神、紙紮師傅、抬棺人三隻專屬 Boss）→ 其餘章末 Boss 製作中 |
 | 原型 | [`prototype/seventh-funeral.html`](prototype/seventh-funeral.html) · [線上版](https://claude.ai/artifact/QNMBgcRS23qPTdjPvhGaVx) |
 
 ## 一段話賣點

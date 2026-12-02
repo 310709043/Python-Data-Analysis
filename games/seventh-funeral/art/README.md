@@ -7,7 +7,7 @@ https://studio.pixelwright.app/?cloud=prj_af2a1f3a011149e8
 |---|---|---|---|
 | 阿生（主角） | 48×48，面向右 | idle、walk、attack、hurt、death | `a-sheng/` |
 | 殭屍 | 48×48，面向右 | idle、hop、hurt、death | `jiangshi/` |
-| 紙新娘 | 48×48，正面 | float、cast、hurt、death | `paper-bride/` |
+| 紙新娘（第二版） | 48×48，正面；頭部有兩種樣子（蓋頭、掀開後的臉） | float、cast（甩袖放鬼火）、veil（掀蓋頭）、lash（兩袖橫掃）、vanish（塌成一團紙）、hurt、death | `paper-bride/` |
 | 抬棺人（Boss） | 64×64，面向右 | idle、walk、slam、charge、stun、death | `coffin-bearer/` |
 | 送葬人偶 | 48×48，面向右 | idle、walk、windup、lunge、hurt、death | `funeral-puppet/` |
 | 紙紮人 | 48×48，正面 | hop、throw、hurt、death | `paper-effigy/` |
