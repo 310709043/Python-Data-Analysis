@@ -15,6 +15,7 @@ https://studio.pixelwright.app/?cloud=prj_af2a1f3a011149e8
 | 娘 | 48×48，面向右 | idle（跪著啜泣）、look（放下手抬頭） | `mother/` |
 | 金童 | 48×48，正面 | idle、idle_painted（點睛：紅眼流血淚） | `paper-boy/` |
 | 玉女 | 48×48，正面 | idle、idle_painted | `paper-girl/` |
+| 吊死鬼 | 48×48，正面 | sway、lash（頭髮炸開露出臉）、hurt、death（繩斷） | `hanged-ghost/` |
 
 - 檔案是 PixiJS 格式：`.png` 是一整排的精靈圖，`.json` 記錄每一格的位置和播放時間。
 - 面向左時，在遊戲裡水平翻轉即可。
