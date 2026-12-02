@@ -16,6 +16,8 @@ https://studio.pixelwright.app/?cloud=prj_af2a1f3a011149e8
 | 金童 | 48×48，正面 | idle、idle_painted（點睛：紅眼流血淚） | `paper-boy/` |
 | 玉女 | 48×48，正面 | idle、idle_painted | `paper-girl/` |
 | 吊死鬼 | 48×48，正面 | sway、lash（頭髮炸開露出臉）、hurt、death（繩斷） | `hanged-ghost/` |
+| 開路神（頭七 Boss） | 64×64，面向右 | idle、walk（踩高蹺）、sweep（方天戟橫掃）、throw（撒紙錢）、gong（舉鑼敲響）、hurt、death（高蹺折斷跪倒） | `path-clearing-god/` |
+| 紙紮師傅（二七 Boss） | 64×64，面向右 | idle、walk（一跛一跛）、spit（吐漿糊）、brush（毛筆點睛）、rip（拔竹骨甩出）、hurt、death（竹骨散架） | `paper-craftsman/` |
 
 - 檔案是 PixiJS 格式：`.png` 是一整排的精靈圖，`.json` 記錄每一格的位置和播放時間。
 - 面向左時，在遊戲裡水平翻轉即可。
