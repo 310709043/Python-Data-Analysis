@@ -23,6 +23,7 @@ https://studio.pixelwright.app/?cloud=prj_af2a1f3a011149e8
 | 擺渡人（六七 Boss 第一段） | 64×64，面向右；甕有兩種樣子（完整、裂開） | idle、walk、thrust（撐篙）、sweep（掃篙）、dive（撐船沉下水）、rise（從水裡冒出來）、hurt、death（篙子掉落、斗笠落地、甕裂開） | `ferryman/` |
 | 沒有名字的（六七 Boss 第二段） | 64×64，面向右；頭部有三種樣子（閉嘴、張嘴、睜眼） | idle、walk、swallow（吞聲）、lash（甩臍帶）、mimic（學舌）、slam（壓）、emerge（從甕裡爬出來）、hurt、death | `the-nameless/` |
 | 娘（尾七 Boss，紙嫁衣） | 64×64，面向右；頭部有三種樣子（閉眼微笑、睜眼流淚、張嘴喊你）、碗有兩種（滿的、空的） | idle、walk、sew（舉針往天上挑）、feed（端粥追你）、call（仰頭喊你的名字）、hurt、death（紙嫁衣塌下來，像在彎腰） | `mother-bridal/` |
+| 紙錢鬼（頭七招牌小怪） | 32×32，面向右；一張燒剩的金紙、紅印、指甲挖的眼洞和撕開的嘴，拖一條灰燼與火星 | fly、dive（往後縮再往前刺）、hurt、death（捲起來燒掉） | `joss-paper-wisp/` |
 
 - 檔案是 PixiJS 格式：`.png` 是一整排的精靈圖，`.json` 記錄每一格的位置和播放時間。
 - 面向左時，在遊戲裡水平翻轉即可。
