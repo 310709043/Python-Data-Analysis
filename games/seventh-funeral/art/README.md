@@ -20,6 +20,9 @@ https://studio.pixelwright.app/?cloud=prj_af2a1f3a011149e8
 | 紙紮師傅（二七 Boss） | 64×64，面向右 | idle、walk（一跛一跛）、spit（吐漿糊）、brush（毛筆點睛）、rip（拔竹骨甩出）、hurt、death（竹骨散架） | `paper-craftsman/` |
 | 喜婆（四七 Boss） | 64×64，面向右；頭部有兩種樣子（蓋頭、三姑的臉） | idle（吊在紅線上晃）、walk、thread（牽紅線）、candy（撒喜糖）、room（舉手帕送入洞房）、hurt、death（紅線斷掉落地） | `matchmaker/` |
 | 無聲的孝女（五七 Boss） | 64×64，面向右 | idle（無聲啜泣）、walk、wail（張嘴哭，沒有聲音）、hemp（甩麻布條）、kow（跪下磕頭）、hurt、death | `silent-mourner/` |
+| 擺渡人（六七 Boss 第一段） | 64×64，面向右；甕有兩種樣子（完整、裂開） | idle、walk、thrust（撐篙）、sweep（掃篙）、dive（撐船沉下水）、rise（從水裡冒出來）、hurt、death（篙子掉落、斗笠落地、甕裂開） | `ferryman/` |
+| 沒有名字的（六七 Boss 第二段） | 64×64，面向右；頭部有三種樣子（閉嘴、張嘴、睜眼） | idle、walk、swallow（吞聲）、lash（甩臍帶）、mimic（學舌）、slam（壓）、emerge（從甕裡爬出來）、hurt、death | `the-nameless/` |
+| 娘（尾七 Boss，紙嫁衣） | 64×64，面向右；頭部有三種樣子（閉眼微笑、睜眼流淚、張嘴喊你）、碗有兩種（滿的、空的） | idle、walk、sew（舉針往天上挑）、feed（端粥追你）、call（仰頭喊你的名字）、hurt、death（紙嫁衣塌下來，像在彎腰） | `mother-bridal/` |
 
 - 檔案是 PixiJS 格式：`.png` 是一整排的精靈圖，`.json` 記錄每一格的位置和播放時間。
 - 面向左時，在遊戲裡水平翻轉即可。
