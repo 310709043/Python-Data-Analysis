@@ -164,10 +164,14 @@ body{background:var(--ink);color:var(--paper);font-family:var(--body);overflow:h
 .cc-zone{font-family:var(--display);font-size:clamp(16px,3vw,22px);letter-spacing:.5em;color:var(--ash);animation-delay:.35s}
 .cc-intro{margin:26px 0 0;max-width:min(560px,86vw);font-size:15px;line-height:1.9;letter-spacing:.12em;color:#cfc4ad;animation-delay:.6s}
 .pause{background:rgba(4,4,6,.78);z-index:52;backdrop-filter:blur(3px)}
+#scare{position:fixed;inset:0;width:100%;height:100%;z-index:45;pointer-events:none;image-rendering:pixelated}
+.setnote{grid-column:1/-1;margin:-4px 0 2px;font-size:13px;line-height:1.7;color:#a89c84;letter-spacing:.06em}
+.diffpick{display:grid;gap:12px;min-width:min(420px,80vw)}
 .pause-in{display:grid;gap:18px;justify-items:start;min-width:260px}
 </style>
 
 <canvas id="view" aria-label="第七次葬禮 遊戲畫面"></canvas>
+<canvas id="scare" hidden aria-hidden="true"></canvas>
 
 <header class="hud" id="hud" hidden>
   <div><div class="fun" id="funeralNo">第一次葬禮</div><div class="room" id="roomName">靈堂</div></div>
@@ -207,7 +211,7 @@ body{background:var(--ink);color:var(--paper);font-family:var(--body);overflow:h
       <button data-act="credits">製作群</button>
     </nav>
   </div>
-  <div class="tm-foot">可玩示範 v0.13　·　七章二十一關　·　村子的規矩：死人要辦七次葬禮</div>
+  <div class="tm-foot">可玩示範 v0.14　·　七章二十一關　·　村子的規矩：死人要辦七次葬禮</div>
 </div>
 <div class="layer" id="panelLayer" hidden>
   <section class="card panel">
@@ -956,9 +960,9 @@ function updateTaboos(dt) {
   if (tb === 'feast' && S.bowls) for (const b of S.bowls) { if (!b.alive) continue; if (Math.random() < .12) wisp(b.x + (Math.random() - .5) * .2, .3, b.z, 0xfff0d8, .2, 1.2, .5);
     if (live && Math.hypot(P.x - b.x, P.z - b.z) < .6) { b.alive = false; b.m.visible = b.soup.visible = b.g.visible = false; P.hp = Math.min(P.maxHp, P.hp + 1); hudHp(); S.feastAte = (S.feastAte || 0) + 1; sfx.broken(); shockwave(b.x, b.z, .04, .8); S.hurt = Math.max(S.hurt, .4);
       for (let k = 0; k < 2; k++) { const q = freeSpot(3); const g = spawnEnemy('effigy', q.x, q.z, k * .2); g.elite = true; g.hp = g.maxHp = 5; }
-      if (!seen.feast) { seen.feast = true; toast('你吃了喜宴上的東西。<small>賓客都轉過頭來看你。拜堂的時候，喜婆會更兇。</small>', 3400); } } }
+      if (S.scared && S.scared.feast) scare('paper', {sub: true}); else tabooScare('feast', 'paper'); if (!seen.feast) { seen.feast = true; toast('你吃了喜宴上的東西。<small>賓客都轉過頭來看你。拜堂的時候，喜婆會更兇。</small>', 3400); } } }
   if (tb === 'gong' && live) { if (S.gongF > 0) { S.gongF -= dt;
-      if (P.moving || P.atkT > 0 || P.dashT > 0) { S.gongF = 0; P.maxHp = Math.max(2, P.maxHp - 1); P.hp = Math.min(P.hp, P.maxHp); hudHp(); S.hurt = 1; shockwave(P.x, P.z, .05, .8); sfx.broken(); const q = freeSpot(2.5); spawnHanged(q.x, q.z);
+      if (P.moving || P.atkT > 0 || P.dashT > 0) { S.gongF = 0; P.maxHp = Math.max(2, P.maxHp - 1); P.hp = Math.min(P.hp, P.maxHp); hudHp(); S.hurt = 1; tabooScare('gong', 'corpse'); shockwave(P.x, P.z, .05, .8); sfx.broken(); const q = freeSpot(2.5); spawnHanged(q.x, q.z);
         if (!seen.gong) { seen.gong = true; toast('你在鑼聲裡動了。<small>被牽走了一段命：這一輪生命上限 -1。</small>', 3000); } }
       if (S.gongF <= 0) { ui.call.hidden = true; S.gongT = 9 + Math.random() * 3; } }
     else { S.gongT -= dt; if (S.gongT < 1.2 && ui.call.hidden) { ui.call.textContent = '……鑼要響了……'; ui.call.hidden = false; }
@@ -966,7 +970,7 @@ function updateTaboos(dt) {
   if (tb === 'look' && live) { if (S.lookW) { S.lookW.t -= dt;
       if (P.face === S.lookW.side) { S.lookW = null; ui.call.hidden = true; P.hp -= 1; hudHp(); S.hurt = 1; sfx.broken(); shockwave(P.x, P.z, .05, .7);
         for (let k = 0; k < 2; k++) spawnEnemy('jiangshi', clamp(P.x + P.face * 2 + (k - .5), bounds.minX + .8, bounds.maxX - .8), clamp(P.z + (k - .5) * 1.4, bounds.minZ + .8, bounds.maxZ - .8), .2 * k);
-        if (!seen.look) { seen.look = true; toast('你回頭了。<small>後面站著的，不是人。</small>', 2600); } if (P.hp <= 0) playerDie(); }
+        tabooScare('look', 'drowned'); if (!seen.look) { seen.look = true; toast('你回頭了。<small>後面站著的，不是人。</small>', 2600); } if (P.hp <= 0) playerDie(); }
       else if (S.lookW.t <= 0) { S.lookW = null; ui.call.hidden = true; toast('聲音走遠了。', 1400); } }
     else { S.lookT -= dt; if (S.lookT <= 0) { S.lookW = {t: 2.6, side: -P.face}; S.lookT = 11 + Math.random() * 4; ui.call.textContent = S.lookW.side < 0 ? '←　……阿生……回頭看看……' : '……阿生……回頭看看……　→'; ui.call.hidden = false; sfx.call(); } } }
   // 金童玉女的紅線與互相補血
@@ -1077,7 +1081,7 @@ const SAVE_KEY = 'seventh-funeral-save-v1', SET_KEY = 'seventh-funeral-settings-
 function loadSave() { try { const v = localStorage.getItem(SAVE_KEY); if (v) return JSON.parse(v); } catch (e) {} return memSave; }
 function writeSave() { bestSave(); const d = {chapter: S.chapter, maxCh: S.maxCh, deaths: S.deaths, done: !!S.done, at: Date.now()}; memSave = d; try { localStorage.setItem(SAVE_KEY, JSON.stringify(d)); } catch (e) {} }
 function clearSave() { memSave = null; try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
-const SET = Object.assign({master: .9, music: .7, quality: 'auto', shake: true}, (() => { try { return JSON.parse(localStorage.getItem(SET_KEY)) || {}; } catch (e) { return {}; } })());
+const SET = Object.assign({master: .9, music: .7, quality: 'auto', shake: true, diff: 'normal', scare: 'on'}, (() => { try { return JSON.parse(localStorage.getItem(SET_KEY)) || {}; } catch (e) { return {}; } })());
 function saveSettings() { try { localStorage.setItem(SET_KEY, JSON.stringify(SET)); } catch (e) {} applySettings(); }
 function applySettings() {
   PR_MAX = SET.quality === 'high' ? Math.min(devicePixelRatio || 1, 1.6) : SET.quality === 'low' ? .7 : Math.min(devicePixelRatio || 1, coarse ? 1 : 1.25);
@@ -1359,6 +1363,11 @@ function updateMusic() { if (!AC) return; if (seq.mode === 'none') { seq.next = 
   if (seq.next < AC.currentTime) seq.next = AC.currentTime + .05;
   while (seq.next < AC.currentTime + .15) { schedule(seq.step, seq.next, seq.mode); seq.next += stepDur(seq.mode); seq.step++; } }
 const sfx = {
+  scare: (v = 1) => { if (!AC) return; const t = AC.currentTime; [233, 247, 311, 330, 415, 440].forEach((f, i) => tone('sawtooth', f, t + i * .004, .004, .055 * v, .85, master, .35, f * 1.9));
+    noise(t, 'highpass', 1500, .7, .4 * v, .002, .45, master, .3); noise(t, 'bandpass', 2600, 5, .38 * v, .004, .8, master, .45, 6400); tone('sine', 62, t, .002, .6 * v, .7, master, .2, 30); tone('square', 1760, t, .002, .04 * v, .35, master, .3, 1200); },
+  whisper: () => AC && noise(AC.currentTime, 'bandpass', 3000, 2, .06, .04, .3, master, .6, 1700),
+  crack: () => { if (!AC) return; const t = AC.currentTime; noise(t, 'bandpass', 900 + Math.random() * 1800, 4, .34, .001, .06, master, .2); tone('square', 90 + Math.random() * 60, t, .001, .07, .05, master, 0); },
+  morph: () => { if (!AC) return; const t = AC.currentTime; tone('sawtooth', 55, t, .3, .2, 1.4, master, .4, 36); tone('sawtooth', 58.3, t, .3, .16, 1.4, master, .4, 39); noise(t, 'lowpass', 320, 1, .3, .2, 1.3, master, .3, 120); },
   swing: c => AC && noise(AC.currentTime, 'bandpass', 900 + c * 300, 1.2, .13, .005, .12, master, .1, 2600),
   hit: () => { if (!AC) return; const t = AC.currentTime; tone('sine', 150, t, .002, .35, .12, master, .1, 60); noise(t, 'highpass', 2500, .7, .16, .002, .06, master, .1); noise(t, 'bandpass', 4200, 1.5, .1, .002, .18, master, .1); },
   hurt: () => { if (!AC) return; const t = AC.currentTime; tone('sawtooth', 120, t, .005, .25, .35, master, .2, 48); noise(t, 'lowpass', 700, 1, .35, .003, .25, master, .2); },
@@ -1438,9 +1447,155 @@ function offerBoons() {
 function takeBoon(k) { if (S.mode !== 'boon') return; BOONS[k].apply(); if (k !== 'candle' || !S.taken.includes(k)) S.taken.push(k); ui.boon.hidden = true; sfx.chime(); hudHp(); hudBoons();
   S.mode = 'run'; gate.open = true; toast('北方的牌坊開了。', 2600); }
 
+/* ================= 難度 ================= */
+const DIFFS = {
+  easy: {hp: .7, tempo: .85, php: 2, inv: 1.25, note: '多 2 格血，敵人血量 -30%、動作變慢。想好好看完故事的人選這個。'},
+  normal: {hp: 1, tempo: 1, php: 0, inv: .9, note: '原本設計的難度。會死，但每次死都學得到東西。'},
+  hard: {hp: 1.3, tempo: 1.12, php: -1, inv: .7, note: '少 1 格血，敵人更硬、更快，受傷後的無敵時間變短。'}};
+const DIFF = () => DIFFS[SET.diff] || DIFFS.normal;
+/* ================= 突臉：64×64 像素鬼臉（兩格：嘴張開的程度不同） ================= */
+function faceCanvas(draw, open) {
+  const c = cv(64, 64), g = c.getContext('2d'); let s = 7 + open * 13;
+  const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+  const px = (x, y, col, w = 1, h = 1) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
+  const ell = (cx, cy, rx, ry, col) => { g.fillStyle = col; for (let y = Math.floor(cy - ry); y <= cy + ry; y++) { const dy = (y + .5 - cy) / ry; if (Math.abs(dy) > 1) continue; const hw = rx * Math.sqrt(1 - dy * dy); const a = Math.round(cx - hw), b = Math.round(cx + hw); if (b > a) g.fillRect(a, y, b - a, 1); } };
+  const drip = (x, y, len, col) => { px(x, y, col, 1, len); if (len > 3) px(x, y + len, col, 1, 1), px(x - 1 + (len & 1) * 2, y + len - 1, col, 1, 1); };
+  draw({g, px, ell, drip, rnd, open});
+  // 外框：透明像素旁邊有不透明像素 → 描黑
+  const d = g.getImageData(0, 0, 64, 64), a = d.data, o = new Uint8ClampedArray(a);
+  for (let y = 0; y < 64; y++) for (let x = 0; x < 64; x++) { const i = (y * 64 + x) * 4; if (a[i + 3]) continue;
+    for (const [ox, oy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const xx = x + ox, yy = y + oy; if (xx < 0 || yy < 0 || xx > 63 || yy > 63) continue; if (a[((yy * 64 + xx) * 4) + 3] > 0) { o[i] = 4; o[i + 1] = 3; o[i + 2] = 6; o[i + 3] = 255; break; } } }
+  d.data.set(o); g.putImageData(d, 0, 0); return c;
+}
+const FACE_DRAW = {
+  // 女鬼：長髮、全黑的眼睛流血、嘴裂到下巴
+  ghost({px, ell, drip, rnd, open}) {
+    ell(32, 30, 22, 26, '#07060a'); px(8, 26, '#07060a', 12, 38); px(44, 26, '#07060a', 12, 38);
+    for (let x = 8; x < 20; x += 2) px(x, 60 + (rnd() * 4 | 0), '#07060a', 2, 4); for (let x = 44; x < 56; x += 2) px(x, 60 + (rnd() * 4 | 0), '#07060a', 2, 4);
+    ell(32, 36, 15, 22, '#7e8a84'); ell(32, 35, 13.5, 20.5, '#a9b3ab'); ell(31, 33, 11, 17, '#c6cec5');
+    for (let i = 0; i < 9; i++) { const x = 19 + i * 3 + (rnd() * 2 | 0); px(x, 13, '#07060a', 2, 5 + (rnd() * 9 | 0)); }
+    px(16, 26, '#07060a', 3, 30); px(45, 26, '#07060a', 3, 30); px(19, 30, '#07060a', 1, 14); px(44, 32, '#07060a', 1, 12);
+    for (const ex of [24, 40]) { ell(ex, 31, 5.5, 4.2, '#3a2a30'); ell(ex, 31, 4, 3.2, '#000'); }
+    px(25, 31, '#fff'); px(39, 31, '#fff');
+    drip(23, 34, 9, '#6a0a10'); drip(26, 34, 5, '#6a0a10'); drip(41, 34, 11, '#6a0a10'); drip(38, 34, 4, '#6a0a10');
+    px(30, 41, '#2a2026'); px(34, 41, '#2a2026'); px(31, 40, '#8d978f', 3, 1);
+    const my = 49 + open, mr = 7 + open * 2, mh = 7 + open * 5;
+    px(24 - open * 2, 46, '#5a4048', 3, 1); px(37 + open * 2, 46, '#5a4048', 3, 1); px(22 - open * 2, 45, '#5a4048', 2, 1); px(40 + open * 2, 45, '#5a4048', 2, 1);
+    ell(32, my, mr + 1, mh + 1, '#3a0508'); ell(32, my, mr, mh, '#000');
+    for (let x = 32 - mr + 2; x < 32 + mr - 1; x += 2) { px(x, my - mh + 1, '#d8d0b0', 1, 2 + (rnd() * 2 | 0)); px(x + 1, my + mh - 2 - (rnd() * 2 | 0), '#b8ae90', 1, 2); }
+    px(31, my + 1, '#2a0306', 2, mh - 2);
+  },
+  // 紙紮人：白紙臉、圓腮紅、畫上去的笑，紙從嘴邊裂開
+  paper({px, ell, drip, rnd, open}) {
+    ell(32, 34, 18, 24, '#b9ad94'); ell(32, 33, 17, 23, '#efe8d8');
+    for (const x of [22, 32, 42]) px(x, 14, '#ddd3be', 1, 40);
+    ell(32, 16, 19, 11, '#0b0a0e'); px(13, 16, '#0b0a0e', 38, 6); px(14, 21, '#0b0a0e', 36, 2);
+    px(18, 10, '#2a3550', 10, 1); px(36, 9, '#2a3550', 6, 1);
+    px(19, 27, '#0b0a0e', 8, 1); px(18, 28, '#0b0a0e', 2, 1); px(37, 27, '#0b0a0e', 8, 1); px(44, 28, '#0b0a0e', 2, 1);
+    for (const ex of [23, 41]) { ell(ex, 32, 5, 3, '#0b0a0e'); px(ex - 1 + (ex > 32 ? -1 : 1), 32, '#ff2a20', 2, 1); }
+    drip(21, 35, 6, '#1a1420'); drip(25, 35, 10, '#1a1420'); drip(40, 35, 12, '#1a1420'); drip(43, 35, 4, '#1a1420');
+    ell(20, 41, 4.5, 4.5, '#e0506a'); ell(44, 41, 4.5, 4.5, '#e0506a'); ell(20, 41, 2.5, 2.5, '#ec7088'); ell(44, 41, 2.5, 2.5, '#ec7088');
+    px(31, 41, '#b9ad94', 2, 1);
+    const ty = 50, th = 2 + open * 4;
+    g_tear(px, rnd, ty, th);
+    px(29, 47, '#c01830', 6, 2); px(30, 46, '#c01830', 4, 1); px(31, 47, '#ff6070', 1, 1);
+  },
+  // 殭屍：清朝官帽、黃符、乳白的眼、獠牙
+  corpse({px, ell, rnd, open}) {
+    ell(32, 36, 17, 23, '#4c5a48'); ell(32, 35, 15.5, 21.5, '#7f8f76'); ell(31, 37, 12, 16, '#93a288');
+    px(12, 9, '#151218', 40, 8); ell(32, 9, 14, 8, '#151218'); px(10, 15, '#2a2430', 44, 3); ell(32, 2, 3, 3, '#8a1018'); px(31, 4, '#8a1018', 2, 5);
+    for (let i = 0; i < 6; i++) px(17 + i * 6, 20 + (rnd() * 6 | 0), '#3c3150', 1, 4 + (rnd() * 5 | 0));
+    for (const ex of [22, 42]) { ell(ex, 30, 5.5, 4.5, '#2e3a2c'); ell(ex, 30, 4, 3, '#e8e8d8'); px(ex - 3, 30, '#a0303a', 2, 1); px(ex + 2, 29, '#a0303a', 2, 1); px(ex, 31, '#c8c8b4', 1, 1); }
+    px(27, 17, '#d9b84a', 10, 26); px(27, 17, '#b8962c', 1, 26); px(36, 17, '#b8962c', 1, 26); px(28, 43, '#d9b84a', 3, 2); px(33, 43, '#d9b84a', 3, 3);
+    px(29, 20, '#a0141c', 6, 1); px(31, 21, '#a0141c', 2, 5); px(28, 26, '#a0141c', 8, 1); px(29, 28, '#a0141c', 1, 6); px(34, 28, '#a0141c', 1, 6); px(30, 31, '#a0141c', 4, 1); px(31, 35, '#a0141c', 2, 6); px(29, 39, '#a0141c', 6, 1);
+    const my = 50 + open, mh = 3 + open * 3;
+    px(20, my - 1, '#2a1a20', 24, mh + 2); px(21, my, '#0a0608', 22, mh);
+    for (let x = 22; x < 42; x += 2) px(x, my, '#cfc6a0', 1, 2);
+    px(23, my, '#e8e0c0', 2, 4 + open * 2); px(39, my, '#e8e0c0', 2, 4 + open * 2); px(24, my + 4 + open * 2, '#e8e0c0', 1, 1); px(39, my + 4 + open * 2, '#e8e0c0', 1, 1);
+    px(18, 44, '#5a3a5a', 1, 6); px(46, 40, '#5a3a5a', 1, 7); px(47, 46, '#5a3a5a', 1, 3);
+  },
+  // 水鬼：浮腫發白、濕頭髮黏在臉上只露一隻眼、嘴裡是河泥
+  drowned({px, ell, drip, rnd, open}) {
+    ell(32, 36, 20, 24, '#6f8290'); ell(32, 35, 18.5, 22.5, '#a9b8c0'); ell(34, 37, 13, 16, '#bcc9cf');
+    for (let i = 0; i < 7; i++) ell(16 + rnd() * 32, 28 + rnd() * 26, 1.5 + rnd() * 2, 1 + rnd() * 2, i % 2 ? '#5a6a70' : '#4a6a50');
+    ell(30, 18, 21, 13, '#060809');
+    for (let x = 11; x < 36; x += 2) { const len = 10 + (rnd() * 34 | 0) * (x < 30 ? 1 : .5); px(x, 20, '#060809', 2, len | 0); }
+    px(12, 18, '#060809', 3, 44); px(50, 20, '#060809', 3, 30);
+    ell(41, 31, 6, 5, '#7a3a40'); ell(41, 31, 5, 4, '#dfe6e0'); px(42, 31, '#000', 2, 2); px(37, 30, '#b04048', 1, 1); px(45, 33, '#b04048', 1, 1);
+    const my = 50 + open;
+    ell(35, my, 6 + open, 4 + open * 3, '#1a1410'); ell(35, my, 5 + open, 3 + open * 3, '#0a0c0e'); px(33, my + 1, '#3a3020', 4, 2); px(36, my - 1, '#3a3020', 2, 1);
+    for (const [x, y, l] of [[14, 62, 2], [22, 58, 3], [31, 60, 2], [44, 59, 3], [51, 50, 3]]) drip(x, y - l, l, '#8fd0ff');
+    px(28, 45, '#2a6a8a', 1, 3); px(46, 41, '#2a6a8a', 1, 2);
+  },
+};
+function g_tear(px, rnd, ty, th) { // 紙臉從嘴角撕開，裡面是黑的、有牙
+  for (let x = 15; x < 50; x++) { const e = Math.abs(x - 32) / 17, h = Math.max(1, Math.round(th * (1 - e * e)) + (rnd() * 2 | 0)), y0 = ty - (h >> 1) + (rnd() < .3 ? 1 : 0);
+    px(x, y0 - 1, '#8a7a60', 1, 1); px(x, y0, '#000', 1, h); if (h > 3 && x % 2) { px(x, y0, '#d8d0b0', 1, 1); px(x, y0 + h - 1, '#b8ae90', 1, 1); } }
+}
+const FACES = {}, FACES_R = {};
+for (const k of Object.keys(FACE_DRAW)) { FACES[k] = [0, 1].map((o) => faceCanvas(FACE_DRAW[k], o));
+  FACES_R[k] = FACES[k].map((c) => { const r = cv(64, 64), g = r.getContext('2d'); g.drawImage(c, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = '#ff1010'; g.fillRect(0, 0, 64, 64); return r; }); }
+const CH_FACE = ['corpse', 'ghost', 'corpse', 'paper', 'corpse', 'drowned', 'paper'];
+/* ================= 突臉播放 ================= */
+const scareCv = document.getElementById('scare'), scareG = scareCv.getContext('2d'); let SC = null;
+function scare(face, o = {}) {
+  if (SET.scare === 'off' || (face !== 'morph' && !FACES[face])) return false;
+  const soft = SET.scare === 'soft'; if (o.sub && soft) return false; if (SC && !SC.sub && o.sub) return false;
+  SC = Object.assign({face, t: 0, dur: o.sub ? .085 : o.quick ? .34 : face === 'morph' ? (soft ? .6 : .9) : soft ? .6 : .95, soft, seed: Math.random() * 1000}, o);
+  if (o.sub) sfx.whisper();
+  else { sfx.scare(soft ? .4 : o.quick ? .6 : 1); S.shake = Math.max(S.shake, soft ? .25 : o.quick ? .45 : .9); S.hurt = Math.max(S.hurt, soft ? .3 : .8);
+    S.hitstop = Math.max(S.hitstop, o.hold != null ? o.hold : o.quick ? .1 : SC.dur * .55); }
+  if (face === 'morph') { const sh = o.sh, t = cv(sh.fw, sh.fw), g = t.getContext('2d'); g.drawImage(sh.img, o.fx, 0, sh.fw, sh.fw, 0, 0, sh.fw, sh.fw); SC.src = t;
+    const r = cv(sh.fw, sh.fw), q = r.getContext('2d'); q.drawImage(t, 0, 0); q.globalCompositeOperation = 'source-atop'; q.fillStyle = '#ff1010'; q.fillRect(0, 0, sh.fw, sh.fw); SC.red = r; }
+  scareCv.hidden = false; return true;
+}
+function tabooScare(key, face) { S.scared = S.scared || {}; const again = !!S.scared[key]; S.scared[key] = true; return scare(face, again ? {quick: true} : {}); }
+function hash1(n) { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+function drawScare(raw) {
+  if (!SC) return; SC.t += raw; const k = SC.t / SC.dur, W = innerWidth, H = innerHeight, g = scareG;
+  if (scareCv.width !== W || scareCv.height !== H) { scareCv.width = W; scareCv.height = H; }
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, W, H);
+  if (k >= 1) { SC = null; scareCv.hidden = true; return; }
+  g.imageSmoothingEnabled = false; const r = Math.random, soft = SC.soft, step = Math.floor(SC.t * 15), fr = step % 2;
+  let src, red, sw = 64, dw, dh, alpha = 1, cx = W / 2, cy = H / 2, glitch = !soft && r() < .38;
+  if (SC.face === 'morph') { src = SC.src; red = SC.red; sw = src.width; const j = hash1(step + SC.seed), j2 = hash1(step * 3.1 + SC.seed);
+    const size = Math.min(H * .8, W * .9) * (1 + Math.min(1, SC.t / .5) * .3); dw = size * (.8 + j * .4); dh = size * (.9 + j2 * .4); cy += (j2 - .5) * H * .06; glitch = !soft;
+    if (!soft && k > .5 && hash1(step * 5.3 + SC.seed) < .3) { const fk = CH_FACE[Math.min(6, S.chapter || 0)]; src = FACES[fk][1]; red = FACES_R[fk][1]; sw = 64; dw = dh = H * 1.15; }
+    if (k > .7) alpha = (1 - (k - .7) / .3) * (soft || r() > .25 ? 1 : 0);
+    g.fillStyle = `rgba(6,0,0,${.88 * Math.min(1, SC.t / .06) * alpha})`; g.fillRect(0, 0, W, H); }
+  else { src = FACES[SC.face][SC.quick ? 1 : fr]; red = FACES_R[SC.face][SC.quick ? 1 : fr];
+    if (SC.sub) { alpha = .34; const s = H * 1.1; dw = dh = s; cx += (hash1(SC.seed) - .5) * W * .35; glitch = false; }
+    else { const l = Math.min(1, SC.t / (SC.quick ? .1 : .2)), s = soft ? H * (.62 + .2 * l) : H * (.8 + .8 * (1 - Math.pow(1 - l, 3))); dw = dh = s;
+      if (k > .62) alpha = (1 - (k - .62) / .38) * (soft || r() > .2 ? 1 : 0);
+      g.fillStyle = `rgba(8,0,0,${(soft ? .55 : .86) * alpha})`; g.fillRect(0, 0, W, H);
+      if (!soft && SC.t < .05 && !SC.quick) { g.fillStyle = 'rgba(255,236,226,.7)'; g.fillRect(0, 0, W, H); } } }
+  const j = soft ? .004 : .02; cx += (r() - .5) * W * j; cy += (r() - .5) * H * j;
+  g.globalAlpha = alpha; const x0 = cx - dw / 2, y0 = cy - dh / 2;
+  if (glitch) { const n = 9; for (let i = 0; i < n; i++) { const off = (r() < .5 ? 0 : (r() - .5) * dw * .16), sy = sw * i / n; g.drawImage(src, 0, sy, sw, sw / n, x0 + off, y0 + dh * i / n, dw, dh / n + 1); } }
+  else g.drawImage(src, 0, 0, sw, sw, x0, y0, dw, dh);
+  if (!soft && !SC.sub) { g.globalCompositeOperation = 'lighter'; g.globalAlpha = alpha * .2; const o = dw * (.018 + r() * .025); g.drawImage(red, 0, 0, sw, sw, x0 - o, y0, dw, dh); g.globalCompositeOperation = 'source-over';
+    g.globalAlpha = alpha * .5; g.fillStyle = '#000'; for (let i = 0; i < 4; i++) g.fillRect(0, r() * H, W, 2 + r() * 6); }
+  if (!SC.sub) { const v = g.createRadialGradient(W / 2, H / 2, H * .25, W / 2, H / 2, Math.max(W, H) * .75); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, `rgba(20,0,0,${.85 * alpha})`); g.globalAlpha = 1; g.fillStyle = v; g.fillRect(0, 0, W, H); }
+  g.globalAlpha = 1;
+}
+/* ================= 恐怖變形：Boss 半血時骨頭一節一節錯位、長大 ================= */
+const MORPH_DUR = 1.3;
+function startMorph(e) {
+  e.morphed = true; e.morphT = MORPH_DUR; e.morphStep = -1; S.focus = {x: e.x, z: e.z, t: MORPH_DUR + .5}; sfx.morph(); S.shake = Math.max(S.shake, .5);
+  if (e.an && e.an.sh.ready) scare('morph', {sh: e.an.sh, fx: e.an.sh.anims[e.an.anim][e.an.i][0], hold: .55});
+}
+function morphPose(e, dt) {
+  e.morphT -= dt; const k = 1 - Math.max(0, e.morphT) / MORPH_DUR, step = Math.floor(k * 16), sc = e.sc || 1;
+  if (step !== e.morphStep) { e.morphStep = step; sfx.crack(); if (Math.random() < .5) burst(e.x, .6 + Math.random() * e.h * sc * .6, e.z + .1, 4, 'blood'); if (Math.random() < .35) S.shake = Math.max(S.shake, .3); }
+  const a = hash1(step + e.x * 7), b = hash1(step * 1.7 + e.z * 3), c = hash1(step * 2.3 + 1);
+  e.mesh.scale.set(e.face * sc * (.7 + a * .6), sc * (.8 + b * .75) * (1 + k * .15), 1); e.mesh.rotation.z = (c - .5) * .6 * (1 - k * .6);
+  e.mesh.position.x += (a - .5) * .12;
+  if (e.morphT <= 0) { e.morphT = 0; e.mesh.rotation.z = 0; e.sc = sc * 1.14; sfx.slam(); shockwave(e.x, e.z, .06, 1.1); burst(e.x, 1.2, e.z, 22, 'blood'); S.shake = Math.max(S.shake, .7); ringFx(e.x, e.z, 2.6, 0xff2a1a, .5); }
+}
+
 /* ================= flow ================= */
 function transition(fn) { S.fadeTarget = 1; S.onFade = fn; }
-function resetRunStats() { S.dmgMul = 1; S.wailCdMul = 1; S.wailRMul = 1; S.boons = {}; S.taken = []; P.maxHp = 4 + S.funeral + Math.min(3, S.deaths || 0); P.hp = P.maxHp; P.inv = 0; P.dashCd = 0; P.wailCd = 0; P.talCd = 0; S.calling = null; ui.call.hidden = true; }
+function resetRunStats() { S.dmgMul = 1; S.wailCdMul = 1; S.wailRMul = 1; S.boons = {}; S.taken = []; P.maxHp = Math.max(3, 4 + S.funeral + Math.min(3, S.deaths || 0) + DIFF().php); P.hp = P.maxHp; S.scared = {}; P.inv = 0; P.dashCd = 0; P.wailCd = 0; P.talCd = 0; S.calling = null; ui.call.hidden = true; }
 function goHub(first) {
   S.funeral = S.chapter + 1; S.feastAte = 0; writeSave();
   buildHub(); resetRunStats(); S.mode = 'wake'; P.wakeT = 0; P.x = 0; P.z = -1.2; P.vx = P.vz = 0; seq.mode = 'hub'; S.talked = false;
@@ -1472,7 +1627,7 @@ function roomCleared() {
 }
 function freeSpot(minD) { for (let k = 0; k < 60; k++) { const x = bounds.minX + 1.2 + Math.random() * (bounds.maxX - bounds.minX - 2.4), z = bounds.minZ + 1.2 + Math.random() * (bounds.maxZ - bounds.minZ - 2.4);
   if (Math.hypot(x - P.x, z - P.z) < minD) continue; if (obstacles.some(o => Math.hypot(o.x - x, o.z - z) < o.r + .8)) continue; return {x, z}; } return {x: 0, z: -3}; }
-function playerDie() { if (S.calling) endCall(false); playAnim(pAnim, 'death', true); S.mode = 'dying'; P.dieT = 0; S.timeScale = .3; seq.mode = 'none'; sfx.gongBig(); ui.pad.hidden = true; }
+function playerDie() { if (S.calling) endCall(false); S.dScare = false; playAnim(pAnim, 'death', true); S.mode = 'dying'; P.dieT = 0; S.timeScale = .3; seq.mode = 'none'; sfx.gongBig(); ui.pad.hidden = true; }
 function showDeath() {
   S.mode = 'dead'; S.timeScale = 1;
   $('endEyebrow').textContent = `第${CN[Math.min(S.funeral, 10)]}次葬禮 · 結束`; $('endTitle').textContent = DEATH_LINES[Math.min(S.deaths || 0, 6)];
@@ -1581,16 +1736,28 @@ function settingsPanel(back) {
     <div class="setrow"><label for="sMaster">主音量</label><input type="range" id="sMaster" min="0" max="1" step="0.05" value="${SET.master}"></div>
     <div class="setrow"><label for="sMusic">音樂</label><input type="range" id="sMusic" min="0" max="1" step="0.05" value="${SET.music}"></div>
     <div class="setrow"><label>畫質</label>${seg('quality', [['auto', '自動'], ['high', '高'], ['low', '低']])}</div>
-    <div class="setrow"><label>畫面震動</label>${seg('shake', [[true, '開'], [false, '關']])}</div>`, back);
+    <div class="setrow"><label>畫面震動</label>${seg('shake', [[true, '開'], [false, '關']])}</div>
+    <div class="setrow"><label>難度</label>${seg('diff', DIFF_OPTS)}<p class="setnote" id="diffNote">${DIFF().note}</p></div>
+    <div class="setrow"><label>突臉驚嚇</label>${seg('scare', [['on', '開'], ['soft', '柔和'], ['off', '關']])}<p class="setnote">柔和：不閃白光、音量小、沒有一閃而過的臉。關：完全不會有突臉。</p></div>`, back);
   $('sMaster').oninput = (e) => { SET.master = +e.target.value; saveSettings(); }; $('sMusic').oninput = (e) => { SET.music = +e.target.value; saveSettings(); };
-  for (const g of document.querySelectorAll('.seg')) for (const b of g.querySelectorAll('button')) b.onclick = () => { const k = g.dataset.k; SET[k] = b.dataset.v === 'true' ? true : b.dataset.v === 'false' ? false : b.dataset.v; for (const o of g.querySelectorAll('button')) o.setAttribute('aria-pressed', o === b); saveSettings(); };
+  bindSegs();
+}
+const DIFF_OPTS = [['easy', '安息'], ['normal', '守靈'], ['hard', '回魂']];
+function bindSegs() {
+  for (const g of document.querySelectorAll('.seg')) for (const b of g.querySelectorAll('button')) b.onclick = () => { const k = g.dataset.k; SET[k] = b.dataset.v === 'true' ? true : b.dataset.v === 'false' ? false : b.dataset.v; for (const o of g.querySelectorAll('button')) o.setAttribute('aria-pressed', o === b); saveSettings();
+    if (k === 'diff' && $('diffNote')) $('diffNote').textContent = DIFF().note; if (k === 'scare' && SET.scare !== 'off' && b.dataset.v === 'on') scare('ghost', {quick: true, hold: 0}); };
+}
+function pickDiff(next) {
+  const seg = `<div class="seg" data-k="diff">${DIFF_OPTS.map(([v, t]) => `<button data-v="${v}" aria-pressed="${SET.diff === v}">${t}</button>`).join('')}</div>`;
+  panel('NEW GAME', '選擇難度', `<div class="diffpick">${seg}<p class="setnote" id="diffNote">${DIFF().note}</p><p class="dim">之後可以在「設定」裡隨時更改。突臉驚嚇也可以在設定裡調成柔和或關掉。</p></div>`, openTitle, '<button class="btn" id="pdOk">開始守靈</button>');
+  bindSegs(); $('pdOk').onclick = next;
 }
 const HOWTO = `<div class="keylist"><kbd>WASD／方向鍵</kbd><span>移動</span><kbd>J／滑鼠左鍵</kbd><span>攻擊（三段連擊）</span><kbd>空白鍵／Shift</kbd><span>衝刺（無敵）</span><kbd>K／滑鼠中鍵</kbd><span>定身符：定住敵人，受到的傷害 +50%</span><kbd>L／滑鼠右鍵</kbd><span>哭喪：範圍攻擊</span><kbd>E</kbd><span>在靈堂裡交談</span><kbd>Esc</kbd><span>暫停</span></div>
   <p class="dim">每一章是一次葬禮，有自己的禁忌。破戒不會直接死，但會引來更糟的東西。手機：左半邊拖曳移動，右下角按鈕出手。</p>`;
 const CREDITS = `<dl class="credits"><div><dt>遊戲設計・劇本</dt><dd>（你的名字）</dd></div><div><dt>像素美術</dt><dd>Pixelwright 繪製</dd></div><div><dt>3D 與特效</dt><dd>three.js</dd></div><div><dt>音樂與音效</dt><dd>程式合成（之後換成真人錄音）</dd></div><div><dt>特別感謝</dt><dd>每一個在靈堂守過夜的人</dd></div></dl>`;
 $('mainMenu').onclick = (e) => { const b = e.target.closest('button'); if (!b || b.disabled) return; initAudio(); const act = b.dataset.act;
   if (act === 'continue') { const d = loadSave(); if (d) { applyLoad(d); startFromHub(false); } }
-  else if (act === 'newgame') { if (loadSave()) panel('NEW GAME', '開始新的葬禮？', '<p>目前的進度會被蓋掉。</p>', openTitle, '<button class="btn" id="pnOk">從頭開始</button>'), $('pnOk').onclick = newGame; else newGame(); }
+  else if (act === 'newgame') { if (loadSave()) panel('NEW GAME', '開始新的葬禮？', '<p>目前的進度會被蓋掉。</p>', openTitle, '<button class="btn" id="pnOk">從頭開始</button>'), $('pnOk').onclick = () => pickDiff(newGame); else pickDiff(newGame); }
   else if (act === 'chapters') chaptersPanel(openTitle);
   else if (act === 'bestiary') bestiaryPanel(openTitle);
   else if (act === 'settings') settingsPanel(openTitle);
@@ -1891,7 +2058,7 @@ function aimDir() {
 function startCall() { S.calling = {t: 2.6}; S.callT = 13 + Math.random() * 8; ui.call.textContent = curCh().taboo === 'mother' ? '「……阿生，娘在這裡，你回頭……」' : '「……阿生……」'; ui.call.hidden = false; ui.call.style.animation = 'none'; void ui.call.offsetWidth; ui.call.style.animation = ''; sfx.call(); }
 function endCall(ok) { S.calling = null; ui.call.hidden = true; if (ok && S.mode === 'run') toast('聲音走遠了。', 1600); }
 function answered() { if (niangHeard()) return; if (!S.calling || S.mode !== 'run') return; S.calling = null; ui.call.hidden = true; sfx.broken(); shockwave(P.x, P.z, .05, .7); S.hurt = Math.max(S.hurt, .7); S.shake = Math.max(S.shake, .3);
-  toast('你回應了。<small>它聽見了。它就在你後面。</small>', 2600);
+  toast('你回應了。<small>它聽見了。它就在你後面。</small>', 2600); tabooScare('call', curCh().taboo === 'mother' ? 'paper' : 'ghost');
   const bx = clamp(P.x - P.face * 1.7, bounds.minX + .6, bounds.maxX - .6), bz = clamp(P.z - .4, bounds.minZ + .6, bounds.maxZ - .6); spawnEnemy('jiangshi', bx, bz, 0).t = .45; }
 function talisman() {
   if (S.mode !== 'run' || P.talCd > 0) return; answered();
@@ -1936,9 +2103,9 @@ function wail() {
   hitMirror(0, R, 7, 2 * S.dmgMul);
 }
 function hitEnemy(e, dmg, nx, nz, kb) {
-  if (!e.alive || e.state === 'spawn' || e.state === 'break' || e.state === 'emerge' || (e.hid && dmg < 900)) return;
+  if (!e.alive || e.state === 'spawn' || e.state === 'break' || e.state === 'emerge' || (e.hid && dmg < 900) || (e.morphT > 0 && dmg < 900)) return;
   if (e.type === 'niang' && e.state === 'wind' && e.atk === 'call' && dmg < 900) { niangHeard(); return; }
-  if (e.shieldUntil > T && dmg < 900) { e.flash = .08; burst(e.x, .9, e.z, 4, 'spark'); ringFx(e.x, e.z, .9, 0xffc040, .35); sfx.land(); return; } if (e.state === 'stunned' || e.sealed > 0) dmg *= 1.5; if (e.type === 'paper' && e.state === 'answer') dmg *= 2;
+  if (e.shieldUntil > T && dmg < 900) { e.flash = .08; burst(e.x, .9, e.z, 4, 'spark'); ringFx(e.x, e.z, .9, 0xffc040, .35); sfx.land(); return; } if (dmg < 900) dmg /= DIFF().hp; if (e.state === 'stunned' || e.sealed > 0) dmg *= 1.5; if (e.type === 'paper' && e.state === 'answer') dmg *= 2;
   e.hp -= dmg; e.flash = .13; e.lastHit = T; if (e.an && e.hp > 0 && !(e.sealed > 0) && !((e.unique || e.type === 'bride') && e.state !== 'chase')) { playAnim(e.an, 'hurt', true); e.hurtA = .27; } const m = (e.type === 'boss' || e.unique) ? .12 : 1; e.kvx += nx * kb * m; e.kvz += nz * kb * m;
   S.hitstop = Math.max(S.hitstop, .05); sfx.hit(); burst(e.x, .9, e.z, 6, 'paper'); burst(e.x, .9, e.z, 3, 'spark'); hitSpark(e.x - nx * e.r * .6, .9, e.z - nz * e.r * .6 + .1, e.flashCol || 0xfff0c8, dmg >= 2 ? 7 : 5);
   if (e.type === 'bride') { if (P.tie && P.tie.e === e) P.tie.t = 0; if (e.state === 'thread') { e.state = 'chase'; e.cd = .8; } if (e.hid) { e.hid = false; e.mesh.visible = true; } }
@@ -1950,7 +2117,7 @@ function hitEnemy(e, dmg, nx, nz, kb) {
 function hurtPlayer(src) {
   if (P.inv > 0 || P.dashT > 0 || S.mode !== 'run') return;
   if (S.boons.robe && Math.random() < .3) { P.inv = .5; sfx.dodge(); ringFx(P.x, P.z, 1.2, 0xffffff, .3); return; }
-  P.hp--; P.hurtA = .33; playAnim(pAnim, 'hurt', true); P.inv = .9; S.hurt = 1; S.shake = Math.max(S.shake, .35); S.hitstop = .08; sfx.hurt(); const dx = P.x - src.x, dz = P.z - src.z, d = Math.hypot(dx, dz) || 1;
+  P.hp--; P.hurtA = .33; playAnim(pAnim, 'hurt', true); P.inv = DIFF().inv; S.hurt = 1; S.shake = Math.max(S.shake, .35); S.hitstop = .08; sfx.hurt(); const dx = P.x - src.x, dz = P.z - src.z, d = Math.hypot(dx, dz) || 1;
   P.vx += dx / d * 7; P.vz += dz / d * 7; burst(P.x, .9, P.z, 10, 'blood'); hudHp(); if (P.hp <= 0) playerDie();
 }
 const projGeo = new THREE.PlaneGeometry(1, 1);
@@ -2003,7 +2170,8 @@ function updateEnemy(e, dt) {
   const dx = P.x - e.x, dz = P.z - e.z, d = Math.hypot(dx, dz) || 1e-3, ux = dx / d, uz = dz / d;
   let mvx = 0, mvz = 0, tint = 0; e.hopY = 0;
   const sealed = e.sealed > 0; if (sealed) { e.sealed -= dt; if (e.sealed <= 0 && e.tal) e.tal.visible = false; }
-  if (sealed && e.state !== 'spawn') { /* held by the talisman */ }
+  if (e.isBoss && !e.morphed && e.state !== 'spawn' && (e.raged || e.hp < e.maxHp * .5)) startMorph(e);
+  if ((sealed || e.morphT > 0) && e.state !== 'spawn') { /* held by the talisman / mid-transformation */ if (e.morphT > 0) tint = 1; }
   else if (e.state === 'spawn') { const u = e.mesh.material.userData.burn;
     if (!e.sigil && e.t < 1.25) { e.sigil = true; sigil(e.x, e.z, e.r * 2.4, e.elite ? 0xff4a3a : 0x9fe8ff, 1.3); }
     if (e.t < .8 && !e.mesh.visible) { e.mesh.visible = true; u.uEdge.value.setHex(e.elite ? 0xff3a2a : 0x7fe0ff); burst(e.x, .2, e.z, 8, 'paper'); burst(e.x, .2, e.z, 3, 'smoke'); sfx.rise(); }
@@ -2511,7 +2679,7 @@ function updateEnemy(e, dt) {
   if (e.type === 'boss' && e.state === 'charge' && (hit || e.t <= 0)) { if (hit) { e.state = 'stunned'; e.t = 1.1; sfx.slam(); S.shake = Math.max(S.shake, .5); burst(e.x, .5, e.z, 12, 'paper'); toast('它撞上了。趁現在！', 1400); } else { e.state = 'recover'; e.t = .5; } e.cd = 1.2; }
   const moving = Math.hypot(mvx, mvz) > .1, bob = e.type === 'hanged' ? e.hangY : (e.type === 'jiangshi' || e.type === 'bride' || e.type === 'joss' || e.type === 'tugong' || e.type === 'suigui') ? e.hopY : (e.type === 'tong' || e.type === 'nv') ? Math.abs(Math.sin(T * 7.5 + e.x)) * .14 : e.type === 'effigy' ? Math.abs(Math.sin(T * 6.55 + e.x)) * (e.state === 'windup' ? .04 : .16) : (moving && !e.an) ? Math.abs(Math.sin(T * 10 + e.x)) * .06 : 0;
   const sp = e.state === 'spawn' ? Math.min(1, Math.max(0, 1 - (e.t - .0) / .8)) : 1;
-  e.mesh.position.set(e.x, (sp - 1) * .25 + bob, e.z); const sc = e.sc || 1; e.mesh.scale.set(e.face * sc * (1 + (tint ? Math.sin(T * 40) * .03 : 0)), sc * (1 - (tint ? .06 : 0)), 1);
+  e.mesh.position.set(e.x, (sp - 1) * .25 + bob, e.z); const sc = e.sc || 1; e.mesh.scale.set(e.face * sc * (1 + (tint ? Math.sin(T * 40) * .03 : 0)), sc * (1 - (tint ? .06 : 0)), 1); if (e.morphT > 0) morphPose(e, dt);
   e.shadow.position.set(e.x, .015, e.z); e.shadow.visible = e.mesh.visible && e.state !== 'tele';
   if (e.type === 'hanged') e.shadow.scale.setScalar(Math.max(.3, 1 - e.hangY / 7));
   if (e.elite && e.state !== 'spawn' && Math.random() < .25) wisp(e.x + (Math.random() - .5) * .6, .3 + Math.random() * e.h * .8, e.z, 0xff3a2a, .22, .6, .8);
@@ -2609,7 +2777,7 @@ function frame() {
       ui.prompt.hidden = true; nearNpc = null;
       if (S.waveTimer > 0) { S.waveTimer -= dt; if (S.waveTimer <= 0) startWave(); }
       if (!S.cleared && S.waveTimer <= 0) { if (S.calling) { S.calling.t -= dt; if (S.calling.t <= 0) endCall(true); } else { S.callT -= dt; if (S.callT <= 0 && (curCh().taboo === 'call' || curCh().taboo === 'mother') && enemies.some(e => e.alive) && !enemies.some(e => e.type === 'niang')) startCall(); } }
-      for (let i = enemies.length - 1; i >= 0; i--) { if (updateEnemy(enemies[i], S.gongF > 0 ? dt * .03 : dt)) { const e = enemies[i]; if (e.an) e.an.tex.dispose(); scene.remove(e.mesh, e.shadow); if (e.extra) scene.remove(...e.extra); if (e.tele) scene.remove(e.tele, e.line); enemies.splice(i, 1); } }
+      for (let i = enemies.length - 1; i >= 0; i--) { if (updateEnemy(enemies[i], (S.gongF > 0 ? dt * .03 : dt) * DIFF().tempo)) { const e = enemies[i]; if (e.an) e.an.tex.dispose(); scene.remove(e.mesh, e.shadow); if (e.extra) scene.remove(...e.extra); if (e.tele) scene.remove(e.tele, e.line); enemies.splice(i, 1); } }
       if (!S.cleared && S.waveTimer <= 0 && enemies.length === 0) { const W = curRoom().waves; if (S.wave < W.length - 1) { S.wave++; S.waveTimer = 1.1; } else roomCleared(); }
       const edt = S.gongF > 0 ? dt * .03 : dt;
       for (let i = eProj.length - 1; i >= 0; i--) { const p = eProj[i]; p.x += p.vx * edt; p.z += p.vz * edt; p.life -= edt; p.mesh.position.set(p.x, .8, p.z); if (!p.fixed) p.mesh.scale.setScalar(.7 + Math.sin(T * 30 + i) * .1 + Math.sin(T * 13 + i) * .06);
@@ -2631,7 +2799,7 @@ function frame() {
       if (gate && gate.open && P.z < bounds.minZ + .7 && Math.abs(P.x) < 1.3) { gate.open = false; S.mode = 'leaving'; transition(() => { S.room++; enterRoom(); }); }
     }
   }
-  if (S.mode === 'dying') { P.dieT += raw; if (P.dieT > 1.8 && !S.onFade) transition(showDeath); for (const e of enemies) if (e.alive) { e.mesh.material.emissiveIntensity = .16; } }
+  if (S.mode === 'dying') { P.dieT += raw; if (P.dieT > .55 && !S.dScare) { S.dScare = true; scare(CH_FACE[Math.min(6, S.chapter)] || 'ghost', {hold: 0}); } if (P.dieT > 1.8 && !S.onFade) transition(showDeath); for (const e of enemies) if (e.alive) { e.mesh.material.emissiveIntensity = .16; } }
   drawPlayer(dt);
   for (const n of npcs) { if (n.an) { stepAnim(n.an, raw * 1000); if (n.an.done) playAnim(n.an, n.an.sh.idle); } if (n.kind === 'mourner') n.mesh.position.y = Math.abs(Math.sin(T * 2 + n.ph)) * .02; }
   if (gate && gate.barrier) gate.barrier.material.opacity = S.cleared ? .5 + Math.sin(T * 3) * .15 : .25 + Math.sin(T * 2) * .08;
@@ -2651,7 +2819,8 @@ function frame() {
   const portrait = innerHeight > innerWidth;
   if (S.mode === 'title') { const a = T * .05; camT.set(Math.sin(a) * 3.5, 5.2, 7.5 + Math.cos(a) * .8); lookT.set(0, .9, -2); }
   else { const fx2 = area === 'hub' ? clamp(P.x, -3, 3.5) : clamp(P.x, -4.5, 4.5), fz = area === 'hub' ? clamp(P.z, -1.2, 2) : clamp(P.z, -3, 3.4);
-    const hgt = portrait ? 13.5 : 9.5, back = portrait ? 13 : 10.5; camT.set(fx2, hgt, fz + back); lookT.set(fx2, .7, fz - .3); }
+    const hgt = portrait ? 13.5 : 9.5, back = portrait ? 13 : 10.5; camT.set(fx2, hgt, fz + back); lookT.set(fx2, .7, fz - .3);
+    if (S.focus && S.focus.t > 0) { S.focus.t -= raw; camT.set(S.focus.x, portrait ? 8.5 : 6.2, S.focus.z + (portrait ? 8.5 : 6.6)); lookT.set(S.focus.x, 1.4, S.focus.z); } }
   const k = 1 - Math.exp(-raw * (S.mode === 'title' ? 1 : 5)); camPos.lerp(camT, k); look.lerp(lookT, k);
   S.shake = Math.max(0, S.shake - raw * 1.8); const sh = reduced || !SET.shake ? 0 : S.shake * S.shake * .5;
   camera.position.set(camPos.x + (Math.random() - .5) * sh, camPos.y + (Math.random() - .5) * sh, camPos.z); camera.lookAt(look);
@@ -2661,6 +2830,8 @@ function frame() {
   S.tabooV = (S.tabooV || 0) + ((S.calling || S.gongF > 0 || S.lookW ? 1 : 0) - (S.tabooV || 0)) * (1 - Math.exp(-raw * 5));
   grade.uniforms.time.value = T; grade.uniforms.hurt.value = S.hurt; grade.uniforms.taboo.value = S.tabooV; grade.uniforms.fade.value = S.fade;
   if (play) { ui.cdDash.style.width = clamp(1 - P.dashCd / .62, 0, 1) * 100 + '%'; ui.cdWail.style.width = clamp(1 - P.wailCd / (6 * S.wailCdMul), 0, 1) * 100 + '%'; ui.cdTal.style.width = clamp(1 - (P.talCd || 0) / 4, 0, 1) * 100 + '%'; }
+  if ((S.mode === 'run' || S.mode === 'hub') && SET.scare === 'on' && !SC) { S.subT = (S.subT == null ? 50 : S.subT) - raw; if (S.subT <= 0) { S.subT = 55 + Math.random() * 80; scare(['ghost', 'paper', 'corpse', 'drowned'][Math.random() * 4 | 0], {sub: true}); } }
+  drawScare(raw);
   updateMusic();
   composer.render();
 }
