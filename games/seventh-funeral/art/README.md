@@ -51,6 +51,14 @@ https://studio.pixelwright.app/?cloud=prj_af2a1f3a011149e8
 | ink | 抬棺人的黑衣 |
 | lacquer | 紅黑漆棺 |
 
+## 稀有怪（v0.15，`art/rare/`）
+
+| 檔案 | 角色 | 來源 |
+|---|---|---|
+| heimao.png | 跳棺黑貓 | `mkrare.py` 逐像素畫的 |
+| jinzha.png | 金紙紮 | 紙紮人換成金色上衣、紅褲子 |
+| baiwu.png | 白無常 | 孝女換成全白，加上垂到胸口的舌頭 |
+
 ## 還沒重畫的角色
 
 跪著的弔唁親戚（靈堂右下那群白衣人）仍是程式畫的單張像素圖。其餘角色都已在 Pixelwright 重畫完成。
