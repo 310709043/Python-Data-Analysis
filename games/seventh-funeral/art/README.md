@@ -24,6 +24,7 @@ https://studio.pixelwright.app/?cloud=prj_af2a1f3a011149e8
 | 沒有名字的（六七 Boss 第二段） | 64×64，面向右；頭部有三種樣子（閉嘴、張嘴、睜眼） | idle、walk、swallow（吞聲）、lash（甩臍帶）、mimic（學舌）、slam（壓）、emerge（從甕裡爬出來）、hurt、death | `the-nameless/` |
 | 娘（尾七 Boss，紙嫁衣） | 64×64，面向右；頭部有三種樣子（閉眼微笑、睜眼流淚、張嘴喊你）、碗有兩種（滿的、空的） | idle、walk、sew（舉針往天上挑）、feed（端粥追你）、call（仰頭喊你的名字）、hurt、death（紙嫁衣塌下來，像在彎腰） | `mother-bridal/` |
 | 紙錢鬼（頭七招牌小怪） | 32×32，面向右；一張燒剩的金紙、紅印、指甲挖的眼洞和撕開的嘴，拖一條灰燼與火星 | fly、dive（往後縮再往前刺）、hurt、death（捲起來燒掉） | `joss-paper-wisp/` |
+| 未點睛的紙人（二七招牌小怪） | 48×48，面向右；白紙長衫、紅紙領口和鈕扣、瓜皮帽、竹竿腳，臉上只有畫的眉和腮紅、眼睛是空的；頭有兩種（空眼、點了睛流血淚） | idle、creep（僵直前傾一跳一跳滑過來）、grab、hurt、death（紙衣塌下、頭滾到腳邊），以及 idle／creep／grab 的點睛版 | `unpainted-effigy/` |
 
 - 檔案是 PixiJS 格式：`.png` 是一整排的精靈圖，`.json` 記錄每一格的位置和播放時間。
 - 面向左時，在遊戲裡水平翻轉即可。
