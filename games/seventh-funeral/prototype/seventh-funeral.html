@@ -27,7 +27,7 @@ body{background:var(--ink);color:var(--paper);font-family:var(--body);overflow:h
 .hud{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;pointer-events:none;text-shadow:0 0 10px #000,0 0 3px #000}
 .fun{font-family:var(--display);font-weight:900;font-size:20px;letter-spacing:.24em}
 .room{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--ash);margin-top:6px}
-.hud-r{display:grid;gap:10px;justify-items:end}
+.hud-r{display:grid;gap:10px;justify-items:end}.mmap{width:132px;height:132px;border:1px solid rgba(240,230,210,.22);border-radius:4px}@media (max-width:700px){.mmap{width:92px;height:92px}}
 .hp{display:flex;gap:5px;align-items:flex-end}
 .pip{width:7px;height:18px;background:var(--paper);position:relative;border-radius:1px}
 .pip::before{content:"";position:absolute;left:50%;top:-8px;width:5px;height:7px;margin-left:-2.5px;border-radius:50% 50% 40% 40%;background:#ffb04a;box-shadow:0 0 8px #ff9a30}
@@ -197,7 +197,7 @@ body{background:var(--ink);color:var(--paper);font-family:var(--body);overflow:h
 
 <header class="hud" id="hud" hidden>
   <div><div class="fun" id="funeralNo">第一次葬禮</div><div class="room" id="roomName">靈堂</div></div>
-  <div class="hud-r"><div class="hp" id="hp"></div><div class="incense" id="incense" hidden>香火<b id="incN">0</b></div><div class="boons" id="boons"></div></div>
+  <div class="hud-r"><canvas class="mmap" id="mmap" width="132" height="132" hidden></canvas><div class="hp" id="hp"></div><div class="incense" id="incense" hidden>香火<b id="incN">0</b></div><div class="boons" id="boons"></div></div>
 </header>
 <div class="cds" id="cds" hidden>
   <div class="cd"><span>衝刺</span><i><em id="cdDash"></em></i></div>
@@ -787,7 +787,7 @@ function clearArea() {
   for (const w of watchers) if (w.an) w.an.tex.dispose();
   for (const n of npcs) if (n.an) n.an.tex.dispose();
   if (areaGroup) { scene.remove(areaGroup); areaGroup.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
-  areaGroup = new THREE.Group(); scene.add(areaGroup); ambient.color.setHex(0x3a4466); S.nail = null; S.tk = null; atmos = null; floaters = []; for (const l of LIGHT_POOL) l.intensity = 0; obstacles = []; lights = []; flames = []; smokers = []; npcs = []; gate = null; watchers = []; banners = []; embers = [];
+  areaGroup = new THREE.Group(); scene.add(areaGroup); ambient.color.setHex(0x3a4466); S.nail = null; S.tk = null; S.doors = null; atmos = null; floaters = []; for (const l of LIGHT_POOL) l.intensity = 0; obstacles = []; lights = []; flames = []; smokers = []; npcs = []; gate = null; watchers = []; banners = []; embers = [];
   for (const e of enemies) { if (e.an) e.an.tex.dispose(); scene.remove(e.mesh, e.shadow); if (e.tele) scene.remove(e.tele); if (e.line) scene.remove(e.line); if (e.extra) scene.remove(...e.extra); } enemies.length = 0;
   ashLines = []; S.bowls = []; S.lookW = null; S.gongF = 0; if (proc) { for (const m of proc.members) if (m.an) m.an.tex.dispose(); proc = null; }
   for (const p of eProj.concat(pProj)) { scene.remove(p.mesh); if (p.core) scene.remove(p.core, p.pool); } eProj.length = 0; pProj.length = 0;
@@ -1132,15 +1132,6 @@ function genWaves(c, i, ci, r) {
     out.push(Object.entries(cnt)); }
   return out;
 }
-function planRun() {
-  const c = curCh(), ci = Math.min(S.chapter || 0, 6), seed = (Date.now() ^ (Math.random() * 1e9)) >>> 0, r = rng(seed), names = ROOM_POOL[ci].slice();
-  for (let k = names.length - 1; k > 0; k--) { const j = r() * (k + 1) | 0; [names[k], names[j]] = [names[j], names[k]]; }
-  S.runSeed = seed; S.runCh = ci; S.runRooms = [];
-  for (let i = 0; i < ROOMS_PER; i++) { const boss = i === ROOMS_PER - 1, rest = i === REST_AT;
-    S.runRooms.push({idx: i, name: boss ? c.rooms[2] : rest ? REST_NAMES[ci] : i < 2 ? c.rooms[i] : names.pop(), sub: `${c.en} · ${i + 1} / ${ROOMS_PER}`, kind: c.kind, seed: (seed + i * 977) % 100000,
-      waves: boss ? [[['chboss', 1]]] : rest ? [] : i < 2 ? c.waves[i] : genWaves(c, i, ci, r), music: boss ? 'boss' : rest ? 'hub' : 'combat', boss, rest}); }
-  if (S.eighth && ci < 6) S.runRooms.push({idx: ROOMS_PER, name: '釘房', sub: `${c.en} · 釘房`, kind: c.kind, seed: (seed + 8 * 977) % 100000, waves: [], music: 'hub', nail: true});
-}
 function curRoom() { if (!S.runRooms || S.runCh !== Math.min(S.chapter || 0, 6)) planRun(); return S.runRooms[clamp(S.room | 0, 0, S.runRooms.length - 1)]; }
 function spawnChapterBoss(B0) {
   const B = B0 || curCh().boss; ui.bossName.textContent = B.name; ui.bossHp.style.width = '100%'; ui.bossBar.hidden = false; toast(`<b>${B.name}</b>${B.line}`, 3200); sfx.gongBig();
@@ -1218,14 +1209,19 @@ function buildZone(R, r) {
 }
 
 function buildRoom(i) {
-  clearArea(); area = 'run'; const R = curRoom(); S.bowls = []; bounds = {minX: -9, maxX: 9, minZ: -6, maxZ: 6};
+  clearArea(); area = 'run'; const R = curRoom(); S.bowls = []; bounds = isMapRoom(R) ? Object.assign({}, R.b) : {minX: -9, maxX: 9, minZ: -6, maxZ: 6};
   scene.fog.density = .038; ambient.intensity = .15; hemi.intensity = .17; setMoon(-7, 12, 7, .5, 0x9db4ff);
-  const fl = R.kind === 'ferry' ? new THREE.Mesh(new THREE.PlaneGeometry(bounds.maxX - bounds.minX + 1.4, bounds.maxZ - bounds.minZ + 1.4), groundSet(R.kind, R.seed, [1.4, 1])) : new THREE.Mesh(new THREE.PlaneGeometry(34, 26), groundSet(R.kind, R.seed, [2.4, 1.8])); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; add(fl);
-  if (R.kind === 'ferry') dock(bounds); else { lowWalls(bounds, true); bamboo(bounds); } gate = paifang(0, bounds.minZ - .55, R.boss ? '終' : '往生');
+  const fl = R.kind === 'ferry' ? new THREE.Mesh(new THREE.PlaneGeometry(bounds.maxX - bounds.minX + 1.4, bounds.maxZ - bounds.minZ + 1.4), groundSet(R.kind, R.seed, [1.4, 1])) : new THREE.Mesh(new THREE.PlaneGeometry(Math.max(34, bounds.maxX - bounds.minX + 18), Math.max(26, bounds.maxZ - bounds.minZ + 18)), groundSet(R.kind, R.seed, [2.4, 1.8])); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; add(fl);
   const r = rng(R.seed);
-  for (const [x, z] of [[-8.4, -5.3], [8.1, -5.3], [-8.6, -.4], [8.3, -.4]]) soulBanner(x, z);
-  redString({x: -1.5, y: 2.7, z: bounds.minZ - .4}, {x: -8.4, y: 2.9, z: -5.3}, 6); redString({x: 1.5, y: 2.7, z: bounds.minZ - .4}, {x: 8.1, y: 2.9, z: -5.3}, 6);
-  if (R.kind === 'road') {
+  if (isMapRoom(R)) { mapShell(R); const b = bounds, bn = [[b.minX + .6, b.minZ + .7], [b.maxX - .9, b.minZ + .7]]; if (!R.doors.includes('w')) bn.push([b.minX + .4, -.4]); if (!R.doors.includes('e')) bn.push([b.maxX - .7, -.4]);
+    for (const [x, z] of bn) soulBanner(x, z);
+    if (R.boss || R.doors.includes('n')) { redString({x: -1.5, y: 2.7, z: b.minZ - .4}, {x: bn[0][0], y: 2.9, z: bn[0][1]}, 6); redString({x: 1.5, y: 2.7, z: b.minZ - .4}, {x: bn[1][0], y: 2.9, z: bn[1][1]}, 6); } }
+  else { if (R.kind === 'ferry') dock(bounds); else { lowWalls(bounds, true); bamboo(bounds); } gate = paifang(0, bounds.minZ - .55, R.boss ? '終' : '往生');
+    for (const [x, z] of [[-8.4, -5.3], [8.1, -5.3], [-8.6, -.4], [8.3, -.4]]) soulBanner(x, z);
+    redString({x: -1.5, y: 2.7, z: bounds.minZ - .4}, {x: -8.4, y: 2.9, z: -5.3}, 6); redString({x: 1.5, y: 2.7, z: bounds.minZ - .4}, {x: 8.1, y: 2.9, z: -5.3}, 6); }
+  S.keepSet = new Set(areaGroup.children);
+  if (isMapRoom(R) && !['combat', 'boss', 'start'].includes(R.type)) {}
+  else if (R.kind === 'road') {
     for (const [x, z] of [[-3.2, -3.5], [3.2, -3.5], [-3.2, 2.5], [3.2, 2.5]]) lanternPole(x, z, true);
     tomb(-7.2, -4.2, .2); tomb(-6.2, 4.4, -.1, .9); tomb(7, -1, -.3); tomb(6.4, 4.6, .1, .85);
     coffin(-6.3, .3, .3); wreath(7.8, -4.4); wreath(-7.8, 2.4);
@@ -1469,14 +1465,14 @@ const sfx = {
 };
 
 /* ================= UI ================= */
-const ui = {inc: $('incense'), incN: $('incN'), cap: $('wakeCap'), bossName: document.querySelector('#bossBar span'), hud: $('hud'), fun: $('funeralNo'), room: $('roomName'), hp: $('hp'), boons: $('boons'), cds: $('cds'), cdDash: $('cdDash'), cdWail: $('cdWail'), cdTal: $('cdTal'), call: $('call'),
+const ui = {mmap: $('mmap'), inc: $('incense'), incN: $('incN'), cap: $('wakeCap'), bossName: document.querySelector('#bossBar span'), hud: $('hud'), fun: $('funeralNo'), room: $('roomName'), hp: $('hp'), boons: $('boons'), cds: $('cds'), cdDash: $('cdDash'), cdWail: $('cdWail'), cdTal: $('cdTal'), call: $('call'),
   bossBar: $('bossBar'), bossHp: $('bossHp'), prompt: $('prompt'), toast: $('toast'), dlg: $('dlg'), dlgWho: $('dlgWho'), dlgText: $('dlgText'),
   title: $('titleLayer'), boon: $('boonLayer'), boonCards: $('boonCards'), end: $('endLayer'), joy: $('joy'), knob: $('knob'), pad: $('pad')};
 let toastTimer;
 function toast(html, ms = 3200) { ui.toast.innerHTML = html; ui.toast.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => ui.toast.classList.remove('on'), ms); }
 function hudHp() { ui.hp.innerHTML = ''; for (let i = 0; i < P.maxHp; i++) { const d = document.createElement('div'); d.className = 'pip' + (i < P.hp ? '' : ' off'); ui.hp.appendChild(d); } }
 function hudBoons() { ui.boons.innerHTML = ''; for (const k of S.taken) { const d = document.createElement('span'); d.className = 'chip'; d.textContent = BOONS[k].name; ui.boons.appendChild(d); } }
-function hudTitle() { ui.fun.textContent = `${funLabel()} · ${curCh().no}`; ui.room.textContent = area === 'hub' ? `靈堂 · FUNERAL HALL` : `${curCh().zone} · ${curRoom().name} · ${curRoom().nail ? '釘房' : `${S.room + 1}／${ROOMS_PER}`}`; }
+function hudTitle() { ui.fun.textContent = `${funLabel()} · ${curCh().no}`; ui.room.textContent = area === 'hub' ? `靈堂 · FUNERAL HALL` : `${curCh().zone} · ${curRoom().name} · ${isMapRoom(curRoom()) ? mapLabel() : ''}`; drawMinimap(); }
 
 /* dialogue */
 const PRIEST = [
@@ -1519,7 +1515,7 @@ function offerBoons() {
   S.mode = 'boon'; ui.boon.hidden = false; S.offer = pick; setTimeout(() => { const f = $('boon-0'); if (f) f.focus(); }, 60);
 }
 function takeBoon(k) { if (S.mode !== 'boon') return; BOONS[k].apply(); if (k !== 'candle' || !S.taken.includes(k)) S.taken.push(k); ui.boon.hidden = true; sfx.chime(); hudHp(); hudBoons();
-  S.mode = 'run'; gate.open = true; toast('北方的牌坊開了。', 2600); }
+  S.mode = 'run'; setDoors(true); toast('門開了。', 2200); }
 
 /* ================= 難度 ================= */
 const DIFFS = {
@@ -1711,23 +1707,35 @@ function goHub(first, died) {
   S.wakeToast = `<b>${funLabel()} · ${curCh().no}</b>${first ? (S.eighth ? '時間倒回去了。大家都還活著，只有你記得。' : '你醒了。棺材蓋是開著的。') : died ? '你又醒了。' : '他們又替你換了一件壽衣。'}<small>${hint}</small>`;
   startWake(!died, first);
 }
-function startRun() { transition(() => { S.room = 0; planRun(); S.runInc = 0; S.tkFailed = false; S.fin = null; S.noClear = false; S.fragQueue = []; showChapterCard(enterRoom); }); }
+function startRun() { transition(() => { S.room = 0; S.enterFrom = 's'; planRun(); S.runInc = 0; S.tkFailed = false; S.fin = null; S.noClear = false; S.fragQueue = []; showChapterCard(enterRoom); }); }
 function enterRoom() {
-  const RM = curRoom(), c = curCh(); buildRoom(S.room); S.mode = 'run'; S.wave = 0; S.cleared = false; P.x = 0; P.z = bounds.maxZ - 1; P.vx = P.vz = 0; P.face = 1;
+  const RM = curRoom(), c = curCh(), first = !RM.visited, map = isMapRoom(RM); buildRoom(S.room); S.mode = 'run'; S.wave = 0; S.cleared = false; P.vx = P.vz = 0;
+  if (map) placeAtDoor(S.enterFrom || 's'); else { P.x = 0; P.z = bounds.maxZ - 1; P.face = 1; }
+  RM.visited = true;
   if (S.boons.bride) makeBride();
-  seq.mode = RM.music; hudTitle(); hudInc(); ui.bossBar.hidden = true; decorate(RM); S.fragItem = null; S.restHeal = null;
+  seq.mode = RM.music; ui.bossBar.hidden = true; S.fragItem = null; S.restHeal = null;
+  if (!map) decorate(RM); else { if (RM.type === 'combat' || RM.type === 'start') decorate(RM); else mapDecor(RM); pruneDoors(S.keepSet); }
+  hudTitle(); hudInc();
   S.callT = 7 + Math.random() * 4; S.calling = null; ui.call.hidden = true;
   S.procT = 8; S.hangT = 7; S.gongT = 7; S.lookT = 8; S.gongF = 0; S.lookW = null; S.bossDown = false; P.lx = P.x; P.lz = P.z;
-  S.noClear = false; S.fin = S.fin && RM.final ? S.fin : null;
+  S.noClear = false; S.fin = S.fin && RM.final ? S.fin : null; S.rare = null; S.rareT = -1;
   if (RM.rest) { restRoom(); return; }
   if (RM.nail) { nailRoom(); return; }
-  toast(`<b>${RM.name}</b>${c.zone} · ${RM.sub}`, 2400); S.waveTimer = 1.3;
-  if (S.room === 0) setTimeout(() => { if (S.mode === 'run') toast(TABOO_TEXT[c.taboo], 4200); }, 2600);
+  if (map && (RM.cleared || !RM.waves.length)) {
+    S.cleared = true; S.waveTimer = -1; setDoors(true); if (RM.waves.length) seq.mode = 'hub';
+    if (RM.boss && gate) { gate.open = true; gate.barrier.material.color.setHex(0xcfe2ff); }
+    if (first) toast(`<b>${RM.name}</b>${c.zone} · ${RM.sub}`, 2400); else toast(`<b>${RM.name}</b><small>${RM.waves.length ? '這裡已經清過了。' : '你回到這裡。'}</small>`, 1600);
+    if (RM.start && first) setTimeout(() => { if (S.mode === 'run') toast(TABOO_TEXT[c.taboo], 4200); }, 2600);
+    if (RM.type === 'explore' && RM.frag && !RM.fragDone) { const p = freeSpot(3.2); spawnFrag(p.x, p.z); }
+    return;
+  }
+  if (map) setDoors(false);
+  toast(`<b>${RM.name}</b>${c.zone} · ${RM.sub}${map ? '<small>門關上了。</small>' : ''}`, 2400); S.waveTimer = 1.3;
   rareRoll();
 }
 function startWave() {
   const W = curRoom().waves[S.wave], n0 = enemies.length;
-  setTimeout(() => { const m = (1 + .06 * S.room) * (S.eighth ? 1.15 : 1); for (let k = n0; k < enemies.length; k++) { const e = enemies[k]; if (e && !e.isBoss && !e.rare && !e.scaled) { e.scaled = true; e.hp = e.maxHp = Math.round((e.maxHp || e.hp) * m * 10) / 10; } } }, 0);
+  setTimeout(() => { const m = (1 + .06 * Math.min(7, curRoom().d || 0)) * (S.eighth ? 1.15 : 1); for (let k = n0; k < enemies.length; k++) { const e = enemies[k]; if (e && !e.isBoss && !e.rare && !e.scaled) { e.scaled = true; e.hp = e.maxHp = Math.round((e.maxHp || e.hp) * m * 10) / 10; } } }, 0);
   for (const [type, n] of W) for (let i = 0; i < n; i++) { const p = freeSpot(type === 'boss' ? 0 : 4.5); if (type === 'boss') { p.x = 0; p.z = -2; }
     if (type === 'chboss') { if (S.eighth && (S.chapter || 0) >= 6 && !S.tkFailed) { if (trueReady()) { startTrueKitchen(); continue; } setTimeout(() => toast('娘穿著紙嫁衣，在灶前等你。<small>她要的東西，你還沒有找齊。（遺物櫃裡可以看真結局的條件）</small>', 4200), 3400); } spawnChapterBoss(); continue; }
     if (type === 'fin1' || type === 'fin2') { finalWave(type); continue; }
@@ -1739,9 +1747,12 @@ function startWave() {
 function roomCleared() {
   S.cleared = true; sfx.gongBig(); if (S.calling) endCall(false);
   if (curRoom().final) { finalCleared(); return; }
-  if (curRoom().boss) { gainInc(12 + 2 * (S.chapter || 0)); if (S.room + 1 < S.runRooms.length) { gate.open = true; gate.barrier.material.color.setHex(0xcfe2ff); setTimeout(() => toast('牌坊後面，還有一間。<small>你聽見釘子在木頭裡響。</small>', 3200), 1200); } else setTimeout(chapterClear, 2200); return; }
-  gainInc(2 + S.room); if (Math.random() < (window.__fragChance ?? .2)) spawnFrag(0, -1.4);
-  gate.barrier.material.color.setHex(0xcfe2ff); setTimeout(offerBoons, 900);
+  const RM = curRoom(); RM.cleared = true; drawMinimap();
+  if (RM.boss) { gainInc(12 + 2 * (S.chapter || 0)); setDoors(true); if (gate) { gate.open = true; gate.barrier.material.color.setHex(0xcfe2ff); }
+    const ci = Math.min(S.chapter || 0, 6), nail = S.eighth && ci < 6 && !(S.po || [])[ci];
+    setTimeout(() => toast(`往生牌坊開了。<small>${nail ? '走過去，這一次葬禮就辦完了。……可是你聽見，這一區的某個角落，有釘子在木頭裡響。' : '走過去，這一次葬禮就辦完了。'}</small>`, 3600), 1200); return; }
+  gainInc(2 + Math.min(6, RM.d || 0)); if (Math.random() < (window.__fragChance ?? .2)) spawnFrag(0, -1.4);
+  setTimeout(offerBoons, 900);
 }
 function freeSpot(minD) { for (let k = 0; k < 60; k++) { const x = bounds.minX + 1.2 + Math.random() * (bounds.maxX - bounds.minX - 2.4), z = bounds.minZ + 1.2 + Math.random() * (bounds.maxZ - bounds.minZ - 2.4);
   if (Math.hypot(x - P.x, z - P.z) < minD) continue; if (obstacles.some(o => Math.hypot(o.x - x, o.z - z) < o.r + .8)) continue; return {x, z}; } return {x: 0, z: -3}; }
@@ -1750,7 +1761,7 @@ function playerDie() { if (S.saveLeft > 0 && S.mode === 'run') { S.saveLeft--; P
 function showDeath() {
   S.mode = 'dead'; S.timeScale = 1;
   $('endEyebrow').textContent = `${funLabel()} · 結束`; $('endTitle').textContent = DEATH_LINES[Math.min(S.deaths || 0, 6)];
-  $('endBody').textContent = `死在：${area === 'run' ? `${curCh().zone}・${curRoom().name}（第 ${S.room + 1} ／ ${ROOMS_PER} 間）` : '靈堂'}。這一輪帶回香火 ${S.runInc || 0}，全部留著。他們會再替你辦一次${curCh().no}；回到靈堂，可以在供桌上把香火換成永久成長。`;
+  $('endBody').textContent = `死在：${area === 'run' ? `${curCh().zone}・${curRoom().name}` : '靈堂'}。這一輪帶回香火 ${S.runInc || 0}，全部留著。他們會再替你辦一次${curCh().no}；回到靈堂，可以在供桌上把香火換成永久成長。`;
   $('endPlan').hidden = true; $('endBtn').textContent = '回到靈堂'; ui.end.hidden = false; S.endAction = 'death'; setTimeout(() => $('endBtn').focus(), 50);
 }
 function victory() {
@@ -1938,7 +1949,7 @@ function spawnFrag(x, z, id) {
   g.position.set(x, .75, z); m.position.set(x, .75, z); S.fragItem = {f, x, z, g, m, t: 0}; return f;
 }
 function pickFrag() {
-  const it = S.fragItem; if (!it) return; S.fragItem = null; areaGroup.remove(it.g, it.m); BEST.frags[it.f.id] = Date.now(); bestSave(); sfx.chime(); burst(it.x, .8, it.z, 8, 'paper');
+  const it = S.fragItem; if (!it) return; S.fragItem = null; if (area === 'run' && S.runRooms) curRoom().fragDone = true; areaGroup.remove(it.g, it.m); BEST.frags[it.f.id] = Date.now(); bestSave(); sfx.chime(); burst(it.x, .8, it.z, 8, 'paper');
   say(it.f.text.split('\n').map((t) => [`遺物　${it.f.id}　${it.f.name}${it.f.star ? '　★' : ''}${it.f.hidden ? '　（裡）' : ''}`, t]), () => toast(`收進遺物櫃了。<small>${FRAGS.filter((f) => BEST.frags[f.id]).length} ／ ${FRAGS.length}</small>`, 2200));
 }
 function updatePickups(dt) {
@@ -1946,13 +1957,13 @@ function updatePickups(dt) {
   if (it) { it.t += dt; const y = .75 + Math.sin(it.t * 2.4) * .1; it.g.position.y = y; it.m.position.y = y; it.m.rotation.y += dt * 1.6; if (Math.random() < dt * 6) wisp(it.x + (Math.random() - .5) * .4, y, it.z, 0xffd9a0, .3, .5, .6);
     if (S.mode === 'run' && Math.hypot(P.x - it.x, P.z - it.z) < .9) pickFrag(); }
   const h = S.restHeal;
-  if (h && !h.used && S.mode === 'run' && Math.hypot(P.x - h.x, P.z - h.z) < 1.45) { h.used = true; P.hp = P.maxHp; hudHp(); sfx.chime(); ringFx(h.x, h.z, 1.6, 0xffc070, .6); burst(h.x, 1, h.z, 12, 'ember'); toast('你在火盆邊坐了一下。<small>生命回滿了。</small>', 2400); }
+  if (h && !h.used && S.mode === 'run' && Math.hypot(P.x - h.x, P.z - h.z) < 1.45) { h.used = true; curRoom().healUsed = true; P.hp = P.maxHp; hudHp(); sfx.chime(); ringFx(h.x, h.z, 1.6, 0xffc070, .6); burst(h.x, 1, h.z, 12, 'ember'); toast('你在火盆邊坐了一下。<small>生命回滿了。</small>', 2400); }
 }
 function relicsPanel(back) {
   const n = FRAGS.filter((f) => BEST.frags[f.id]).length;
   let h = '<p class="setnote">路上撿到的遺物會收在這裡，死掉也不會不見。★ 是親族的遺言。每一區守夜的休息間一定有一片，清完房間也有機會掉。標「裡」的 15 片，要到第八次葬禮才找得到：釘房、回應喊聲、在渡口回頭。</p>';
   if (S.eighth || BEST.trueDone) { const st = trueStatus(), ok = (b) => b ? '<span class="star">✓</span>' : '';
-    h += `<div class="frag-zone">真結局的條件</div><div class="frag"><b>七魄：${st.po + ((S.po || [])[6] ? 1 : 0)} ／ 7</b>${ok(st.po >= 6)}<p>頭七到六七，每一區 Boss 後面的釘房裡，各釘著一魄。第七魄尾七當晚會自己回來。</p></div>
+    h += `<div class="frag-zone">真結局的條件</div><div class="frag"><b>七魄：${st.po + ((S.po || [])[6] ? 1 : 0)} ／ 7</b>${ok(st.po >= 6)}<p>頭七到六七，每一區的地圖裡都藏著一間釘房，各釘著一魄。第七魄尾七當晚會自己回來。</p></div>
       <div class="frag"><b>親族的遺言 ★：${st.stars} ／ ${STARS.length}</b>${ok(st.stars >= STARS.length)}<p>其中一片，要在送葬路上回應爸爸的喊聲才聽得到。</p></div>
       <div class="frag"><b>婚書正本：${st.book ? '找到了' : '還沒找到'}</b>${ok(st.book)}<p>被藏在冥婚喜堂的釘房裡。</p></div>
       <div class="frag"><b>尾七：不要應、不要出手</b>${BEST.trueDone ? ok(true) : ''}<p>條件都齊了，廚房裡的娘就不會變成紙嫁衣。背後不管誰喊你，都只能走路。</p></div>`; }
@@ -1964,10 +1975,10 @@ function relicsPanel(back) {
 
 /* ================= v0.16：休息間與房間擺設 ================= */
 function restRoom() {
-  S.cleared = true; S.waveTimer = -1; gate.open = true; gate.barrier.material.color.setHex(0xcfe2ff);
+  S.cleared = true; S.waveTimer = -1; setDoors(true);
   table(0, -1.9, 0x3a1e14); candle(-.4, -1.9, .3, .78); candle(.4, -1.9, .3, .78);
-  fireBasin(-3.2, 1.4); S.restHeal = {x: -3.2, z: 1.4, used: false};
-  spawnFrag(0, -.6); if (S.eighth && (S.chapter || 0) >= 6) { queueFrag(['7-4', '7-5']); if (!(S.po || [])[6]) { S.po[6] = true; writeSave(); setTimeout(() => toast('第七魄「臭肺」自己回來了。<small>尾七當晚，它總是會回來。</small>', 3600), 3800); } }
+  fireBasin(-3.2, 1.4); S.restHeal = {x: -3.2, z: 1.4, used: !!curRoom().healUsed};
+  if (!curRoom().fragDone) spawnFrag(0, -.6); if (S.eighth && (S.chapter || 0) >= 6) { queueFrag(['7-4', '7-5']); if (!(S.po || [])[6]) { S.po[6] = true; writeSave(); setTimeout(() => toast('第七魄「臭肺」自己回來了。<small>尾七當晚，它總是會回來。</small>', 3600), 3800); } }
   toast(`<b>${curRoom().name}</b>守夜的地方。<small>火盆邊可以坐一下。桌上有東西。</small>`, 3200);
 }
 function decorate(R) {
@@ -2027,13 +2038,13 @@ function startEighth() {
 
 /* 釘房：區域 Boss 之後多一間，裡面釘著你的一魄 */
 function nailRoom() {
-  S.cleared = true; S.waveTimer = -1; gate.open = false; const ci = Math.min(S.chapter || 0, 6), got = (S.po || [])[ci];
+  S.cleared = true; S.waveTimer = -1; setDoors(true); const ci = Math.min(S.chapter || 0, 6), got = (S.po || [])[ci];
   coffin(0, -2.6, 0, false); candle(-1.4, -2.5, .3, .78); candle(1.4, -2.5, .3, .78); pointLight(0x9ab0ff, 1.2, 6, 0, 2, -1.8);
   const g = add(new THREE.Sprite(new THREE.SpriteMaterial({map: glowTex, color: 0x9ad0ff, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: got ? .15 : .8}))); g.scale.setScalar(1.3); g.position.set(0, 1.05, -2.2);
   const m = add(new THREE.Mesh(new THREE.CylinderGeometry(.035, .012, .62, 6), std(0x8a8a90, {metalness: .7, roughness: .35, emissive: 0x223044}))); m.position.set(0, 1.12, -2.2);
   const hd = add(new THREE.Mesh(new THREE.CylinderGeometry(.09, .09, .05, 10), std(0x8a8a90, {metalness: .7, roughness: .35}))); hd.position.set(0, 1.44, -2.2);
   S.nail = {x: 0, z: -1.6, m, hd, g, pulled: !!got, t: 0, pull: 0};
-  if (got) { m.visible = hd.visible = false; S.nail.pulled = true; gate.open = true; gate.barrier.material.color.setHex(0xcfe2ff); queueFrag(NAIL_FRAGS[ci] || []); }
+  if (got) { m.visible = hd.visible = false; S.nail.pulled = true; queueFrag(NAIL_FRAGS[ci] || []); }
   toast(`<b>釘房</b>棺材蓋上，釘著一根鎮魂釘。${got ? '<small>這一根，你已經拔過了。</small>' : '<small>走過去，按 E 或攻擊鍵把它拔起來。</small>'}`, 3600);
 }
 const nearNail = () => S.nail && !S.nail.pulled && !S.nail.pull && area === 'run' && Math.hypot(P.x - S.nail.x, P.z - S.nail.z) < 1.5;
@@ -2044,7 +2055,7 @@ function nailDone() {
   const st = trueStatus(); toast(`取回第${CN[ci + 1]}魄「${PO[ci]}」<small>七魄：${st.po + (S.po[6] ? 1 : 0)} ／ 7。拔起來的時候，你聞到自己身上的味道。</small>`, 4200);
   const zoneStar = FRAGS.find((f) => f.z === ci && f.star && !f.hidden && !BEST.frags[f.id]);
   queueFrag((NAIL_FRAGS[ci] || []).concat(zoneStar ? [zoneStar.id] : []));
-  gate.open = true; gate.barrier.material.color.setHex(0xcfe2ff);
+  drawMinimap();
 }
 function updateEighth(dt) {
   const n = S.nail;
@@ -2143,6 +2154,145 @@ function finishTrue() {
     $('endPlan').hidden = true; $('endBtn').textContent = '回到標題'; S.endAction = 'ending'; ui.end.hidden = false; setTimeout(() => $('endBtn').focus(), 50); }), 1400);
 }
 addEventListener('pointerup', () => { S.atkHeld = false; }); addEventListener('pointercancel', () => { S.atkHeld = false; });
+
+/* ================= v0.18：每一區是一張「守夜的地圖」 ================= */
+/* 房間排在格子上、用門連起來；戰鬥房走進去門會關，清完才開；探索房不打怪 */
+const MAP_SIZES = {mid: {minX: -9, maxX: 9, minZ: -6, maxZ: 6}, small: {minX: -5.5, maxX: 5.5, minZ: -4, maxZ: 4},
+  corH: {minX: -11, maxX: 11, minZ: -2.4, maxZ: 2.4}, corV: {minX: -2.8, maxX: 2.8, minZ: -7.5, maxZ: 7.5}};
+const DIRS = {n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0]}, OPP = {n: 's', s: 'n', e: 'w', w: 'e'};
+const EXPLORE_NAMES = [['路邊的小土地廟', '荒廢的檳榔寮', '竹林裡的小路', '停棺的草寮', '沒有燈的岔路'],
+  ['堆紙人的閣樓', '糨糊間', '老師傅的房間', '後巷', '燒壞的櫃台'],
+  ['納骨塔', '守墓人的井', '小路盡頭', '土地公廟', '撿骨師的工具間'],
+  ['新娘房', '掛滿紅燈籠的廊下', '嫁妝間', '後院的井', '媒人婆的房間'],
+  ['紙橋頭', '法師休息的棚子', '沒人的戲台', '供品堆', '哭棚後面'],
+  ['船屋', '堆甕的地方', '渡口的告示牌', '岸邊的小廟', '漁網堆'],
+  ['走廊', '阿生小時候的房間', '曬衣場', '神明廳的後面', '雜物間']];
+const ENTRY_NAMES = ['出殯的路口', '紙紮鋪門口', '墓埕入口', '喜堂門口', '牽亡陣外', '渡口的路', '家門口'];
+function planRun() {
+  const c = curCh(), ci = Math.min(S.chapter || 0, 6), seed = (Date.now() ^ (Math.random() * 1e9)) >>> 0, r = rng(seed);
+  const nCombat = 5 + (ci >= 2 ? 1 : 0) + (ci >= 4 ? 1 : 0), nExplore = 2 + (ci >= 3 ? 1 : 0), want = 2 + nCombat + nExplore;
+  const nodes = [{gx: 0, gy: 0, links: {}}], at = new Map([['0,0', 0]]), key = (x, y) => x + ',' + y;
+  const link = (a, b, d) => { nodes[a].links[d] = b; nodes[b].links[OPP[d]] = a; };
+  const free = (x, y) => !at.has(key(x, y)) && !(x === 0 && y === 1) && Math.abs(x) <= 3 && y <= 1 && y >= -6;
+  for (let guard = 0; nodes.length < want && guard < 900; guard++) {
+    const i = r() * nodes.length | 0, n = nodes[i], deg = Object.keys(n.links).length; if (deg >= 3 && r() < .85) continue;
+    const d = ['n', 'n', 'e', 'w', 'e', 'w', 's'][r() * 7 | 0], [dx, dy] = DIRS[d], x = n.gx + dx, y = n.gy + dy; if (!free(x, y)) continue;
+    at.set(key(x, y), nodes.length); nodes.push({gx: x, gy: y, links: {}}); link(i, nodes.length - 1, d); }
+  /* 偶爾有一圈可以繞回來的路 */
+  for (let k = 0, made = 0; k < 40 && made < 1 + (ci >= 2 ? 1 : 0); k++) { const i = r() * nodes.length | 0, n = nodes[i], d = 'nsew'[r() * 4 | 0], j = at.get(key(n.gx + DIRS[d][0], n.gy + DIRS[d][1]));
+    if (j !== undefined && n.links[d] === undefined && r() < .5) { link(i, j, d); made++; } }
+  const bfs = () => { const dist = nodes.map(() => -1), q = [0]; dist[0] = 0; while (q.length) { const a = q.shift(); for (const b of Object.values(nodes[a].links)) if (dist[b] < 0) { dist[b] = dist[a] + 1; q.push(b); } } return dist; };
+  let dist = bfs();
+  /* Boss 房：接在最遠、而且北邊空著的房間上面（Boss 房的北邊要放往生牌坊） */
+  const openN = (i, k) => !at.has(key(nodes[i].gx, nodes[i].gy - k));
+  let bc = nodes.map((n, i) => i).filter((i) => i && openN(i, 1)).sort((a, b) => (openN(b, 2) - openN(a, 2)) || dist[b] - dist[a] || r() - .5);
+  if (!bc.length) bc = [nodes.reduce((m, n, i) => n.gy < nodes[m].gy ? i : m, 0)];
+  const bp = bc[0], bi = nodes.length; at.set(key(nodes[bp].gx, nodes[bp].gy - 1), bi); nodes.push({gx: nodes[bp].gx, gy: nodes[bp].gy - 1, links: {}}); link(bp, bi, 'n');
+  /* 釘房（第八次葬禮）：藏在某一間旁邊的死路 */
+  let ni = -1;
+  if (S.eighth && ci < 6) { const cand = []; nodes.forEach((n, i) => { if (!i || i === bi) return; for (const d of ['e', 'w', 'n', 's']) { const x = n.gx + DIRS[d][0], y = n.gy + DIRS[d][1]; if (free(x, y) && !(x === nodes[bi].gx && y === nodes[bi].gy - 1)) cand.push([i, d, x, y]); } });
+    if (cand.length) { cand.sort((a, b) => dist[b[0]] - dist[a[0]]); const pick = cand[Math.min(cand.length - 1, r() * Math.min(5, cand.length) | 0)]; ni = nodes.length; at.set(key(pick[2], pick[3]), ni); nodes.push({gx: pick[2], gy: pick[3], links: {}}); link(pick[0], ni, pick[1]); } }
+  dist = bfs();
+  /* 主要路線（入口 → Boss）上優先放戰鬥房，岔路和死路多放探索房 */
+  const path = new Set(); { let cur = bi; const prev = {}; const q = [0], seen = new Set([0]); while (q.length) { const a = q.shift(); for (const b of Object.values(nodes[a].links)) if (!seen.has(b)) { seen.add(b); prev[b] = a; q.push(b); } }
+    while (cur !== undefined && cur !== 0) { path.add(cur); cur = prev[cur]; } }
+  const rest0 = nodes.map((n, i) => i).filter((i) => i && i !== bi && i !== ni);
+  const maxD = Math.max(...rest0.map((i) => dist[i])), restI = rest0.slice().sort((a, b) => Math.abs(dist[a] - maxD / 2) - Math.abs(dist[b] - maxD / 2) || (Object.keys(nodes[a].links).length - Object.keys(nodes[b].links).length) || r() - .5)[0];
+  const others = rest0.filter((i) => i !== restI).sort((a, b) => (path.has(b) - path.has(a)) || r() - .5);
+  const combatSet = new Set(others.slice(0, Math.min(nCombat, others.length)));
+  const combats = [...combatSet].sort((a, b) => dist[a] - dist[b] || a - b), pool = ROOM_POOL[ci].slice(), epool = EXPLORE_NAMES[ci].slice();
+  for (const p of [pool, epool]) for (let k = p.length - 1; k > 0; k--) { const j = r() * (k + 1) | 0; [p[k], p[j]] = [p[j], p[k]]; }
+  S.runSeed = seed; S.runCh = ci;
+  S.runRooms = nodes.map((n, i) => {
+    const doors = Object.keys(n.links), R = {idx: i, gx: n.gx, gy: n.gy, links: n.links, doors, d: dist[i], kind: c.kind, seed: (seed + i * 977) % 100000, waves: [], music: 'hub', visited: false};
+    if (i === 0) Object.assign(R, {type: 'start', start: true, name: ENTRY_NAMES[ci], size: 'mid'});
+    else if (i === bi) Object.assign(R, {type: 'boss', boss: true, name: c.rooms[2], waves: [[['chboss', 1]]], music: 'boss', size: 'mid'});
+    else if (i === ni) Object.assign(R, {type: 'nail', nail: true, name: '釘房', size: 'mid'});
+    else if (i === restI) Object.assign(R, {type: 'rest', rest: true, name: REST_NAMES[ci], size: 'mid'});
+    else if (combatSet.has(i)) { const k = combats.indexOf(i); Object.assign(R, {type: 'combat', name: k < 2 ? c.rooms[k] : pool.pop() || c.rooms[1], waves: k < 2 ? c.waves[k] : genWaves(c, Math.min(6, 2 + k), ci, r), music: 'combat', size: 'mid'}); }
+    else { const only = doors.slice().sort().join(''); Object.assign(R, {type: 'explore', name: epool.pop() || '岔路', frag: r() < .6, size: only === 'ew' && r() < .7 ? 'corH' : only === 'ns' && r() < .7 ? 'corV' : r() < .55 ? 'small' : 'mid'}); }
+    R.sub = `${c.en} · ${{start: '入口', boss: '區域 Boss', nail: '釘房', rest: '守夜', combat: '戰鬥', explore: '探索'}[R.type]}`; R.b = MAP_SIZES[R.size]; return R; });
+}
+const isMapRoom = (R) => R && R.gx !== undefined;
+function doorBlock(x, z, pad = 2.1) { const R = curRoom(); if (!isMapRoom(R)) return false; const b = bounds, d = (k) => R.doors.includes(k) || (k === 'n' && R.boss);
+  return (d('n') && Math.abs(x) < pad && z < b.minZ + 3) || (d('s') && Math.abs(x) < pad && z > b.maxZ - 3) || (d('e') && Math.abs(z) < pad && x > b.maxX - 3) || (d('w') && Math.abs(z) < pad && x < b.minX + 3); }
+/* 牆、竹林、門 */
+function mapShell(R) {
+  const b = bounds, gaps = new Set(R.doors); if (R.boss) gaps.add('n');
+  if (R.kind === 'ferry') dock(b);
+  else { const mat = std(0xffffff, {map: stoneTex, roughness: .95}), h = .75, o = .55, G = 1.7;
+    const seg = (x1, z1, x2, z2) => { const w = Math.abs(x2 - x1) || .5, dd = Math.abs(z2 - z1) || .5; if (w < .3 && dd < .3) return; box(w, h, dd, mat, (x1 + x2) / 2, h / 2, (z1 + z2) / 2); };
+    const side = (k, x1, z1, x2, z2, horiz) => { if (!gaps.has(k)) return seg(x1, z1, x2, z2); if (horiz) { seg(x1, z1, -G, z2); seg(G, z1, x2, z2); } else { seg(x1, z1, x2, -G); seg(x1, G, x2, z2); } };
+    side('n', b.minX - o, b.minZ - o, b.maxX + o, b.minZ - o, true); side('s', b.minX - o, b.maxZ + o, b.maxX + o, b.maxZ + o, true);
+    side('w', b.minX - o, b.minZ - o, b.minX - o, b.maxZ + o, false); side('e', b.maxX + o, b.minZ - o, b.maxX + o, b.maxZ + o, false);
+    /* 竹林：門外留一條路 */
+    const rr = rng(31 + R.idx), N = Math.round(120 + (b.maxX - b.minX) * (b.maxZ - b.minZ) * .25), geo = new THREE.CylinderGeometry(.06, .08, 1, 6); geo.translate(0, .5, 0);
+    const mesh = new THREE.InstancedMesh(geo, std(0x23402a, {roughness: .7}), N), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(); let n = 0;
+    for (let t = 0; t < N * 4 && n < N; t++) { const x = b.minX - 7 + rr() * (b.maxX - b.minX + 14), z = b.minZ - 7 + rr() * (b.maxZ - b.minZ + 14);
+      if ((x > b.minX - 1.2 && x < b.maxX + 1.2 && z > b.minZ - 1.2 && z < b.maxZ + 1.2) || z > b.maxZ - 1) continue;
+      if ((gaps.has('n') && Math.abs(x) < 2.2 && z < b.minZ) || (gaps.has('e') && Math.abs(z) < 2.2 && x > b.maxX) || (gaps.has('w') && Math.abs(z) < 2.2 && x < b.minX)) continue;
+      e.set((rr() - .5) * .12, 0, (rr() - .5) * .12); q.setFromEuler(e); m4.compose(new THREE.Vector3(x, 0, z), q, new THREE.Vector3(1, 4 + rr() * 5, 1)); mesh.setMatrixAt(n++, m4); }
+    mesh.count = n; mesh.castShadow = true; add(mesh); }
+  S.doors = R.doors.map((k) => { const p = k === 'n' ? [0, b.minZ - .55] : k === 's' ? [0, b.maxZ + .55] : k === 'e' ? [b.maxX + .55, 0] : [b.minX - .55, 0], rot = k === 'e' || k === 'w' ? Math.PI / 2 : 0;
+    const red = std(0x5a1410, {roughness: .6}), g = new THREE.Group(); g.position.set(p[0], 0, p[1]); g.rotation.y = rot; add(g);
+    for (const sx of [-1.45, 1.45]) { const pl = new THREE.Mesh(new THREE.BoxGeometry(.24, 2.2, .24), red); pl.position.set(sx, 1.1, 0); pl.castShadow = true; g.add(pl); }
+    const beam = new THREE.Mesh(new THREE.BoxGeometry(3.3, .16, .3), red); beam.position.y = 2.25; g.add(beam);
+    const bar = new THREE.Mesh(new THREE.PlaneGeometry(2.66, 2.1), new THREE.MeshBasicMaterial({color: 0x9a1a12, transparent: true, opacity: .4, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide})); bar.position.y = 1.05; g.add(bar);
+    const to = S.runRooms[R.links[k]], tag = new THREE.Sprite(new THREE.SpriteMaterial({map: glowTex, color: to.visited ? 0xcfe2ff : 0xffd9a0, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: .5})); tag.position.set(0, 2.25, 0); tag.scale.setScalar(.6); g.add(tag);
+    return {k, to: R.links[k], x: p[0], z: p[1], bar, open: true}; });
+  if (R.boss) gate = paifang(0, b.minZ - .55, '終'); else gate = null;
+}
+function setDoors(open) { for (const d of S.doors || []) { d.open = open; d.bar.material.color.setHex(open ? 0x8aa0c8 : 0x9a1a12); d.bar.material.opacity = open ? .12 : .45; } }
+function checkDoors() {
+  if (S.mode !== 'run' || !S.doors) return; const b = bounds;
+  for (const d of S.doors) { if (!d.open) continue;
+    const hit = d.k === 'n' ? P.z < b.minZ + .6 && Math.abs(P.x) < 1.3 : d.k === 's' ? P.z > b.maxZ - .6 && Math.abs(P.x) < 1.3 : d.k === 'e' ? P.x > b.maxX - .6 && Math.abs(P.z) < 1.3 : P.x < b.minX + .6 && Math.abs(P.z) < 1.3;
+    if (hit) { S.mode = 'leaving'; ui.call.hidden = true; transition(() => { S.room = d.to; S.enterFrom = OPP[d.k]; enterRoom(); }); return; } }
+}
+function placeAtDoor(k) { const b = bounds; P.face = 1;
+  if (k === 'n') { P.x = 0; P.z = b.minZ + 1.3; } else if (k === 'e') { P.x = b.maxX - 1.3; P.z = 0; P.face = -1; } else if (k === 'w') { P.x = b.minX + 1.3; P.z = 0; } else { P.x = 0; P.z = b.maxZ - 1; } P.lx = P.x; P.lz = P.z; }
+/* 探索房、休息間、釘房的擺設：照房間大小隨機放 */
+function mapDecor(R) {
+  const b = bounds, r = rng((R.seed * 7 + 13) | 0), area_ = (b.maxX - b.minX) * (b.maxZ - b.minZ), n = Math.round(area_ / 26) + 1;
+  const ok = (x, z, m = 1.1) => !doorBlock(x, z, 2.3) && Math.hypot(x, z) > 2 && !obstacles.some((o) => Math.hypot(o.x - x, o.z - z) < o.r + m);
+  const spot = (edge) => { for (let t = 0; t < 30; t++) { const x = b.minX + .9 + r() * (b.maxX - b.minX - 1.8), z = b.minZ + .9 + r() * (b.maxZ - b.minZ - 1.8);
+    if (edge && Math.min(x - b.minX, b.maxX - x, z - b.minZ, b.maxZ - z) > 2.2) continue; if (ok(x, z)) return [x, z]; } return null; };
+  const lights = Math.max(1, Math.round(area_ / 70)); for (let k = 0; k < lights; k++) { const p = spot(true); if (p) lanternPole(p[0], p[1], R.kind !== 'wedding' && R.kind !== 'shop'); }
+  if (R.type !== 'explore') return;
+  for (let k = 0; k < n; k++) { const p = spot(r() < .7); if (!p) continue; const [x, z] = p, t = r();
+    if (R.kind === 'road' || R.kind === 'graves') { if (t < .5) { tomb(x, z, (r() - .5) * .6, .75 + r() * .3); obstacles.push({x, z, r: .5}); } else if (t < .75) wreath(x, z); else if (t < .9) { coffin(x, z, (r() - .5) * .8); obstacles.push({x, z, r: .9}); } else candle(x, z, .3); }
+    else if (R.kind === 'shop') { if (t < .4) paperHouse(x, z, (r() - .5) * .5); else if (t < .8) watcher('effigy', 1, 1.5, x, z); else wreath(x, z); }
+    else if (R.kind === 'wedding') { if (t < .5) table(x, z); else if (t < .8) lanternPole(x, z, false, false); else candle(x, z, .3); }
+    else if (R.kind === 'ferry') { if (t < .5) watcher('effigy', 1, 1.5, x, z); else tomb(x, z, (r() - .5) * .6, .7); }
+    else { if (t < .45) lanternPole(x, z, r() < .5, false); else if (t < .7) wreath(x, z); else if (t < .85) { table(x, z, 0x3a1e14); candle(x, z, .3, .78); } else watcher('effigy', 1, 1.5, x, z); } }
+  if (r() < .5) { const p = spot(true); if (p) { burner(p[0], p[1], true); } }
+}
+/* 小地圖 */
+function drawMinimap() {
+  const cvs = ui.mmap; if (!cvs) return; const R = area === 'run' && S.runRooms ? curRoom() : null, on = !!R && isMapRoom(R); cvs.hidden = !on; if (!on) return;
+  const g = cvs.getContext('2d'), W = cvs.width, H = cvs.height, rooms = S.runRooms.filter(isMapRoom); g.clearRect(0, 0, W, H);
+  const known = (q) => q.visited || Object.values(q.links).some((j) => S.runRooms[j].visited);
+  const vis = rooms.filter(known), xs = vis.map((q) => q.gx), ys = vis.map((q) => q.gy), cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+  const span = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys), 3) + 1, cell = Math.min(22, (W - 8) / span), sq = cell * .62;
+  const px = (q) => W / 2 + (q.gx - cx) * cell, py = (q) => H / 2 + (q.gy - cy) * cell;
+  g.fillStyle = 'rgba(8,6,6,.55)'; g.fillRect(0, 0, W, H);
+  g.lineWidth = 2;
+  for (const q of vis) for (const [k, j] of Object.entries(q.links)) { const o = S.runRooms[j]; if (!known(o) || (!q.visited && !o.visited)) continue; g.strokeStyle = 'rgba(200,190,170,.5)'; g.beginPath(); g.moveTo(px(q), py(q)); g.lineTo(px(o), py(o)); g.stroke(); }
+  for (const q of vis) { const x = px(q) - sq / 2, y = py(q) - sq / 2;
+    g.fillStyle = q === R ? '#f2ead8' : q.visited ? (q.cleared || !q.waves.length ? '#6a6058' : '#8a3a2a') : 'rgba(40,34,30,.9)'; g.fillRect(x, y, sq, sq);
+    g.strokeStyle = q.visited ? 'rgba(240,230,210,.6)' : 'rgba(160,150,130,.5)'; g.lineWidth = 1; g.strokeRect(x + .5, y + .5, sq - 1, sq - 1);
+    const mark = q.boss ? '#e0302a' : q.rest ? '#ffb050' : q.nail && q.visited ? '#8ad0ff' : q.start ? '#cfe2ff' : null;
+    if (mark) { g.fillStyle = mark; g.beginPath(); g.arc(px(q), py(q), sq * .22, 0, 7); g.fill(); } }
+}
+function mapLabel() { const rooms = S.runRooms.filter(isMapRoom); return `探索 ${rooms.filter((q) => q.visited).length}／${rooms.length}`; }
+
+/* 門口的路上不要擺東西：把擋在門口的擺設拿掉 */
+function pruneDoors(keep) {
+  if (!isMapRoom(curRoom())) return; const inLane = (o) => o && doorBlock(o.position ? o.position.x : o.x, o.position ? o.position.z : o.z, 1.9);
+  for (const ch of areaGroup.children.slice()) if (!keep.has(ch) && inLane(ch)) areaGroup.remove(ch);
+  obstacles = obstacles.filter((o) => !doorBlock(o.x, o.z, 1.9)); watchers = watchers.filter((w) => !doorBlock(w.x, w.z, 1.9));
+}
+const cl2 = (v, a, b) => a > b ? (a + b) / 2 : clamp(v, a, b);
 
 /* ================= menus：啟動畫面、標題選單、章節選擇、設定、暫停 ================= */
 const MENU_LAYERS = ['splash', 'pressLayer', 'titleLayer', 'panelLayer', 'introLayer', 'vidLayer', 'chapterCard', 'pauseLayer'];
@@ -3368,7 +3518,8 @@ function frame() {
         if (bride.t <= 0) { let best = null, bd = 7; for (const e of enemies) if (e.alive && e.state !== 'spawn' && !e.hid) { const d = Math.hypot(e.x - bride.x, e.z - bride.z); if (d < bd) { bd = d; best = e; } }
           if (best) { const dx = best.x - bride.x, dz = best.z - bride.z, d = Math.hypot(dx, dz) || 1; shootP(bride.x, bride.z, dx / d, dz / d, 10, S.dmgMul, false, 0xff5a6a, .5); pProj[pProj.length - 1].life = .9; bride.t = 2.5; } else bride.t = .4; } }
       updatePickups(dt); updateEighth(dt);
-      if (gate && gate.open && P.z < bounds.minZ + .7 && Math.abs(P.x) < 1.3) { gate.open = false; S.mode = 'leaving'; if (S.room + 1 >= S.runRooms.length) { S.mode = 'chclear'; transition(chapterClear); } else transition(() => { S.room++; enterRoom(); }); }
+      if (gate && gate.open && P.z < bounds.minZ + .7 && Math.abs(P.x) < 1.3) { gate.open = false; S.mode = 'chclear'; transition(chapterClear); }
+      checkDoors();
     }
   }
   if (S.mode === 'dying') { P.dieT += raw; if (P.dieT > .55 && !S.dScare) { S.dScare = true; scare(CH_FACE[Math.min(6, S.chapter)] || 'ghost', {hold: 0}); } if (P.dieT > 1.8 && !S.onFade) transition(showDeath); for (const e of enemies) if (e.alive) { e.mesh.material.emissiveIntensity = .16; } }
@@ -3390,7 +3541,7 @@ function frame() {
   /* camera */
   const portrait = innerHeight > innerWidth;
   if (S.mode === 'title') { const a = T * .05; camT.set(Math.sin(a) * 3.5, 5.2, 7.5 + Math.cos(a) * .8); lookT.set(0, .9, -2); }
-  else { const fx2 = area === 'hub' ? clamp(P.x, -3, 3.5) : clamp(P.x, -4.5, 4.5), fz = area === 'hub' ? clamp(P.z, -1.2, 2) : clamp(P.z, -3, 3.4);
+  else { const fx2 = area === 'hub' ? clamp(P.x, -3, 3.5) : cl2(P.x, bounds.minX + 4.5, bounds.maxX - 4.5), fz = area === 'hub' ? clamp(P.z, -1.2, 2) : cl2(P.z, bounds.minZ + 3, bounds.maxZ - 2.6);
     const hgt = portrait ? 13.5 : 9.5, back = portrait ? 13 : 10.5; camT.set(fx2, hgt, fz + back); lookT.set(fx2, .7, fz - .3);
     if (S.focus && S.focus.t > 0) { S.focus.t -= raw; camT.set(S.focus.x, portrait ? 8.5 : 6.2, S.focus.z + (portrait ? 8.5 : 6.6)); lookT.set(S.focus.x, 1.4, S.focus.z); } }
   const k = 1 - Math.exp(-raw * (S.mode === 'title' ? 1 : 5)); camPos.lerp(camT, k); look.lerp(lookT, k);
