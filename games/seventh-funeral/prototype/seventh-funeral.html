@@ -3419,6 +3419,103 @@ addEventListener('keydown', (e) => { if (e.code === 'Minus' || e.code === 'Numpa
 function v21Fallers() { const n = area !== 'run' ? 0 : curCh().kind === 'road' ? 30 : 12; fallers.forEach((f, i) => { f.m.visible = i < n; }); }
 fallMat.emissive.setHex(0x7a5a16); /* 暗的地方也看得出是金色 */
 
+/* ================= v0.21：突臉不能太頻繁 ================= */
+/* 大突臉之間至少隔 3 分鐘；短的（quick）和任何突臉至少隔 1 分鐘。犯禁忌的第一次（must）、Boss 變形不受限制 */
+V21.lastScare = -1e9; V21.lastFull = -1e9;
+const now21 = () => performance.now() / 1000;
+const scare21 = scare; scare = function (face, o = {}) {
+  const big = !o.sub && face !== 'morph', n = now21();
+  if (big && !o.must && (n - V21.lastScare < 60 || (!o.quick && n - V21.lastFull < 180))) return false;
+  const ok = scare21.apply(this, arguments); if (ok && big) { V21.lastScare = n; if (!o.quick) V21.lastFull = n; } return ok; };
+tabooScare = function (key, face) { S.scared = S.scared || {}; const again = !!S.scared[key]; S.scared[key] = true; return scare(face, again ? {quick: true} : {must: true}); };
+
+/* ================= v0.21：爬過來的女人 ================= */
+/* 遠處地上冒出一個白衣女人，一頓一頓地往你爬。你朝它走過去，它就停住；你背對它，它爬得更快。
+   爬到你面前，它停下來、整個世界安靜一拍，然後從畫面下緣整個撲上來。一局最多一次，第三間房以後才會有 */
+FACE_DRAW.crawl = function ({px, ell, drip, rnd, open}) {
+  ell(32, 30, 27, 29, '#060508'); px(5, 28, '#060508', 54, 36); for (let x = 5; x < 59; x += 2) px(x, 60 + (rnd() * 4 | 0), '#060508', 2, 4);
+  ell(35, 37, 14, 21, '#737c76'); ell(35, 36, 12.5, 19.5, '#a2aca4'); ell(34, 34, 10, 16, '#c8cfc5');
+  for (let i = 0; i < 12; i++) { const x = 17 + i * 2 + (rnd() * 2 | 0); px(x, 8, '#060508', 2, 14 + (rnd() * (i < 7 ? 36 : 10) | 0)); }
+  ell(41, 32, 6.5, 5, '#2a1c20'); ell(41, 32, 5.5, 4.2, '#ebe6da'); px(40 + open * 2, 31, '#000', 2, 2); px(36, 35, '#8a1e22', 11, 1);
+  drip(43, 37, 7 + open * 5, '#5a080c'); drip(39, 37, 3 + open * 2, '#5a080c');
+  const mh = 6 + open * 10, my = 48 + open * 2; ell(36, my, 4.5 + open * 1.5, mh / 2 + 1, '#2a0406'); ell(36, my, 3.5 + open, mh / 2, '#000');
+  for (let i = 0; i < 4; i++) px(33 + i * 2, Math.round(my - mh / 2), '#d8d2c0', 1, 2);
+};
+FACES.crawl = [0, 1].map((o) => faceCanvas(FACE_DRAW.crawl, o));
+FACES_R.crawl = FACES.crawl.map((c) => { const r = cv(64, 64), g = r.getContext('2d'); g.drawImage(c, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = '#ff1010'; g.fillRect(0, 0, 64, 64); return r; });
+const CRAWL_HAND = (() => { const c = cv(32, 32), g = c.getContext('2d'), p = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
+  p(5, 19, 20, 13, '#08060a'); p(6, 20, 18, 12, '#9aa29a');
+  for (const [x, len] of [[6, 13], [11, 18], [16, 17], [21, 12]]) { p(x - 1, 20 - len, 4, len + 1, '#08060a'); p(x, 21 - len, 2, len, '#c0c7bd'); p(x, 21 - len, 2, 2, '#3a1418'); p(x, 22 - len + (len >> 1), 2, 1, '#8a9288'); }
+  p(24, 21, 6, 5, '#08060a'); p(25, 22, 4, 3, '#9aa29a'); return c; })();
+const drawScare21 = drawScare; drawScare = function (raw) {
+  if (!SC || SC.face !== 'crawl') return drawScare21(raw);
+  SC.t += raw; const t = SC.t, k = t / SC.dur, W = innerWidth, H = innerHeight, g = scareG, r = Math.random, soft = SC.soft;
+  if (scareCv.width !== W || scareCv.height !== H) { scareCv.width = W; scareCv.height = H; }
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, W, H);
+  if (k >= 1) { SC = null; scareCv.hidden = true; return; }
+  g.imageSmoothingEnabled = false;
+  const T1 = .1, T2 = .27, alpha = k > .72 ? (1 - (k - .72) / .28) * (soft || r() > .2 ? 1 : 0) : 1;
+  g.fillStyle = `rgba(6,0,0,${Math.min(soft ? .55 : .9, t / T2 * .9) * alpha})`; g.fillRect(0, 0, W, H);
+  const l = Math.max(0, Math.min(1, (t - T1) / (T2 - T1))), e = 1 - Math.pow(1 - l, 3);
+  const size = soft ? H * (.45 + .3 * e) : H * (.5 + 1.05 * e), cy = (H + size * .5) * (1 - e) + H * .52 * e;
+  let cx = W / 2; const j = t > T2 && !soft ? .02 : .004; cx += (r() - .5) * W * j; const cyy = cy + (r() - .5) * H * j;
+  const fr = t > T2 ? Math.floor(t * 15) % 2 : 0, src = FACES.crawl[fr], red = FACES_R.crawl[fr], x0 = cx - size / 2, y0 = cyy - size / 2;
+  g.globalAlpha = alpha;
+  if (t > T2 && !soft && r() < .4) { const n = 9; for (let i = 0; i < n; i++) { const off = r() < .5 ? 0 : (r() - .5) * size * .16; g.drawImage(src, 0, 64 * i / n, 64, 64 / n, x0 + off, y0 + size * i / n, size, size / n + 1); } }
+  else g.drawImage(src, 0, 0, 64, 64, x0, y0, size, size);
+  if (!soft) { g.globalCompositeOperation = 'lighter'; g.globalAlpha = alpha * .08; const o = size * (.018 + r() * .025); g.drawImage(red, 0, 0, 64, 64, x0 - o, y0, size, size); g.globalCompositeOperation = 'source-over'; }
+  /* 兩隻手先拍上畫面下緣，抓住 */
+  const hs = H * .4, hk = Math.min(1, t / T1), hy = H - hs * .82 * (1 - Math.pow(1 - hk, 2)) + (t > T2 ? (r() - .5) * 6 : 0);
+  g.globalAlpha = alpha; g.drawImage(CRAWL_HAND, 0, 0, 32, 32, W * .06, hy, hs, hs);
+  g.save(); g.translate(W * .94, 0); g.scale(-1, 1); g.drawImage(CRAWL_HAND, 0, 0, 32, 32, 0, hy + 8, hs, hs); g.restore();
+  if (!soft && t > T2 && t < T2 + .045) { g.globalAlpha = 1; g.fillStyle = 'rgba(255,236,226,.65)'; g.fillRect(0, 0, W, H); }
+  if (!soft) { g.globalAlpha = alpha * .5; g.fillStyle = '#000'; for (let i = 0; i < 4; i++) g.fillRect(0, r() * H, W, 2 + r() * 6); }
+  const v = g.createRadialGradient(W / 2, H / 2, H * .25, W / 2, H / 2, Math.max(W, H) * .75); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, `rgba(20,0,0,${.85 * alpha})`); g.globalAlpha = 1; g.fillStyle = v; g.fillRect(0, 0, W, H);
+};
+const resetRunStats21 = resetRunStats; resetRunStats = function () { resetRunStats21.apply(this, arguments); S.crawlUsed = false; crawlEnd(); };
+const enterRoom21 = enterRoom; enterRoom = function () { const res = enterRoom21.apply(this, arguments); crawlEnd(); const R = curRoom();
+  if (area === 'run' && !S.crawlUsed && SET.scare !== 'off' && (S.room || 0) >= 2 && !R.boss && !R.rest && !R.nail && now21() - V21.lastFull > 150 && Math.random() < (window.__crawlChance ?? .3)) V21.crawl = {ph: 'wait', t: 3 + Math.random() * 5};
+  return res; };
+function crawlEnd() { const C = V21.crawl; if (!C) return; if (C.m && C.m.parent) C.m.parent.remove(C.m); if (C.duck && AC) music.gain.value = (S.paused ? .15 : .6) * SET.music; V21.crawl = null; }
+function crawlFrame(raw) {
+  const C = V21.crawl; if (!C || S.paused) return;
+  if (area !== 'run' || (S.mode !== 'run' && S.mode !== 'boon')) { if (S.mode === 'dying' || S.mode === 'dead' || area !== 'run') crawlEnd(); return; }
+  if (S.mode !== 'run') return;
+  const busy = enemies.some((e) => e.alive) || (S.idle && (S.idle.phase === 'warn' || S.idle.phase === 'grab'));
+  if (C.ph === 'wait') { if (busy) { C.t = Math.max(C.t, 2.5); return; } C.t -= raw; if (C.t > 0) return;
+    const b = bounds; let x = null, z = null;
+    for (let i = 0; i < 40 && x == null; i++) { const a = -Math.PI / 2 + (Math.random() - .5) * Math.PI * (i < 20 ? .9 : 1.5), rr = 4.5 + Math.random() * 2, qx = P.x + Math.cos(a) * rr, qz = P.z + Math.sin(a) * rr;
+      if (qx > b.minX + .8 && qx < b.maxX - .8 && qz > b.minZ + .6 && qz < b.maxZ - .6) { x = qx; z = qz; } }
+    if (x == null) { C.t = 2; return; }
+    const m = spriteMesh(NPC_SPR.crawler.tex, 2.4, 1.2); m.material.color.setHex(0xd0d6d0); m.position.set(x, -.7, z); add(m);
+    Object.assign(C, {ph: 'emerge', t: 0, m, x, z, mv: 0, still: .8, duck: true}); S.crawlUsed = true; sfx.crack(); burst(x, .1, z, 5, 'smoke'); return; }
+  C.t += raw; const m = C.m, dx = P.x - C.x, dz = P.z - C.z, d = Math.max(.01, Math.hypot(dx, dz));
+  if (AC && C.ph !== 'lunge') music.gain.value += (.04 * SET.music - music.gain.value) * Math.min(1, raw * 1.2);
+  if (busy && C.ph !== 'lunge') { burst(C.x, .2, C.z, 6, 'smoke'); crawlEnd(); return; }
+  m.scale.x = dx > 0 ? 1 : -1;
+  if (C.ph === 'emerge') { m.position.y = Math.min(0, -.7 + C.t * .45); if (C.t > 1.7) { C.ph = 'crawl'; C.t = 0; C.pd = d; } return; }
+  if (C.ph === 'crawl') {
+    const appr = P.moving && d < C.pd - raw * .6; C.pd = d; C.still -= raw;
+    if (appr) { C.mv = 0; C.still = Math.max(C.still, .45); }
+    else if (C.still <= 0 && C.mv <= 0) { C.mv = .22 + Math.random() * .3; sfx.crack(); }
+    if (C.mv > 0) { C.mv -= raw; const sp = P.moving ? 2.9 : 2.1; C.x += dx / d * sp * raw; C.z += dz / d * sp * raw; if (C.mv <= 0) C.still = .3 + Math.random() * .75; }
+    m.position.set(C.x + (C.mv > 0 ? (Math.random() - .5) * .05 : 0), 0, C.z); m.scale.y = 1 + (C.mv > 0 ? Math.sin(T * 24) * .08 : 0); m.rotation.z = C.mv > 0 ? Math.sin(T * 12) * .06 : 0;
+    if (d < 2.3 || C.t > 13) { C.ph = 'hold'; C.t = 0; m.rotation.z = 0; if (AC) music.gain.value = 0; } return; }
+  if (C.ph === 'hold') { m.scale.y = 1 + Math.min(1, C.t / .7) * .6; m.position.x = C.x + (Math.random() - .5) * .02; if (C.t > .8) { C.ph = 'lunge'; C.t = 0; } return; }
+  const k = Math.min(1, C.t / .12); m.position.set(C.x + dx * k * .8, k * .7, C.z + dz * k * .8); m.scale.set((dx > 0 ? 1 : -1) * (1 + k), 1.6 + k, 1);
+  if (C.t >= .12 && !C.done) { C.done = true; m.visible = false; sfx.crack(); scare('crawl', {must: true, dur: 1.15, hold: .5}); crawlBest(); bestSeen('crawlw'); }
+  if (C.t > .45) crawlEnd();
+}
+const v21Frame0 = v20Frame; v20Frame = function (raw, dt) { v21Frame0(raw, dt); crawlFrame(raw); };
+
+/* 圖鑑：半夜爬過來的女人（不定時）。說明兩層都說得通：第二次看，她是娘，爬過來把快睡著的你嚇醒 */
+{ const c = cv(48, 48); c.getContext('2d').drawImage(NPC_SPR.crawler.canvas, 0, 20); SHEETS.crawlw = {img: c, fw: 48, anims: {idle: [[0, 1000]]}, idle: 'idle', ready: true}; }
+function crawlBest() { if (BESTIARY.some((b) => b.k === 'crawlw')) return; BESTIARY.push({k: 'crawlw', sheet: 'crawlw', anim: 'idle', name: '半夜爬過來的女人', ch: 0, rare: true,
+  lore: '白衣，長頭髮蓋住臉，趴在地上爬。你朝她走，她就停；你背對她，她爬得更快。她一定要爬到你面前，看你的臉。',
+  tip: '她只會在你安靜下來的時候出現。一局最多一次。'}); }
+const bestiaryPanel21 = bestiaryPanel; bestiaryPanel = function () { crawlBest(); return bestiaryPanel21.apply(this, arguments); };
+const rareStatus21 = rareStatus; rareStatus = function (k) { return k === 'crawlw' ? (BEST.seen.crawlw ? '見過了' : '還沒出現') : rareStatus21(k); };
+
 /* ================= menus：啟動畫面、標題選單、章節選擇、設定、暫停 ================= */
 const MENU_LAYERS = ['splash', 'pressLayer', 'titleLayer', 'panelLayer', 'introLayer', 'vidLayer', 'chapterCard', 'pauseLayer'];
 function screen(name) { for (const id of MENU_LAYERS) $(id).hidden = id !== name; const m = name && $(name).querySelector('.mlist button:not(:disabled), .chitem:not(:disabled), button'); if (m) setTimeout(() => m.focus(), 30); }
@@ -4686,7 +4783,7 @@ function frame() {
   S.tabooV = (S.tabooV || 0) + ((S.calling || S.gongF > 0 || S.lookW ? 1 : 0) - (S.tabooV || 0)) * (1 - Math.exp(-raw * 5));
   grade.uniforms.time.value = T; grade.uniforms.hurt.value = S.hurt; grade.uniforms.taboo.value = S.tabooV; grade.uniforms.fade.value = S.fade; if (S.mode === 'wake' && S.wk) { grade.uniforms.lid.value = S.wk.lid; grade.uniforms.wblur.value = S.wk.blur; }
   if (play) { ui.cdDash.style.width = clamp(1 - P.dashCd / (.62 * (S.dashCdMul || 1)), 0, 1) * 100 + '%'; ui.cdWail.style.width = clamp(1 - P.wailCd / (6 * S.wailCdMul), 0, 1) * 100 + '%'; ui.cdTal.style.width = clamp(1 - (P.talCd || 0) / 4, 0, 1) * 100 + '%'; }
-  if ((S.mode === 'run' || S.mode === 'hub') && SET.scare === 'on' && !SC) { S.subT = (S.subT == null ? 50 : S.subT) - raw; if (S.subT <= 0) { S.subT = 55 + Math.random() * 80; scare(['ghost', 'paper', 'corpse', 'drowned'][Math.random() * 4 | 0], {sub: true}); } }
+  if ((S.mode === 'run' || S.mode === 'hub') && SET.scare === 'on' && !SC) { S.subT = (S.subT == null ? 90 : S.subT) - raw; if (S.subT <= 0) { S.subT = 150 + Math.random() * 150; scare(['ghost', 'paper', 'corpse', 'drowned'][Math.random() * 4 | 0], {sub: true}); } }
   drawScare(raw);
   updateMusic();
   composer.render();
