@@ -4547,14 +4547,20 @@ const HD_DRAW = {
 const HD = {}; for (const k of Object.keys(HD_DRAW)) HD[k] = [0, 1].map((f) => posterize(HD_DRAW[k](f)));
 const HD_RED = {}; for (const k of Object.keys(HD)) HD_RED[k] = HD[k].map((c) => { const q = cv(128, 128), g = q.getContext('2d'); g.drawImage(c, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = '#ff1010'; g.fillRect(0, 0, 128, 128); return q; });
 for (const k of Object.keys(HD)) { FACES['hd_' + k] = HD[k]; FACES_R['hd_' + k] = HD_RED[k]; }
-/* 舊的臉換成新的：紙紮的章節用紙人，其他用女人（一閃而過的潛意識那種不換） */
-const HD_OF = {paper: 'hd_paper', ghost: 'hd_woman', corpse: 'hd_woman', drowned: 'hd_woman'};
-function hdFaceNow() { return [1, 3, 6].includes(Math.min(6, S.chapter || 0)) ? 'hd_paper' : (Math.random() < .3 ? 'hd_paper' : 'hd_woman'); }
+/* 新舊的臉混在一起輪流出：原本的四張（鬼、屍、水鬼、紙）＋新的兩張。最近兩次出過的不會再出，才不會一直重複。
+   一閃而過的潛意識那種不換。 */
+const FACE_POOL = ['ghost', 'corpse', 'drowned', 'paper', 'hd_woman', 'hd_paper'], HD_OF = {paper: 'hd_paper', ghost: 'hd_woman', corpse: 'hd_woman', drowned: 'hd_woman'};
+const faceRecent = [];
+function pickFace(pref) { const paperCh = [1, 3, 6].includes(Math.min(6, S.chapter || 0));
+  const w = (f) => (faceRecent.includes(f) ? 0 : 1) * (f === pref || f === HD_OF[pref] ? 2 : 1) * ((f === 'paper' || f === 'hd_paper') && paperCh ? 1.6 : 1);
+  const tot = FACE_POOL.reduce((a, f) => a + w(f), 0); if (!tot) return pref || 'hd_woman'; let x = Math.random() * tot; for (const f of FACE_POOL) { x -= w(f); if (x <= 0) return f; } return FACE_POOL[0]; }
+function hdFaceNow() { return pickFace(CH_FACE[Math.min(6, S.chapter || 0)]); }
 function scream(v = 1) { if (!AC) return; const t = AC.currentTime;
   noise(t + .01, 'bandpass', 1300, 7, .55 * v, .015, .85, master, .45, 2900); noise(t + .01, 'bandpass', 2500, 9, .4 * v, .015, .75, master, .45, 3600);
   [311, 330, 349, 466].forEach((f) => tone('sawtooth', f, t, .006, .05 * v, .95, master, .5, f * 1.6));
   tone('sine', 46, t, .002, 1 * v, .9, master, .3, 26); noise(t, 'lowpass', 160, 1, .8 * v, .002, .55, master, .3); }
-const scareHd0 = scare; scare = function (face, o = {}) { if (!o.sub && HD_OF[face]) face = HD_OF[face]; const ok = scareHd0.call(this, face, o);
+const scareHd0 = scare; scare = function (face, o = {}) { if (!o.sub && FACE_POOL.includes(face)) face = pickFace(face); const ok = scareHd0.call(this, face, o);
+  if (ok && !o.sub && FACE_POOL.includes(face)) { faceRecent.push(face); if (faceRecent.length > 2) faceRecent.shift(); }
   if (ok && SC && SC.face.startsWith('hd_')) { SC.dur = SC.soft ? .7 : o.quick ? .8 : 1.15; if (!SC.soft) scream(o.quick ? .7 : 1); } return ok; };
 /* 播放：先在黑暗裡小小地盯著你 → 一口氣撲滿畫面 → 抖、撕、紅藍錯位 → 一明一暗地消失 */
 const drawScareHd0 = drawScare; drawScare = function (raw) {
