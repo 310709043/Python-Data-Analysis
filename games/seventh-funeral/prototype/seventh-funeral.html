@@ -3866,7 +3866,7 @@ const V24ART = (() => {
     return sheet(48, fr, {idle: [[i0, 500], [i1, 500], [i0, 700], [i2, 180]], walk: w.map((i) => [i, 140]), throw: [[t0, 200], [t1, 260], [t2, 300]], hurt: [[hu, 200]], death: [[d0, 160], [d1, 220], [d2, 1600]]},
       {idle: true, walk: true}, 'idle'); }
 
-  return {horseSheet, houseSheet, bucketSheet, C};
+  return {horseSheet, houseSheet, bucketSheet, C, Px, rot, sheet};
 })();
 
 /* ================= v0.24：二七・紙紮鋪的工作間 —— 三隻新怪、舊怪放大、收音機裡的道士 ================= */
@@ -4634,6 +4634,331 @@ composer.render = function (d) {
     camera.position.copy(camPos); camera.lookAt(look); }
   return composerRender25(d); };
 
+/* ---------- v0.26：三七・祖墳的四隻新怪（側面、朝右）。骨白＋紅，配墓埕的灰綠 ---------- */
+const V26ART = (() => {
+  const {Px, rot, sheet} = V24ART, C = Object.assign({}, V24ART.C, {
+    b0: '#efe9da', b1: '#d2c9b2', b2: '#a0957e', b3: '#665d4e',
+    o0: '#a89a5c', o1: '#7d7240', o2: '#554d2a', o3: '#34301a',
+    l0: '#fffbe2', l1: '#f5da70', l2: '#b8902c',
+    u0: '#e0b058', u1: '#b47c30', u2: '#77501c', u3: '#432c10',
+    s0: '#9aa092', s1: '#737a6e', s2: '#4e544c', s3: '#30352f', moss: '#4e6a3a', mo2: '#6f8a4a',
+    hair: '#141015', boot: '#24281f', mask: '#c9d2cc', soil: '#3a3224', bam0: '#9a9a5a', bam1: '#6a6a36', bam2: '#44441e'});
+  const lerp = (a, b, k) => a + (b - a) * k;
+
+  /* ================= 撿骨師：雨衣、雨鞋、口罩，額頭一盞頭燈；一手小刷子，一手一截腿骨 ================= */
+  function jiangu(o = {}) { const F = 64, P = Px(F, F), G = 62, b = o.b || 0, tilt = o.tilt || 0, cx = 30;
+    const R = (x, y) => rot(x, y + b, cx, G, tilt), L = (x0, y0, x1, y1, c, t) => P.line(...R(x0, y0), ...R(x1, y1), c, t), poly = (pts, c) => P.poly(pts.map((p) => R(...p)), c);
+    const lg = o.legs || [0, 0], arm = o.arm || 0, hd = o.head || [0, 0];
+    /* 遠的那條腿 */
+    const leg = (s, far) => { const ph = lg[s], hx = 28 + s * 3, hy = 47, kx = hx + 7 + ph, ky = 53 - Math.abs(ph) * .3, fx = hx + 3 + ph * 1.6, fy = G - (ph > 1 ? 2 : 0);
+      L(hx, hy, kx, ky, far ? C.o2 : C.o1, 3); L(kx, ky, fx, fy - 3, far ? C.o3 : C.o2, 3);
+      poly([[fx - 3, fy - 5], [fx + 3, fy - 5], [fx + 5, fy - 1], [fx + 5, fy], [fx - 3, fy]], far ? '#1a1d17' : C.boot); P.dot(...R(fx + 4, fy - 2), far ? C.o3 : '#3a4034'); };
+    if (!o.down) leg(0, true);
+    /* 遠的手：拿一截腿骨 */
+    const fa = o.farArm || 0; L(36, 30, 41, 39, C.o2, 3); L(41, 39, 45 + fa, 44 - fa, C.o2, 3); L(42 + fa, 43 - fa, 52 + fa, 41 - fa, C.b1, 2); P.ell(...R(42 + fa, 43 - fa), 1.6, 1.6, C.b0); P.ell(...R(52 + fa, 41 - fa), 1.6, 1.6, C.b0); P.dot(...R(47 + fa, 43 - fa), C.b2);
+    /* 雨衣：彎著腰 */
+    poly([[22, 29], [25, 21], [31, 17], [37, 18], [42, 24], [42, 33], [40, 44], [39, 52], [36, 50], [33, 53], [30, 50], [27, 54], [24, 50], [22, 52], [21, 44], [20, 36]], C.o1);
+    P.clipIn(() => { P.poly([R(14, 42), R(44, 40), R(44, 56), R(14, 56)], C.o2); P.line(...R(22, 23), ...R(17, 42), C.o0, 1); P.line(...R(29, 19), ...R(25, 50), C.o2, 1); P.line(...R(31, 18), ...R(36, 19), C.o0, 1);
+      for (let k = 0; k < 4; k++) P.dot(...R(37, 31 + k * 4), C.o3); P.line(...R(24, 22), ...R(38, 22), C.o0, 1); });
+    /* 雨衣上沾的泥 */
+    for (const [x, y] of [[20, 46], [22, 48], [33, 49], [40, 44], [19, 40]]) P.dot(...R(x, y), C.soil);
+    if (!o.down) leg(1, false);
+    /* 頭：兜帽、口罩、凹下去的眼睛 */
+    const hx = 47 + hd[0], hy = 23 + hd[1]; L(40, 22, hx - 4, hy + 2, C.b2, 3);
+    poly([[hx - 11, hy - 3], [hx - 6, hy - 11], [hx + 2, hy - 12], [hx + 7, hy - 7], [hx + 8, hy + 3], [hx + 3, hy + 9], [hx - 7, hy + 8], [hx - 12, hy + 2]], C.o2);
+    poly([[hx - 3, hy - 7], [hx + 5, hy - 7], [hx + 7, hy - 1], [hx + 7, hy + 6], [hx + 1, hy + 8], [hx - 4, hy + 5]], C.b1); P.line(...R(hx - 3, hy - 6), ...R(hx - 3, hy + 4), C.b2, 1);
+    P.rect(...R(hx - 1, hy - 5), 5, 3, C.b0);
+    /* 眼窩：深的、一條細縫 */
+    P.rect(...R(hx + 1, hy - 3), 5, 3, C.b3); P.rect(...R(hx + 3, hy - 2), 2, 1, o.blink ? C.b3 : '#f4eedc'); P.dot(...R(hx + 4, hy - 2), o.blink ? C.b3 : C.hair); P.dot(...R(hx, hy - 3), C.b3);
+    /* 口罩 */
+    poly([[hx - 1, hy + 2], [hx + 7, hy + 1], [hx + 8, hy + 5], [hx + 2, hy + 8], [hx - 2, hy + 6]], C.mask); L(hx - 2, hy + 2, hx - 7, hy, C.b2, 1); P.dot(...R(hx + 3, hy + 3), '#a9b2ac');
+    /* 頭燈：一條黑帶、前面一顆燈 */
+    L(hx - 8, hy - 5, hx + 5, hy - 5, C.hair, 2); P.rect(...R(hx + 4, hy - 7), 4, 4, '#2a2a2a'); P.rect(...R(hx + 6, hy - 6), 2, 2, o.lamp === 0 ? '#3a3a3a' : o.lamp === 2 ? '#ffffff' : C.l0); if (o.lamp !== 0) P.dot(...R(hx + 8, hy - 6), C.l1);
+    /* 近的手：小刷子，刷的動作 */
+    const ax = 50 + arm, ay = 36 - Math.abs(arm) * .5; L(38, 29, 44, 35, C.o1, 3); L(44, 35, ax, ay, C.o1, 3); P.rect(...R(ax - 1, ay - 1), 3, 3, C.b1);
+    L(ax + 1, ay, ax + 6, ay - 5 + arm * .4, C.u2, 1); P.rect(...R(ax + 5, ay - 7 + arm * .4), 3, 3, C.b1); P.dot(...R(ax + 6, ay - 8 + arm * .4), C.b0);
+    if (o.dust) for (let k = 0; k < 4; k++) P.dot(...R(ax + 6 + (k * 3) % 5, ay - 2 + k), k % 2 ? C.b2 : C.soil);
+    P.outline(); return P.c; }
+  function jianguSheet() { const fr = [], add = (o) => fr.push(jiangu(o)) - 1;
+    const i0 = add({}), i1 = add({arm: 3, dust: true}), i2 = add({arm: -2, b: 1}), i3 = add({arm: 2, dust: true, blink: true});
+    const w = [0, 1, 2, 3].map((k) => { const s = Math.sin(k / 4 * 6.28); return add({b: k % 2 ? 1 : 0, legs: [s * 3, -s * 3], arm: s * 2, farArm: -s, tilt: .03}); });
+    const l0 = add({head: [1, -1], lamp: 2, arm: -3, tilt: -.05}), l1 = add({head: [2, -2], lamp: 2, arm: -4, tilt: -.08});
+    const hu = add({tilt: -.14, head: [-2, 1], arm: -4, lamp: 0, blink: true});
+    const d0 = add({tilt: .25, b: 2, lamp: 2, arm: 4}), d1 = add({tilt: .7, b: 6, lamp: 0, arm: 6, down: true}), d2 = add({tilt: 1.25, b: 8, lamp: 0, arm: 8, down: true, blink: true});
+    return sheet(64, fr, {idle: [[i0, 260], [i1, 160], [i2, 260], [i3, 160]], walk: w.map((i) => [i, 150]), look: [[l0, 220], [l1, 600]], hurt: [[hu, 200]], death: [[d0, 170], [d1, 220], [d2, 1600]]},
+      {idle: true, walk: true, look: true}, 'idle'); }
+
+  /* ================= 金斗甕：黃釉的骨甕，貼著紅紙寫名字；蓋子底下有手指 ================= */
+  function urn(o = {}) { const F = 48, P = Px(F, F), G = 46, sy = o.sy || 1, cx = 24 + (o.dx || 0), tilt = o.tilt || 0, lift = o.lift || 0;
+    const R = (x, y) => rot(cx + (x - 24), G - (G - y) * sy, cx, G, tilt);
+    const prof = [[0, 7], [3, 9], [7, 12], [12, 13], [17, 12.5], [22, 11], [26, 9], [28, 6.5]], pts = [];
+    for (const [h, r] of prof) pts.push(R(24 + r, G - 1 - h)); for (const [h, r] of prof.slice().reverse()) pts.push(R(24 - r, G - 1 - h));
+    if (!o.broken) { P.poly(pts, C.u1);
+      P.clipIn(() => { P.ell(...R(19, 26), 4, 9, C.u0); P.rect(...R(17, 22), 2, 14, '#f3d48c'); P.ell(...R(30, 34), 7, 8, C.u2); P.ell(...R(24, 44), 12, 3, C.u3);
+        /* 釉流下來的痕、泥土 */
+        for (const x of [14, 22, 29, 33]) P.line(...R(x, 18), ...R(x + 1, 24 + (x % 5)), C.u2, 1);
+        for (let k = 0; k < 18; k++) P.dot(...R(13 + (k * 7) % 22, 38 + (k * 5) % 7), k % 3 ? C.soil : C.moss); });
+      /* 紅紙：名字 */
+      P.rect(...R(21, 26), 7, 10, C.r1); P.rect(...R(22, 27), 5, 1, C.r2); P.dot(...R(24, 29), C.ink); P.dot(...R(24, 31), C.ink); P.rect(...R(23, 33), 3, 1, C.ink); P.rect(...R(21, 35), 7, 1, C.r2);
+      if (o.crack) { const k = o.crack; P.line(...R(30, 18), ...R(27, 26), C.u3, 1); P.line(...R(27, 26), ...R(31, 32), C.u3, 1); if (k > 1) { P.line(...R(16, 22), ...R(19, 31), C.u3, 1); P.line(...R(19, 31), ...R(15, 38), C.u3, 1); } }
+      /* 甕口、蓋子 */
+      P.ell(...R(24, G - 29), 6.5, 1.6, C.u3);
+      if (o.fingers) for (let k = 0; k < 3; k++) { const fx = 20 + k * 3; P.rect(...R(fx, G - 31 - lift + 1), 2, 3 + lift, C.b0); P.dot(...R(fx, G - 31 - lift), C.b1); }
+      const [lx, ly] = R(24 + (o.lidX || 0), G - 31 - lift); P.ell(lx, ly, 7.5, 2, C.u1); P.ell(lx, ly - 1, 7, 1.6, C.u0); P.rect(lx - 1.5, ly - 4, 3, 3, C.u2); P.dot(lx - 1, ly - 4, C.u0); }
+    else { /* 碎了：碎片散在地上，裡面的骨頭露出來 */
+      const sh = [[8, 44, 8, 4, .3], [18, 43, 7, 3, -.2], [30, 44, 9, 3, .5], [38, 42, 6, 4, -.6], [14, 40, 5, 3, 1]];
+      for (const [x, y, w, h] of sh) { P.poly([[x, y], [x + w, y - 1], [x + w - 1, y + h], [x + 1, y + h]], C.u1); P.dot(x + 1, y, C.u0); }
+      P.rect(20, 37, 6, 4, C.r1); P.dot(22, 38, C.ink);
+      for (const [x0, y0, x1, y1] of [[16, 42, 26, 39], [24, 43, 33, 41]]) { P.line(x0, y0, x1, y1, C.b1, 2); P.dot(x0, y0, C.b0); P.dot(x1, y1, C.b0); }
+      P.ell(30, 38, 3, 2.5, C.b0); P.dot(30, 38, C.hair); P.dot(32, 38, C.hair); }
+    P.outline(); return P.c; }
+  function urnSheet() { const fr = [], add = (o) => fr.push(urn(o)) - 1;
+    const i0 = add({}), i1 = add({lift: 1, lidX: 1}), i2 = add({lift: 2, lidX: -1, fingers: true}), i3 = add({lift: 1});
+    const h0 = add({sy: .86}), h1 = add({sy: 1.12, tilt: .06}), h2 = add({sy: 1.04, tilt: .03, lift: 1}), h3 = add({sy: .9});
+    const hu = add({tilt: -.12, crack: 1, lift: 2, lidX: -2});
+    const d0 = add({crack: 2, tilt: .1, lift: 3, fingers: true}), d1 = add({crack: 2, tilt: -.1, sy: .9, lift: 4, lidX: 3, fingers: true}), d2 = add({broken: true});
+    return sheet(48, fr, {idle: [[i0, 700], [i1, 120], [i2, 220], [i3, 120]], hop: [[h0, 120], [h1, 150], [h2, 130], [h3, 120]], hurt: [[hu, 200]], death: [[d0, 140], [d1, 160], [d2, 1600]]},
+      {idle: true, hop: true}, 'idle'); }
+
+  /* ================= 骨頭：散在地上，一根一根爬回去拼成一隻；拼好了就四腳爬 ================= */
+  /* 每根骨頭：[地上的位置(x0,y0,x1,y1)]、[拼好的位置] */
+  const BONES = [
+    {k: 'spine', g: [12, 44, 26, 45], s: [14, 30, 32, 28]},
+    {k: 'rib', g: [28, 44, 33, 42], s: [20, 30, 19, 37]}, {k: 'rib', g: [6, 43, 10, 45], s: [24, 29, 23, 37]}, {k: 'rib', g: [34, 45, 39, 44], s: [28, 29, 28, 36]},
+    {k: 'arm', g: [16, 41, 24, 40], s: [31, 30, 36, 37]}, {k: 'arm2', g: [36, 41, 42, 44], s: [36, 37, 41, 45]},
+    {k: 'arm', g: [2, 45, 8, 41], s: [29, 30, 31, 38]}, {k: 'arm2', g: [20, 46, 26, 46], s: [31, 38, 34, 45]},
+    {k: 'leg', g: [30, 46, 38, 46], s: [15, 30, 10, 38]}, {k: 'leg2', g: [8, 46, 15, 44], s: [10, 38, 16, 45]},
+    {k: 'leg', g: [40, 46, 45, 42], s: [14, 31, 8, 39]}, {k: 'leg2', g: [24, 42, 30, 41], s: [8, 39, 12, 45]}];
+  function bones(o = {}) { const F = 48, P = Px(F, F), k = o.k ?? 1, ph = o.ph || 0, lunge = o.lunge || 0;
+    const sw = (i) => (i.k.startsWith('arm') || i.k.startsWith('leg')) ? Math.sin(ph + (i.k.startsWith('arm') ? 0 : 3.14) + (i.k.endsWith('2') ? .6 : 0)) * 2.2 : 0;
+    const draw = (bn, far) => { const kk = clamp01((k - (bn.k === 'spine' ? 0 : bn.k === 'rib' ? .25 : .45)) / .55), s = bn.s.map((v, j) => v + (j % 2 === 0 ? lunge * 4 : -lunge * 1.5) + (j >= 2 && j % 2 === 0 ? sw(bn) : 0) + (j % 2 === 1 ? o.b || 0 : 0));
+      const p = bn.g.map((v, j) => lerp(v, s[j], kk) + (kk > 0 && kk < 1 ? Math.sin(kk * 9 + j) * .8 : 0));
+      const col = far ? C.b2 : C.b1; P.line(p[0], p[1], p[2], p[3], col, bn.k === 'spine' ? 3 : 2); P.rect(p[0] - 1, p[1] - 1, 3, 2, far ? C.b1 : C.b0); P.rect(p[2] - 1, p[3] - 1, 3, 2, far ? C.b1 : C.b0); };
+    BONES.forEach((bn, i) => { if (i >= 6 && i !== 8 && i !== 9) draw(bn, true); });
+    BONES.forEach((bn, i) => { if (i < 6 || i === 8 || i === 9) draw(bn, false); });
+    /* 頭骨：先在地上，再滾回脖子上 */
+    const kk = clamp01((k - .7) / .3), hx = lerp(18, 35 + lunge * 5, kk), hy = lerp(41, 25 + (o.b || 0) - lunge, kk) - (kk > 0 && kk < 1 ? Math.sin(kk * 3.14) * 6 : 0);
+    P.ell(hx, hy, 5.5, 5, C.b0); P.ell(hx + 1, hy + 4, 3.5, 2, C.b1); P.clipIn(() => P.ell(hx - 2, hy + 1, 3, 3, C.b1));
+    P.rect(hx - 1, hy - 1, 3, 3, C.hair); P.rect(hx + 3, hy - 1, 2, 3, C.hair); P.dot(hx + 4, hy + 2, C.hair);
+    if (o.jaw) { P.rect(hx, hy + 3, 4, 2, C.hair); P.line(hx, hy + 5, hx + 4, hy + 5, C.b1, 1); } else for (let j = 0; j < 3; j++) P.dot(hx + j, hy + 3, C.b2);
+    if (o.eye) P.dot(hx + 1, hy, C.r0);
+    /* 地上的土 */
+    if (k < .9) for (let j = 0; j < 8; j++) P.dot(6 + (j * 11) % 36, 45 + (j % 2), C.soil);
+    P.outline(); return P.c; }
+  const clamp01 = (v) => Math.max(0, Math.min(1, v));
+  function bonesSheet() { const fr = [], add = (o) => fr.push(bones(o)) - 1;
+    const p0 = add({k: 0}), p1 = add({k: .06}), p2 = add({k: .02, eye: true});
+    const r = [.2, .35, .5, .65, .8, .92].map((k) => add({k, eye: k > .7}));
+    const c = [0, 1, 2, 3].map((i) => add({ph: i / 4 * 6.28, b: i % 2, eye: true}));
+    const l0 = add({lunge: .5, jaw: true, eye: true}), l1 = add({lunge: 1, jaw: true, eye: true, b: 1});
+    const hu = add({k: .85, eye: true, jaw: true}), d0 = add({k: .55}), d1 = add({k: .2}), d2 = add({k: 0});
+    return sheet(48, fr, {pile: [[p0, 500], [p1, 140], [p0, 300], [p2, 160]], rise: r.map((i) => [i, 380]), crawl: c.map((i) => [i, 110]), lunge: [[l0, 120], [l1, 400]], hurt: [[hu, 180]], death: [[d0, 120], [d1, 140], [d2, 1600]]},
+      {pile: true, crawl: true}, 'pile'); }
+
+  /* ================= 墓碑後的人：墓碑邊露出半張臉、一隻眼睛，手指扣在碑頂 ================= */
+  function grave(o = {}) { const F = 64, P = Px(F, F), G = 62, pk = o.peek ?? 1, sh = o.shake || 0, tilt = o.tilt || 0;
+    const R = (x, y) => rot(x + sh, y, 26, G, tilt);
+    /* 後面的人：頭髮、半張臉、手 */
+    if (pk > 0) { const fx = 33 + pk * 10, fy = 30 + (o.dy || 0);
+      P.poly([R(fx - 6, fy - 8), R(fx + 2, fy - 10), R(fx + 6, fy - 4), R(fx + 7, fy + 14), R(fx + 4, fy + 26), R(fx - 3, fy + 28)], C.hair);
+      P.ell(...R(fx + 1, fy + 3), 5, 8, C.b0); P.clipIn(() => { P.ell(...R(fx + 4, fy + 6), 3, 6, C.b1); P.ell(...R(fx - 2, fy - 2), 4, 4, C.b1); });
+      P.clipIn(() => { P.poly([R(fx - 4, fy + 6), R(fx + 6, fy + 3), R(fx + 6, fy + 14), R(fx - 4, fy + 14)], C.b1); P.line(...R(fx + 4, fy - 4), ...R(fx + 4, fy + 9), C.b2, 1); });
+      /* 一隻張很大的眼睛：眼白多、瞳孔很小 */
+      const [ex, ey] = R(fx, fy - 1); P.rect(ex - 2, ey - 2, 6, 5, C.b3); P.rect(ex - 1, ey - 1, 5, 3, '#fbf8f0'); P.rect(ex + (o.look || 1), ey - 1, 1, 2, C.hair); P.dot(ex + (o.look || 1) + 1, ey, C.r2); P.line(ex - 1, ey + 3, ex + 3, ey + 3, C.r1, 1);
+      /* 頭髮垂在臉前面 */
+      for (const [a, c] of [[-3, 9], [4, 14]]) P.line(...R(fx + a, fy - 6), ...R(fx + a + 1, fy + c), C.hair, 1); P.line(...R(fx - 4, fy - 5), ...R(fx + 5, fy - 5), C.hair, 2);
+      /* 嘴：一條縫 */
+      if (o.mouth) { P.rect(...R(fx, fy + 6), 3, o.mouth, C.hair); P.dot(...R(fx + 1, fy + 6), C.r2); } else P.line(...R(fx, fy + 7), ...R(fx + 3, fy + 7), C.b3, 1);
+      /* 伸出來的手 */
+      if (o.grab) { const gx = o.grab; for (const [yy, d] of [[fy + 14, 0], [fy + 19, 2]]) { P.line(...R(fx + 2, yy), ...R(fx + 6 + gx + d, yy - 2), C.b1, 2);
+          for (let f = 0; f < 4; f++) P.line(...R(fx + 6 + gx + d, yy - 2), ...R(fx + 9 + gx + d, yy - 4 + f * 1.4), C.b0, 1); } } }
+    /* 墓碑：洗石子、圓頂，紅漆的字一行；長了青苔 */
+    P.poly([R(15, G - 1), R(37, G - 1), R(37, 28), R(34, 23), R(26, 20), R(18, 23), R(15, 28)], C.s1);
+    P.clipIn(() => { P.poly([R(31, 22), R(38, 26), R(38, G), R(31, G)], C.s2); P.rect(...R(15, 24), 2, 36, C.s0); P.rect(...R(15, 58), 23, 4, C.s3);
+      for (let k = 0; k < 60; k++) P.dot(...R(15 + (k * 13) % 23, 21 + (k * 29) % 40), (k % 5) ? C.s2 : C.s0);
+      for (let k = 0; k < 16; k++) P.dot(...R(15 + (k * 7) % 22, 50 + (k * 3) % 10), k % 2 ? C.moss : C.mo2); P.ell(...R(17, 30), 2, 3, C.moss); });
+    /* 碑上的字：中間一行紅的、兩邊細的 */
+    P.rect(...R(24, 27), 4, 1, C.r1); for (let k = 0; k < 6; k++) { P.rect(...R(24, 30 + k * 4), 4, 2, k === 2 ? C.g1 : C.r1); P.dot(...R(25, 31 + k * 4), C.r2); }
+    for (let k = 0; k < 5; k++) { P.dot(...R(19, 31 + k * 4), C.s3); P.dot(...R(32, 31 + k * 4), C.s3); }
+    if (o.crack) { P.line(...R(22, 22), ...R(27, 36), C.s3, 1); P.line(...R(27, 36), ...R(23, 48), C.s3, 1); P.line(...R(33, 26), ...R(30, 34), C.s3, 1); }
+    /* 碑座 */
+    P.poly([R(11, G), R(41, G), R(39, G - 4), R(13, G - 4)], C.s2); P.line(...R(13, G - 4), ...R(39, G - 4), C.s0, 1);
+    /* 扣在碑頂的手指 */
+    if (pk > .3 && !o.grab) for (let k = 0; k < 4; k++) { P.rect(...R(29 + k * 2, 21 + (k > 1 ? 1 : 0) + (k === 3 ? 1 : 0)), 1, 3, k % 2 ? C.b1 : C.b0); P.dot(...R(29 + k * 2, 24 + (k > 1 ? 1 : 0)), C.b3); }
+    P.outline(); return P.c; }
+  function graveSheet() { const fr = [], add = (o) => fr.push(grave(o)) - 1;
+    const p0 = add({}), p1 = add({look: 2}), p2 = add({dy: 1}), p3 = add({look: 2, mouth: 1});
+    const hi = add({peek: 0}), h1 = add({peek: .35, look: 2});
+    const g0 = add({grab: 2, mouth: 2, peek: 1.2}), g1 = add({grab: 7, mouth: 3, peek: 1.4});
+    const hu = add({shake: -2, mouth: 2, look: 0}), d0 = add({crack: true, mouth: 3, dy: 3}), d1 = add({crack: true, tilt: -.3, peek: .4, dy: 8}), d2 = add({crack: true, tilt: -.75, peek: 0});
+    return sheet(64, fr, {idle: [[p0, 900], [p1, 300], [p2, 500], [p3, 200]], hide: [[hi, 400]], peek: [[h1, 140], [p0, 200]], grab: [[g0, 160], [g1, 500]], hurt: [[hu, 200]], death: [[d0, 160], [d1, 200], [d2, 1600]]},
+      {idle: true, hide: true}, 'idle'); }
+
+  /* ================= 招魂幡：竹竿插在土裡，長長的白幡，一條紅布；風往哪裡吹它就往哪裡招 ================= */
+  function banner(o = {}) { const F = 64, P = Px(F, F), G = 62, w = o.w || 0, pull = o.pull || 0, snap = o.snap || 0, px = 18;
+    /* 竿子：一節一節的竹 */
+    const top = snap ? 34 : 3;
+    P.line(px, G - 1, px, top, C.bam1, 2); P.line(px + 1, G - 1, px + 1, top, C.bam0, 1); for (let y = G - 8; y > top; y -= 9) { P.rect(px - 1, y, 4, 1, C.bam2); P.dot(px + 2, y - 1, C.bam0); }
+    /* 土堆、壓著的石頭、一碗米 */
+    P.ell(px + 1, G, 10, 3, C.soil); P.ell(px - 5, G - 2, 3, 2, C.s1); P.ell(px + 7, G - 2, 3.5, 2.2, C.s2); P.rect(px + 9, G - 5, 6, 3, C.b1); P.rect(px + 10, G - 6, 4, 1, C.b0);
+    const cloth = (x0, y0, len, wid, col, col2, ph, k) => { /* 一條布：從上往下，風把它往右拉 */
+      for (let i = 0; i < len; i++) { const t = i / len, pl = pull * t * len * .9, x = x0 + Math.sin(ph + t * 5 + w) * (1 + t * 3) * (1 - pull * .7) + pl, y = y0 + i * (1 - pull * .85) + Math.sin(ph * 2 + t * 7 + w) * pull * 2;
+        P.rect(x, y, wid, 1 + Math.round(pull * 1.2), i % 9 === 0 && col2 ? col2 : col); if (k && i % 6 === 3 && i < len - 4) P.dot(x + (wid >> 1), y, k); } };
+    if (!snap) {
+      /* 頂上：紅布包的竿頭、一條橫桿 */
+      P.rect(px - 2, top, 5, 4, C.r1); P.dot(px, top, C.r0); P.line(px, top + 5, px + 14, top + 5, C.bam1, 1);
+      /* 主幡：白布，中間一行墨字 */
+      cloth(px + 3, top + 6, 40, 7, C.p0, C.p1, 0, C.ink);
+      cloth(px + 11, top + 6, 30, 2, C.p1, null, 1.3);
+      cloth(px + 14, top + 6, 26, 2, C.r1, C.r2, 2.4);
+      /* 幡尾剪成三條鋸齒 */
+      P.clipIn(() => { for (let k = 0; k < 8; k++) P.dot(px + 3 + (k * 5) % 8 + pull * 30, top + 16 + k * 4 - pull * 30, C.p2); }); }
+    else { /* 斷了：上半截倒在地上，布攤在土上 */
+      P.line(px, top, px + 3, top - 4, C.bam1, 2); P.dot(px + 3, top - 5, C.p1);
+      P.line(px + 6, G - 3, px + 40, G - 6, C.bam1, 2); P.rect(px + 40, G - 8, 4, 3, C.r1);
+      for (let i = 0; i < 30; i++) P.rect(px + 8 + i, G - 4 + Math.round(Math.sin(i * .5)), 1, 3, i % 7 ? C.p1 : C.p2); for (let i = 0; i < 18; i++) P.dot(px + 10 + i * 1.6, G - 1, C.r1); }
+    P.outline(); return P.c; }
+  function bannerSheet() { const fr = [], add = (o) => fr.push(banner(o)) - 1;
+    const i = [0, 1, 2, 3].map((k) => add({w: k / 4 * 6.28}));
+    const wi = [add({w: 0, pull: .2}), add({w: 2, pull: .35})];
+    const pu = [0, 1, 2, 3].map((k) => add({w: k / 4 * 6.28 * 2, pull: .8 + (k % 2) * .06}));
+    const hu = add({w: 3, pull: .1}), d0 = add({w: 4, pull: .5}), d1 = add({snap: 1});
+    return sheet(64, fr, {idle: i.map((k) => [k, 220]), wind: [[wi[0], 200], [wi[1], 200]], pull: pu.map((k) => [k, 90]), hurt: [[hu, 180]], death: [[d0, 200], [d1, 1600]]},
+      {idle: true, wind: true, pull: true}, 'idle'); }
+
+  return {jianguSheet, urnSheet, bonesSheet, graveSheet, bannerSheet};
+})();
+
+/* ================= v0.26：三七・祖墳 —— 撿骨師、金斗甕（和甕裡的骨頭）、墓碑後的人、招魂幡 ================= */
+const V26T = ['jiangu', 'jindou', 'gutou', 'beihou', 'zhaohun'];
+v24Sheet('jiangu', V26ART.jianguSheet(), 2.4, 1);
+v24Sheet('jindou', V26ART.urnSheet(), 1.7, 1);
+v24Sheet('gutou', V26ART.bonesSheet(), 1.8, 0);
+v24Sheet('beihou', V26ART.graveSheet(), 2.5, 0);
+v24Sheet('zhaohun', V26ART.bannerSheet(), 3.2, 0);
+const V26 = {init: false};
+function v26Init() { if (V26.init) return; V26.init = true;
+  Object.assign(ETYPES, {
+    jiangu: {sheet: 'jiangu', w: 2.4, h: 2.4, hp: 10, r: .5, speed: 1.35, talY: .55, burnCol: 0xf5da70, splat: 0x1a1c14},
+    jindou: {sheet: 'jindou', w: 1.7, h: 1.7, hp: 7, r: .45, speed: 1.15, talY: .45, burnCol: 0xe0b058, splat: 0x2a1c0c},
+    gutou: {sheet: 'gutou', w: 1.8, h: 1.8, hp: 5, r: .45, speed: 3.1, talY: .4, burnCol: 0xefe9da, splat: 0x2a2418},
+    beihou: {sheet: 'beihou', w: 2.5, h: 2.5, hp: 9, r: .55, speed: 0, talY: .5, burnCol: 0x9aa092, splat: 0x1c201c},
+    zhaohun: {sheet: 'zhaohun', w: 3.2, h: 3.2, hp: 12, r: .42, speed: 0, talY: .4, burnCol: 0xf4f1e8, splat: 0x1a1a14}}); }
+Object.assign(WCOST, {jiangu: 2, jindou: 1.6, beihou: 1.8, zhaohun: 2.2}); WONE.push('zhaohun'); ELITE_NO.push('zhaohun', 'gutou');
+
+/* ---------- 三七的戰鬥房 ---------- */
+CHAPTERS[2].waves = [W2([['tugong', 1], ['jiangu', 1]], [['hanged', 1], ['beihou', 1], ['jindou', 1]]), W2([['jindou', 2], ['jiangshi', 1]], [['zhaohun', 1], ['tugong', 1], ['beihou', 1]])];
+
+/* ---------- 圖鑑 ---------- */
+const V26BEST = [
+  {k: 'jiangu', sheet: 'jiangu', anim: 'walk', name: '撿骨師', ch: 2, lore: '撿骨要趁天亮前做完。頭燈照到哪裡，就撿到哪裡，一根一根刷乾淨，照順序放進甕裡。他替別人撿了一輩子的骨頭，到現在還沒有人來撿他的。', tip: '頭燈照到你，你就會定住一下。正面打它，刷子會擋掉大半；繞到它背後打，傷害加倍。'},
+  {k: 'jindou', sheet: 'jindou', anim: 'hop', name: '金斗甕', ch: 2, lore: '撿起來的骨頭要照順序放：腳在下，頭在上，最後蓋上蓋子，貼上寫著名字的紅紙。這一甕放反了。', tip: '打破它，裡面的骨頭會散一地，再一根一根拼回去。要在拼好之前打散。'},
+  {k: 'gutou', sheet: 'gutou', anim: 'crawl', name: '甕裡的骨頭', ch: 2, lore: '放反了的那一甕。頭骨一直想回到最上面，所以一直往高的地方爬——往你身上爬。', tip: '散在地上的時候，每打一下，它就散回去重拼。拼好了會四腳爬過來，撲一下。'},
+  {k: 'beihou', sheet: 'beihou', anim: 'idle', name: '墓碑後的人', ch: 2, lore: '碑上刻的名字被雨水洗掉了一半。剩下的那一半，跟你同姓。它一直躲在碑後面，等有人回頭。', tip: '你面向它的時候，它不會動，只會看你。你一轉身，它就靠近一段。別背對它太久。'},
+  {k: 'zhaohun', sheet: 'zhaohun', anim: 'idle', name: '招魂幡', ch: 2, lore: '招魂的白幡，是替走失的人指回家的路。這一支插錯了墳，風往哪裡吹都一樣：它叫的是你。', tip: '它先招一下（一條白線連到你身上），接著把你往它那裡拉。衝刺可以掙脫；砍斷幡竿就停了。'}];
+function v26Best() { try { BESTIARY.length; } catch (e) { return; }
+  for (const b of V26BEST) if (!BESTIARY.some((o) => o.k === b.k)) { const i = BESTIARY.findIndex((o) => o.k === 'boss' && o.ch === 2); BESTIARY.splice(i < 0 ? BESTIARY.length : i, 0, b); } }
+
+/* ---------- 聲音 ---------- */
+const sfx26 = {
+  lamp() { if (!AC) return; const t = AC.currentTime; tone('square', 1760, t, .002, .05, .05, master, .2); tone('sine', 220, t + .02, .01, .18, .6, master, .4, 330); noise(t, 'highpass', 4000, 1, .12, .002, .2, master, .3); },
+  bone() { if (!AC) return; const t = AC.currentTime; for (let k = 0; k < 4; k++) { const d = k * (.04 + Math.random() * .05); noise(t + d, 'bandpass', 1800 + Math.random() * 1500, 6, .2, .001, .05, master, .2); tone('triangle', 600 + Math.random() * 500, t + d, .001, .05, .06, master, .15); } },
+  grind() { if (!AC) return; const t = AC.currentTime; noise(t, 'lowpass', 220, 2, .28, .03, .35, master, .25, 120); },
+  cloth() { if (!AC) return; const t = AC.currentTime; noise(t, 'bandpass', 600, 1.2, .25, .05, .7, master, .5, 1400); tone('sine', 98, t, .1, .14, 1.2, master, .6, 92); } };
+
+/* ---------- 頭燈的光：地上一片扇形 ---------- */
+const lampTex26 = (() => { const c = cv(64), g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,246,200,1)'); gr.addColorStop(.6, 'rgba(255,230,150,.5)'); gr.addColorStop(1, 'rgba(255,220,120,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 64, 64); const t = new THREE.CanvasTexture(c); return t; })();
+const LAMP_HALF = .42, LAMP_R = 6;
+const lampGeo26 = new THREE.CircleGeometry(LAMP_R, 20, -LAMP_HALF, LAMP_HALF * 2); lampGeo26.rotateX(-Math.PI / 2);
+const wrapA = (a) => { while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI) a += Math.PI * 2; return a; };
+const facingIt = (e) => S.mode === 'run' && (e.x - P.x) * P.face > -.4;
+
+/* ---------- 牠們的動作 ---------- */
+function v26AI(e, dt, dx, dz, d, ux, uz) { let mvx = 0, mvz = 0, tint = 0; e.moving = false; const want = Math.atan2(dz, dx);
+  if (e.type === 'jiangu') {
+    if (!e.cone) { e.cone = hzMesh(lampGeo26, 0xffe6a0, 0, true, lampTex26); e.extra = [e.cone]; e.la = want; e.seeT = 0; e.lampCd = 1; }
+    e.lampCd -= dt; e.la = wrapA(e.la + clamp(wrapA(want - e.la), -1.05 * dt, 1.05 * dt) * (e.state === 'look' ? 0 : 1)); e.face = Math.cos(e.la) > 0 ? 1 : -1;
+    e.cone.position.set(e.x + Math.cos(e.la) * .4, .07, e.z + Math.sin(e.la) * .4); e.cone.rotation.y = -e.la;
+    const lit = e.lampCd <= 0, inCone = d < LAMP_R * .95 && Math.abs(wrapA(want - e.la)) < LAMP_HALF;
+    if (e.state === 'chase') {
+      if (d > 1.9) { mvx = ux * e.speed; mvz = uz * e.speed; e.moving = true; }
+      if (lit && inCone && P.dashT <= 0 && P.inv <= 0) { e.seeT += dt; if (e.seeT > .45) { e.state = 'look'; e.t = .9; e.seeT = 0; P.bindT = Math.max(P.bindT || 0, 1.0); P.bindNote = T + 1.5; sfx26.lamp(); S.hurt = Math.max(S.hurt, .2);
+          if (!seen.lamp) { seen.lamp = true; toast('頭燈照到你了。<small>腳動不了。繞到它背後去——它轉身很慢。</small>', 2800); } } }
+      else e.seeT = Math.max(0, e.seeT - dt * .8);
+      e.cone.material.opacity = lit ? .14 + e.seeT * .7 : .035;
+      if (d < 1.6 && e.cd <= 0) { e.state = 'wind'; e.t = .55; sfx.windup(); } }
+    else if (e.state === 'look') { tint = 1; e.cone.material.opacity = .5 + Math.sin(T * 50) * .1; if (e.t <= 0) { e.state = 'chase'; e.lampCd = 2.6; } }
+    else if (e.state === 'wind') { tint = e.t < .25 ? 1 : 0; e.cone.material.opacity = .05; if (e.t <= 0) { if (d < 1.9) hurtPlayer(e); e.state = 'recover'; e.t = .6; e.cd = 1.6; } }
+    else { e.cone.material.opacity = .04; if (e.t <= 0) e.state = 'chase'; }
+  } else if (e.type === 'jindou') {
+    if (e.state === 'chase') { e.face = dx > 0 ? 1 : -1; if (d > .7) { const hop = Math.max(0, Math.sin(T * 9 + e.x)); mvx = ux * e.speed * (.3 + hop * 1.4); mvz = uz * e.speed * (.3 + hop * 1.4); e.moving = true; }
+      if (d < e.r + .55 && e.cd <= 0) { hurtPlayer(e); e.cd = 1.3; } }
+    else if (e.t <= 0) e.state = 'chase';
+  } else if (e.type === 'gutou') {
+    if (e.state === 'pile') { e.kvx *= .1; e.kvz *= .1;
+      if (e.t <= 0) { e.state = 'chase'; e.hp = e.maxHp = 8; e.cd = .5; sfx26.bone(); burst(e.x, .4, e.z, 6, 'smoke'); S.shake = Math.max(S.shake, .15);
+        if (!seen.gutou) { seen.gutou = true; toast('骨頭拼好了。<small>下一甕，要在它拼起來之前打散。</small>', 2600); } } }
+    else if (e.state === 'chase') { e.face = dx > 0 ? 1 : -1; mvx = ux * e.speed; mvz = uz * e.speed; e.moving = true;
+      if (Math.random() < dt * .8) sfx26.bone();
+      if (d < 3.2 && e.cd <= 0) { e.state = 'lw'; e.t = .35; e.ldx = ux; e.ldz = uz; sfx.windup(); } }
+    else if (e.state === 'lw') { tint = 1; e.face = e.ldx > 0 ? 1 : -1; if (e.t <= 0) { e.state = 'lunge'; e.t = .32; e.hitP = false; } }
+    else if (e.state === 'lunge') { mvx = e.ldx * 9.5; mvz = e.ldz * 9.5; if (!e.hitP && d < e.r + .45) { e.hitP = true; hurtPlayer(e); } if (e.t <= 0) { e.state = 'recover'; e.t = .55; e.cd = 1.5; } }
+    else if (e.t <= 0) e.state = 'chase';
+  } else if (e.type === 'beihou') { e.kvx *= .1; e.kvz *= .1; e.face = dx > 0 ? 1 : -1; const look = facingIt(e); e.seenBy = look;
+    if (e.bt == null) e.bt = 1;
+    if (e.state === 'chase') {
+      if (look) { e.bt = Math.max(e.bt, .35); if (!seen.beihou && d < 7) { seen.beihou = true; toast('它停在墓碑後面看你。<small>你看著它，它就不動。</small>', 2600); } }
+      else { e.bt -= dt; if (e.bt <= 0 && d > 1.7) { const st = Math.min(1.9, d - 1.4); puff(e.x, .2, e.z, 2, 0x3a3a34, .7);
+          e.x = clamp(e.x + ux * st, bounds.minX + .7, bounds.maxX - .7); e.z = clamp(e.z + uz * st, bounds.minZ + .7, bounds.maxZ - .7); e.bt = .8; sfx26.grind(); } }
+      if (!look && d < 2.0 && e.cd <= 0) { e.state = 'grab'; e.t = .5; sfx.windup(); } }
+    else if (e.state === 'grab') { tint = 1;
+      if (look && e.t > .15) { e.state = 'chase'; e.cd = .9; }
+      else if (e.t <= 0) { if (d < 2.3) { hurtPlayer(e); P.bindT = Math.max(P.bindT || 0, .6); P.bindNote = T + 1; } e.state = 'recover'; e.t = .8; e.cd = 2.2; } }
+    else if (e.t <= 0) e.state = 'chase';
+  } else if (e.type === 'zhaohun') { e.kvx *= .05; e.kvz *= .05; e.face = dx > 0 ? 1 : -1;
+    if (!e.tl) { e.tl = hzMesh(tieGeo, 0xeef2ff, 0); e.extra = [e.tl]; e.cd = 2.2 + Math.random() * 1.5; }
+    if (e.state === 'chase') { e.tl.material.opacity = Math.max(0, e.tl.material.opacity - dt * 2); if (e.cd <= 0 && d < 13 && d > 1.6) { e.state = 'wind'; e.t = .9; sfx26.cloth(); } }
+    else if (e.state === 'wind') { tint = e.t < .3 ? 1 : 0; tieLine(e.tl, e.x, e.z, P.x, P.z, .05); e.tl.material.opacity = .12 + .4 * (1 - e.t / .9);
+      if (e.t <= 0) { e.state = 'pull'; e.t = 1.6; sfx26.cloth(); if (!seen.zhaohun) { seen.zhaohun = true; toast('它在叫你過去。<small>按衝刺掙脫；把幡竿砍斷。</small>', 2600); } } }
+    else if (e.state === 'pull') { tieLine(e.tl, e.x, e.z, P.x, P.z, .05); e.tl.material.opacity = .65 + Math.sin(T * 30) * .15;
+      if (P.dashT <= 0 && S.mode === 'run') { const k = 2.7 * dt; P.x = clamp(P.x - ux * k, bounds.minX + .4, bounds.maxX - .4); P.z = clamp(P.z - uz * k, bounds.minZ + .4, bounds.maxZ - .4); }
+      if (Math.random() < dt * 14) { const f = Math.random(); scrap(e.x + dx * f, .5 + Math.random() * .8, e.z + dz * f, 0xf4f1e8, .4); }
+      if (d < 1.25) { hurtPlayer(e); e.t = 0; }
+      if (e.t <= 0 || P.dashT > 0) { e.state = 'recover'; e.t = .9; e.cd = 4 + Math.random() * 1.5; } }
+    else { e.tl.material.opacity = Math.max(0, e.tl.material.opacity - dt * 2); if (e.t <= 0) e.state = 'chase'; }
+  }
+  return [mvx, mvz, tint];
+}
+function v26Anim(e) {
+  if (e.type === 'jiangu') return (e.state === 'look' || e.state === 'wind') ? 'look' : e.moving ? 'walk' : 'idle';
+  if (e.type === 'jindou') return e.moving ? 'hop' : 'idle';
+  if (e.type === 'gutou') return e.state === 'pile' ? (e.t > 2.28 ? 'pile' : 'rise') : (e.state === 'lw' || e.state === 'lunge') ? 'lunge' : 'crawl';
+  if (e.type === 'beihou') return e.state === 'grab' ? 'grab' : e.seenBy ? 'idle' : 'hide';
+  if (e.type === 'zhaohun') return e.state === 'wind' ? 'wind' : e.state === 'pull' ? 'pull' : 'idle';
+  return null;
+}
+const v24AI26 = v24AI; v24AI = function (e) { return V26T.includes(e.type) ? v26AI.apply(this, arguments) : v24AI26.apply(this, arguments); };
+const v24Anim26 = v24Anim; v24Anim = function (e) { return v26Anim(e) || v24Anim26(e); };
+
+/* 撿骨師：正面打，刷子擋；背後打，加倍。骨頭：散在地上時，每打一下就散回去重拼 */
+const hitEnemy26 = hitEnemy; hitEnemy = function (e, dmg, nx, nz, kb) {
+  if (e && e.alive && e.type === 'jiangu' && e.state !== 'spawn' && dmg < 900 && e.la != null) {
+    const back = (P.x - e.x) * Math.cos(e.la) + (P.z - e.z) * Math.sin(e.la) < 0; dmg *= back ? 1.6 : .45;
+    if (!back) { hitSpark(e.x + Math.cos(e.la) * .5, 1.1, e.z + Math.sin(e.la) * .5, 0xfff0b0, 4); if (!seen.jianguFront) { seen.jianguFront = true; toast('正面打不太動。<small>繞到它背後。</small>', 2000); } }
+    else ringFx(e.x, e.z, .8, 0xffe6a0, .3); }
+  const r = hitEnemy26.call(this, e, dmg, nx, nz, kb);
+  if (e && e.alive && e.type === 'gutou' && e.state === 'pile') { e.t = Math.max(e.t, 2.28); e.hurtA = 0; if (e.an) playAnim(e.an, 'rise', true); sfx26.bone(); burst(e.x, .3, e.z, 4, 'smoke'); }
+  return r; };
+/* 金斗甕破了：骨頭散一地 */
+const v19Kill26 = v19Kill; v19Kill = function (e) { v19Kill26.apply(this, arguments);
+  if (!e || e.type !== 'jindou' || area !== 'run') return; const q = spawnEnemy('gutou', e.x, e.z, 0);
+  q.state = 'pile'; q.t = 2.9; q.mesh.visible = true; q.mesh.material.userData.burn.uBurn.value = 0; q.mesh.material.userData.burn.uEdge.value.setHex(0xefe9da); q.cd = 1; if (q.an) playAnim(q.an, 'pile', true);
+  sfx.crack(); sfx26.bone(); burst(e.x, .5, e.z, 10, 'paper'); for (let k = 0; k < 8; k++) scrap(e.x, .3 + Math.random() * .5, e.z, k % 2 ? 0xe0b058 : 0xb47c30, 1.2); };
+
+const enterRoom26 = enterRoom; enterRoom = function () { v24Init(); v26Init(); const out = enterRoom26.apply(this, arguments); v26Best(); return out; };
+const bestiaryPanel26 = bestiaryPanel; bestiaryPanel = function () { v24Init(); v26Init(); v24Best(); v26Best(); return bestiaryPanel26.apply(this, arguments); };
+
 /* ================= menus：啟動畫面、標題選單、章節選擇、設定、暫停 ================= */
 const MENU_LAYERS = ['splash', 'pressLayer', 'titleLayer', 'panelLayer', 'introLayer', 'vidLayer', 'chapterCard', 'pauseLayer'];
 function screen(name) { for (const id of MENU_LAYERS) $(id).hidden = id !== name; const m = name && $(name).querySelector('.mlist button:not(:disabled), .chitem:not(:disabled), button'); if (m) setTimeout(() => m.focus(), 30); }
@@ -4969,7 +5294,7 @@ function tgBlocked(e, ux, uz, step) { const nx = e.x + ux * (step + .25), nz = e
 function updateHazards(dt) {
   const harm = S.mode === 'run' && !S.bossDown; P.slow = 1;
   if (P.bindT > 0) { P.bindT -= dt; P.slow = .3; if (Math.random() < .3) wisp(P.x + (Math.random() - .5) * .5, .2 + Math.random() * .4, P.z, 0xd9cfb4, .16, .35, .1);
-    if (!seen.xbind) { seen.xbind = true; toast('麻布條纏住了你的腳。<small>走不快。衝刺還可以。</small>', 2400); } }
+    if (!seen.xbind && !(P.bindNote > T)) { seen.xbind = true; toast('麻布條纏住了你的腳。<small>走不快。衝刺還可以。</small>', 2400); } }
   if (P.drownT > 0) { P.drownT -= dt; P.slow = Math.min(P.slow, .3); }
   for (let i = bhz.length - 1; i >= 0; i--) { const h = bhz[i]; h.age += dt; let done = false;
     if (S.bossDown && h.kind !== 'gone') { h.kind = 'gone'; h.age = 0; }
@@ -5374,7 +5699,7 @@ function updateEnemy(e, dt) {
           if (Math.hypot(P.x - (e.x + lx * k), P.z - (e.z + lz * k)) < .7 && P.dashT <= 0) { hurtPlayer(e); P.vx -= lx / L * 10; P.vz -= lz / L * 10; }
           sfx.dbell(); e.tl.material.opacity = 0; e.state = 'recover'; e.t = .5; } }
       else if (e.t <= 0) e.state = 'chase'; }
-  } else if (e.type === 'zhima' || e.type === 'zhicuo' || e.type === 'jianghu') { [mvx, mvz, tint] = v24AI(e, dt, dx, dz, d, ux, uz);
+  } else if (e.type === 'zhima' || e.type === 'zhicuo' || e.type === 'jianghu' || V26T.includes(e.type)) { [mvx, mvz, tint] = v24AI(e, dt, dx, dz, d, ux, uz);
   } else if (e.type === 'jiangshi') {
     e.hopT = (e.hopT || 0) - dt;
     if (e.hopT <= 0) { e.big = d < 4 && Math.random() < .35; e.hopDur = e.big ? .95 : .62; e.hopT = e.hopDur; e.hdx = ux; e.hdz = uz; if (!(e.hurtA > 0)) playAnim(e.an, 'hop', true); e.face = dx > 0 ? 1 : -1; if (e.big) sfx.windup(); else if (d < 9) sfx.land(); }
