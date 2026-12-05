@@ -1558,7 +1558,7 @@ function takeBoon0(k) { if (S.mode !== 'boon') return; BOONS[k].apply(); if (k !
 const DIFFS = {
   easy: {hp: .7, tempo: .85, php: 2, inv: 1.25, note: '多 2 格血，敵人血量 -30%、動作變慢。想好好看完故事的人選這個。'},
   normal: {hp: 1, tempo: 1, php: 0, inv: .9, note: '原本設計的難度。會死，但每次死都學得到東西。'},
-  hard: {hp: 1.3, tempo: 1.12, php: -1, inv: .7, note: '少 1 格血，敵人更硬、更快，受傷後的無敵時間變短。'}};
+  hard: {hp: 1.3, tempo: 1.12, php: -1, inv: .7, note: '少 1 格血，敵人更硬、更快，受傷後的無敵時間變短。在地圖裡站著不動超過 4 秒，地底的東西會來抓你。'}};
 const DIFF = () => DIFFS[SET.diff] || DIFFS.normal;
 const DIFF_BUDGET = {easy: .8, normal: 1, hard: 1.25}; for (const k in DIFFS) DIFFS[k].budget = DIFF_BUDGET[k] || 1;
 /* ================= 突臉：64×64 像素鬼臉（兩格：嘴張開的程度不同） ================= */
@@ -2920,10 +2920,10 @@ function nightSpawn() {
 const crackTex = tex((() => { const c = cv(128, 128), g = c.getContext('2d'); const gr = g.createRadialGradient(64, 64, 4, 64, 64, 62); gr.addColorStop(0, 'rgba(40,0,4,.85)'); gr.addColorStop(.5, 'rgba(20,0,4,.45)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
   g.strokeStyle = 'rgba(0,0,0,.95)'; g.lineWidth = 2; let s = 11; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
   for (let k = 0; k < 11; k++) { let a = k / 11 * Math.PI * 2 + r() * .4, x = 64, y = 64; g.beginPath(); g.moveTo(x, y); for (let j = 0; j < 7; j++) { a += (r() - .5) * .8; x += Math.cos(a) * 8; y += Math.sin(a) * 8; g.lineTo(x, y); } g.stroke(); } return c; })(), true);
-function idleLimits() { const d = {easy: 1.4, normal: 1, hard: .8}[SET.diff] || 1, m = d * (S.idleMul || 1); return {warn: 4 * m, grab: 6.5 * m}; }
+function idleLimits() { const d = 1, m = d * (S.idleMul || 1); return {warn: 4 * m, grab: 6.5 * m}; }
 function idleClear(sink) { const I = S.idle; if (!I) return; for (const g of I.ghosts) { g.sink = sink ? .001 : 1; if (!sink) g.m.parent && g.m.parent.remove(g.m); } if (I.crack) { if (sink) I.crackFade = .001; else I.crack.parent && I.crack.parent.remove(I.crack); } if (!sink) S.idle = null; else { I.phase = 'sink'; I.t = 0; } }
 function idleUpdate(dt) {
-  const R = curRoom(), off = window.__noIdle || !isMapRoom(R) || R.rest || S.fin || S.tk || (S.nail && S.nail.pull > 0);
+  const R = curRoom(), off = window.__noIdle || (SET.diff !== 'hard' && !window.__forceIdle) || !isMapRoom(R) || R.rest || S.fin || S.tk || (S.nail && S.nail.pull > 0);
   let I = S.idle; if (!I) I = S.idle = {t: 0, phase: 'calm', ghosts: [], crack: null, ax: P.x, az: P.z, hurtT: 0};
   if (I.phase === 'sink') { I.t += dt; for (const g of I.ghosts) { g.m.position.y -= dt * 1.4; g.m.material.opacity = 1; } if (I.crack) I.crack.material.opacity = Math.max(0, I.crack.material.opacity - dt * 1.5);
     if (I.t > .7) { for (const g of I.ghosts) g.m.parent && g.m.parent.remove(g.m); if (I.crack) I.crack.parent && I.crack.parent.remove(I.crack); S.idle = null; } return; }
@@ -3416,7 +3416,7 @@ addEventListener('wheel', (e) => { if (MENU_LAYERS.some((id) => !$(id).hidden)) 
 addEventListener('keydown', (e) => { if (e.code === 'Minus' || e.code === 'NumpadSubtract') camNudge(.05); else if (e.code === 'Equal' || e.code === 'NumpadAdd') camNudge(-.05); });
 
 /* 天上飄下來的金紙：v0.20 拿掉了，加回來。頭七（送葬路，一路撒紙錢）多，其他區少一點，靈堂不飄 */
-function v21Fallers() { const n = area !== 'run' ? 0 : curCh().kind === 'road' ? 30 : 12; fallers.forEach((f, i) => { f.m.visible = i < n; }); }
+function v21Fallers() { const n = area !== 'run' ? 0 : curCh().kind === 'road' ? 18 : 8; fallers.forEach((f, i) => { f.m.visible = i < n; }); }
 fallMat.emissive.setHex(0x7a5a16); /* 暗的地方也看得出是金色 */
 
 /* ================= v0.21：突臉不能太頻繁 ================= */
@@ -3515,6 +3515,163 @@ function crawlBest() { if (BESTIARY.some((b) => b.k === 'crawlw')) return; BESTI
   tip: '她只會在你安靜下來的時候出現。一局最多一次。'}); }
 const bestiaryPanel21 = bestiaryPanel; bestiaryPanel = function () { crawlBest(); return bestiaryPanel21.apply(this, arguments); };
 const rareStatus21 = rareStatus; rareStatus = function (k) { return k === 'crawlw' ? (BEST.seen.crawlw ? '見過了' : '還沒出現') : rareStatus21(k); };
+
+/* ================= v0.23：招式和祭品換成「毛筆＋硃砂」 ================= */
+/* 筆觸：一道寫出來的筆劃。中間是骨白，外緣是硃砂紅，最外面一條墨線；尾巴的地方墨水快乾，會出現飛白 */
+const BRUSH_VS = 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }';
+const BRUSH_FS = `varying vec2 vUv; uniform float uProg, uTail, uAlpha, uArc, uDir, uRc, uW, uStraight, uSeed; uniform vec3 uCore, uRim, uInk;
+float h(float n) { return fract(sin(n * 91.7 + uSeed) * 43758.5453); }
+void main() {
+  float t, e, s;
+  if (uStraight > .5) { t = vUv.x; s = t * 2. - 1.; float w = uW * pow(max(0., 1. - pow(abs(s), 3.)), .5); e = (vUv.y - .5) * 2. / max(w, .001); }
+  else { vec2 d = vUv - .5; float r = length(d) * 2., a = atan(d.y, d.x); s = clamp(a / (uArc * .5), -1., 1.); t = uDir > 0. ? (s + 1.) * .5 : (1. - s) * .5;
+    float w = uW * pow(max(0., 1. - abs(s)), .45) * (1.2 - .45 * t); e = (r - uRc) / max(w, .001); }
+  float m = 1. - smoothstep(.72, 1., abs(e));
+  float n = h(floor((e * .5 + .5) * 22.) + floor(t * 4.) * 13.);
+  m *= 1. - step(n, (t - .5) * 1.9);
+  m *= 1. - smoothstep(uProg - .07, uProg, t);
+  m *= smoothstep(uTail, uTail + .22, t);
+  vec3 col = mix(uCore, uRim, smoothstep(.15, .7, e));
+  col = mix(col, uInk, smoothstep(.78, .96, abs(e)));
+  float al = m * uAlpha; if (al < .01) discard;
+  gl_FragColor = vec4(col, al);
+}`;
+function brushMat(o) {
+  return new THREE.ShaderMaterial({vertexShader: BRUSH_VS, fragmentShader: BRUSH_FS, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+    uniforms: {uProg: {value: 0}, uTail: {value: -.3}, uAlpha: {value: 1}, uArc: {value: o.arc || 2}, uDir: {value: o.dir || 1}, uRc: {value: o.rc || .8}, uW: {value: o.w || .15},
+      uStraight: {value: o.straight ? 1 : 0}, uSeed: {value: Math.random() * 50}, uCore: {value: new THREE.Color(o.core ?? 0xfff4e2)}, uRim: {value: new THREE.Color(o.rim ?? 0xc8301e)}, uInk: {value: new THREE.Color(o.ink ?? 0x1a0606)}}});
+}
+/* draw：前多少比例的時間把筆劃寫出來；tail：從多少開始，筆劃的頭開始消失 */
+function brushFx(geo, o) {
+  const m = new THREE.Mesh(geo, brushMat(o)), u = m.material.uniforms, draw = o.draw || .4, tail = o.tail ?? .45;
+  m.position.set(o.x, o.y ?? .45, o.z); m.rotation.y = o.rotY || 0; if (o.s0) m.scale.setScalar(o.s0);
+  addFx(m, o.life || .25, (mm, k) => { u.uProg.value = Math.min(1.1, k / draw * 1.1); u.uTail.value = k < tail ? -.3 : -.3 + (k - tail) / (1 - tail) * 1.35;
+    u.uAlpha.value = k > .85 ? (1 - k) / .15 : 1; if (o.s0) mm.scale.setScalar(o.s0 + (o.s1 - o.s0) * (1 - Math.pow(1 - k, 3))); if (o.spin) mm.rotation.y += o.spin; });
+  return m;
+}
+/* 普通攻擊：一刀一筆。第二段反方向，第三段更粗、外面再多一道細的硃砂 */
+slashFx = function (dir, reach, combo) {
+  const c3 = combo === 3, arc = c3 ? 2.7 : 2.15, a = Math.atan2(dir.z, dir.x), sw = combo === 2 ? -1 : 1, rot = -a + (combo === 2 ? .3 : -.3);
+  const ring = (inner, outer) => { const g = new THREE.RingGeometry(inner, outer, 40, 1, -arc / 2, arc); g.rotateX(-Math.PI / 2); return g; };
+  brushFx(ring(reach * .2, reach * 1.1), {x: P.x, z: P.z, y: .5, rotY: rot, arc, dir: sw, rc: .8, w: c3 ? .2 : .15, life: c3 ? .32 : .26, draw: .38, tail: .45, spin: sw * .012});
+  if (c3) { brushFx(ring(reach * .3, reach * 1.25), {x: P.x, z: P.z, y: .52, rotY: rot + .15, arc: arc * .85, dir: sw, rc: .9, w: .06, life: .34, draw: .5, tail: .5, core: 0xe8402a, rim: 0xa81810});
+    for (let k = 0; k < 5; k++) { const aa = a + (Math.random() - .5) * 1.8, rr = reach * (.9 + Math.random() * .3); wisp(P.x + Math.cos(aa) * rr, .55, P.z + Math.sin(aa) * rr, 0xff4a2a, .22, .3, .4); } }
+};
+/* 哭喪：在你身邊畫一個毛筆圓（圓相），往外擴開 */
+function wailFx(x, z, R) {
+  const g = new THREE.RingGeometry(.55, 1.05, 72, 1, 0, Math.PI * 2 * .93); g.rotateX(-Math.PI / 2); const r0 = Math.random() * 6.28;
+  brushFx(g, {x, z, y: .1, rotY: r0, arc: Math.PI * 2 * .93, dir: 1, rc: .86, w: .1, life: .6, draw: .3, tail: .55, s0: R * .35, s1: R * 1.02});
+  const g2 = new THREE.RingGeometry(.4, 1.05, 64, 1, 0, Math.PI * 2 * .8); g2.rotateX(-Math.PI / 2);
+  brushFx(g2, {x, z, y: .12, rotY: r0 + 2.4, arc: Math.PI * 2 * .8, dir: -1, rc: .8, w: .05, life: .5, draw: .35, tail: .5, s0: R * .2, s1: R * .75, core: 0xe03a22, rim: 0x8a120c});
+}
+/* 衝刺：地上留一道淡淡的刷痕 */
+const dash22 = dash; dash = function () { const ok0 = P.dashCd <= 0 && P.dashT <= 0; const x = P.x, z = P.z; dash22.apply(this, arguments);
+  if (ok0 && P.dashT > 0 && (S.mode === 'run' || S.mode === 'hub')) { const len = 2.4, g = new THREE.PlaneGeometry(len, .7); g.rotateX(-Math.PI / 2);
+    brushFx(g, {x: x + P.ddx * len / 2, z: z + P.ddz * len / 2, y: .06, rotY: -Math.atan2(P.ddz, P.ddx), straight: true, w: .8, life: .42, draw: .3, tail: .35, core: 0xd8d0c0, rim: 0x8c8890, ink: 0x2a2630}); } };
+/* 定身符：貼上去的時候，地上蓋一個硃砂印 */
+const seal22 = seal; seal = function (e) { const was = e.alive && e.state !== 'spawn'; seal22.apply(this, arguments); if (!was) return;
+  const g = new THREE.RingGeometry(.5, 1.05, 48, 1, 0, Math.PI * 2 * .95); g.rotateX(-Math.PI / 2);
+  brushFx(g, {x: e.x, z: e.z, y: .08, rotY: Math.random() * 6.28, arc: Math.PI * 2 * .95, rc: .82, w: .12, life: .5, draw: .25, tail: .6, s0: e.r * 2.6, s1: e.r * 3.2, core: 0xe8402a, rim: 0xa01810, ink: 0x2a0404}); };
+
+/* ================= 祭品：每一種一個像素小圖示 ================= */
+const BI_DRAW = (() => {
+  const W = '#ece4d0', Ws = '#b8ab90', R = '#b8241a', Rd = '#6e0f0c', Rl = '#e0503a', G = '#e2b648', Gd = '#9a7020', Gl = '#fbe6a0', Wd = '#7a5230', Wl = '#a8804a', I = '#8a8f96', Il = '#c8ccd2', K = '#1c1618', F1 = '#ffd45a', F2 = '#ff7a26', Bz = '#8a6a3a', Bzl = '#b8925a', Sk = '#c8a860', Skd = '#8e7440', B = '#34507e', Bl = '#5a7aa8', Gr = '#6a8a6a', Grl = '#9ab89a', Pk = '#e0a0a0', Pu = '#a8c8ff';
+  return {
+    candle: (p) => { p.r(9, 20, 6, 3, R); p.r(8, 22, 8, 1, Rd); p.r(10, 9, 4, 11, W); p.r(13, 9, 1, 11, Ws); p.r(10, 9, 1, 3, Ws); p.r(11, 8, 1, 1, K); p.e(11.5, 5, 1.8, 3, F2); p.e(11.5, 5.6, 1, 1.9, F1); },
+    money: (p) => { p.r(7, 9, 13, 10, Gd); p.r(4, 6, 13, 10, G); p.r(4, 6, 13, 1, Gl); p.r(5, 7, 11, 8, G); p.r(8, 8, 5, 5, R); p.r(9, 9, 3, 3, Rl); p.r(4, 15, 13, 1, Gd); },
+    ash: (p) => { for (const [x, c] of [[8, R], [12, R], [16, R]]) { p.r(x, 3, 1, 10, c); p.r(x, 3, 1, 1, F2); } p.r(6, 1, 1, 1, Ws); p.r(13, 0, 1, 1, Ws); p.e(12, 15, 8, 2, Bzl); p.r(4, 15, 16, 4, Bz); p.r(5, 19, 14, 1, Bz); p.r(5, 20, 2, 3, Bz); p.r(17, 20, 2, 3, Bz); p.r(4, 15, 16, 1, Bzl); p.r(10, 16, 4, 2, Gd); },
+    bell: (p) => { p.r(11, 1, 2, 4, Wd); p.r(9, 5, 6, 2, G); p.r(8, 7, 8, 4, G); p.r(7, 11, 10, 4, G); p.r(6, 15, 12, 2, Gd); p.r(8, 7, 2, 7, Gl); p.c(12, 19, 1.6, Bz); p.r(11, 20, 2, 4, R); },
+    bride: (p) => { p.r(8, 3, 8, 3, R); p.r(6, 6, 12, 5, R); p.r(5, 11, 14, 8, R); p.r(6, 6, 2, 12, Rl); p.r(5, 19, 14, 1, G); for (let x = 5; x < 19; x += 2) p.r(x, 20, 1, 2, G); p.r(10, 11, 4, 4, G); p.r(11, 12, 2, 2, Rd); },
+    robe: (p) => { p.r(3, 6, 18, 4, B); p.r(7, 6, 10, 16, B); p.r(3, 10, 3, 2, Bl); p.r(18, 10, 3, 2, Bl); p.r(10, 6, 4, 1, G); p.l(9, 6, 12, 11, G); p.l(15, 6, 12, 11, G); p.r(7, 21, 10, 1, G); p.c(12, 15, 2, G); p.r(11, 14, 2, 2, B); },
+    staff: (p) => { p.l(6, 22, 17, 2, Wl, 3); p.l(7, 22, 18, 2, Wd); for (let k = 0; k < 4; k++) { const t = .2 + k * .17, x = 6 + 11 * t, y = 22 - 20 * t; p.l(x - 1, y + 2, x + 3, y - 1, W, 2); }
+      p.r(16, 3, 3, 2, W); p.r(16, 5, 1, 7, W); p.r(18, 5, 1, 5, W); p.r(17, 5, 1, 9, Ws); p.r(19, 4, 1, 4, Ws); },
+    peach: (p) => { p.l(3, 21, 20, 4, Wd, 2); p.l(9, 15, 7, 7, Wd); p.l(15, 10, 18, 15, Wd);
+      for (const [x, y] of [[7, 6], [17, 4], [18, 15], [12, 12], [5, 17]]) { for (let q = 0; q < 5; q++) { const a = q / 5 * Math.PI * 2 - Math.PI / 2; p.c(x + Math.cos(a) * 2, y + Math.sin(a) * 2, 1.5, q % 2 ? '#e6c4dc' : '#f2dcea'); } p.r(x, y, 1, 1, '#8a2a5a'); } },
+    coin: (p) => { p.r(11, 2, 2, 17, R); for (let y = 3; y < 17; y += 4) { p.c(12, y + 1, 2.3, G); p.r(11, y, 2, 2, Gd); } p.r(8, 18, 8, 2, Gd); p.r(11, 20, 2, 2, R); p.r(10, 22, 4, 1, R); },
+    hongbao: (p) => { p.r(4, 6, 16, 13, W); p.r(4, 6, 16, 1, '#fff'); p.l(4, 6, 12, 12, Ws); p.l(19, 6, 12, 12, Ws); p.r(10, 12, 4, 1, K); p.r(11, 13, 2, 4, K); p.r(9, 15, 6, 1, K); p.r(19, 7, 1, 12, Ws); },
+    wine: (p) => { p.r(10, 1, 4, 2, R); p.r(10, 3, 4, 5, '#c8d8c4'); p.r(8, 8, 8, 14, '#c8d8c4'); p.r(8, 8, 1, 14, '#e8f0e4'); p.r(8, 12, 8, 6, R); p.r(10, 13, 4, 4, W); p.r(15, 8, 1, 14, '#9aaa96'); },
+    sandals: (p) => { for (const [x, y] of [[4, 4], [12, 7]]) { p.e(x + 4, y + 7, 3.6, 7, Sk); for (let k = 0; k < 6; k++) p.r(x + 1, y + 2 + k * 2, 6, 1, Skd); p.l(x + 1, y + 4, x + 4, y + 1, R); p.l(x + 7, y + 4, x + 4, y + 1, R); } },
+    talis: (p) => { p.r(8, 1, 8, 22, '#e8c850'); p.r(8, 1, 1, 22, '#f6e08a'); p.r(15, 1, 1, 22, Gd); p.l(12, 3, 10, 7, R); p.l(10, 7, 14, 10, R); p.l(14, 10, 10, 14, R); p.l(10, 14, 12, 16, R); p.r(10, 18, 4, 3, R); p.r(11, 19, 2, 1, '#e8c850'); },
+    hemp: (p) => { p.r(4, 6, 16, 14, '#b8aa88'); for (let y = 6; y < 20; y++) for (let x = 4; x < 20; x++) if ((x + y) % 3 === 0) p.r(x, y, 1, 1, '#9a8c6c'); p.r(4, 6, 16, 2, '#cfc2a0'); p.l(4, 12, 19, 10, '#8a7c5c'); p.r(19, 6, 1, 14, '#8a7c5c'); },
+    horse: (p) => { p.r(5, 9, 12, 5, W); p.r(15, 5, 3, 6, W); p.r(16, 3, 5, 4, W); p.r(20, 5, 1, 1, K); p.r(18, 3, 1, 1, K); for (const x of [6, 8, 13, 15]) p.r(x, 14, 1, 7, Ws); p.r(4, 9, 1, 5, Ws); p.r(8, 8, 6, 3, R); p.r(8, 11, 6, 1, '#3ab0b8'); p.r(15, 3, 1, 5, K); },
+    beans: (p) => { p.e(12, 18, 8, 3, Wl); p.r(4, 18, 16, 2, Wd); for (const [x, y, c] of [[6, 14, R], [9, 15, K], [12, 13, R], [15, 15, K], [17, 13, R], [10, 9, R], [14, 6, K], [7, 5, R], [18, 8, K]]) { p.r(x, y, 2, 2, c); p.r(x, y, 1, 1, c === R ? Rl : '#4a4248'); } },
+    lamp: (p) => { p.e(12, 10, 2, 3.4, F2); p.e(12, 10.8, 1.1, 2, F1); p.r(12, 13, 1, 2, K); for (const [x, c] of [[5, Pk], [8, Rl], [12, Pk], [16, Rl], [19, Pk]]) p.e(x, 16, 2.6, 3, c); p.r(5, 18, 15, 2, '#c05a5a'); p.r(9, 20, 7, 2, Gd); },
+    cracker: (p) => { for (let k = 0; k < 5; k++) { const x = 5 + k * 3, y = 17 - k * 3; p.r(x, y, 4, 3, R); p.r(x, y, 4, 1, Rl); p.r(x + 3, y, 1, 3, G); } p.l(19, 5, 21, 2, Wd); p.r(21, 1, 2, 2, F1); p.r(22, 0, 1, 1, F2); p.r(20, 2, 1, 1, F2); },
+    gold: (p) => { p.r(3, 3, 18, 18, '#c9a860'); p.r(3, 3, 18, 1, '#e0c480'); p.r(4, 4, 16, 2, R); p.r(7, 8, 10, 10, G); p.r(7, 8, 10, 2, Gl); p.r(9, 10, 6, 6, '#f6d870'); p.r(15, 10, 2, 8, Gd); p.r(7, 16, 10, 2, Gd); },
+    cinnabar: (p) => { p.e(10, 17, 7, 3, W); p.r(3, 17, 15, 2, Ws); p.e(10, 15.5, 4.5, 2, R); p.r(8, 14, 3, 1, Rl); p.l(13, 15, 21, 3, Wd, 2); p.r(12, 14, 3, 3, K); },
+    seven: (p) => { p.r(11, 1, 3, 16, Il); p.r(13, 1, 1, 16, I); p.r(12, 0, 1, 1, Il); for (let k = 0; k < 7; k++) p.r(12, 2 + k * 2, 1, 1, k === 6 ? R : G); p.r(7, 17, 11, 2, G); p.r(7, 17, 11, 1, Gl); p.r(11, 19, 3, 3, R); p.r(11, 22, 3, 1, G); },
+    banner: (p) => { p.r(5, 1, 2, 22, Wl); p.r(4, 1, 4, 1, G); p.r(7, 3, 10, 2, R); p.r(7, 5, 9, 12, W); p.r(15, 5, 1, 12, Ws); for (let x = 7; x < 16; x += 2) p.r(x, 17, 1, 4 + (x % 4 ? 1 : 0), W); for (let y = 7; y < 15; y += 2) p.r(10, y, 3, 1, K); },
+    thunder: (p) => { p.r(7, 1, 9, 22, '#e8c850'); p.r(7, 1, 1, 22, '#f6e08a'); p.l(14, 2, 9, 11, Pu, 2); p.l(9, 11, 14, 12, Pu, 2); p.l(14, 12, 9, 22, Pu, 2); p.l(14, 2, 9, 11, '#fff'); p.l(14, 12, 10, 20, '#fff'); },
+    mirror: (p) => { p.c(12, 12, 10, R); p.c(12, 12, 8.5, G); for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2, x = 12 + Math.cos(a) * 7, y = 12 + Math.sin(a) * 7; p.r(x - 1 | 0, y | 0, 2, 1, K); } p.c(12, 12, 4.6, Pu); p.c(11, 11, 2, '#e8f2ff'); },
+    straw: (p) => { p.c(12, 5, 3.4, Sk); p.r(10, 8, 5, 10, Sk); p.r(4, 10, 17, 3, Sk); p.r(9, 18, 2, 5, Skd); p.r(14, 18, 2, 5, Skd); for (let y = 9; y < 18; y += 2) p.r(10, y, 5, 1, Skd); p.r(11, 11, 3, 5, '#e8c850'); p.r(12, 12, 1, 3, R); p.r(11, 4, 1, 1, K); p.r(13, 4, 1, 1, K); },
+    soul: (p) => { p.r(11, 1, 2, 2, K); p.r(8, 3, 8, 2, R); p.e(12, 11, 7, 7, '#fff0c8'); p.e(12, 11, 4, 5, F1); p.r(5, 10, 14, 1, '#e0c890'); p.r(8, 17, 8, 2, R); p.r(11, 19, 2, 4, R); },
+    sacrifice: (p) => { p.e(12, 19, 10, 3, W); p.r(2, 19, 20, 2, Ws); p.e(12, 12, 7, 6, Pk); p.r(5, 5, 4, 4, Pk); p.r(15, 5, 4, 4, Pk); p.e(12, 14, 3.4, 2.4, '#c87878'); p.r(10, 14, 1, 1, K); p.r(13, 14, 1, 1, K); p.r(9, 10, 1, 1, K); p.r(14, 10, 1, 1, K); p.r(11, 7, 2, 1, R); },
+    dizhong: (p) => { p.r(11, 0, 2, 2, Bzl); p.r(10, 2, 1, 3, Bzl); p.r(13, 2, 1, 3, Bzl); p.r(11, 2, 2, 5, Bz); p.r(9, 7, 6, 3, Bz); p.r(8, 10, 8, 5, Bz); p.r(7, 15, 10, 3, '#6a4a22'); p.r(9, 8, 2, 7, Bzl); p.c(12, 20, 1.5, I); },
+    borrow: (p) => { p.r(4, 3, 16, 19, W); p.r(4, 3, 16, 1, '#fff'); for (let y = 5; y < 14; y += 2) p.r(6, y, 12, 1, Ws); p.r(8, 14, 7, 6, R); for (const x of [8, 10, 12, 14]) p.r(x, 10, 1, 4, R); p.r(15, 13, 2, 3, R); p.r(9, 15, 4, 3, Rl); },
+    hellnote: (p) => { p.r(2, 6, 20, 12, Gr); p.r(3, 7, 18, 10, Grl); p.e(8, 12, 3, 4, Gr); p.r(7, 11, 2, 2, K); p.r(13, 9, 6, 1, Gr); p.r(13, 12, 6, 1, Gr); p.r(13, 15, 6, 1, Gr); p.r(19, 8, 1, 1, R); p.r(3, 16, 2, 1, R); },
+    eye: (p) => { p.e(12, 12, 10, 5, W); p.c(12, 12, 4, R); p.c(12, 12, 2, Rd); p.r(11, 10, 1, 1, '#fff'); p.l(2, 12, 7, 7, K); p.l(7, 7, 17, 7, K); p.l(17, 7, 22, 12, K); p.l(2, 12, 7, 17, K); p.l(7, 17, 17, 17, K); p.l(17, 17, 22, 12, K); p.r(16, 18, 1, 4, R); },
+    cut: (p) => { p.r(6, 2, 3, 2, I); p.r(7, 4, 1, 7, I); p.r(8, 4, 1, 7, Il); p.l(7, 11, 9, 13, I); p.r(15, 12, 1, 8, I); p.r(14, 12, 1, 8, Il); p.r(14, 20, 2, 2, I); p.l(13, 11, 15, 12, I); p.l(3, 8, 10, 12, R); p.l(13, 14, 21, 17, R); },
+  };
+})();
+const BI_CAT = {'生命': 'candle', '攻擊': 'money', '衝刺': 'sandals', '定身符': 'talis', '哭喪': 'bell', '防禦': 'robe', '連擊': 'staff', '同伴': 'bride', '香火': 'hongbao', '移動': 'horse', '替身': 'straw'};
+const BI_URL = {};
+function boonIcon(k) {
+  if (BI_URL[k]) return BI_URL[k]; const b = BOONS[k], d = BI_DRAW[k] || BI_DRAW[BI_CAT[b && b.k]] || BI_DRAW.money;
+  const c = cv(24), g = c.getContext('2d'), col = (cc) => { g.fillStyle = cc; };
+  const p = {r: (x, y, w, h, cc) => { col(cc); g.fillRect(Math.round(x), Math.round(y), w, h); },
+    e: (cx, cy, rx, ry, cc) => { col(cc); for (let y = Math.floor(cy - ry); y <= cy + ry; y++) { const dy = (y + .5 - cy) / ry; if (Math.abs(dy) > 1) continue; const hw = rx * Math.sqrt(1 - dy * dy), a = Math.round(cx - hw), b2 = Math.round(cx + hw); if (b2 > a) g.fillRect(a, y, b2 - a, 1); } },
+    c: (cx, cy, r, cc) => p.e(cx, cy, r, r, cc),
+    l: (x0, y0, x1, y1, cc, th = 1) => { col(cc); const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) || 1; for (let i = 0; i <= n; i++) g.fillRect(Math.round(x0 + (x1 - x0) * i / n), Math.round(y0 + (y1 - y0) * i / n), th, th); }};
+  d(p); outline(g, 24, 24); return (BI_URL[k] = c.toDataURL());
+}
+
+/* 卡片：直式的紙符。一般是紅紙、稀有是金紙（金箔在圖示後面）、禁忌是白色訃聞。一張一張落下來；選了那張從下往上燒掉 */
+{ const st = document.createElement('style'); st.textContent = `
+.cards{display:flex!important;justify-content:center;flex-wrap:wrap;gap:26px!important}
+.boon{width:214px;min-height:352px;padding:30px 18px 22px!important;display:flex!important;flex-direction:column;align-items:center;text-align:center;gap:9px!important;
+  animation:bdrop .55s cubic-bezier(.2,.9,.3,1.15) backwards;animation-delay:calc(var(--i,0) * 110ms);transition:transform .18s,filter .18s;
+  clip-path:polygon(0 1.2%,6% 0,14% .8%,23% 0,35% .6%,47% 0,58% .9%,70% 0,82% .7%,93% 0,100% 1%,99.4% 50%,100% 99%,90% 100%,79% 99.2%,66% 100%,52% 99.3%,40% 100%,27% 99.1%,15% 100%,4% 99.4%,0 100%,.6% 50%)}
+.boon:hover,.boon:focus-visible{transform:translateY(-8px) rotate(0deg)!important;filter:brightness(1.08) drop-shadow(0 0 10px rgba(255,170,90,.25))}
+@keyframes bdrop{from{opacity:0;transform:translateY(-46px) rotate(calc(var(--rot,0deg) * 5))}60%{opacity:1}to{transform:rotate(var(--rot,0deg))}}
+.boon .bk{position:absolute;left:12px;top:12px;width:22px;height:22px;display:grid;place-items:center;font-family:var(--mono);font-size:12px;font-weight:700;background:#e2b648;color:#3a0806;box-shadow:inset 0 0 0 2px #3a0806}
+.boon .k{font-size:10.5px!important;letter-spacing:.22em}
+.boon .ic{width:112px;height:112px;display:grid;place-items:center;margin:2px 0 4px;border-radius:50%;
+  background:radial-gradient(circle,#f1e4c6 0 58%,#c9b48a 59% 61%,#f1e4c6 62% 66%,#7a1410 67% 70%,transparent 71%)}
+.boon .ic img{width:84px;height:84px;image-rendering:pixelated;filter:drop-shadow(0 2px 0 rgba(0,0,0,.25))}
+.boon .n{font-size:32px!important;line-height:1.1}
+.boon .d{font-size:14px!important;line-height:1.65}
+.boon .f{font-size:12.5px!important;margin-top:auto;width:100%}
+.boon .bad{font-size:13px;font-weight:700}
+.boon.r::before{display:none}
+.boon.r .ic{border-radius:0;background:none;position:relative}
+.boon.r .ic::before{content:"";position:absolute;inset:14px;transform:rotate(45deg);background:linear-gradient(135deg,#f8e29a,#c0902e 40%,#fff0b8 52%,#b0822a 64%,#e8c060);box-shadow:0 0 0 3px #c9ad74,0 0 0 5px #8a1a10}
+.boon.r .ic img{position:relative}
+.boon.r .bk{background:#8a1a10;color:#f8e8c0;box-shadow:none}
+.boon.x .ic{background:radial-gradient(circle,#f4f0e6 0 62%,#121010 63% 66%,transparent 67%)}
+.boon.x .ic img{filter:grayscale(.55) contrast(1.1)}
+.boon.x .bk{background:#121010;color:#e7e1d3;box-shadow:none}
+.boon.burn{animation:bburn .6s ease-in forwards!important;pointer-events:none}
+@keyframes bburn{0%{filter:brightness(1);-webkit-mask-position:0 0;mask-position:0 0}30%{filter:brightness(1.5) sepia(.6) saturate(2.4)}100%{filter:brightness(.4) sepia(1);-webkit-mask-position:0 100%;mask-position:0 100%}}
+.boon.burn{-webkit-mask-image:linear-gradient(to top,transparent 0 46%,rgba(0,0,0,.6) 50%,#000 54%);mask-image:linear-gradient(to top,transparent 0 46%,rgba(0,0,0,.6) 50%,#000 54%);-webkit-mask-size:100% 210%;mask-size:100% 210%}
+.boon.burn::after{background-image:linear-gradient(to top,transparent 0 45%,#ff5a14 47.5%,#ffd27a 50%,rgba(255,150,60,0) 55%)!important;background-size:100% 210%!important;mix-blend-mode:screen;animation:bburnE .6s ease-in forwards}
+@keyframes bburnE{from{background-position:0 0}to{background-position:0 100%}}
+.boon.gone{transition:opacity .35s,transform .35s!important;opacity:0;transform:translateY(40px) rotate(calc(var(--rot,0deg) * 6))!important;pointer-events:none}
+.boons .chip img{width:14px;height:14px;image-rendering:pixelated;vertical-align:-2px;margin-right:4px}
+@media (max-width:720px){.boon{width:min(100%,320px);min-height:0}.boon .ic{width:84px;height:84px}.boon .ic img{width:60px;height:60px}}
+@media (prefers-reduced-motion:reduce){.boon{animation:none}.boon.burn{animation:none!important;opacity:0}}`; document.head.appendChild(st); }
+const offerBoons22 = offerBoons; offerBoons = function () { const r = offerBoons22.apply(this, arguments); S.boonPicking = false;
+  [...ui.boonCards.querySelectorAll('.boon')].forEach((el, i) => { const k = S.offer[i]; if (!k) return; el.style.setProperty('--i', i);
+    const kk = el.querySelector('.k'); if (kk) kk.textContent = kk.textContent.replace(/^\d+ · /, '');
+    el.insertAdjacentHTML('afterbegin', `<span class="bk">${i + 1}</span>`); const n = el.querySelector('.n'); if (n) n.insertAdjacentHTML('beforebegin', `<span class="ic"><img alt="" src="${boonIcon(k)}"></span>`);
+    el.onclick = () => boonPick(i); });
+  return r; };
+function boonPick(i) {
+  if (S.mode !== 'boon' || S.boonPicking || !S.offer[i]) return; const k = S.offer[i], cards = [...ui.boonCards.querySelectorAll('.boon')];
+  if (reduced || !cards[i]) { takeBoon(k); return; }
+  S.boonPicking = true; cards.forEach((c, j) => c.classList.add(j === i ? 'burn' : 'gone')); sfx.chime();
+  setTimeout(() => { S.boonPicking = false; if (S.mode === 'boon') takeBoon(k); }, 560);
+}
+const hudBoons22 = hudBoons; hudBoons = function () { hudBoons22.apply(this, arguments); [...ui.boons.querySelectorAll('.chip')].forEach((c, i) => { const k = S.taken[i]; if (k) c.insertAdjacentHTML('afterbegin', `<img alt="" src="${boonIcon(k)}">`); }); };
 
 /* ================= menus：啟動畫面、標題選單、章節選擇、設定、暫停 ================= */
 const MENU_LAYERS = ['splash', 'pressLayer', 'titleLayer', 'panelLayer', 'introLayer', 'vidLayer', 'chapterCard', 'pauseLayer'];
@@ -3987,7 +4144,7 @@ function dash() {
 }
 function wail() {
   if ((S.mode !== 'run' && S.mode !== 'hub') || P.wailCd > 0) return; answered();
-  P.wailCd = 6 * S.wailCdMul; const R = 3.2 * S.wailRMul; shockwave(P.x, P.z, .035, 1.2); ringFx(P.x, P.z, R, 0xf6e7c4, .45); ringFx(P.x, P.z, R * .7, 0xd9b048, .55); sfx.wail(); S.shake = Math.max(S.shake, .35);
+  P.wailCd = 6 * S.wailCdMul; const R = 3.2 * S.wailRMul; shockwave(P.x, P.z, .035, 1.2); wailFx(P.x, P.z, R); sfx.wail(); S.shake = Math.max(S.shake, .35);
   burst(P.x, 1, P.z, 22, 'paper');
   for (const e of enemies) { if (!e.alive || e.state === 'spawn') continue; const dx = e.x - P.x, dz = e.z - P.z, d = Math.hypot(dx, dz); if (d < R + e.r) { hitEnemy(e, (2 + (S.boons.cracker ? 2 : 0)) * S.dmgMul, dx / (d || 1), dz / (d || 1), 8); if (S.boons.dizhong && e.alive && !e.isBoss && !e.xiong) e.sealed = Math.max(e.sealed || 0, 1.5); } }
   hitMirror(0, R, 7, 2 * S.dmgMul); v19Wail();
@@ -4639,7 +4796,7 @@ addEventListener('keydown', e => {
   if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code) && !(e.target instanceof HTMLButtonElement)) e.preventDefault();
   keys[e.code] = true; if (e.repeat) return;
   if (S.mode === 'talk') { if (['KeyE', 'Space', 'Enter', 'KeyJ'].includes(e.code)) advance(); return; }
-  if (S.mode === 'boon') { if (e.code === 'Digit4') { burnBoons(); return; } const i = ['Digit1', 'Digit2', 'Digit3'].indexOf(e.code); if (i >= 0 && S.offer[i]) takeBoon(S.offer[i]); return; }
+  if (S.mode === 'boon') { if (e.code === 'Digit4') { burnBoons(); return; } const i = ['Digit1', 'Digit2', 'Digit3'].indexOf(e.code); if (i >= 0 && S.offer[i]) boonPick(i); return; }
   if (e.code === 'KeyJ') attack(); if (e.code === 'Space' || e.code === 'ShiftLeft') dash(); if (e.code === 'KeyL') wail(); if (e.code === 'KeyK') talisman();
   if (e.code === 'KeyE' && S.mode === 'hub' && nearNpc) talkTo(nearNpc);
   if (e.code === 'KeyE' && S.mode === 'run' && nearNail()) pullNail();
@@ -4763,7 +4920,7 @@ function frame() {
   updateAtmos(raw); updateFloaters(raw); v20Frame(raw, dt);
   for (const s of smokers) { s.t -= raw; if (s.t <= 0) { s.t = .35; burst(s.x + (Math.random() - .5) * .1, s.y, s.z, 1, 'smoke'); } }
   for (const f of fallers) { f.m.position.y -= raw * f.s; f.m.position.x += Math.sin(T * 1.3 + f.ph) * raw * .4; f.m.rotation.x += raw * 2 * f.s; f.m.rotation.z += raw * 1.4;
-    if (f.m.position.y < 0) { f.m.position.set(look.x + (Math.random() - .5) * 20, 6 + Math.random() * 2, look.z + (Math.random() - .5) * 14); } }
+    if (f.m.position.y < 0) { f.m.position.set(look.x + (Math.random() - .5) * 18, 4 + Math.random() * 1.5, look.z - 2 + (Math.random() - .5) * 9); } }
   updateParts(dt); updateFx(dt); updateGhosts(dt); updateWisps(dt); updatePuffs(dt); updateShock(raw);
   /* camera */
   const portrait = innerHeight > innerWidth;
