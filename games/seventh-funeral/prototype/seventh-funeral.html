@@ -787,7 +787,7 @@ function clearArea() {
   for (const w of watchers) if (w.an) w.an.tex.dispose();
   for (const n of npcs) if (n.an) n.an.tex.dispose();
   if (areaGroup) { scene.remove(areaGroup); areaGroup.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
-  areaGroup = new THREE.Group(); scene.add(areaGroup); atmos = null; floaters = []; for (const l of LIGHT_POOL) l.intensity = 0; obstacles = []; lights = []; flames = []; smokers = []; npcs = []; gate = null; watchers = []; banners = []; embers = [];
+  areaGroup = new THREE.Group(); scene.add(areaGroup); ambient.color.setHex(0x3a4466); S.nail = null; S.tk = null; atmos = null; floaters = []; for (const l of LIGHT_POOL) l.intensity = 0; obstacles = []; lights = []; flames = []; smokers = []; npcs = []; gate = null; watchers = []; banners = []; embers = [];
   for (const e of enemies) { if (e.an) e.an.tex.dispose(); scene.remove(e.mesh, e.shadow); if (e.tele) scene.remove(e.tele); if (e.line) scene.remove(e.line); if (e.extra) scene.remove(...e.extra); } enemies.length = 0;
   ashLines = []; S.bowls = []; S.lookW = null; S.gongF = 0; if (proc) { for (const m of proc.members) if (m.an) m.an.tex.dispose(); proc = null; }
   for (const p of eProj.concat(pProj)) { scene.remove(p.mesh); if (p.core) scene.remove(p.core, p.pool); } eProj.length = 0; pProj.length = 0;
@@ -1006,7 +1006,7 @@ function updateTaboos(dt) {
   if (tb === 'look' && live) { if (S.lookW) { S.lookW.t -= dt;
       if (P.face === S.lookW.side) { S.lookW = null; ui.call.hidden = true; P.hp -= 1; hudHp(); S.hurt = 1; sfx.broken(); shockwave(P.x, P.z, .05, .7);
         for (let k = 0; k < 2; k++) spawnEnemy('jiangshi', clamp(P.x + P.face * 2 + (k - .5), bounds.minX + .8, bounds.maxX - .8), clamp(P.z + (k - .5) * 1.4, bounds.minZ + .8, bounds.maxZ - .8), .2 * k);
-        tabooScare('look', 'drowned'); if (!seen.look) { seen.look = true; toast('你回頭了。<small>後面站著的，不是人。</small>', 2600); } if (P.hp <= 0) playerDie(); }
+        tabooScare('look', 'drowned'); if (S.eighth && !BEST.frags['6-6']) setTimeout(() => queueFrag(['6-6']), 2200); if (!seen.look) { seen.look = true; toast('你回頭了。<small>後面站著的，不是人。</small>', 2600); } if (P.hp <= 0) playerDie(); }
       else if (S.lookW.t <= 0) { S.lookW = null; ui.call.hidden = true; toast('聲音走遠了。', 1400); } }
     else { S.lookT -= dt; if (S.lookT <= 0) { S.lookW = {t: 2.6, side: -P.face}; S.lookT = 11 + Math.random() * 4; ui.call.textContent = S.lookW.side < 0 ? '←　……阿生……回頭看看……' : '……阿生……回頭看看……　→'; ui.call.hidden = false; sfx.call(); } } }
   // 金童玉女的紅線與互相補血
@@ -1139,10 +1139,11 @@ function planRun() {
   for (let i = 0; i < ROOMS_PER; i++) { const boss = i === ROOMS_PER - 1, rest = i === REST_AT;
     S.runRooms.push({idx: i, name: boss ? c.rooms[2] : rest ? REST_NAMES[ci] : i < 2 ? c.rooms[i] : names.pop(), sub: `${c.en} · ${i + 1} / ${ROOMS_PER}`, kind: c.kind, seed: (seed + i * 977) % 100000,
       waves: boss ? [[['chboss', 1]]] : rest ? [] : i < 2 ? c.waves[i] : genWaves(c, i, ci, r), music: boss ? 'boss' : rest ? 'hub' : 'combat', boss, rest}); }
+  if (S.eighth && ci < 6) S.runRooms.push({idx: ROOMS_PER, name: '釘房', sub: `${c.en} · 釘房`, kind: c.kind, seed: (seed + 8 * 977) % 100000, waves: [], music: 'hub', nail: true});
 }
-function curRoom() { if (!S.runRooms || S.runCh !== Math.min(S.chapter || 0, 6)) planRun(); return S.runRooms[clamp(S.room | 0, 0, ROOMS_PER - 1)]; }
-function spawnChapterBoss() {
-  const B = curCh().boss; ui.bossName.textContent = B.name; ui.bossHp.style.width = '100%'; ui.bossBar.hidden = false; toast(`<b>${B.name}</b>${B.line}`, 3200); sfx.gongBig();
+function curRoom() { if (!S.runRooms || S.runCh !== Math.min(S.chapter || 0, 6)) planRun(); return S.runRooms[clamp(S.room | 0, 0, S.runRooms.length - 1)]; }
+function spawnChapterBoss(B0) {
+  const B = B0 || curCh().boss; ui.bossName.textContent = B.name; ui.bossHp.style.width = '100%'; ui.bossBar.hidden = false; toast(`<b>${B.name}</b>${B.line}`, 3200); sfx.gongBig();
   if (B.type === 'boss') return spawnEnemy('boss', 0, -2, 0);
   if (B.type) { const e = spawnEnemy(B.type, 0, -2.4, 0); e.isBoss = e.unique = true; e.hp = e.maxHp = Math.round(B.hp * (1 + .2 * (S.feastAte || 0))); e.bossName = B.name;
     e.cd = 1.6; e.gongCd = 7; e.brushCd = 4; bossMarks(e); return e; }
@@ -1152,7 +1153,7 @@ function spawnChapterBoss() {
 /* ================= save & settings ================= */
 const SAVE_KEY = 'seventh-funeral-save-v1', SET_KEY = 'seventh-funeral-settings-v1'; let memSave = null;
 function loadSave() { try { const v = localStorage.getItem(SAVE_KEY); if (v) return JSON.parse(v); } catch (e) {} return memSave; }
-function writeSave() { bestSave(); const d = {chapter: S.chapter, maxCh: S.maxCh, deaths: S.deaths, done: !!S.done, incense: S.incense || 0, ups: S.ups || {}, rel: S.relIdx || {}, at: Date.now()}; memSave = d; try { localStorage.setItem(SAVE_KEY, JSON.stringify(d)); } catch (e) {} }
+function writeSave() { bestSave(); const d = {chapter: S.chapter, maxCh: S.maxCh, deaths: S.deaths, done: !!S.done, incense: S.incense || 0, ups: S.ups || {}, rel: S.relIdx || {}, eighth: !!S.eighth, po: S.po || [], loopN: S.loopN || 0, at: Date.now()}; memSave = d; try { localStorage.setItem(SAVE_KEY, JSON.stringify(d)); } catch (e) {} }
 function clearSave() { memSave = null; try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
 const SET = Object.assign({master: .9, music: .7, quality: 'auto', shake: true, diff: 'normal', scare: 'on'}, (() => { try { return JSON.parse(localStorage.getItem(SET_KEY)) || {}; } catch (e) { return {}; } })());
 SET.scare = 'on';
@@ -1475,7 +1476,7 @@ let toastTimer;
 function toast(html, ms = 3200) { ui.toast.innerHTML = html; ui.toast.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => ui.toast.classList.remove('on'), ms); }
 function hudHp() { ui.hp.innerHTML = ''; for (let i = 0; i < P.maxHp; i++) { const d = document.createElement('div'); d.className = 'pip' + (i < P.hp ? '' : ' off'); ui.hp.appendChild(d); } }
 function hudBoons() { ui.boons.innerHTML = ''; for (const k of S.taken) { const d = document.createElement('span'); d.className = 'chip'; d.textContent = BOONS[k].name; ui.boons.appendChild(d); } }
-function hudTitle() { ui.fun.textContent = `第${CN[(S.chapter || 0) + 1]}次葬禮 · ${curCh().no}`; ui.room.textContent = area === 'hub' ? `靈堂 · FUNERAL HALL` : `${curCh().zone} · ${curRoom().name} · ${S.room + 1}／${ROOMS_PER}`; }
+function hudTitle() { ui.fun.textContent = `${funLabel()} · ${curCh().no}`; ui.room.textContent = area === 'hub' ? `靈堂 · FUNERAL HALL` : `${curCh().zone} · ${curRoom().name} · ${curRoom().nail ? '釘房' : `${S.room + 1}／${ROOMS_PER}`}`; }
 
 /* dialogue */
 const PRIEST = [
@@ -1487,8 +1488,7 @@ const PRIEST = [
   [['道士', '還差一次。'], ['道士', '我在你娘的枕頭底下，找到一張紅紙，寫著生辰八字。'], ['道士', '上面寫的不是你的。是她自己的。']],
   [['道士', '第七次了。'], ['道士', '如果這次你又醒過來，就不要再走出那扇門。留在這裡，陪你娘。'], ['道士', '……或者，去墓埕。去看看抬棺人到底抬著誰。']]
 ];
-const MOTHER = f => f >= 5 ? [['娘', '「他們說七次就好了。娘不要七次。」'], ['娘', '「娘要你一直醒著。」']]
-  : f >= 3 ? [['娘', '「再醒一次……再醒一次就好。娘再給你縫一件。」']] : [['娘', '（她跪在棺材邊，一直在哭。她沒有抬頭。）']];
+const MOTHER = f => f === 5 ? [['娘', '「他們說七次就好了。娘不要七次。」'], ['娘', '「娘要你一直醒著。」']] : [['娘', MOTHER_LINES[clamp(f - 1, 0, 6)]]];
 const TIPS = ['守靈的夜裡，鏡子要用紅布蓋起來。', '紙錢要燒完，燒不完的，會有人來撿。', '紙紮人不能點睛。點了，就會活。', '頭七回魂，門口要撒香灰看腳印。',
   '有人叫你的名字，不要回應。', '哭聲不能斷，斷了，棺材裡的人就會醒。', '第七根鎮魂釘，要由親生的人來釘。'];
 const DEATH_LINES = ['他們把你放回棺材，釘了第一根鎮魂釘。', '你娘把第二件壽衣燒了。灰還是溫的。', '紙紮人排著隊，來看你最後一眼。它們都有你的臉。',
@@ -1708,26 +1708,29 @@ function goHub(first, died) {
   buildHub(); resetRunStats(); P.vx = P.vz = 0; seq.mode = 'hub'; S.talked = false;
   ui.hud.hidden = false; ui.cds.hidden = false; ui.bossBar.hidden = true; ui.pad.hidden = !coarse; hudTitle(); hudHp(); hudBoons(); hudInc();
   S.operaT = 14; const hint = died && (S.incense || 0) >= 15 && !S.altarSeen ? '靈前的供桌，可以用香火換永久成長。' : `出殯的路往東。這一次要去：${curCh().zone}`;
-  S.wakeToast = `<b>第${CN[Math.min(S.funeral, 10)]}次葬禮 · ${curCh().no}</b>${first ? '你醒了。棺材蓋是開著的。' : died ? '你又醒了。' : '他們又替你換了一件壽衣。'}<small>${hint}</small>`;
+  S.wakeToast = `<b>${funLabel()} · ${curCh().no}</b>${first ? (S.eighth ? '時間倒回去了。大家都還活著，只有你記得。' : '你醒了。棺材蓋是開著的。') : died ? '你又醒了。' : '他們又替你換了一件壽衣。'}<small>${hint}</small>`;
   startWake(!died, first);
 }
-function startRun() { transition(() => { S.room = 0; planRun(); S.runInc = 0; showChapterCard(enterRoom); }); }
+function startRun() { transition(() => { S.room = 0; planRun(); S.runInc = 0; S.tkFailed = false; S.fin = null; S.noClear = false; S.fragQueue = []; showChapterCard(enterRoom); }); }
 function enterRoom() {
   const RM = curRoom(), c = curCh(); buildRoom(S.room); S.mode = 'run'; S.wave = 0; S.cleared = false; P.x = 0; P.z = bounds.maxZ - 1; P.vx = P.vz = 0; P.face = 1;
   if (S.boons.bride) makeBride();
   seq.mode = RM.music; hudTitle(); hudInc(); ui.bossBar.hidden = true; decorate(RM); S.fragItem = null; S.restHeal = null;
   S.callT = 7 + Math.random() * 4; S.calling = null; ui.call.hidden = true;
   S.procT = 8; S.hangT = 7; S.gongT = 7; S.lookT = 8; S.gongF = 0; S.lookW = null; S.bossDown = false; P.lx = P.x; P.lz = P.z;
+  S.noClear = false; S.fin = S.fin && RM.final ? S.fin : null;
   if (RM.rest) { restRoom(); return; }
+  if (RM.nail) { nailRoom(); return; }
   toast(`<b>${RM.name}</b>${c.zone} · ${RM.sub}`, 2400); S.waveTimer = 1.3;
   if (S.room === 0) setTimeout(() => { if (S.mode === 'run') toast(TABOO_TEXT[c.taboo], 4200); }, 2600);
   rareRoll();
 }
 function startWave() {
   const W = curRoom().waves[S.wave], n0 = enemies.length;
-  setTimeout(() => { const m = 1 + .06 * S.room; for (let k = n0; k < enemies.length; k++) { const e = enemies[k]; if (e && !e.isBoss && !e.rare && !e.scaled) { e.scaled = true; e.hp = e.maxHp = Math.round((e.maxHp || e.hp) * m * 10) / 10; } } }, 0);
+  setTimeout(() => { const m = (1 + .06 * S.room) * (S.eighth ? 1.15 : 1); for (let k = n0; k < enemies.length; k++) { const e = enemies[k]; if (e && !e.isBoss && !e.rare && !e.scaled) { e.scaled = true; e.hp = e.maxHp = Math.round((e.maxHp || e.hp) * m * 10) / 10; } } }, 0);
   for (const [type, n] of W) for (let i = 0; i < n; i++) { const p = freeSpot(type === 'boss' ? 0 : 4.5); if (type === 'boss') { p.x = 0; p.z = -2; }
-    if (type === 'chboss') { spawnChapterBoss(); continue; }
+    if (type === 'chboss') { if (S.eighth && (S.chapter || 0) >= 6 && !S.tkFailed) { if (trueReady()) { startTrueKitchen(); continue; } setTimeout(() => toast('娘穿著紙嫁衣，在灶前等你。<small>她要的東西，你還沒有找齊。（遺物櫃裡可以看真結局的條件）</small>', 4200), 3400); } spawnChapterBoss(); continue; }
+    if (type === 'fin1' || type === 'fin2') { finalWave(type); continue; }
     if (type === 'hanged') { spawnHanged(p.x, p.z); continue; }
     if (type === 'joss') { const sd = Math.random() < .5 ? 1 : -1, a0 = Math.atan2(p.z - P.z, p.x - P.x); for (let k = 0; k < 5; k++) { const a = k / 5 * Math.PI * 2, q = spawnEnemy('joss', p.x + Math.cos(a) * .9, p.z + Math.sin(a) * .9, i * .4 + k * .07); q.strafe = sd; q.orb = a0 + a; } continue; }
     if (type === 'pair') { const a = spawnEnemy('tong', p.x, p.z, 0), q = freeSpot(4.5), b = spawnEnemy('nv', q.x, q.z, .2); linkPair(a, b); continue; }
@@ -1735,7 +1738,8 @@ function startWave() {
 }
 function roomCleared() {
   S.cleared = true; sfx.gongBig(); if (S.calling) endCall(false);
-  if (curRoom().boss) { gainInc(12 + 2 * (S.chapter || 0)); setTimeout(chapterClear, 2200); return; }
+  if (curRoom().final) { finalCleared(); return; }
+  if (curRoom().boss) { gainInc(12 + 2 * (S.chapter || 0)); if (S.room + 1 < S.runRooms.length) { gate.open = true; gate.barrier.material.color.setHex(0xcfe2ff); setTimeout(() => toast('牌坊後面，還有一間。<small>你聽見釘子在木頭裡響。</small>', 3200), 1200); } else setTimeout(chapterClear, 2200); return; }
   gainInc(2 + S.room); if (Math.random() < (window.__fragChance ?? .2)) spawnFrag(0, -1.4);
   gate.barrier.material.color.setHex(0xcfe2ff); setTimeout(offerBoons, 900);
 }
@@ -1745,7 +1749,7 @@ function playerDie() { if (S.saveLeft > 0 && S.mode === 'run') { S.saveLeft--; P
   if (S.calling) endCall(false); S.dScare = false; playAnim(pAnim, 'death', true); S.mode = 'dying'; P.dieT = 0; S.timeScale = .3; seq.mode = 'none'; sfx.gongBig(); ui.pad.hidden = true; }
 function showDeath() {
   S.mode = 'dead'; S.timeScale = 1;
-  $('endEyebrow').textContent = `第${CN[Math.min(S.funeral, 10)]}次葬禮 · 結束`; $('endTitle').textContent = DEATH_LINES[Math.min(S.deaths || 0, 6)];
+  $('endEyebrow').textContent = `${funLabel()} · 結束`; $('endTitle').textContent = DEATH_LINES[Math.min(S.deaths || 0, 6)];
   $('endBody').textContent = `死在：${area === 'run' ? `${curCh().zone}・${curRoom().name}（第 ${S.room + 1} ／ ${ROOMS_PER} 間）` : '靈堂'}。這一輪帶回香火 ${S.runInc || 0}，全部留著。他們會再替你辦一次${curCh().no}；回到靈堂，可以在供桌上把香火換成永久成長。`;
   $('endPlan').hidden = true; $('endBtn').textContent = '回到靈堂'; ui.end.hidden = false; S.endAction = 'death'; setTimeout(() => $('endBtn').focus(), 50);
 }
@@ -1758,13 +1762,14 @@ function victory() {
 $('endBtn').onclick = () => { ui.end.hidden = true; const a = S.endAction;
   if (a === 'death') { S.deaths = (S.deaths || 0) + 1; writeSave(); transition(() => goHub(false, true)); }
   else if (a === 'chclear') { S.chapter = Math.min(6, S.chapter + 1); writeSave(); transition(() => goHub(false)); }
+  else if (a === 'eighth') startEighth();
   else { transition(() => { buildHub(); openTitle(); }); } };
 /* ================= v0.16：劇情影片 ================= */
 const _vt = document.createElement('video');
 const VID_EXT = _vt.canPlayType && _vt.canPlayType('video/mp4; codecs="avc1.42E01E"') ? '.mp4' : '.webm';
 const FILMS = {opening: {name: '開場　第一次葬禮', file: 'video/opening', lock: '開始新遊戲後解鎖'},
   surface: {name: '表結局　第七根釘', file: 'video/surface-ending', lock: '打完尾七後解鎖'},
-  truth: {name: '真結局　換你喊她', file: 'video/true-ending', lock: '第八次葬禮之後（之後的版本）'}};
+  truth: {name: '真結局　換你喊她', file: 'video/true-ending', lock: '在第八次葬禮走到真結局後解鎖'}};
 let film = null;
 function playFilm(key, done) {
   if (film) endFilm(false);
@@ -1812,7 +1817,7 @@ const WAKE_DIED = ['你又醒了。', '棺材裡還是溫的。', '有人在棺�
 function startWake(full, first) {
   S.mode = 'wake'; P.wakeT = 0; P.x = 0; P.z = -1.2; const ch = Math.min(S.chapter || 0, 6);
   S.wk = {full, ci: 0, lid: 0, blur: 4, look: full ? 0 : 1, cam: 0, rise: 0, skipped: false,
-    caps: full ? (first ? ['外面有人在哭。', '咚、咚。……是你在敲。', '靈堂正中間，掛著你的遺照。'] : [WAKE_CH[ch], '棺材蓋沒有釘死。你推了一下，就開了。', '遺照裡的你，眼睛又往下看了一點。'])
+    caps: full ? (first ? (S.eighthWake ? (S.eighthWake = false, WAKE_8) : ['外面有人在哭。', '咚、咚。……是你在敲。', '靈堂正中間，掛著你的遺照。']) : [WAKE_CH[ch], '棺材蓋沒有釘死。你推了一下，就開了。', '遺照裡的你，眼睛又往下看了一點。'])
       : [WAKE_DIED[(S.deaths || 0) % WAKE_DIED.length]]};
   grade.uniforms.lid.value = 0; grade.uniforms.wblur.value = 4; cap(''); seq.mode = 'none'; ui.hud.hidden = ui.cds.hidden = true;
 }
@@ -1874,6 +1879,7 @@ const PRIEST_DIED = ['又死了？……沒關係，再埋一次就好。', '棺
 function kinTalk(R) {
   S.reacted = S.reacted || {}; S.relIdx = S.relIdx || {};
   if (S.diedVisit && !S.reacted[R.k]) { S.reacted[R.k] = true; say([[R.name, R.died]]); return; }
+  if (S.eighth && KIN8[R.k] && !S.relIdx['e8_' + R.k]) { S.relIdx['e8_' + R.k] = true; writeSave(); say([[R.name, KIN8[R.k]]], () => { if (R.k === 'yu' && !BEST.frags['5-1']) { BEST.frags['5-1'] = Date.now(); bestSave(); sfx.chime(); say([['遺物　5-1　阿玉的哭本　★', FRAGS.find((f) => f.id === '5-1').text]]); } }); return; }
   const ch = S.chapter || 0, seen = Array.isArray(S.relIdx[R.k]) ? S.relIdx[R.k] : (S.relIdx[R.k] = []);
   const avail = R.lines.map((l, i) => [l[0], i]).filter(([c]) => ch >= c).sort((a, b) => b[0] - a[0]);
   let pick = avail.find(([, i]) => !seen.includes(i)); if (!pick) pick = avail[Math.random() * avail.length | 0]; else seen.push(pick[1]);
@@ -1908,17 +1914,32 @@ const FRAGS = [
   {id: '6-1', z: 5, name: '阿財的蠟筆畫', star: true, text: '一個紙做的道士，躺在阿生哥哥的棺材裡，穿著阿生哥哥的衣服。旁邊寫著：「我沒有做夢。」'},
   {id: '7-1', z: 6, name: '灶上的鍋', text: '鍋裡煮著鹹粥，加了很多蝦米，你小時候最愛吃的那種。還是熱的。旁邊放了兩副碗筷。'},
   {id: '7-2', z: 6, name: '全家福', text: '照片裡每個人的臉都被剪掉了，只剩你和娘。剪下來的臉，你在紙紮鋪看過。'},
-  {id: '7-3', z: 6, name: '第八件壽衣', text: '還沒縫完。針還插在布上，線是黑的，是娘的頭髮。娘的頭髮少了一大片。'}];
-function nextFrag() { const ci = Math.min(S.chapter || 0, 6); return FRAGS.find((f) => f.z === ci && !BEST.frags[f.id]); }
-function spawnFrag(x, z) {
-  if (S.fragItem || area !== 'run') return null; const f = nextFrag(); if (!f) return null;
+  {id: '7-3', z: 6, name: '第八件壽衣', text: '還沒縫完。針還插在布上，線是黑的，是娘的頭髮。娘的頭髮少了一大片。'},
+  {id: '1-5', z: 0, hidden: true, name: '法事收據', text: '收：陳林秀蓮　求子法事一場。備註：借的，二十四年後還。經手人的名字被撕掉了，只剩一個金字旁。'},
+  {id: '1-6', z: 0, hidden: true, star: true, name: '爸爸的喊聲', text: '（回應路上的喊聲後取得）「阿生，不要回去那間廳。棺材很重，爸爸一直放不下來。」'},
+  {id: '2-4', z: 1, hidden: true, name: '紙紮師傅的帳本', text: '「七尊，臉照相片做，相片道士拿來。另，金童要做大一點，要裝得下一個孩子。」'},
+  {id: '3-5', z: 2, hidden: true, name: '抬棺人的皮鞋', text: '一隻男人的皮鞋，鞋裡塞滿溪沙。鞋底的尺碼，和靈堂裡你爸那雙舊鞋一樣。'},
+  {id: '3-6', z: 2, hidden: true, name: '第三根鎮魂釘', text: '釘頭刻著「雀陰」。拔起來的時候，你聞到自己身上的味道，你已經忘記自己有味道了。'},
+  {id: '4-5', z: 3, hidden: true, name: '婚書正本', text: '在喜婆的紅蓋頭底下找到的。女方林秀蓮的八字，被人用指甲刮掉一個字，改成另一個字。改過的那個字筆畫很工整，像是寫慣了符的人寫的。'},
+  {id: '4-6', z: 3, hidden: true, name: '樑上的紅線', text: '一端繫著一枚銅錢，一端是空的圈。銅錢上刻著「借」。'},
+  {id: '5-5', z: 4, hidden: true, name: '日記的下一頁', text: '被撕下來夾在阿玉的哭本裡。「他每醒一次，我就多活一天，就能多縫一件。七件縫完了，還差一件。娘手很慢，阿生，你等娘。」'},
+  {id: '5-6', z: 4, hidden: true, name: '招魂鈴的內壁', text: '鈴舌上刻著一個「生」。另一面刻著一個字，被磨掉了，摸起來像「死」。'},
+  {id: '6-4', z: 5, hidden: true, name: '產婆的紀錄', text: '林秀蓮，產雙胎，一生一死。生者名阿生。死者無名，由鍾道士帶走處理，囑家屬勿立牌位、勿取名。'},
+  {id: '6-5', z: 5, hidden: true, name: '封甕的符', text: '甕口的符已經發黑。符的落款，和你喝了十五年的平安符水上的落款，一模一樣。'},
+  {id: '6-6', z: 5, hidden: true, name: '回頭看見的東西', text: '（在渡口違反禁忌回頭時取得）你回頭，看見的不是追兵，是一長排等船的紙人。每一尊都轉過頭來，每一張臉都是你。最後面那一尊沒有臉，它在學你轉頭。'},
+  {id: '7-4', z: 6, hidden: true, name: '借胎契', text: '立契人林秀蓮，今向鍾氏借得男胎一名，二十四年後歸還鍾氏為身，不得反悔。下面兩個血手印，一個大的，一個很小的。'},
+  {id: '7-5', z: 6, hidden: true, name: '灶門後面的禁', text: '一張貼在灶門內側的符，寫著：口禁。只要說出那個姓，孩子就不醒。'},
+  {id: '7-6', z: 6, hidden: true, name: '娘的信', text: '阿生：\n娘不識字，這封信是阿玉幫娘寫的。\n你小時候問娘，為什麼你的名字叫阿生。娘騙你說，是因為你生下來哭得最大聲。\n其實你還有一個弟弟。他生下來沒有哭。娘連他的臉都沒有看到，就被抱走了。娘給你取名叫阿生，是要你活下去，連他的份一起。\n那個人說你是借的。借的要還。\n他在娘肚子裡踢了九個月，娘吐了九個月，他是娘生的。娘不還。\n娘縫了八件衣服，一件比一件醜，你不要嫌。\n等一下不管發生什麼事，你都不要睡。'}];
+function nextFrag() { const ci = Math.min(S.chapter || 0, 6); return FRAGS.find((f) => f.z === ci && !f.hidden && !BEST.frags[f.id]); }
+function spawnFrag(x, z, id) {
+  if (S.fragItem || area !== 'run') return null; const f = id ? FRAGS.find((q) => q.id === id && !BEST.frags[q.id]) : nextFrag(); if (!f) return null;
   const g = add(new THREE.Sprite(new THREE.SpriteMaterial({map: glowTex, color: f.star ? 0xff7a6a : 0xffd9a0, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: .85}))); g.scale.setScalar(1.15);
   const m = add(new THREE.Mesh(new THREE.PlaneGeometry(.3, .4), new THREE.MeshBasicMaterial({color: 0xf2ead8, side: THREE.DoubleSide})));
   g.position.set(x, .75, z); m.position.set(x, .75, z); S.fragItem = {f, x, z, g, m, t: 0}; return f;
 }
 function pickFrag() {
   const it = S.fragItem; if (!it) return; S.fragItem = null; areaGroup.remove(it.g, it.m); BEST.frags[it.f.id] = Date.now(); bestSave(); sfx.chime(); burst(it.x, .8, it.z, 8, 'paper');
-  say([[`遺物　${it.f.id}　${it.f.name}${it.f.star ? '　★' : ''}`, it.f.text]], () => toast(`收進遺物櫃了。<small>${FRAGS.filter((f) => BEST.frags[f.id]).length} ／ ${FRAGS.length}</small>`, 2200));
+  say(it.f.text.split('\n').map((t) => [`遺物　${it.f.id}　${it.f.name}${it.f.star ? '　★' : ''}${it.f.hidden ? '　（裡）' : ''}`, t]), () => toast(`收進遺物櫃了。<small>${FRAGS.filter((f) => BEST.frags[f.id]).length} ／ ${FRAGS.length}</small>`, 2200));
 }
 function updatePickups(dt) {
   const it = S.fragItem;
@@ -1929,9 +1950,14 @@ function updatePickups(dt) {
 }
 function relicsPanel(back) {
   const n = FRAGS.filter((f) => BEST.frags[f.id]).length;
-  let h = '<p class="setnote">路上撿到的遺物會收在這裡，死掉也不會不見。★ 是親族的遺言。每一區守夜的休息間一定有一片，清完房間也有機會掉。另外 15 片「裡層」遺物，要到第八次葬禮才找得到。</p>';
+  let h = '<p class="setnote">路上撿到的遺物會收在這裡，死掉也不會不見。★ 是親族的遺言。每一區守夜的休息間一定有一片，清完房間也有機會掉。標「裡」的 15 片，要到第八次葬禮才找得到：釘房、回應喊聲、在渡口回頭。</p>';
+  if (S.eighth || BEST.trueDone) { const st = trueStatus(), ok = (b) => b ? '<span class="star">✓</span>' : '';
+    h += `<div class="frag-zone">真結局的條件</div><div class="frag"><b>七魄：${st.po + ((S.po || [])[6] ? 1 : 0)} ／ 7</b>${ok(st.po >= 6)}<p>頭七到六七，每一區 Boss 後面的釘房裡，各釘著一魄。第七魄尾七當晚會自己回來。</p></div>
+      <div class="frag"><b>親族的遺言 ★：${st.stars} ／ ${STARS.length}</b>${ok(st.stars >= STARS.length)}<p>其中一片，要在送葬路上回應爸爸的喊聲才聽得到。</p></div>
+      <div class="frag"><b>婚書正本：${st.book ? '找到了' : '還沒找到'}</b>${ok(st.book)}<p>被藏在冥婚喜堂的釘房裡。</p></div>
+      <div class="frag"><b>尾七：不要應、不要出手</b>${BEST.trueDone ? ok(true) : ''}<p>條件都齊了，廚房裡的娘就不會變成紙嫁衣。背後不管誰喊你，都只能走路。</p></div>`; }
   CHAPTERS.forEach((c, ci) => { h += `<div class="frag-zone">${c.no}・${c.zone}</div>`;
-    for (const f of FRAGS.filter((x) => x.z === ci)) h += BEST.frags[f.id] ? `<div class="frag"><b>${f.id}　${f.name}</b>${f.star ? '<span class="star">★</span>' : ''}<p>${f.text}</p></div>` : `<div class="frag lock"><b>${f.id}　？？？</b></div>`; });
+    for (const f of FRAGS.filter((x) => x.z === ci)) h += BEST.frags[f.id] ? `<div class="frag"><b>${f.id}　${f.name}${f.hidden ? '　（裡）' : ''}</b>${f.star ? '<span class="star">★</span>' : ''}<p>${f.text.replace(/\n/g, '<br>')}</p></div>` : `<div class="frag lock"><b>${f.id}　？？？${f.hidden ? '　（裡）' : ''}</b></div>`; });
   panel('RELICS', `遺物櫃　·　${n} ／ ${FRAGS.length}`, h, back);
   setTimeout(() => { const pn = document.querySelector('#panelLayer .panel'); if (pn) pn.scrollTop = 0; }, 60);
 }
@@ -1941,7 +1967,7 @@ function restRoom() {
   S.cleared = true; S.waveTimer = -1; gate.open = true; gate.barrier.material.color.setHex(0xcfe2ff);
   table(0, -1.9, 0x3a1e14); candle(-.4, -1.9, .3, .78); candle(.4, -1.9, .3, .78);
   fireBasin(-3.2, 1.4); S.restHeal = {x: -3.2, z: 1.4, used: false};
-  spawnFrag(0, -.6);
+  spawnFrag(0, -.6); if (S.eighth && (S.chapter || 0) >= 6) { queueFrag(['7-4', '7-5']); if (!(S.po || [])[6]) { S.po[6] = true; writeSave(); setTimeout(() => toast('第七魄「臭肺」自己回來了。<small>尾七當晚，它總是會回來。</small>', 3600), 3800); } }
   toast(`<b>${curRoom().name}</b>守夜的地方。<small>火盆邊可以坐一下。桌上有東西。</small>`, 3200);
 }
 function decorate(R) {
@@ -1954,6 +1980,170 @@ function decorate(R) {
     else if (R.kind === 'qianwang' || R.kind === 'kitchen') { if (t < .6) lanternPole(x, z, true, false); else wreath(x, z); } }
 }
 
+/* ================= v0.17：第八次葬禮（二周目）與真結局 ================= */
+const PO = ['尸狗', '伏矢', '雀陰', '吞賊', '非毒', '除穢', '臭肺'];
+const STARS = ['1-6', '2-5', '3-1', '4-4', '5-1', '6-1'];
+const NAIL_FRAGS = [['1-5'], ['2-4'], ['3-5', '3-6'], ['4-5', '4-6'], ['5-5', '5-6'], ['6-4', '6-5']];
+const funLabel = () => S.eighth ? '第八次葬禮' : `第${CN[Math.min((S.chapter || 0) + 1, 10)]}次葬禮`;
+const WAKE_8 = ['你又醒了。棺材蓋是開著的。', '外面的嗩吶，吹的是頭七的調子。', '遺照裡的你，在看你。'];
+const PRIEST8 = [
+  [['道士', '又醒了？'], ['', '（他停了很久，一直盯著你身上的壽衣。）'], ['道士', '……沒關係，再埋一次就好。'], ['道士', '記住：路上有人叫你的名字，不要回應。'], ['道士', '……你今天怎麼一直看我？']],
+  [['道士', '第二次了。……你看我的字做什麼？'], ['道士', '我的字很工整。寫符的人，字都很工整。']],
+  [['道士', '硃砂筆找到了，在你娘的針線籃裡。'], ['道士', '……不是她拿的。我知道不是她拿的。']],
+  [['道士', '你去過墓埕了吧。抬棺人肩上那口棺材，是我訂的。'], ['道士', '很貴。裡面要睡的人，很重要。']],
+  [['道士', '喜堂那本婚書，你不要碰。'], ['道士', '那是我寫的。……我是說，那是我替你三姑收著的。']],
+  [['道士', '渡口的船票，我替你簽好了。'], ['道士', '你不用謝我。我們本來就是一家人。']],
+  [['道士', '第七次了。……不對，你數錯了。'], ['道士', '今晚你娘會在背後叫你。她叫你，你就回頭。'], ['道士', '……乖。']]];
+const MOTHER8 = ['（她第一次抬起頭，對你點了一下頭，然後繼續哭。）', '「布是我買的。」（她看著你，一個字一個字地說。）', '「再醒一次就好。……你知道的，對不對？」',
+  '（她把那件紅色的東西拿給你看。是一張婚書，女方的八字是空的。她又藏回去了。）', '「阿玉說她會幫娘寫。娘念，阿生聽。」', '「阿生，你不要睡。船票不要簽。」',
+  '（她在縫第八件。一邊縫一邊數：「一、二、三……」數到九，就停了。）'];
+const MOTHER_LINES = ['（她跪在棺材邊，一直在哭。她沒有抬頭。）', '「布是我買的。阿生，布是我買的。」', '「再醒一次……再醒一次就好。娘再給你縫一件。」',
+  '（她在縫一件紅色的東西。看見你，就把它藏到身後。）', '「他們說七次就好了。娘不要七次。」', '「阿生，你不要睡。你在棺材裡也不要睡。」', '（她沒有說話。她在縫第八件。）'];
+const KIN8 = {po: '「生仔，你的眼神不一樣了。你是不是……已經走過一次了？」', shu: '「你看我幹嘛？……你知道了對不對。你知道了還叫我二叔。」',
+  gu: '「你娘今晚會來找我。你不要跟道士說。」', yu: '「我想到了，阿生。我不出聲，我用寫的。」（她塞給你一張哭本的紙。）', cai: '「阿生哥，我今天晚上不睡覺，我要看清楚。你相信我嗎？」'};
+/* 亡魂的喊聲：第八次葬禮裡，每一區都會有人喊你，喊你的人看得見是誰 */
+const CALLERS = [{who: '爸爸', name: '「阿生——」', lines: ['「不要回去，不要回去那間廳。」', '「棺材很重，阿生。爸爸一直放不下來。」'], frag: '1-6'},
+  {who: '外婆', name: '「生仔——」', lines: ['「不是神……是身。是身體的身……」', '「外婆不識那個字。外婆對不起你。」']},
+  {who: '二叔', name: '「阿生——」', lines: ['「三萬塊，我把你賣了三萬塊。」', '「鍾……那個人姓鍾，你聽清楚，姓鍾……」']},
+  {who: '三姑', name: '「阿生——」', lines: ['「婚書我藏起來了。他找到了沒有？」', '「新娘要是你娘。新娘一定要是你娘……」']},
+  {who: '阿玉', name: '（只有口型）「阿……生……」', lines: ['（只有口型）「棺材底下……有嘴巴。」', '（只有口型）「讓我哭完。拜託讓我哭完。」'], mute: true},
+  {who: '阿財', name: '「阿生哥——」', lines: ['「這裡好擠，我的手伸不直。」', '「我在金童裡面。不要燒金童，拜託不要燒。」']}];
+function callText() { const ci = Math.min(S.chapter || 0, 6); if (!S.eighth || ci >= 6) return null; const c = CALLERS[ci]; return `${c.who}：${c.name}`; }
+function answeredEighth() {
+  const ci = Math.min(S.chapter || 0, 6), c = CALLERS[ci]; if (!S.eighth || !c) return false;
+  S.heard = S.heard || {}; const k = S.heard[ci] = (S.heard[ci] || 0) + 1, line = c.lines[(k - 1) % c.lines.length];
+  toast(`你回應了。<b style="margin-top:4px">${c.who}</b>${line}<small>它聽見了。它也在你後面。</small>`, 4200);
+  if (c.frag && !BEST.frags[c.frag]) setTimeout(() => queueFrag([c.frag]), 2600);
+  return true;
+}
+/* 遺物：可以指定要哪一片，排隊一片一片掉 */
+function queueFrag(ids) { S.fragQueue = (S.fragQueue || []).concat(ids.filter((id) => !BEST.frags[id] && !(S.fragQueue || []).includes(id))); }
+function trueReady() { const po = S.po || []; return [0, 1, 2, 3, 4, 5].every((i) => po[i]) && STARS.every((id) => BEST.frags[id]) && !!BEST.frags['4-5']; }
+function trueStatus() { const po = S.po || []; return {po: [0, 1, 2, 3, 4, 5].filter((i) => po[i]).length, stars: STARS.filter((id) => BEST.frags[id]).length, book: !!BEST.frags['4-5']}; }
+function startEighth() {
+  S.eighth = true; S.loopN = (S.loopN || 0) + 1; S.chapter = 0; S.po = S.po || []; S.eighthWake = true; S.heard = {}; writeSave();
+  transition(() => goHub(true));
+}
+
+/* 釘房：區域 Boss 之後多一間，裡面釘著你的一魄 */
+function nailRoom() {
+  S.cleared = true; S.waveTimer = -1; gate.open = false; const ci = Math.min(S.chapter || 0, 6), got = (S.po || [])[ci];
+  coffin(0, -2.6, 0, false); candle(-1.4, -2.5, .3, .78); candle(1.4, -2.5, .3, .78); pointLight(0x9ab0ff, 1.2, 6, 0, 2, -1.8);
+  const g = add(new THREE.Sprite(new THREE.SpriteMaterial({map: glowTex, color: 0x9ad0ff, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: got ? .15 : .8}))); g.scale.setScalar(1.3); g.position.set(0, 1.05, -2.2);
+  const m = add(new THREE.Mesh(new THREE.CylinderGeometry(.035, .012, .62, 6), std(0x8a8a90, {metalness: .7, roughness: .35, emissive: 0x223044}))); m.position.set(0, 1.12, -2.2);
+  const hd = add(new THREE.Mesh(new THREE.CylinderGeometry(.09, .09, .05, 10), std(0x8a8a90, {metalness: .7, roughness: .35}))); hd.position.set(0, 1.44, -2.2);
+  S.nail = {x: 0, z: -1.6, m, hd, g, pulled: !!got, t: 0, pull: 0};
+  if (got) { m.visible = hd.visible = false; S.nail.pulled = true; gate.open = true; gate.barrier.material.color.setHex(0xcfe2ff); queueFrag(NAIL_FRAGS[ci] || []); }
+  toast(`<b>釘房</b>棺材蓋上，釘著一根鎮魂釘。${got ? '<small>這一根，你已經拔過了。</small>' : '<small>走過去，按 E 或攻擊鍵把它拔起來。</small>'}`, 3600);
+}
+const nearNail = () => S.nail && !S.nail.pulled && !S.nail.pull && area === 'run' && Math.hypot(P.x - S.nail.x, P.z - S.nail.z) < 1.5;
+function pullNail() { if (!nearNail()) return; S.nail.pull = 1.6; sfx.scrape && sfx.scrape(); S.shake = Math.max(S.shake, .3); }
+function nailDone() {
+  const n = S.nail, ci = Math.min(S.chapter || 0, 6); n.pulled = true; n.pull = 0; n.m.visible = n.hd.visible = false; n.g.material.opacity = .15;
+  S.po = S.po || []; S.po[ci] = true; writeSave(); sfx.gongBig(); shockwave(n.x, -2.2, .05, 1); ringFx(0, -2.2, 2.6, 0x9ad0ff, .7); burst(0, 1.1, -2.2, 18, 'spark');
+  const st = trueStatus(); toast(`取回第${CN[ci + 1]}魄「${PO[ci]}」<small>七魄：${st.po + (S.po[6] ? 1 : 0)} ／ 7。拔起來的時候，你聞到自己身上的味道。</small>`, 4200);
+  const zoneStar = FRAGS.find((f) => f.z === ci && f.star && !f.hidden && !BEST.frags[f.id]);
+  queueFrag((NAIL_FRAGS[ci] || []).concat(zoneStar ? [zoneStar.id] : []));
+  gate.open = true; gate.barrier.material.color.setHex(0xcfe2ff);
+}
+function updateEighth(dt) {
+  const n = S.nail;
+  if (n && area === 'run') {
+    if (n.pull > 0) { n.pull -= dt; n.m.position.y = 1.12 + (1.6 - n.pull) * .25 + (Math.random() - .5) * .03; n.hd.position.y = n.m.position.y + .32; S.shake = Math.max(S.shake, .12); if (Math.random() < dt * 20) burst(0, 1.2, -2.2, 1, 'spark'); if (n.pull <= 0) nailDone(); }
+    if (nearNail() && S.mode === 'run') { ui.prompt.hidden = false; ui.prompt.textContent = `${coarse ? '攻' : 'E'}　拔起鎮魂釘`; }
+  }
+  if (!S.fragItem && S.fragQueue && S.fragQueue.length && area === 'run' && S.mode === 'run') { const k = S.fragQueue.length; spawnFrag(k % 2 ? -1.3 : 1.3, -.4, S.fragQueue.shift()); }
+  if (S.tk) updateKitchen(dt);
+  if (S.fin) updateFinal(dt);
+}
+
+/* 尾七・真結局路線：娘沒有變成紙嫁衣 */
+function startTrueKitchen() {
+  S.noClear = true; ui.bossBar.hidden = true;
+  const m = npc('mother', SPR.mother, 1, 1, 0, -3.2, 1, '娘', 'mother'); npcs.push(m); fireBasin(-1.2, -3.5); pointLight(0xffb070, 2.2, 6, 0, 1.8, -2.6, .12);
+  const halo = add(new THREE.Sprite(new THREE.SpriteMaterial({map: glowTex, color: 0xffc890, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: .35}))); halo.position.set(0, .9, -3.25); halo.scale.setScalar(2.2);
+  S.tk = {m, t: 1.5, said: 0}; seq.mode = 'hub';
+  toast('<b>娘</b>娘沒有變成紙嫁衣。她坐在灶前，在縫最後一針。<small>不要應。不要出手。走到她身邊。</small>', 5200);
+}
+function updateKitchen(dt) {
+  const k = S.tk; if (S.mode !== 'run') return; k.t -= dt;
+  if (k.t <= 0) { k.t = 3; k.said++; ui.call.textContent = '「阿生，阿生，娘在這裡，你回頭。」'; ui.call.hidden = false; ui.call.style.animation = 'none'; void ui.call.offsetWidth; ui.call.style.animation = ''; sfx.call(); setTimeout(() => { if (S.tk) ui.call.hidden = true; }, 1900);
+    if (k.said === 3) S.hurt = Math.max(S.hurt, .4); }
+  if (Math.hypot(P.x - k.m.x, P.z - k.m.z) < 1.5) kitchenReach();
+}
+function kitchenFail() {
+  const k = S.tk; S.tk = null; S.tkFailed = true; ui.call.hidden = true; k.m.mesh.visible = false; sfx.broken(); S.shake = Math.max(S.shake, .4);
+  tabooScare('call', 'paper'); toast('你回頭了。<small>背後站著的，是你自己。他對你笑了一下，聲音是老人的。</small>', 4200);
+  setTimeout(() => { if (area === 'run' && S.tkFailed) { spawnChapterBoss(); S.noClear = false; } }, 1800);
+}
+function kitchenReach() {
+  const k = S.tk; S.tk = null; ui.call.hidden = true; P.vx = P.vz = 0; BEST.frags['7-6'] = Date.now(); bestSave(); sfx.chime();
+  const f = FRAGS.find((x) => x.id === '7-6'), letter = f.text.split('\n').map((t) => ['娘的信', t]);
+  say([['', '娘把最後一針縫完，咬斷線，站起來，把第八件壽衣披到你身上。'], ['', '這一件，是正著縫的。'], ['', '背後那個聲音還在喊：「阿生，阿生，娘在這裡，你回頭。」'],
+    ['', '娘捧著你的臉，嘴唇動了動。她試了三次。'], ['娘', '「……鍾九。」'], ['', '背後的聲音停了。'], ...letter], () => enterFinal());
+}
+
+/* 最終戰：靈堂。紙道士 → 九十一歲 → 替身 */
+function enterFinal() {
+  S.mode = 'leaving'; transition(() => {
+    buildHub(); area = 'run'; S.noClear = false;
+    for (const n of npcs) if (n.kind === 'priest' || n.kind === 'mother') { n.mesh.visible = false; obstacles = obstacles.filter((o) => Math.hypot(o.x - n.x, o.z - n.z) > .05); }
+    for (const l of lights) l.l.color.setHex(0x52ff8a); ambient.color.setHex(0x2a6a4a);
+    S.runRooms.push({idx: S.runRooms.length, name: '靈堂', sub: '尾七 · 最後一夜', kind: 'hall', seed: 7, waves: [[['fin1', 1]], [['fin2', 1]]], music: 'boss', boss: true, final: true});
+    S.room = S.runRooms.length - 1; S.wave = 0; S.cleared = false; S.bossDown = false; S.waveTimer = 3.2; S.rareT = 0; S.calling = null; S.fragItem = null; S.nail = null;
+    P.x = 0; P.z = 3.4; P.vx = P.vz = 0; P.hp = P.maxHp; hudHp(); S.mode = 'run'; seq.mode = 'boss'; hudTitle(); ui.room.textContent = '靈堂 · 最後一夜'; ui.bossBar.hidden = true;
+    S.fin = {ph: 1, cai: 0}; toast('<b>靈堂</b>夜裡，所有蠟燭都是綠的。<small>道士站在你的棺材前面。</small>', 3600);
+  });
+}
+function finalWave(type) {
+  if (type === 'fin1') {
+    const e = spawnChapterBoss({type: 'zhazhi', name: '紙道士', hp: 50, line: '道士的紙身。他搖著帝鐘，叫來一對金童玉女。<small>【禁忌】不要燒金童。</small>'}); e.x = 2.6; e.z = .6; S.fin.boss = e;
+    seen.pair = true; const a = spawnEnemy('tong', -3, 1.5, .6), b = spawnEnemy('nv', -3.8, .4, .8); linkPair(a, b); a.cai = true;
+  } else if (type === 'fin2') {
+    S.fin.ph = 2; S.fin.dad = false; S.bossDown = false;
+    const e = spawnChapterBoss({base: 'jiangshi', name: '九十一歲', hp: 58, tint: 0x9aa088, line: '你的棺材蓋自己掀開了。裡面爬出來的老人，穿著你的第一件壽衣。'}); e.x = 0; e.z = -.3; S.fin.boss = e;
+    scare('corpse', {quick: true});
+  }
+}
+function caiHit(e) {
+  S.fin.cai++; e.flash = .13; sfx.hurt(); burst(e.x, .9, e.z, 6, 'paper');
+  toast(S.fin.cai === 1 ? '金童裂開了一條縫。<small>裡面有人在哭：「阿生哥，好痛……」</small>' : '<b>阿財</b>「不要燒金童，拜託不要燒……」', 3000);
+}
+function finalShield(src) {
+  if (!S.fin || S.fin.ph !== 2) return false;
+  if (!S.fin.dad) { S.fin.dad = true; P.inv = 1.2; sfx.gongBig(); ringFx(P.x, P.z, 1.6, 0xd8d0b0, .6); S.shake = Math.max(S.shake, .45);
+    const m = add(spriteMesh(SPR.boss.tex, 2.6, 2.6)); m.position.set(P.x + (src.x > P.x ? .9 : -.9), 0, P.z + .2); m.material.transparent = true; m.material.opacity = .85; setTimeout(() => { m.visible = false; }, 2400);
+    toast('<b>抬棺人</b>他從門口走進來，把肩上的棺材放下，擋在你前面。<small>是爸爸。</small>', 3600); return true; }
+  if (src.isBoss) { src.hp = Math.min(src.maxHp, src.hp + 3); ui.bossHp.style.width = Math.max(0, src.hp / src.maxHp * 100) + '%'; toast('他抓到你了。<small>換殼：你的血，流到他身上。</small>', 1800); }
+  return false;
+}
+function updateFinal(dt) {
+  const F = S.fin;
+  if (F.ph === 1 && F.boss && !F.boss.alive && !F.split) { F.split = true; setTimeout(() => { if (S.fin) toast('紙身從中間裂開。<small>裡面是空的。</small>', 2600); }, 600);
+    for (const o of enemies) if (o.alive && (o.type === 'tong' || o.type === 'nv')) { o.alive = false; o.gone = true; o.mesh.visible = false; o.shadow.visible = false; } }
+  if (F.ph === 3) { P.x = 0; P.z = 1.8; P.vx = P.vz = 0;
+    if (F.holding) { const on = keys.KeyJ || keys.KeyE || S.atkHeld; F.hold = clamp(F.hold + (on ? dt : -dt * .6), 0, 5); ui.bossHp.style.width = (F.hold / 5 * 100) + '%';
+      if (on) { S.shake = Math.max(S.shake, .05 + F.hold * .03); F.lt -= dt; if (F.lt <= 0) { F.lt = 1.3; F.li++; toast(F.li % 2 ? '<b>娘（他的臉）</b>「快一點。快釘下去。」' : '<b>娘</b>「阿生……娘會痛……」', 1400); }
+        if (F.hold > 2.6 && !F.sc) { F.sc = true; scare('paper', {quick: true}); } }
+      if (F.hold >= 5) finishTrue(); } }
+}
+function finalCleared() {
+  const F = S.fin; F.ph = 3; S.noClear = true; S.cleared = true; F.hold = 0; F.lt = 0; F.li = 0;
+  const m = npc('mother', SPR.mother, 1, 1, 0, .2, 1, '娘', 'mother'); npcs.push(m); if (m.mesh.material.color) m.mesh.material.color.setHex(0xc8d8c8);
+  ui.bossName.textContent = '第七根鎮魂釘'; ui.bossHp.style.width = '0%'; ui.bossBar.hidden = false;
+  setTimeout(() => say([['', '他倒下了。一團很薄的東西從老人的殼裡爬出來，撲向你的身體。'], ['', '娘擋在你前面。婚書在她懷裡燒了起來。'], ['', '他被吸進娘的身體裡。娘跪在地上，一半是她的臉，一半是他的。'],
+    ['娘', '「阿生，釘。」'], ['', '（按住攻擊鍵五秒，把第七根鎮魂釘釘下去。）']], () => { if (S.fin) S.fin.holding = true; }), 900);
+}
+function finishTrue() {
+  const F = S.fin; F.holding = false; F.ph = 4; S.mode = 'chclear'; ui.bossBar.hidden = true; sfx.gongBig(); shockwave(0, .2, .08, 1.4); S.shake = .6; burst(0, 1, .2, 40, 'paper');
+  BEST.trueDone = Date.now(); BEST.films.truth = BEST.films.truth || Date.now(); bestSave(); S.trueDone = true; writeSave(); const cai = F.cai;
+  setTimeout(() => playFilm('truth', () => { S.fin = null;
+    $('endEyebrow').textContent = '真結局 · 換你喊她'; $('endTitle').textContent = '「你叫阿安。平安的安。」';
+    $('endBody').textContent = `規矩是，第七根要由親生的人來釘。你是她生的。棺材底下那個沒有名字的東西爬出來，把耳朵貼在娘的棺材上。它不餓了。出殯那天，走在棺材前面的人是你。阿財牽著你的衣角，${cai ? '他的手臂上有一道紙割開的傷，他說不痛。' : '腳上穿著自己的鞋。'}到了渡口，你看見娘站在船上，牽著一個很小的孩子。你喊了：「娘——」她沒有回頭。她守住了。`;
+    $('endPlan').hidden = true; $('endBtn').textContent = '回到標題'; S.endAction = 'ending'; ui.end.hidden = false; setTimeout(() => $('endBtn').focus(), 50); }), 1400);
+}
+addEventListener('pointerup', () => { S.atkHeld = false; }); addEventListener('pointercancel', () => { S.atkHeld = false; });
+
 /* ================= menus：啟動畫面、標題選單、章節選擇、設定、暫停 ================= */
 const MENU_LAYERS = ['splash', 'pressLayer', 'titleLayer', 'panelLayer', 'introLayer', 'vidLayer', 'chapterCard', 'pauseLayer'];
 function screen(name) { for (const id of MENU_LAYERS) $(id).hidden = id !== name; const m = name && $(name).querySelector('.mlist button:not(:disabled), .chitem:not(:disabled), button'); if (m) setTimeout(() => m.focus(), 30); }
@@ -1963,15 +2153,15 @@ function panel(eyebrow, title, html, back, extraBtns = '') {
   $('pnRow').innerHTML = extraBtns + '<button class="btn ghost" id="pnBack">返回</button>'; $('pnBack').onclick = () => back();
   panelBack = back; screen('panelLayer');
 }
-function chLabel(d) { const c = CHAPTERS[Math.min(d.chapter, 6)]; return `第${CN[d.chapter + 1]}次葬禮 · ${c.no} · ${c.zone}${d.deaths ? `　死過 ${d.deaths} 次` : ''}`; }
+function chLabel(d) { const c = CHAPTERS[Math.min(d.chapter, 6)]; return `${d.eighth ? '第八次葬禮' : `第${CN[d.chapter + 1]}次葬禮`} · ${c.no} · ${c.zone}${d.deaths ? `　死過 ${d.deaths} 次` : ''}`; }
 function openTitle() {
-  const d = loadSave(); $('mContinue').disabled = !d; $('contInfo').textContent = d ? (d.done ? '已看過表結局' : chLabel(d)) : '';
+  const d = loadSave(); $('mContinue').disabled = !d; $('contInfo').textContent = d ? (d.done && !d.eighth ? '已看過表結局' : chLabel(d)) : '';
   { const n = BESTIARY.filter((b) => BEST.seen[b.k]).length; $('bestInfo').textContent = n ? `已遇見 ${n} ／ ${BESTIARY.length}` : '還是空的'; }
   { const n = FRAGS.filter((f) => BEST.frags[f.id]).length; $('relicInfo').textContent = n ? `${n} ／ ${FRAGS.length}` : '還是空的'; }
   S.mode = 'title'; S.paused = false; grade.uniforms.lid.value = 1; grade.uniforms.wblur.value = 0; ui.cap.classList.remove('on'); ui.hud.hidden = ui.cds.hidden = ui.bossBar.hidden = true; ui.pad.hidden = true; ui.call.hidden = true; ui.prompt.hidden = true; seq.mode = 'hub';
   screen('titleLayer');
 }
-function applyLoad(d) { S.chapter = Math.min(6, d.chapter || 0); S.maxCh = d.maxCh || S.chapter; S.deaths = d.deaths || 0; S.done = !!d.done; S.incense = d.incense || 0; S.ups = Object.assign({}, d.ups); S.relIdx = Object.assign({}, d.rel); S.runRooms = null; }
+function applyLoad(d) { S.chapter = Math.min(6, d.chapter || 0); S.maxCh = d.maxCh || S.chapter; S.deaths = d.deaths || 0; S.done = !!d.done; S.incense = d.incense || 0; S.ups = Object.assign({}, d.ups); S.relIdx = Object.assign({}, d.rel); S.eighth = !!d.eighth; S.po = Array.isArray(d.po) ? d.po.slice() : []; S.loopN = d.loopN || 0; S.runRooms = null; }
 function startFromHub(first) { screen(null); transition(() => goHub(first)); }
 function newGame() { nextCycle(); clearSave(); applyLoad({chapter: 0, maxCh: 0, deaths: 0}); writeSave(); playFilm('opening', (ok) => ok ? startFromHub(true) : playIntro(() => startFromHub(true))); }
 const INTRO = ['白坑村的規矩是這樣的：', '死人要辦七次葬禮，<br>釘七根鎮魂釘，才不會回來。', '你是陳阿生。<br>二十四歲，死在本命年。', '嗩吶響了。<br>有人在門外，喊你的名字。', '不要回應。'];
@@ -2110,8 +2300,8 @@ function chapterClear() {
   S.mode = 'chclear'; seq.mode = 'hub'; ui.bossBar.hidden = true; ui.pad.hidden = true; const c = curCh();
   if (S.chapter >= 6) { S.done = true; S.maxCh = 6; writeSave(); playFilm('surface', () => {
     $('endEyebrow').textContent = '尾七 · 表結局'; $('endTitle').textContent = '紙嫁衣燒完了。娘倒在灶前，手裡還捏著一根針。';
-    $('endBody').textContent = '道士把第七根鎮魂釘放進你手裡：「規矩是，第七根要由親生的人來釘。你是她生的。」你釘了下去。隔天早上，村子裡的人說，陳家的阿生活過來了。他走路的樣子，有點像老人。——第八次葬禮，會在之後的版本開放。';
-    $('endPlan').hidden = true; $('endBtn').textContent = '回到標題'; S.endAction = 'ending'; ui.end.hidden = false; setTimeout(() => $('endBtn').focus(), 50); }); return; }
+    $('endBody').textContent = '道士把第七根鎮魂釘放進你手裡：「規矩是，第七根要由親生的人來釘。你是她生的。」你釘了下去。隔天早上，村子裡的人說，陳家的阿生活過來了。他走路的樣子，有點像老人。那件沒縫完的壽衣掉在地上，娘的血順著黑線流過去，自己縫完了最後一針。你這才看清楚：第八件壽衣，是倒著縫的。';
+    $('endPlan').hidden = true; $('endBtn').textContent = '第八次葬禮'; S.endAction = 'eighth'; ui.end.hidden = false; setTimeout(() => $('endBtn').focus(), 50); }); return; }
   S.maxCh = Math.max(S.maxCh, S.chapter + 1); const n = CHAPTERS[S.chapter + 1]; writeSave();
   $('endEyebrow').textContent = `第${CN[S.chapter + 1]}章 · ${c.no} · 辦完了`; $('endTitle').textContent = c.outro;
   $('endBody').textContent = `下一次葬禮：${n.no}　${n.zone}。回到靈堂，道士會多說一點。`;
@@ -2378,10 +2568,10 @@ function aimDir() {
   if (best) { const dx = best.x - P.x, dz = best.z - P.z, d = Math.hypot(dx, dz) || 1; return {x: dx / d, z: dz / d}; }
   return {x: P.mdx, z: P.mdz};
 }
-function startCall() { S.calling = {t: 2.6}; S.callT = 13 + Math.random() * 8; ui.call.textContent = curCh().taboo === 'mother' ? '「……阿生，娘在這裡，你回頭……」' : '「……阿生……」'; ui.call.hidden = false; ui.call.style.animation = 'none'; void ui.call.offsetWidth; ui.call.style.animation = ''; sfx.call(); }
+function startCall() { S.calling = {t: 2.6}; S.callT = 13 + Math.random() * 8; ui.call.textContent = callText() || (curCh().taboo === 'mother' ? '「……阿生，娘在這裡，你回頭……」' : '「……阿生……」'); ui.call.hidden = false; ui.call.style.animation = 'none'; void ui.call.offsetWidth; ui.call.style.animation = ''; sfx.call(); }
 function endCall(ok) { S.calling = null; ui.call.hidden = true; if (ok && S.mode === 'run') toast('聲音走遠了。', 1600); }
-function answered() { if (niangHeard()) return; if (!S.calling || S.mode !== 'run') return; S.calling = null; ui.call.hidden = true; sfx.broken(); shockwave(P.x, P.z, .05, .7); S.hurt = Math.max(S.hurt, .7); S.shake = Math.max(S.shake, .3);
-  toast('你回應了。<small>它聽見了。它就在你後面。</small>', 2600); tabooScare('call', curCh().taboo === 'mother' ? 'paper' : 'ghost');
+function answered() { if (S.tk && S.mode === 'run') { kitchenFail(); return; } if (niangHeard()) return; if (!S.calling || S.mode !== 'run') return; S.calling = null; ui.call.hidden = true; sfx.broken(); shockwave(P.x, P.z, .05, .7); S.hurt = Math.max(S.hurt, .7); S.shake = Math.max(S.shake, .3);
+  if (!answeredEighth()) toast('你回應了。<small>它聽見了。它就在你後面。</small>', 2600); tabooScare('call', curCh().taboo === 'mother' ? 'paper' : 'ghost');
   const bx = clamp(P.x - P.face * 1.7, bounds.minX + .6, bounds.maxX - .6), bz = clamp(P.z - .4, bounds.minZ + .6, bounds.maxZ - .6); spawnEnemy('jiangshi', bx, bz, 0).t = .45; }
 function talisman() {
   if (S.mode !== 'run' || P.talCd > 0) return; answered();
@@ -2400,6 +2590,8 @@ function seal(e) {
 }
 function attack() {
   if (S.mode !== 'run' && S.mode !== 'hub') return;
+  if (S.mode === 'run' && nearNail()) { pullNail(); return; }
+  if (S.fin && S.fin.ph >= 3) return;
   if (S.mode === 'hub' && nearNpc) { talkTo(nearNpc); return; }
   answered();
   if (P.atkT > 0 || P.dashT > 0) { P.buffer = .2; return; }
@@ -2427,6 +2619,7 @@ function wail() {
 }
 function hitEnemy(e, dmg, nx, nz, kb) {
   if (!e.alive || e.state === 'spawn' || e.state === 'break' || e.state === 'emerge' || e.state === 'leave' || (e.hid && dmg < 900) || (e.morphT > 0 && dmg < 900)) return;
+  if (e.cai && S.fin) { if (dmg >= 900) { e.alive = false; e.gone = true; e.mesh.visible = false; e.shadow.visible = false; } else caiHit(e); return; }
   if (e.rare && dmg >= 900) { rareLeave(e); return; }
   if (e.type === 'niang' && e.state === 'wind' && e.atk === 'call' && dmg < 900) { niangHeard(); return; }
   if (e.shieldUntil > T && dmg < 900) { e.flash = .08; burst(e.x, .9, e.z, 4, 'spark'); ringFx(e.x, e.z, .9, 0xffc040, .35); sfx.land(); return; } if (dmg < 900) dmg /= DIFF().hp; if (e.state === 'stunned' || e.sealed > 0) dmg *= 1.5; if (e.type === 'paper' && e.state === 'answer') dmg *= 2;
@@ -2440,6 +2633,7 @@ function hitEnemy(e, dmg, nx, nz, kb) {
 }
 function hurtPlayer(src) {
   if (P.inv > 0 || P.dashT > 0 || S.mode !== 'run') return;
+  if (S.fin && finalShield(src)) return;
   if (S.boons.robe && Math.random() < .3) { P.inv = .5; sfx.dodge(); ringFx(P.x, P.z, 1.2, 0xffffff, .3); return; }
   P.hp--; P.hurtA = .33; playAnim(pAnim, 'hurt', true); P.inv = DIFF().inv; S.hurt = 1; S.shake = Math.max(S.shake, .35); S.hitstop = .08; sfx.hurt(); const dx = P.x - src.x, dz = P.z - src.z, d = Math.hypot(dx, dz) || 1;
   P.vx += dx / d * 7; P.vz += dz / d * 7; burst(P.x, .9, P.z, 10, 'blood'); hudHp(); if (P.hp <= 0) playerDie();
@@ -3072,6 +3266,7 @@ addEventListener('keydown', e => {
   if (S.mode === 'boon') { const i = ['Digit1', 'Digit2', 'Digit3'].indexOf(e.code); if (i >= 0 && S.offer[i]) takeBoon(S.offer[i]); return; }
   if (e.code === 'KeyJ') attack(); if (e.code === 'Space' || e.code === 'ShiftLeft') dash(); if (e.code === 'KeyL') wail(); if (e.code === 'KeyK') talisman();
   if (e.code === 'KeyE' && S.mode === 'hub' && nearNpc) talkTo(nearNpc);
+  if (e.code === 'KeyE' && S.mode === 'run' && nearNail()) pullNail();
   if (S.mode === 'wake' && P.wakeT > .6) skipWake();
 });
 addEventListener('keyup', e => { keys[e.code] = false; });
@@ -3083,7 +3278,7 @@ canvas.addEventListener('contextmenu', e => e.preventDefault());
 const joy = {id: null, ox: 0, oy: 0, x: 0, y: 0};
 canvas.addEventListener('pointerdown', e => {
   if (S.mode === 'wake') { if (P.wakeT > .6) skipWake(); return; }
-  if (e.pointerType === 'mouse') { if (S.mode === 'talk') { advance(); return; } if (e.button === 0) attack(); else if (e.button === 2) wail(); else if (e.button === 1) { e.preventDefault(); talisman(); } return; }
+  if (e.pointerType === 'mouse') { if (S.mode === 'talk') { advance(); return; } if (e.button === 0) { S.atkHeld = true; attack(); } else if (e.button === 2) wail(); else if (e.button === 1) { e.preventDefault(); talisman(); } return; }
   if (S.mode === 'talk') { advance(); return; }
   if (joy.id !== null || e.clientX > innerWidth * .6) return; joy.id = e.pointerId; joy.ox = e.clientX; joy.oy = e.clientY;
   ui.joy.style.left = e.clientX + 'px'; ui.joy.style.top = e.clientY + 'px'; ui.joy.hidden = false; canvas.setPointerCapture(e.pointerId); });
@@ -3092,12 +3287,12 @@ canvas.addEventListener('pointermove', e => { if (e.pointerId !== joy.id) return
 const joyEnd = e => { if (e.pointerId !== joy.id) return; joy.id = null; joy.x = joy.y = 0; ui.joy.hidden = true; ui.knob.style.transform = ''; };
 canvas.addEventListener('pointerup', joyEnd); canvas.addEventListener('pointercancel', joyEnd);
 const padBtn = (id, fn) => $(id).addEventListener('pointerdown', e => { e.preventDefault(); if (S.mode === 'talk') advance(); else fn(); });
-padBtn('bAtk', () => { if (S.mode === 'hub' && nearNpc) talkTo(nearNpc); else if (S.mode === 'wake') skipWake(); else attack(); }); padBtn('bDash', dash); padBtn('bWail', wail); padBtn('bTal', talisman);
+padBtn('bAtk', () => { S.atkHeld = true; if (S.mode === 'hub' && nearNpc) talkTo(nearNpc); else if (S.mode === 'wake') skipWake(); else attack(); }); padBtn('bDash', dash); padBtn('bWail', wail); padBtn('bTal', talisman);
 function talkTo(n) { S.reacted = S.reacted || {}; if (n.an) playAnim(n.an, n.kind === 'priest' ? 'ring' : 'look', true);
   if (n.kind === 'priest') { S.talked = true; sfx.dbell();
     if (S.diedVisit && !S.reacted.priest) { S.reacted.priest = true; const k = S.deaths || 0; say(k <= 1 ? [['道士', '死在路上了？……沒關係，再埋一次就好。'], ['道士', '你身上沾了很多香火味。靈前的供桌拿去燒，燒了，下一次就走得遠一點。']] : [['道士', PRIEST_DIED[k % PRIEST_DIED.length]]]); }
-    else say(PRIEST[Math.min(S.funeral, 7) - 1]); }
-  else if (n.kind === 'mother') say(MOTHER(S.funeral));
+    else say(S.eighth ? PRIEST8[Math.min(S.chapter || 0, 6)] : PRIEST[Math.min(S.funeral, 7) - 1]); }
+  else if (n.kind === 'mother') say(S.eighth ? [['娘', MOTHER8[Math.min(S.chapter || 0, 6)]]] : MOTHER(S.funeral));
   else if (n.kind === 'kin') kinTalk(n.rel);
   else if (n.kind === 'shoes') say([['', n.rel.shoesText]]);
   else if (n.kind === 'altar') { S.altarSeen = true; hubPanel(altarPanel); }
@@ -3151,10 +3346,10 @@ function frame() {
     } else {
       ui.prompt.hidden = true; nearNpc = null;
       if (S.waveTimer > 0) { S.waveTimer -= dt; if (S.waveTimer <= 0) startWave(); }
-      if (!S.cleared && S.waveTimer <= 0) { if (S.calling) { S.calling.t -= dt; if (S.calling.t <= 0) endCall(true); } else { S.callT -= dt; if (S.callT <= 0 && (curCh().taboo === 'call' || curCh().taboo === 'mother') && enemies.some(e => e.alive) && !enemies.some(e => e.type === 'niang')) startCall(); } }
+      if (!S.cleared && S.waveTimer <= 0) { if (S.calling) { S.calling.t -= dt; if (S.calling.t <= 0) endCall(true); } else { S.callT -= dt; if (S.callT <= 0 && (curCh().taboo === 'call' || curCh().taboo === 'mother' || (S.eighth && S.chapter < 6)) && !S.fin && enemies.some(e => e.alive) && !enemies.some(e => e.type === 'niang')) { startCall(); if (S.eighth && curCh().taboo !== 'call' && curCh().taboo !== 'mother') S.callT += 8; } } }
       for (let i = enemies.length - 1; i >= 0; i--) { if (updateEnemy(enemies[i], (S.gongF > 0 ? dt * .03 : dt) * DIFF().tempo)) { const e = enemies[i]; if (e.an) e.an.tex.dispose(); scene.remove(e.mesh, e.shadow); if (e.extra) scene.remove(...e.extra); if (e.tele) scene.remove(e.tele, e.line); enemies.splice(i, 1); } }
       if (S.rareT > 0 && !S.cleared && S.waveTimer <= 0 && enemies.some((o) => o.alive && !o.rare)) { S.rareT -= dt; if (S.rareT <= 0) spawnRare(); }
-      if (!S.cleared && S.waveTimer <= 0 && enemies.length === 0) { const W = curRoom().waves; if (S.wave < W.length - 1) { S.wave++; S.waveTimer = 1.1; } else roomCleared(); }
+      if (!S.cleared && !S.noClear && S.waveTimer <= 0 && enemies.length === 0) { const W = curRoom().waves; if (S.wave < W.length - 1) { S.wave++; S.waveTimer = 1.1; } else roomCleared(); }
       const edt = S.gongF > 0 ? dt * .03 : dt;
       for (let i = eProj.length - 1; i >= 0; i--) { const p = eProj[i]; p.x += p.vx * edt; p.z += p.vz * edt; p.life -= edt; p.mesh.position.set(p.x, .8, p.z); if (!p.fixed) p.mesh.scale.setScalar(.7 + Math.sin(T * 30 + i) * .1 + Math.sin(T * 13 + i) * .06);
         wisp(p.x + (Math.random() - .5) * .12, .8 + (Math.random() - .5) * .12, p.z, p.col || 0xff7a2a, .38, .32, .5); if (p.core) p.core.position.set(p.x, .8, p.z + .01); if (p.pool) p.pool.position.set(p.x, .03, p.z);
@@ -3172,8 +3367,8 @@ function frame() {
         bride.mesh.position.set(bride.x, .35 + Math.sin(T * 2.5) * .12, bride.z); bride.mesh.scale.x = P.face; bride.shadow.position.set(bride.x, .015, bride.z);
         if (bride.t <= 0) { let best = null, bd = 7; for (const e of enemies) if (e.alive && e.state !== 'spawn' && !e.hid) { const d = Math.hypot(e.x - bride.x, e.z - bride.z); if (d < bd) { bd = d; best = e; } }
           if (best) { const dx = best.x - bride.x, dz = best.z - bride.z, d = Math.hypot(dx, dz) || 1; shootP(bride.x, bride.z, dx / d, dz / d, 10, S.dmgMul, false, 0xff5a6a, .5); pProj[pProj.length - 1].life = .9; bride.t = 2.5; } else bride.t = .4; } }
-      updatePickups(dt);
-      if (gate && gate.open && P.z < bounds.minZ + .7 && Math.abs(P.x) < 1.3) { gate.open = false; S.mode = 'leaving'; transition(() => { S.room++; enterRoom(); }); }
+      updatePickups(dt); updateEighth(dt);
+      if (gate && gate.open && P.z < bounds.minZ + .7 && Math.abs(P.x) < 1.3) { gate.open = false; S.mode = 'leaving'; if (S.room + 1 >= S.runRooms.length) { S.mode = 'chclear'; transition(chapterClear); } else transition(() => { S.room++; enterRoom(); }); }
     }
   }
   if (S.mode === 'dying') { P.dieT += raw; if (P.dieT > .55 && !S.dScare) { S.dScare = true; scare(CH_FACE[Math.min(6, S.chapter)] || 'ghost', {hold: 0}); } if (P.dieT > 1.8 && !S.onFade) transition(showDeath); for (const e of enemies) if (e.alive) { e.mesh.material.emissiveIntensity = .16; } }
