@@ -4246,6 +4246,11 @@ ctxCv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); ctxLost 
 /* three.js 會自己把貼圖和 shader 重新送上顯示卡，這裡只要把遊戲放回來 */
 ctxCv.addEventListener('webglcontextrestored', () => { ctxLost = false; lostNote.hidden = true; if (ctxPaused) S.paused = false; ctxPaused = false; }, false);
 
+/* ================= v0.25 修正：平面上出現三、四條白白的線 =================
+   那是「影子痤瘡」（shadow acne）：平平的桌面、棺材蓋把自己的影子算歪了，被切成一條亮一條暗。
+   在比較快的顯示卡上特別明顯。把影子沿著表面的方向推開一點點，條紋就不會出現。 */
+moon.shadow.normalBias = .045; moon.shadow.bias = -.0004;
+
 /* ================= v0.25：突臉回來了 —— 不是亂數，是「看準時機」 =================
    v0.21 把突臉的間隔拉到三分鐘，結果一整局幾乎沒有。現在改成：
    - 間隔放寬：任何兩次突臉至少 20 秒、大的至少 70 秒。
