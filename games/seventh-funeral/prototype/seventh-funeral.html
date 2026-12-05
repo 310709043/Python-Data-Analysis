@@ -361,10 +361,10 @@ const baseRT = renderer.capabilities.isWebGL2 && THREE.WebGLMultisampleRenderTar
 if (baseRT.samples) baseRT.samples = 2;
 const composer = new THREE.EffectComposer(renderer, baseRT);
 composer.addPass(new THREE.RenderPass(scene, camera));
-const bloom = new THREE.UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), .75, .5, .6);
+const bloom = new THREE.UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), .55, .45, .82);
 composer.addPass(bloom);
 const grade = new THREE.ShaderPass({
-  uniforms: {tDiffuse: {value: null}, res: {value: new THREE.Vector2(1, 1)}, pr: {value: 1}, aspect: {value: 1}, waves: {value: [new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4()]}, time: {value: 0}, hurt: {value: 0}, taboo: {value: 0}, fade: {value: 1}, focus: {value: .5}, tLo: {value: new THREE.Vector3(.72, .97, .9)}, tHi: {value: new THREE.Vector3(1.15, .95, .8)}, prt: {value: 0}, prMode: {value: 0}, tilt: {value: coarse ? 1 : 1.35}, lid: {value: 1}, wblur: {value: 0}},
+  uniforms: {tDiffuse: {value: null}, res: {value: new THREE.Vector2(1, 1)}, pr: {value: 1}, aspect: {value: 1}, waves: {value: [new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4()]}, time: {value: 0}, hurt: {value: 0}, taboo: {value: 0}, fade: {value: 1}, focus: {value: .5}, tLo: {value: new THREE.Vector3(.72, .97, .9)}, tHi: {value: new THREE.Vector3(1.15, .95, .8)}, prt: {value: 0}, prMode: {value: 0}, tilt: {value: coarse ? .4 : .5}, lid: {value: 1}, wblur: {value: 0}},
   vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }`,
   fragmentShader: `
     uniform sampler2D tDiffuse; uniform vec2 res; uniform float pr, aspect, time, hurt, taboo, fade, focus, tilt, lid, wblur, prt, prMode; uniform vec3 tLo, tHi; uniform vec4 waves[3]; varying vec2 vUv;
@@ -375,7 +375,7 @@ const grade = new THREE.ShaderPass({
       for (int i = 0; i < 3; i++) { vec4 w = waves[i]; if (w.w > .0005) {
         vec2 d = (uv - w.xy) * vec2(aspect, 1.); float dist = length(d); float ring = smoothstep(.08, 0., abs(dist - w.z));
         uv -= d / max(dist, 1e-4) / vec2(aspect, 1.) * ring * w.w; } }
-      float dy = uv.y - focus; float b = max(smoothstep(.14, .55, dy > 0. ? dy : -dy * .75) * tilt, wblur);
+      float dy = uv.y - focus; float b = max(smoothstep(.3, .75, dy > 0. ? dy : -dy * .75) * tilt, wblur);
       vec3 col;
       if (b < .03) col = texture2D(tDiffuse, uv).rgb;
       else { vec2 px = vec2(b) / res * pr; col = vec3(0.);
@@ -399,7 +399,7 @@ const grade = new THREE.ShaderPass({
         float ink = L < .14 ? 1. : L < .28 ? (h < .5 ? 0. : 1.) : L < .45 ? (h < .5 ? 1. : 0.) : L < .62 ? (h2 < .5 ? 1. : 0.) : 0.;
         bool rd = col.r > .18 && col.r > col.g * 1.7 && col.r > col.b * 1.4; vec3 paper = prMode > .5 ? vec3(.66,.07,.05) : vec3(.89,.85,.76), inkc = vec3(.055,.035,.03);
         col = (rd && prMode < .5) ? (L < .1 ? inkc : vec3(.68,.07,.05)) : mix(paper, inkc, ink); }
-      col += (hash(vUv * res + fract(time * 11.) * 77.) - .5) * .04;
+      col += (hash(vUv * res + fract(time * 11.) * 77.) - .5) * .022;
       if (lid < .999) { vec2 q = vUv - .5; float edge = lid * .6 * (1. - q.x * q.x * 2.4); float w = .03 + .08 * (1. - lid);
         col *= 1. - smoothstep(edge - w, edge, abs(q.y)); col *= mix(.45, 1., lid); col = mix(col, col * vec3(1.15, .8, .7), (1. - lid) * .6); }
       col *= 1. - fade;
@@ -413,7 +413,7 @@ function resize() { const w = innerWidth, h = innerHeight; renderer.setPixelRati
 const perf = {t: 0, n: 0, cool: 3};
 function perfTick(raw) { perf.cool -= raw; if (perf.cool > 0) return; perf.t += raw; perf.n++;
   if (perf.t < 1.5) return; const ms = perf.t / perf.n * 1000; perf.t = 0; perf.n = 0;
-  if (ms > 21 && PR > .55) { PR = Math.max(.55, +(PR - .15).toFixed(2)); resize(); perf.cool = 1.5; }
+  if (ms > 21 && PR > .85) { PR = Math.max(.85, +(PR - .15).toFixed(2)); resize(); perf.cool = 1.5; }
   else if (ms < 14 && PR < PR_MAX) { PR = Math.min(PR_MAX, +(PR + .1).toFixed(2)); resize(); perf.cool = 4; } }
 addEventListener('resize', resize); resize();
 
@@ -431,7 +431,7 @@ function glowCanvas() { const c = cv(128), g = c.getContext('2d'), gr = g.create
   gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.22, 'rgba(255,255,255,.4)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return c; }
 const glowTex = tex(glowCanvas(), true);
 const blobTex = (() => { const c = cv(64), g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-  gr.addColorStop(0, 'rgba(0,0,0,.75)'); gr.addColorStop(.6, 'rgba(0,0,0,.35)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return tex(c, true); })();
+  gr.addColorStop(0, 'rgba(0,0,0,.9)'); gr.addColorStop(.6, 'rgba(0,0,0,.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return tex(c, true); })();
 const std = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({color: c, roughness: .85}, o));
 function noiseFill(g, w, h, r, n, a, light) { for (let i = 0; i < n; i++) { g.fillStyle = light && r() > .5 ? `rgba(255,240,210,${r() * a * .4})` : `rgba(0,0,0,${r() * a})`; g.fillRect(r() * w, r() * h, 2, 2); } }
 
@@ -618,7 +618,7 @@ function burnShader(shader) {
       if (uBurn > .0005) { if (bv < uBurn * 1.04) totalEmissiveRadiance = uEdge * near * 1.8; else totalEmissiveRadiance += uEdge * (1. - smoothstep(uBurn * 1.04, uBurn * 1.04 + .09, bv)) * 3.5; }`);
 }
 function spriteMesh(t, w, h, pad = 0) {
-  const mat = new THREE.MeshStandardMaterial({map: t, alphaTest: .5, side: THREE.DoubleSide, roughness: 1, metalness: 0, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: .16});
+  const mat = new THREE.MeshStandardMaterial({map: t, alphaTest: .5, side: THREE.DoubleSide, roughness: 1, metalness: 0, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: .55});
   mat.userData.burn = {uBurn: {value: 0}, uEdge: {value: new THREE.Color(1, .45, .1)}, uSheet: {value: new THREE.Vector2(t.image && t.image.width || 48, t.image && t.image.height || 48)}};
   mat.onBeforeCompile = burnShader;
   const geo = new THREE.PlaneGeometry(w, h); geo.translate(0, h / 2 - pad, 0);
@@ -3203,9 +3203,9 @@ function neonTruck(x0, z0, x1, z1) {
 function litter(kind, x, z, rot, s = 1) { if (Math.abs(x) > 80) return; V20.litPend[kind].push([x, z, rot, s]); }
 const LIT_TEX = (() => { const mk = (draw) => { const c = cv(64), g = c.getContext('2d'); draw(g); const t = tex(c, true); return t; };
   return {
-    coin: mk((g) => { g.fillStyle = '#e6e0d0'; g.beginPath(); g.arc(32, 32, 28, 0, 7); g.fill(); g.fillStyle = 'rgba(0,0,0,.12)'; g.beginPath(); g.arc(36, 36, 24, 0, 7); g.fill(); g.clearRect(26, 26, 12, 12); g.strokeStyle = 'rgba(120,100,70,.5)'; g.lineWidth = 2; g.strokeRect(24, 24, 16, 16); }),
-    joss: mk((g) => { g.fillStyle = '#c9a23e'; g.fillRect(4, 12, 56, 40); g.fillStyle = '#e6c35a'; g.fillRect(20, 20, 24, 24); g.fillStyle = '#a3201c'; g.fillRect(28, 28, 8, 8); g.fillStyle = 'rgba(60,30,0,.25)'; g.fillRect(4, 44, 56, 8); }),
-    silver: mk((g) => { g.fillStyle = '#bcb8ae'; g.fillRect(6, 10, 52, 42); g.fillStyle = '#dcdad4'; g.fillRect(20, 20, 24, 22); g.fillStyle = 'rgba(0,0,0,.2)'; g.fillRect(6, 44, 52, 8); }),
+    coin: mk((g) => { g.fillStyle = '#9a9488'; g.beginPath(); g.arc(32, 32, 28, 0, 7); g.fill(); g.fillStyle = 'rgba(0,0,0,.12)'; g.beginPath(); g.arc(36, 36, 24, 0, 7); g.fill(); g.clearRect(26, 26, 12, 12); g.strokeStyle = 'rgba(120,100,70,.5)'; g.lineWidth = 2; g.strokeRect(24, 24, 16, 16); }),
+    joss: mk((g) => { g.fillStyle = '#86692a'; g.fillRect(4, 12, 56, 40); g.fillStyle = '#9c8038'; g.fillRect(20, 20, 24, 24); g.fillStyle = '#a3201c'; g.fillRect(28, 28, 8, 8); g.fillStyle = 'rgba(60,30,0,.25)'; g.fillRect(4, 44, 56, 8); }),
+    silver: mk((g) => { g.fillStyle = '#7e7a72'; g.fillRect(6, 10, 52, 42); g.fillStyle = '#94918a'; g.fillRect(20, 20, 24, 22); g.fillStyle = 'rgba(0,0,0,.2)'; g.fillRect(6, 44, 52, 8); }),
     char: mk((g) => { g.fillStyle = '#16110e'; g.beginPath(); for (let i = 0; i < 9; i++) { const a = i / 9 * 6.28, r = 16 + Math.random() * 14; g.lineTo(32 + Math.cos(a) * r, 32 + Math.sin(a) * r); } g.fill(); g.fillStyle = 'rgba(160,150,140,.4)'; g.fillRect(24, 26, 10, 6); g.fillStyle = 'rgba(200,90,20,.6)'; g.fillRect(40, 30, 4, 3); })};
 })();
 const LIT_SIZE = {coin: [.17, .17], joss: [.22, .22], silver: [.2, .2], char: [.24, .24]};
@@ -3402,6 +3402,23 @@ function v20Frame(raw, dt) {
     a.needsUpdate = true; }
 }
 
+/* ================= v0.21：看得清楚 —— 角色自己亮、戰鬥中不模糊 */
+/* 戰鬥中：畫面上下緣的模糊再減一半 */
+const V21 = {tilt: grade.uniforms.tilt.value, k: 1};
+const v20Frame0 = v20Frame; v20Frame = function (raw, dt) { v20Frame0(raw, dt);
+  const fight = area === 'run' && enemies.some((e) => e.alive && e.state !== 'spawn'); V21.k += ((fight ? .35 : 1) - V21.k) * (1 - Math.exp(-raw * 3)); grade.uniforms.tilt.value = V21.tilt * V21.k; v21Fallers(); };
+
+/* 鏡頭距離：1 = 標準，0.75 最近，1.5 最遠（大約是 v0.20 以前的距離再遠一點） */
+SET.cam = Math.min(1.5, Math.max(.75, +SET.cam || 1));
+function camZoom() { return SET.cam; }
+function camNudge(d) { if (!['run', 'hub'].includes(S.mode) || S.paused) return; SET.cam = Math.round(Math.min(1.5, Math.max(.75, SET.cam + d)) * 100) / 100; clearTimeout(V21.st); V21.st = setTimeout(saveSettings, 400); }
+addEventListener('wheel', (e) => { if (MENU_LAYERS.some((id) => !$(id).hidden)) return; camNudge(Math.sign(e.deltaY) * .05); }, {passive: true});
+addEventListener('keydown', (e) => { if (e.code === 'Minus' || e.code === 'NumpadSubtract') camNudge(.05); else if (e.code === 'Equal' || e.code === 'NumpadAdd') camNudge(-.05); });
+
+/* 天上飄下來的金紙：v0.20 拿掉了，加回來。頭七（送葬路，一路撒紙錢）多，其他區少一點，靈堂不飄 */
+function v21Fallers() { const n = area !== 'run' ? 0 : curCh().kind === 'road' ? 30 : 12; fallers.forEach((f, i) => { f.m.visible = i < n; }); }
+fallMat.emissive.setHex(0x7a5a16); /* 暗的地方也看得出是金色 */
+
 /* ================= menus：啟動畫面、標題選單、章節選擇、設定、暫停 ================= */
 const MENU_LAYERS = ['splash', 'pressLayer', 'titleLayer', 'panelLayer', 'introLayer', 'vidLayer', 'chapterCard', 'pauseLayer'];
 function screen(name) { for (const id of MENU_LAYERS) $(id).hidden = id !== name; const m = name && $(name).querySelector('.mlist button:not(:disabled), .chitem:not(:disabled), button'); if (m) setTimeout(() => m.focus(), 30); }
@@ -3501,11 +3518,12 @@ function settingsPanel(back) {
     <div class="setrow"><label for="sMaster">主音量</label><input type="range" id="sMaster" min="0" max="1" step="0.05" value="${SET.master}"></div>
     <div class="setrow"><label for="sMusic">音樂</label><input type="range" id="sMusic" min="0" max="1" step="0.05" value="${SET.music}"></div>
     <div class="setrow"><label>畫質</label>${seg('quality', [['auto', '自動'], ['high', '高'], ['low', '低']])}</div>
+    <div class="setrow"><label for="sCam">鏡頭距離</label><input type="range" id="sCam" min="0.75" max="1.5" step="0.05" value="${SET.cam}"><p class="setnote">近：角色大、看得清楚。遠：看得到的地圖多。遊戲中也可以用滑鼠滾輪或 − ／ = 鍵調。</p></div>
     <div class="setrow"><label>畫面震動</label>${seg('shake', [[true, '開'], [false, '關']])}</div>
     <div class="setrow"><label>版畫閃格</label>${seg('flash', [[true, '開'], [false, '關']])}</div>
     <div class="setrow"><label>難度</label>${seg('diff', DIFF_OPTS)}<p class="setnote" id="diffNote">${DIFF().note}</p></div>
 `, back);
-  $('sMaster').oninput = (e) => { SET.master = +e.target.value; saveSettings(); }; $('sMusic').oninput = (e) => { SET.music = +e.target.value; saveSettings(); };
+  $('sMaster').oninput = (e) => { SET.master = +e.target.value; saveSettings(); }; $('sMusic').oninput = (e) => { SET.music = +e.target.value; saveSettings(); }; $('sCam').oninput = (e) => { SET.cam = +e.target.value; saveSettings(); };
   bindSegs();
 }
 const DIFF_OPTS = [['easy', '安息'], ['normal', '守靈'], ['hard', '回魂']];
@@ -3518,7 +3536,7 @@ function pickDiff(next) {
   panel('NEW GAME', '選擇難度', `<div class="diffpick">${seg}<p class="setnote" id="diffNote">${DIFF().note}</p><p class="dim">之後可以在「設定」裡隨時更改。</p></div>`, openTitle, '<button class="btn" id="pdOk">開始守靈</button>');
   bindSegs(); $('pdOk').onclick = next;
 }
-const HOWTO = `<div class="keylist"><kbd>WASD／方向鍵</kbd><span>移動</span><kbd>J／滑鼠左鍵</kbd><span>攻擊（三段連擊）</span><kbd>空白鍵／Shift</kbd><span>衝刺（無敵）</span><kbd>K／滑鼠中鍵</kbd><span>定身符：定住敵人，受到的傷害 +50%</span><kbd>L／滑鼠右鍵</kbd><span>哭喪：範圍攻擊</span><kbd>E</kbd><span>在靈堂裡交談</span><kbd>Esc</kbd><span>暫停</span></div>
+const HOWTO = `<div class="keylist"><kbd>WASD／方向鍵</kbd><span>移動</span><kbd>J／滑鼠左鍵</kbd><span>攻擊（三段連擊）</span><kbd>空白鍵／Shift</kbd><span>衝刺（無敵）</span><kbd>K／滑鼠中鍵</kbd><span>定身符：定住敵人，受到的傷害 +50%</span><kbd>L／滑鼠右鍵</kbd><span>哭喪：範圍攻擊</span><kbd>E</kbd><span>在靈堂裡交談</span><kbd>滑鼠滾輪／− =</kbd><span>鏡頭拉近、拉遠</span><kbd>Esc</kbd><span>暫停</span></div>
   <p class="dim">每一章是一次葬禮，有自己的禁忌。破戒不會直接死，但會引來更糟的東西。手機：左半邊拖曳移動，右下角按鈕出手。</p>`;
 const CREDITS = `<dl class="credits"><div><dt>遊戲設計・劇本</dt><dd>（你的名字）</dd></div><div><dt>像素美術</dt><dd>Pixelwright 繪製</dd></div><div><dt>3D 與特效</dt><dd>three.js</dd></div><div><dt>音樂與音效</dt><dd>程式合成（之後換成真人錄音）</dd></div><div><dt>特別感謝</dt><dd>每一個在靈堂守過夜的人</dd></div></dl>`;
 $('mainMenu').onclick = (e) => { const b = e.target.closest('button'); if (!b || b.disabled) return; initAudio(); const act = b.dataset.act;
@@ -3955,7 +3973,7 @@ function updateEnemy(e, dt) {
   if (e.isBoss && !e.morphed && e.state !== 'spawn' && (e.raged || e.hp < e.maxHp * .5)) startMorph(e);
   if ((sealed || e.morphT > 0) && e.state !== 'spawn') { /* held by the talisman / mid-transformation */ if (e.morphT > 0) tint = 1; }
   else if (e.state === 'spawn') { const u = e.mesh.material.userData.burn;
-    if (!e.sigil && e.t < 1.25) { e.sigil = true; sigil(e.x, e.z, e.r * 2.4, e.elite ? 0xff4a3a : 0x9fe8ff, 1.3); }
+    if (!e.sigil && e.t < 1.25) { e.sigil = true; sigil(e.x, e.z, e.r * 1.5, e.elite ? 0xa8281e : 0x3c5a64, 1.3); }
     if (e.t < .8 && !e.mesh.visible) { e.mesh.visible = true; u.uEdge.value.setHex(e.elite ? 0xff3a2a : 0x7fe0ff); burst(e.x, .2, e.z, 8, 'paper'); burst(e.x, .2, e.z, 3, 'smoke'); sfx.rise(); }
     if (e.mesh.visible) { u.uBurn.value = clamp(e.t / .8, 0, 1); if (Math.random() < .5) wisp(e.x + (Math.random() - .5) * .6, .3 + Math.random() * e.h, e.z, e.elite ? 0xff4a3a : 0x8fe8ff, .2, .5, 1.2); }
     if (e.t <= 0) { e.state = 'chase'; u.uBurn.value = 0; u.uEdge.value.setHex(ETYPES[e.type].burnCol || 0xff7a26); } }
@@ -4510,8 +4528,8 @@ function updateEnemy(e, dt) {
   else if (sealed) { mat.emissive.setHex(0xffd27a); mat.emissiveIntensity = .35; e.mesh.position.x += Math.sin(T * 50) * .015; }
   else if (tint) { mat.emissive.setHex(0xff2a1a); mat.emissiveIntensity = .5 + Math.sin(T * 30) * .3; }
   else if (e.type === 'wuming') { mat.emissive.setHex(0x5a3a6a); mat.emissiveIntensity = .22 + Math.sin(T * 2.6) * .08; }
-  else if (e.elite) { mat.emissive.setHex(0xff3018); mat.emissiveIntensity = .3 + Math.sin(T * 8) * .12; }
-  else { mat.emissive.setHex(0xffffff); mat.emissiveIntensity = .16; }
+  else if (e.elite) { mat.emissive.setHex(0xff6a50); mat.emissiveIntensity = .6 + Math.sin(T * 8) * .12; }
+  else { mat.emissive.setHex(0xffffff); mat.emissiveIntensity = .55; }
   return false;
 }
 
@@ -4654,7 +4672,7 @@ function frame() {
   const portrait = innerHeight > innerWidth;
   if (S.mode === 'title') { const a = T * .05; camT.set(Math.sin(a) * 3.5, 5.2, 7.5 + Math.cos(a) * .8); lookT.set(0, .9, -2); }
   else { const fx2 = area === 'hub' ? clamp(P.x, -3, 3.5) : cl2(P.x, bounds.minX + 4.5, bounds.maxX - 4.5), fz = area === 'hub' ? clamp(P.z, -1.2, 2) : cl2(P.z, bounds.minZ + 3, bounds.maxZ - 2.6);
-    const hgt = portrait ? 13.5 : 9.5, back = portrait ? 13 : 10.5; camT.set(fx2, hgt, fz + back); lookT.set(fx2, .7, fz - .3);
+    const cz = camZoom(), hgt = .7 + ((portrait ? 10.6 : 7.3) - .7) * cz, back = -.3 + ((portrait ? 10.2 : 8.1) + .3) * cz; camT.set(fx2, hgt, fz + back); lookT.set(fx2, .7, fz - .3);
     if (S.focus && S.focus.t > 0) { S.focus.t -= raw; camT.set(S.focus.x, portrait ? 8.5 : 6.2, S.focus.z + (portrait ? 8.5 : 6.6)); lookT.set(S.focus.x, 1.4, S.focus.z); } }
   const k = 1 - Math.exp(-raw * (S.mode === 'title' ? 1 : 5)); camPos.lerp(camT, k); look.lerp(lookT, k);
   if (S.mode === 'wake' && S.wk) { const w = S.wk, sit = w.look, e = w.cam * w.cam * (3 - 2 * w.cam);
