@@ -4586,6 +4586,50 @@ const drawScareHd0 = drawScare; drawScare = function (raw) {
   g.globalAlpha = 1; const v = g.createRadialGradient(W / 2, H / 2, base * .3, W / 2, H / 2, Math.max(W, H) * .75); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, `rgba(10,0,0,${.9 * alpha})`); g.fillStyle = v; g.fillRect(0, 0, W, H);
 };
 
+/* ================= v0.25 保險絲：畫面整片變成咖啡色、人不見了 =================
+   鏡頭每一格都從「上一格的位置」慢慢靠過去。只要有一格算出無效的數字（NaN），
+   之後每一格都跟著壞，永遠回不來 —— 畫面只剩霧的顏色和介面。
+   這裡每一格檢查：玩家、怪物、鏡頭、震動、時間倍率。壞了就拉回上一個正常的值，
+   並把當時的狀況記下來（localStorage 'sf_diag'），下次就知道是誰弄壞的。 */
+const GUARD = {px: 0, pz: 0, ok: false, n: 0, logged: {}};
+const fin = (v) => typeof v === 'number' && Number.isFinite(v);
+function guardNote(what, extra) {
+  GUARD.n++; if (GUARD.logged[what] > 2) return; GUARD.logged[what] = (GUARD.logged[what] || 0) + 1;
+  let R = null; try { R = curRoom(); } catch (e) { /* 還沒進房 */ }
+  const rec = Object.assign({what, at: new Date().toISOString(), ch: S.chapter, room: R && R.name, mode: S.mode, area,
+    P: [P.x, P.z, P.vx, P.vz, P.dashT, P.bindT, !!P.tie], focus: S.focus && [S.focus.x, S.focus.z], meet: MEET.cur && MEET.cur.k, sc: SC && SC.face,
+    near: enemies.filter((e) => e.alive).slice(0, 12).map((e) => `${e.type}:${e.state}:${fin(e.x) ? 'ok' : 'NaN'}`),
+    hz: (bhz || []).slice(0, 8).map((h) => h.kind)}, extra || {});
+  console.warn('[seventh-funeral] 數值壞掉，已自動修回', rec);
+  try { const L = JSON.parse(localStorage.getItem('sf_diag') || '[]'); L.push(rec); localStorage.setItem('sf_diag', JSON.stringify(L.slice(-12))); } catch (e) { /* 存不了就算了 */ }
+}
+function guardWorld() {
+  if (!fin(S.shake)) { guardNote('shake'); S.shake = 0; }
+  if (!fin(S.timeScale)) { guardNote('timeScale'); S.timeScale = 1; }
+  if (!fin(S.hitstop)) S.hitstop = 0;
+  if (S.focus && !(fin(S.focus.x) && fin(S.focus.z) && fin(S.focus.t))) { guardNote('focus'); S.focus = null; }
+  if (!(fin(P.x) && fin(P.z))) { guardNote('player'); P.x = GUARD.ok ? GUARD.px : 0; P.z = GUARD.ok ? GUARD.pz : 0; P.vx = P.vz = 0; P.tie = null; }
+  else { GUARD.px = P.x; GUARD.pz = P.z; GUARD.ok = true; }
+  if (!fin(P.vx) || !fin(P.vz)) { guardNote('playerVel'); P.vx = P.vz = 0; }
+  for (const e of enemies) { if (!e.alive) continue;
+    if (fin(e.x) && fin(e.z)) { e.gx = e.x; e.gz = e.z; continue; }
+    guardNote('enemy', {type: e.type, state: e.state});
+    e.x = fin(e.gx) ? e.gx : P.x + 3; e.z = fin(e.gz) ? e.gz : P.z; if ('vx' in e) e.vx = 0; if ('vz' in e) e.vz = 0;
+    if (e.mesh) e.mesh.position.x = e.x, e.mesh.position.z = e.z; }
+  if (!(fin(bounds.minX) && fin(bounds.maxX) && fin(bounds.minZ) && fin(bounds.maxZ))) { guardNote('bounds'); Object.assign(bounds, {minX: -9, maxX: 9, minZ: -6, maxZ: 6}); }
+}
+const v25gFrame0 = v20Frame; v20Frame = function (raw, dt) { guardWorld(); v25gFrame0(raw, dt); guardWorld(); };
+/* 最後一道：要畫之前，鏡頭的位置一定要是正常的數字 */
+const vecOk = (v) => fin(v.x) && fin(v.y) && fin(v.z);
+const composerRender25 = composer.render.bind(composer);
+composer.render = function (d) {
+  if (!vecOk(camera.position) || !vecOk(camPos) || !vecOk(look)) {
+    guardNote('camera', {cam: [camera.position.x, camera.position.y, camera.position.z]}); guardWorld();
+    const x = fin(P.x) ? P.x : 0, z = fin(P.z) ? P.z : 0;
+    camPos.set(x, 7.3, z + 8); look.set(x, .7, z - .3); camT.copy(camPos); lookT.copy(look); S.shake = 0; S.focus = null;
+    camera.position.copy(camPos); camera.lookAt(look); }
+  return composerRender25(d); };
+
 /* ================= menus：啟動畫面、標題選單、章節選擇、設定、暫停 ================= */
 const MENU_LAYERS = ['splash', 'pressLayer', 'titleLayer', 'panelLayer', 'introLayer', 'vidLayer', 'chapterCard', 'pauseLayer'];
 function screen(name) { for (const id of MENU_LAYERS) $(id).hidden = id !== name; const m = name && $(name).querySelector('.mlist button:not(:disabled), .chitem:not(:disabled), button'); if (m) setTimeout(() => m.focus(), 30); }
