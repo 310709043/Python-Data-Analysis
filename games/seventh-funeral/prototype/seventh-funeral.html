@@ -2235,10 +2235,11 @@ function mapShell(R) {
     mesh.count = n; mesh.castShadow = true; add(mesh); }
   S.doors = R.doors.map((k) => { const p = k === 'n' ? [0, b.minZ - .55] : k === 's' ? [0, b.maxZ + .55] : k === 'e' ? [b.maxX + .55, 0] : [b.minX - .55, 0], rot = k === 'e' || k === 'w' ? Math.PI / 2 : 0;
     const red = std(0x5a1410, {roughness: .6}), g = new THREE.Group(); g.position.set(p[0], 0, p[1]); g.rotation.y = rot; add(g);
-    for (const sx of [-1.45, 1.45]) { const pl = new THREE.Mesh(new THREE.BoxGeometry(.24, 2.2, .24), red); pl.position.set(sx, 1.1, 0); pl.castShadow = true; g.add(pl); }
-    const beam = new THREE.Mesh(new THREE.BoxGeometry(3.3, .16, .3), red); beam.position.y = 2.25; g.add(beam);
-    const bar = new THREE.Mesh(new THREE.PlaneGeometry(2.66, 2.1), new THREE.MeshBasicMaterial({color: 0x9a1a12, transparent: true, opacity: .4, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide})); bar.position.y = 1.05; g.add(bar);
-    const to = S.runRooms[R.links[k]], tag = new THREE.Sprite(new THREE.SpriteMaterial({map: glowTex, color: to.visited ? 0xcfe2ff : 0xffd9a0, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: .5})); tag.position.set(0, 2.25, 0); tag.scale.setScalar(.6); g.add(tag);
+    const low = k === 's', ph = low ? .95 : 2.2; /* 南邊的門在鏡頭前面，做矮一點才不會擋到人 */
+    for (const sx of [-1.45, 1.45]) { const pl = new THREE.Mesh(new THREE.BoxGeometry(.24, ph, .24), red); pl.position.set(sx, ph / 2, 0); pl.castShadow = true; g.add(pl); }
+    if (!low) { const beam = new THREE.Mesh(new THREE.BoxGeometry(3.3, .16, .3), red); beam.position.y = 2.25; g.add(beam); }
+    const bar = new THREE.Mesh(new THREE.PlaneGeometry(2.66, low ? .8 : 2.1), new THREE.MeshBasicMaterial({color: 0x9a1a12, transparent: true, opacity: .4, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide})); bar.position.y = low ? .42 : 1.05; g.add(bar);
+    const to = S.runRooms[R.links[k]], tag = new THREE.Sprite(new THREE.SpriteMaterial({map: glowTex, color: to.visited ? 0xcfe2ff : 0xffd9a0, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: .5})); tag.position.set(0, low ? 1.05 : 2.25, 0); tag.scale.setScalar(.6); g.add(tag);
     return {k, to: R.links[k], x: p[0], z: p[1], bar, open: true}; });
   if (R.boss) gate = paifang(0, b.minZ - .55, '終'); else gate = null;
 }
