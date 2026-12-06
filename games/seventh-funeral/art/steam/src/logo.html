@@ -1,0 +1,102 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-serif-tc/900.css">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-serif-tc/300.css">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-serif-tc/500.css">
+<link rel="stylesheet" href="node_modules/@fontsource/yuji-boku/400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/zen-antique/400.css">
+<style>
+html,body{margin:0;background:transparent}
+body.plate{background:#0d0c0b}
+svg{display:block}
+</style></head><body>
+<svg id="logo" width="1280" height="720" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <!-- letterpress: solid ink, rough edge, sparse voids -->
+  <filter id="press" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.22" numOctaves="3" seed="3" result="n2"/>
+    <feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -14 9.6" result="holes"/>
+    <feComposite in="d" in2="holes" operator="in" result="h"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="12" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -.5 1.15" result="ga"/>
+    <feComposite in="h" in2="ga" operator="in"/>
+  </filter>
+  <!-- brush: feathered ink edge, gentle grain -->
+  <filter id="ink" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="11" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="7" result="d1"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="5" result="g"/>
+    <feDisplacementMap in="d1" in2="g" scale="4" result="d2"/>
+    <feGaussianBlur in="d2" stdDeviation="1.6" result="b"/>
+    <feComponentTransfer in="b" result="th"><feFuncA type="table" tableValues="0 0 .15 .9 1 1"/></feComponentTransfer>
+    <feGaussianBlur in="d2" stdDeviation="5" result="halo"/>
+    <feComponentTransfer in="halo" result="halo2"><feFuncA type="linear" slope=".18"/></feComponentTransfer>
+    <feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="2" seed="8" result="gr"/>
+    <feColorMatrix in="gr" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -.7 1.2" result="gra"/>
+    <feComposite in="th" in2="gra" operator="in" result="core"/>
+    <feMerge><feMergeNode in="halo2"/><feMergeNode in="core"/></feMerge>
+  </filter>
+  <!-- paper: fibrous texture -->
+  <filter id="paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.01 0.09" numOctaves="4" seed="9" result="f"/>
+    <feColorMatrix in="f" type="matrix" values="0 0 0 -.25 .02  0 0 0 -.25 .02  0 0 0 -.25 .02  0 0 0 0 1" result="fc"/>
+    <feComposite in="SourceGraphic" in2="fc" operator="arithmetic" k1="0" k2="1" k3="1" k4="-0.1" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="in" result="tex"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="4" result="e"/>
+    <feDisplacementMap in="tex" in2="e" scale="2"/>
+  </filter>
+  <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="5"/><feOffset dx="0" dy="6"/>
+    <feComponentTransfer><feFuncA type="linear" slope="0.75"/></feComponentTransfer>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="softsh" x="-10%" y="-10%" width="120%" height="130%"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feOffset dx="3" dy="5"/><feComponentTransfer><feFuncA type="linear" slope=".7"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="sealf"><feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="21" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3 2.1" result="h"/>
+    <feComposite in="SourceGraphic" in2="h" operator="in" result="c"/>
+    <feDisplacementMap in="c" in2="n" scale="3"/></filter>
+</defs>
+<g id="art"></g>
+</svg>
+<script>
+const v = new URLSearchParams(location.search).get('v')||'a';
+if (new URLSearchParams(location.search).get('plate')) document.body.className='plate';
+const ns='http://www.w3.org/2000/svg';
+const art=document.getElementById('art');
+art.innerHTML = {
+a: `
+ <g filter="url(#shadow)">
+  <g filter="url(#press)" fill="#e8e1cf">
+   <rect x="250" y="196" width="780" height="3"/><rect x="250" y="204" width="780" height="1"/>
+   <text x="640" y="420" text-anchor="middle" font-family="Zen Antique" font-size="196" letter-spacing="10">第<tspan fill="#e8e1cf" font-size="232" dy="6">七</tspan><tspan dy="-6">次葬禮</tspan></text>
+   <rect x="250" y="486" width="780" height="1"/><rect x="250" y="492" width="780" height="3"/>
+  </g>
+  <text x="648" y="556" text-anchor="middle" font-family="Noto Serif TC" font-weight="500" font-size="24" letter-spacing="17" fill="#cfc7b4">THE SEVENTH FUNERAL</text>
+  <g transform="translate(1176 300)" filter="url(#sealf)"><rect width="58" height="58" fill="#a3281e"/>
+   <text x="29" y="45" text-anchor="middle" font-family="Zen Antique" font-size="42" fill="#0d0c0b">七</text></g>
+ </g>`,
+b: `
+ <g filter="url(#shadow)">
+  <g filter="url(#ink)" fill="#ece6d6">
+   <text x="612" y="418" text-anchor="middle" font-family="Yuji Boku" font-size="214" letter-spacing="-4">第<tspan font-size="300" dy="28" dx="6">七</tspan><tspan dy="-28" dx="4">次葬禮</tspan></text>
+  </g>
+  <g fill="#cfc7b4" opacity=".92"><text x="640" y="566" text-anchor="middle" font-family="Noto Serif TC" font-weight="300" font-size="25" letter-spacing="19">THE SEVENTH FUNERAL</text></g>
+  <g transform="translate(1150 448) rotate(3)" filter="url(#sealf)"><rect width="64" height="64" fill="#a3281e"/>
+   <text x="32" y="50" text-anchor="middle" font-family="Zen Antique" font-size="46" fill="#100e0c">七</text></g>
+ </g>`,
+c: (()=>{ const ch=['第','七','次','葬','禮']; const xs=[268,452,640,826,1012]; const rot=[-3,2.5,-1.5,3,-2]; const dy=[6,-8,4,-4,8];
+   let s='<g filter="url(#softsh)">';
+   s+='<g fill="#7d6548"><rect x="150" y="352" width="980" height="7" rx="3"/><rect x="150" y="452" width="980" height="6" rx="3"/></g><g fill="#5c4733"><rect x="330" y="350" width="5" height="11"/><rect x="720" y="350" width="5" height="11"/><rect x="560" y="450" width="5" height="10"/><rect x="930" y="450" width="5" height="10"/></g>';
+   ch.forEach((c,i)=>{ const big=i===1?196:172;
+     s+=`<g transform="translate(${xs[i]} ${470+dy[i]}) rotate(${rot[i]})">
+       <text x="4" y="4" text-anchor="middle" font-family="Noto Serif TC" font-weight="900" font-size="${big}" fill="#8e2a20" stroke="#8e2a20" stroke-width="5" stroke-linejoin="round">${c}</text>
+       <g filter="url(#paper)"><text text-anchor="middle" font-family="Noto Serif TC" font-weight="900" font-size="${big}" fill="${['#e7dfcc','#efe8d6','#e3dac4','#e9e1cd','#e5dcc6'][i]}">${c}</text></g>
+       <clipPath id="cp${i}"><text text-anchor="middle" font-family="Noto Serif TC" font-weight="900" font-size="${big}">${c}</text></clipPath>
+       <g clip-path="url(#cp${i})" opacity=".35" stroke="#7a6a52" stroke-width="1.4"><line x1="-110" y1="${-big*.48}" x2="110" y2="${-big*.48+5}"/><line x1="-110" y1="${-big*.16}" x2="110" y2="${-big*.16-4}"/></g>
+     </g>`; });
+   s+=`</g><g fill="#cfc7b4"><text x="640" y="590" text-anchor="middle" font-family="Noto Serif TC" font-weight="300" font-size="25" letter-spacing="19">THE SEVENTH FUNERAL</text></g>`;
+   return s; })()
+}[v];
+if (new URLSearchParams(location.search).get('sub')==='0') for (const t of document.querySelectorAll('text')) if (t.textContent.includes('SEVENTH')) t.remove();
+</script></body></html>
