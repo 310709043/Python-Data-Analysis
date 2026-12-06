@@ -6561,6 +6561,238 @@ const updateHazards32 = updateHazards; updateHazards = function (dt) { const out
   const g = S.ring32; if (g && S.mode === 'run' && g.n.name) { g.t -= dt; if (g.t <= 0) { g.t = 3; sfx32.ring(); g.n.mesh.position.x = g.n.x + .03; setTimeout(() => { if (g.n.mesh) g.n.mesh.position.x = g.n.x; }, 120); } }
   return out; };
 
+/* ---------- v0.33：供桌上的供品（正側面、32 格，底部貼齊桌面） ---------- */
+const V33ART = (() => {
+  const {Px} = V24ART, C = {O: '#0e0c10', w0: '#f2ecdc', w1: '#d2c8b2', w2: '#9e9480', k0: '#3a3438', k1: '#221e24',
+    r0: '#d8443a', r1: '#a82a24', r2: '#6e1814', g0: '#f0d27a', g1: '#c8a048', g2: '#806024', br0: '#b89a5a', br1: '#7e6434', br2: '#4a3a1c',
+    flame: '#ffd890', straw0: '#d8c080', straw1: '#a08848', gn0: '#8ab048', gn1: '#5a7a2a', gn2: '#34501c', or0: '#f0a030', or1: '#c07018',
+    yl0: '#f0e070', yl1: '#c8b040', pu0: '#7a4a9a', pu1: '#4e2c6a', pk0: '#e8b0a0', pk1: '#c07868', sk0: '#e8c890', sk1: '#b88a50', fs0: '#a8b8c0', fs1: '#6e8088'};
+  const mk = () => Px(32, 32), fin = (P) => { P.outline(C.O); return P.c; };
+  const plate = (P, w = 11) => { P.ell(16, 29, w, 2, C.w1); P.ell(16, 28.5, w - 1, 1.4, C.w0); P.rect(16 - w + 2, 30, 2 * w - 4, 1, C.w2); };
+  /* 一對白蠟燭 */
+  function candles() { const P = mk(); for (const x of [10, 20]) { P.rect(x, 14, 3, 15, C.w0); P.rect(x + 2, 14, 1, 15, C.w1); P.rect(x - 1, 28, 5, 3, C.r1); P.dot(x + 1, 12, C.flame); P.dot(x + 1, 13, C.g0); P.dot(x + 1, 11, '#fff4c8'); } return fin(P); }
+  /* 一疊紙錢，中間一塊金箔 */
+  function money() { const P = mk(); for (let k = 0; k < 6; k++) { P.rect(8 + (k % 2), 28 - k * 2, 16, 2, k % 2 ? C.g1 : '#d8c8a0'); } P.rect(13, 19, 6, 4, C.g0); P.dot(15, 20, C.r1); P.dot(16, 21, C.r1); return fin(P); }
+  /* 一雙草鞋 */
+  function sandals() { const P = mk(); for (const x of [6, 17]) { P.ell(x + 4.5, 28, 5, 2.4, C.straw0); P.clipIn(() => { for (let k = 0; k < 9; k += 2) P.rect(x + k, 26, 1, 5, C.straw1); }); P.line(x + 2, 26, x + 4, 23, C.r1); P.line(x + 7, 26, x + 4, 23, C.r1); } return fin(P); }
+  /* 銅鈴，綁一條紅線 */
+  function bell() { const P = mk(); P.rect(15, 10, 2, 5, C.br1); P.ell(16, 10, 2, 1.5, C.br0); P.poly([[11, 27], [13, 15], [19, 15], [21, 27]], C.br0); P.clipIn(() => { P.rect(11, 15, 3, 13, '#d8bc78'); P.rect(18, 15, 4, 13, C.br1); P.rect(11, 22, 11, 1, C.br2); });
+    P.rect(10, 27, 12, 2, C.br1); P.rect(15, 29, 2, 2, C.br2); P.line(17, 11, 22, 16, C.r1); P.line(22, 16, 21, 20, C.r1); return fin(P); }
+  /* 小紙人：白紙剪的，臉沒畫 */
+  function paperman() { const P = mk(); P.ell(16, 11, 3.5, 3.5, C.w0); P.poly([[11, 16], [21, 16], [23, 26], [9, 26]], C.w0); P.rect(7, 17, 4, 2, C.w0); P.rect(21, 17, 4, 2, C.w0); P.rect(11, 26, 3, 5, C.w0); P.rect(18, 26, 3, 5, C.w0);
+    P.clipIn(() => { P.rect(19, 9, 6, 22, C.w1); P.rect(9, 20, 14, 1, C.r1); }); return fin(P); }
+  /* 小香爐，三支香 */
+  function censer() { const P = mk(); P.ell(16, 25, 7, 4.5, C.br1); P.rect(9, 21, 14, 3, C.br0); P.ell(16, 21, 7, 1.6, C.br0); P.ell(16, 21, 5.5, 1, C.k1); P.clipIn(() => P.ell(13, 25, 2.5, 3, C.br0));
+    for (const x of [11, 21]) P.rect(x - 1, 28, 2, 3, C.br2); for (const [x, h] of [[13, 10], [16, 12], [19, 9]]) { P.line(x, 21, x, 21 - h, C.r2); P.dot(x, 21 - h, C.flame); } return fin(P); }
+  /* 蘋果：一盤三顆 */
+  function apple() { const P = mk(); plate(P); for (const [x, y] of [[11, 24], [21, 24], [16, 19]]) { P.ell(x, y, 4, 3.6, C.r0); P.clipIn(() => { P.ell(x + 1.5, y + 1, 3, 3, C.r1); P.dot(x - 2, y - 1, '#f08070'); }); P.dot(x, y - 4, C.br2); P.dot(x + 1, y - 4, C.gn1); } return fin(P); }
+  /* 橘子：一盤，貼一張小紅紙 */
+  function orange() { const P = mk(); plate(P); for (const [x, y] of [[10, 24], [16, 25], [22, 24], [13, 19], [19, 19]]) { P.ell(x, y, 3.4, 3.2, C.or0); P.clipIn(() => P.ell(x + 1.2, y + 1, 2.4, 2.4, C.or1)); P.dot(x, y - 3, C.gn1); }
+    P.rect(15, 14, 3, 4, C.r0); P.dot(16, 15, C.g0); return fin(P); }
+  /* 柚子：一顆大的 */
+  function pomelo() { const P = mk(); plate(P, 9); P.ell(16, 20, 7, 7.5, '#d8d870'); P.clipIn(() => { P.ell(19, 22, 5, 6, '#b0b050'); P.dot(12, 16, '#f0f0a0'); P.dot(13, 17, '#f0f0a0'); }); P.ell(16, 12.5, 2, 1.2, C.gn1); P.line(16, 12, 18, 9, C.gn2); P.ell(20, 9, 2.5, 1.2, C.gn0); return fin(P); }
+  /* 甘蔗：兩根直立，綁紅紙 */
+  function cane() { const P = mk(); for (const x of [12, 18]) { P.rect(x, 2, 3, 29, C.pu0); P.clipIn(() => { P.rect(x + 2, 2, 1, 29, C.pu1); for (let y = 6; y < 31; y += 6) P.rect(x, y, 3, 1, '#c0a070'); }); P.line(x + 1, 2, x - 3, -2, C.gn0, 2); P.line(x + 1, 2, x + 5, -1, C.gn1, 2); }
+    P.rect(11, 18, 11, 3, C.r0); P.dot(16, 19, C.g0); return fin(P); }
+  /* 香蕉：一串 */
+  function banana() { const P = mk(); plate(P); for (let k = 0; k < 4; k++) { const y = 26 - k * 2.2; P.poly([[7, y], [10, y - 4], [24, y - 5], [26, y - 3], [12, y + 1]], k % 2 ? C.yl1 : C.yl0); }
+    P.rect(23, 14, 3, 5, C.gn1); P.dot(8, 24, C.br2); return fin(P); }
+  /* 鳳梨：禁忌供品 */
+  function pineapple() { const P = mk(); plate(P, 8); P.ell(16, 21, 6, 7, C.or0); P.clipIn(() => { for (let y = 14; y < 29; y += 3) for (let x = 9 + (y % 2) * 1.5; x < 24; x += 3) P.dot(x, y, C.br1); P.ell(19, 23, 3, 5, C.or1); });
+    for (const [a, b] of [[16, 3], [12, 6], [20, 5], [10, 9], [22, 9]]) P.line(16, 14, a, b, C.gn1, 2); P.line(16, 14, 16, 5, C.gn0, 2); return fin(P); }
+  /* 葡萄：禁忌供品，一串一串 */
+  function grapes() { const P = mk(); plate(P, 9); P.line(16, 6, 16, 10, C.br2, 2); P.ell(20, 8, 3, 1.5, C.gn1);
+    for (const [x, y] of [[12, 12], [16, 11], [20, 12], [10, 16], [14, 15], [18, 15], [22, 16], [12, 20], [16, 19], [20, 20], [14, 24], [18, 24], [16, 27]]) P.ell(x, y, 2.4, 2.4, (x + y) % 3 ? C.pu0 : '#6a3e8a'); P.clipIn(() => { P.rect(18, 9, 7, 17, C.pu1); P.dot(11, 11, '#a878c0'); P.dot(9, 15, '#a878c0'); }); return fin(P); }
+  /* 豬肉：一大塊三層肉，插一根筷子 */
+  function pork() { const P = mk(); plate(P, 12); P.poly([[6, 27], [8, 17], [24, 16], [27, 26]], C.pk0); P.clipIn(() => { P.rect(4, 16, 26, 3, '#f4ece0'); P.rect(4, 21, 26, 1, '#f4ece0'); P.rect(4, 24, 26, 3, C.pk1); P.rect(22, 16, 8, 12, C.pk1); });
+    P.line(19, 17, 23, 5, '#e8d8b0'); P.rect(9, 18, 5, 2, C.r0); return fin(P); }
+  /* 全雞：煮好的白斬雞，頭朝前 */
+  function chicken() { const P = mk(); plate(P, 12); P.ell(17, 22, 9, 6, C.sk0); P.clipIn(() => { P.ell(20, 25, 7, 4, C.sk1); P.dot(13, 19, '#f8e0b0'); }); P.ell(8, 18, 2.6, 2.4, C.sk0); P.line(9, 20, 11, 22, C.sk0, 2); P.rect(5, 18, 2, 1, C.or1); P.rect(7, 15, 2, 2, C.r0); P.dot(8, 17, C.k1);
+    P.line(24, 26, 27, 28, C.sk1, 2); return fin(P); }
+  /* 魚：一整條，盤子是長的 */
+  function fish() { const P = mk(); P.ell(16, 28, 14, 2, C.w1); P.ell(16, 27.5, 13, 1.4, C.w0); P.poly([[4, 23], [9, 19], [21, 19], [25, 22], [21, 26], [9, 26]], C.fs0); P.poly([[24, 22], [30, 18], [29, 23], [30, 27]], C.fs1);
+    P.clipIn(() => { P.rect(4, 24, 22, 2, C.fs1); for (let x = 11; x < 21; x += 3) P.line(x, 20, x + 2, 23, '#c8d4d8'); }); P.dot(7, 21, C.k1); P.rect(12, 17, 8, 2, C.r1); return fin(P); }
+  /* 紅龜粿：三個，墊著香蕉葉 */
+  function redcake() { const P = mk(); P.ell(16, 28, 13, 2.4, C.gn1); P.ell(16, 27.5, 12, 1.6, C.gn0); for (const [x, y] of [[10, 24], [22, 24], [16, 19]]) { P.ell(x, y, 5, 3.4, C.r0); P.clipIn(() => { P.ell(x + 1.5, y + 1, 4, 2.4, C.r1); P.rect(x - 2, y - 1, 4, 1, C.r2); P.dot(x, y + 1, C.r2); P.dot(x - 3, y, '#f08a7a'); }); } return fin(P); }
+  /* 麵線：一碗，綁紅紙 */
+  function noodle() { const P = mk(); P.poly([[7, 21], [25, 21], [22, 29], [10, 29]], C.w0); P.clipIn(() => { P.rect(19, 21, 7, 9, C.w1); P.rect(7, 24, 19, 1, '#5a7aa8'); }); P.rect(12, 29, 8, 2, C.w2);
+    P.ell(16, 20, 9, 3, '#f0e4c0'); P.clipIn(() => { for (let x = 9; x < 24; x += 2) P.line(x, 17, x + 1, 23, '#d8c898'); }); P.rect(13, 16, 6, 3, C.r0); P.dot(15, 17, C.g0); return fin(P); }
+  return {candles, money, sandals, bell, paperman, censer, apple, orange, pomelo, cane, banana, pineapple, grapes, pork, chicken, fish, redcake, noodle};
+})();
+
+/* ================= v0.33：供桌三層、出門的隨身物、祭品重抽、拿掉簡單模式 ================= */
+delete DIFFS.easy; if (SET.diff === 'easy') { SET.diff = 'normal'; saveSettings(); }
+
+/* ---------- 供桌：買的每一樣都擺上桌 ---------- */
+const UT = (k) => U(k) > 0; /* 禁忌供品撤下時是 -1：買過、但不算數 */
+const T33 = {}; const otex33 = (k) => T33[k] || (T33[k] = objTex32(V33ART[k]()));
+Object.assign(UPS.find((u) => u.k === 'hp'), {tier: 1, obj: 'candles', name: '一對白蠟燭'});
+Object.assign(UPS.find((u) => u.k === 'dmg'), {tier: 1, obj: 'money', name: '一疊紙錢'});
+Object.assign(UPS.find((u) => u.k === 'dash'), {tier: 1, obj: 'sandals', name: '一雙草鞋'});
+Object.assign(UPS.find((u) => u.k === 'wail'), {tier: 1, obj: 'bell', name: '銅鈴'});
+Object.assign(UPS.find((u) => u.k === 'save'), {tier: 1, obj: 'paperman', name: '替身紙人'});
+Object.assign(UPS.find((u) => u.k === 'gain'), {tier: 1, obj: 'censer', name: '小香爐'});
+UPS.push(
+  {k: 'apple', tier: 2, obj: 'apple', name: '蘋果', d: '平安：每一間房，第一次被打到不扣血。', max: 1, cost: [160]},
+  {k: 'orange', tier: 2, obj: 'orange', name: '橘子', d: '吉：每一輪出門，先送你一份祭品。', max: 1, cost: [140]},
+  {k: 'pomelo', tier: 2, obj: 'pomelo', name: '柚子', d: '佑：定身符定住的時間 +40%。', max: 1, cost: [120]},
+  {k: 'cane', tier: 2, obj: 'cane', name: '甘蔗', d: '節節高：每清完一間沒受傷的房，傷害 +10%（最多 +30%）。受傷就歸零。', max: 1, cost: [200]},
+  {k: 'banana', tier: 2, obj: 'banana', name: '香蕉', d: '招：每次選祭品，第一次重抽不用香火。', max: 1, cost: [150]},
+  {k: 'pineapple', tier: 2, obj: 'pineapple', taboo: true, name: '鳳梨', d: '這一輪得到的香火 ×1.5。', bad: '喪事不擺鳳梨，台語「旺來」，怕再來。每一輪多兩隻精英。', max: 1, cost: [180]},
+  {k: 'grapes', tier: 2, obj: 'grapes', taboo: true, name: '葡萄', d: '第三段連擊多砍出一道刀氣。', bad: '一串一串的，怕喪事接連。每次受傷多扣 1 格血。', max: 1, cost: [220]},
+  {k: 'pork', tier: 3, obj: 'pork', name: '豬肉', d: '被打到的時候，身邊的鬼被震開，各受 1 點傷害。', max: 1, cost: [240]},
+  {k: 'chicken', tier: 3, obj: 'chicken', name: '全雞', d: '雞啼鬼散：每間戰鬥房開打時，第一波的鬼先定住 1.5 秒。', max: 1, cost: [260]},
+  {k: 'fish', tier: 3, obj: 'fish', name: '魚', d: '年年有餘：打倒區域 Boss 之後，多一份稀有祭品。', max: 1, cost: [280]},
+  {k: 'redcake', tier: 3, obj: 'redcake', name: '紅龜粿', d: '最大生命 +2。', max: 1, cost: [300]},
+  {k: 'noodle', tier: 3, obj: 'noodle', name: '麵線', d: '長壽：替身紙人救你的時候，回滿血。（要先擺替身紙人）', max: 1, cost: [320]});
+const TIERS33 = [
+  {n: 1, title: '第一層 · 素供', lock: () => false},
+  {n: 2, title: '第二層 · 五果', lock: () => !S.eighth && (S.maxCh || 0) < 2, why: '打過二七，桌上才擺得下水果。'},
+  {n: 3, title: '第三層 · 三牲與粿', lock: () => !S.eighth && (S.maxCh || 0) < 4, why: '打過四七，才有人替你殺雞宰豬。'}];
+altarPanel = function (back) {
+  const inc = S.incense || 0;
+  const row = (u) => { const lv = U(u.k), own = lv !== 0, n = Math.abs(lv), maxed = n >= u.max, c = maxed ? 0 : u.cost[n];
+    const lvs = u.max > 1 ? `<span class="lv">${'●'.repeat(n)}${'○'.repeat(u.max - n)}</span>` : '';
+    const bad = '';
+    if (u.taboo && own) return `<button class="up" data-tog="${u.k}"><span class="n">${u.name}<span class="lv">${lv > 0 ? '擺著' : '撤下了'}</span></span><span class="c">${lv > 0 ? '撤下' : '擺回去'}</span><span class="d">${u.d}${u.bad ? `<br><span style="color:#e8a090">代價：${u.bad}</span>` : ''}</span></button>`;
+    return `<button class="up" data-up="${u.k}" ${maxed || inc < c ? 'disabled' : ''}><span class="n">${u.name}${lvs}</span><span class="c">${maxed ? '擺上了' : c + ' 香火'}</span><span class="d">${u.d}${u.bad ? `<br><span style="color:#e8a090">代價：${u.bad}</span>` : ''}</span></button>`; };
+  const html = TIERS33.map((t) => { const list = UPS.filter((u) => (u.tier || 1) === t.n);
+    const head = `<p class="setnote" style="margin:14px 0 6px;letter-spacing:.2em;color:var(--joss)">${t.title}</p>`;
+    return head + (t.lock() ? `<p class="dim" style="margin:0 0 6px">${t.why}</p>` : `<div class="uplist">${list.map(row).join('')}</div>`); }).join('');
+  panel('ALTAR', `供桌　·　香火 ${inc}`, `<p class="setnote">在路上殺鬼、清完房間，都會得到香火。死掉不會少。擺上供桌的東西，每一次醒來都會跟著你。禁忌供品可以隨時撤下。</p>${html}`, back);
+  $('pnBody').onclick = (e) => { const b = e.target.closest('[data-up],[data-tog]'); if (!b || b.disabled) return;
+    const k = b.dataset.up || b.dataset.tog;
+    if (b.dataset.tog) { S.ups[k] = -U(k); sfx.whisper(); resetRunStats(); writeSave(); hudHp(); }
+    else buyUp33(k);
+    altarProps33(); altarPanel(back);
+    setTimeout(() => { const n = $('pnBody').querySelector(`[data-up="${k}"]:not(:disabled),[data-tog="${k}"]`) || $('pnBack'); if (n) n.focus(); }, 60); };
+};
+function buyUp33(k) { const u = UPS.find((x) => x.k === k); if (!u) return false; const lv = U(k);
+  if (lv < 0) return false; /* 撤下的禁忌供品不用再買 */
+  const t = TIERS33.find((t) => t.n === (u.tier || 1)); if (t && t.lock()) return false;
+  const ok = buyUp(k); if (ok && u.tier > 1) toast(`${u.name}擺上供桌了。<small>${u.taboo ? '有人小聲說：「這個不能擺。」' : '桌上又滿了一點。'}</small>`, 2400); return ok; }
+
+/* 桌上的樣子：前面多一張矮供桌，分三排，後排墊高 */
+const AP33 = {meshes: []};
+function altarTable33() {
+  const lac = std(0xffffff, {map: lacquerTex, roughness: .45}), top = std(0x3a0e0a, {roughness: .4}), dark = std(0x2a120c, {roughness: .8});
+  box(3.1, .6, .54, lac, 0, .3, -3.22); box(3.3, .05, .64, top, 0, .63, -3.22);
+  box(3.1, .14, .16, dark, 0, .72, -3.44); box(3.1, .07, .16, dark, 0, .685, -3.26);
+  /* 桌裙：紅布 */
+  const cloth = new THREE.Mesh(new THREE.PlaneGeometry(3.1, .5), std(0xa3141a, {side: THREE.DoubleSide, roughness: .95})); cloth.position.set(0, .34, -2.895); add(cloth);
+  const t = new THREE.Mesh(new THREE.PlaneGeometry(.9, .36), std(0xffffff, {map: plaqueTex('供'), emissive: 0x331100, roughness: .7})); t.position.set(0, .38, -2.89); add(t);
+}
+function altarProps33() {
+  if (area !== 'hub') return;
+  for (const m of AP33.meshes) { areaGroup.remove(m); m.geometry.dispose(); m.material.dispose(); if (m.customDepthMaterial) m.customDepthMaterial.dispose(); }
+  AP33.meshes.length = 0;
+  const rows = [[1, .795, -3.44, .52], [2, .72, -3.26, .43], [3, .655, -3.06, .56]];
+  for (const [tier, y, z, gap] of rows) { const list = UPS.filter((u) => (u.tier || 1) === tier);
+    list.forEach((u, i) => { if (!U(u.k)) return; const off = U(u.k) < 0; const s = u.obj === 'cane' ? .64 : .54;
+      const m = spriteMesh(otex33(u.obj), s, s); m.position.set((i - (list.length - 1) / 2) * gap + (tier === 2 ? .1 : 0), y, z); m.rotation.x = .12;
+      if (off) { m.material.color.setHex(0x6a6a6a); m.material.emissiveIntensity = .15; }
+      areaGroup.add(m); AP33.meshes.push(m); }); }
+}
+
+/* ---------- 出門的隨身物：賣金紙的阿婆坐在金爐旁邊 ---------- */
+const CARRY33 = {
+  amulet: {name: '平安符', cost: 20, d: '擋下一次傷害。', flav: '「廟裡求的。下面的人也認得這張。」'},
+  rice: {name: '一把米和鹽', cost: 25, d: '每次丟定身符，同時撒出米鹽，把身邊的鬼全部推開。', flav: '「撒出去，它們就不敢靠過來。」'},
+  mugwort: {name: '艾草', cost: 30, d: '每清完一間房，回 1 格血。', flav: '「掛在門口的。你拿去，比較用得到。」'},
+  redline: {name: '紅線', cost: 35, d: '這一輪的第一份祭品，一定有稀有的。', flav: '「綁在手上。不要讓別人幫你解開。」'},
+  fushui: {name: '一碗符水', cost: 40, d: '最大生命 +2。', bad: '哭喪冷卻 +30%。', flav: '「道士放在這裡的。你小時候每年都喝這個。」'}};
+const carry33 = () => (S.ups && S.ups.carry33) || null;
+function carryPanel33(back) {
+  const inc = S.incense || 0, cur = carry33();
+  const rows = Object.entries(CARRY33).map(([k, c]) => `<button class="up" data-c="${k}" ${cur || inc < c.cost ? 'disabled' : ''}><span class="n">${c.name}</span><span class="c">${cur === k ? '帶著' : c.cost + ' 香火'}</span><span class="d">${c.d}${c.bad ? `<br><span style="color:#e8a090">代價：${c.bad}</span>` : ''}<br><span style="opacity:.6">${c.flav}</span></span></button>`).join('');
+  panel('CARRY', `出門要帶的東西　·　香火 ${inc}`, `<p class="setnote">${cur ? `你身上已經帶著${CARRY33[cur].name}了。一次只能帶一樣，用完、或是死在路上，就沒了。` : '一次只能帶一樣。用完、或是死在路上，就沒了。'}</p><div class="uplist">${rows}</div>`, back);
+  $('pnBody').onclick = (e) => { const b = e.target.closest('[data-c]'); if (!b || b.disabled) return; const k = b.dataset.c, c = CARRY33[k];
+    if (carry33() || (S.incense || 0) < c.cost) return; S.incense -= c.cost; S.ups.carry33 = k; sfx.chime(); writeSave(); hudInc(); for (const q of npcs) if (q.kind === 'carry33') q.verb = `和賣金紙的阿婆說話（帶著${c.name}）`;
+    say([['賣金紙的阿婆', c.flav]], () => {}); };
+}
+const buildHub33 = buildHub; buildHub = function () { const out = buildHub33.apply(this, arguments);
+  altarTable33(); altarProps33();
+  const n = npc('carry33', NPC_SPR.granny, 1.05, 1.58, -3.75, 2.3, 1, '賣金紙的阿婆'); n.verb = carry33() ? `和賣金紙的阿婆說話（帶著${CARRY33[carry33()].name}）` : '向阿婆買出門要帶的東西'; npcs.push(n);
+  return out; };
+const talkTo33 = talkTo; talkTo = function (n) { if (n && n.kind === 'carry33') { hubPanel(carryPanel33); return; } return talkTo33.apply(this, arguments); };
+
+/* ---------- 一輪開始：隨身物上身、橘子、鳳梨 ---------- */
+const resetRunStats33 = resetRunStats; resetRunStats = function () { const out = resetRunStats33.apply(this, arguments);
+  if (UT('redcake')) { P.maxHp += 2; P.hp = P.maxHp; }
+  if (UT('pineapple')) S.incMul = (S.incMul || 1) * 1.5;
+  return out; };
+const startRun33 = startRun; startRun = function () {
+  S.carryRun = carry33(); S.carryUsed = false; if (S.ups) delete S.ups.carry33; writeSave();
+  if (S.carryRun === 'fushui') { P.maxHp += 2; P.hp = P.maxHp; S.wailCdMul *= 1.3; }
+  S.reRun33 = 0; S.cane33 = 0; S.orange33 = UT('orange') ? 1.4 : 0;
+  return startRun33.apply(this, arguments); };
+const planRun33 = planRun; planRun = function () { const out = planRun33.apply(this, arguments);
+  if (UT('pineapple') && S.runRooms) { const c = S.runRooms.filter((R) => R.type === 'combat' && !R.elite && !R.boss && R.eliteW == null && R.waves && R.d >= 1).sort(() => Math.random() - .5);
+    for (const R of c.slice(0, 2)) R.eliteW = R.waves.length - 1; }
+  return out; };
+
+/* ---------- 每間房 ---------- */
+const enterRoom33 = enterRoom; enterRoom = function () { S.apple33 = false; S.roomHurt33 = false; const out = enterRoom33.apply(this, arguments);
+  const R = curRoom(); S.chick33 = UT('chicken') && R && R.type === 'combat' && !R.cleared && !R.boss && !R.final ? {wait: .35, armed: false} : null;
+  return out; };
+const roomCleared33 = roomCleared; roomCleared = function () { const R = curRoom(); const out = roomCleared33.apply(this, arguments);
+  if (area !== 'run' || !R) return out;
+  if (UT('cane') && !S.roomHurt33 && !R.boss) { const was = S.cane33 || 0; S.cane33 = Math.min(3, was + 1); if (S.cane33 > was) setTimeout(() => toast(`甘蔗：節節高。<small>傷害 +${S.cane33 * 10}%。受傷就歸零。</small>`, 1800), 1500); }
+  if (S.carryRun === 'mugwort' && P.hp < P.maxHp) { P.hp += 1; hudHp(); ringFx(P.x, P.z, 1.1, 0x9ad08a, .5); }
+  if (R.boss && UT('fish')) S.fish33 = 2.4;
+  S.chick33 = null; return out; };
+
+/* ---------- 受傷 ---------- */
+const playerDie33 = playerDie; playerDie = function () { S.pd33 = true; const had = S.saveLeft > 0 && S.mode === 'run'; const out = playerDie33.apply(this, arguments);
+  if (had && UT('noodle')) { P.hp = P.maxHp; hudHp(); setTimeout(() => toast('麵線：長壽。<small>替身紙人燒掉的時候，你的血全回來了。</small>', 2200), 2700); }
+  return out; };
+const hurtPlayer33 = hurtPlayer; hurtPlayer = function (src) {
+  if (S.mode === 'run' && !(P.inv > 0) && !(P.dashT > 0) && !S.fin) {
+    if (S.carryRun === 'amulet' && !S.carryUsed) { S.carryUsed = true; P.inv = 1; ringFx(P.x, P.z, 1.6, 0xffd060, .6); burst(P.x, 1, P.z, 14, 'paper'); if (sfx.seal) sfx.seal(); toast('平安符燒掉了。<small>它替你擋了一下。</small>', 2200); return; }
+    if (UT('apple') && !S.apple33) { S.apple33 = true; P.inv = .9; ringFx(P.x, P.z, 1.3, 0xff8a70, .5); sfx.dodge(); toast('蘋果：平安。<small>這一間房，第一下不算。</small>', 1600); return; } }
+  const h = P.hp; S.pd33 = false; const out = hurtPlayer33.apply(this, arguments);
+  if (P.hp < h && S.mode !== 'dying') { S.roomHurt33 = true; if (S.cane33) S.cane33 = 0;
+    if (UT('grapes') && P.hp > 0 && !S.pd33) { P.hp -= 1; hudHp(); if (P.hp <= 0) playerDie(); }
+    if (UT('pork') && area === 'run') { shockwave(P.x, P.z, .03, 1); ringFx(P.x, P.z, 2.3, 0xe8b0a0, .5);
+      for (const e of enemies) { if (!e.alive || e.state === 'spawn' || e.hid) continue; const dx = e.x - P.x, dz = e.z - P.z, d = Math.hypot(dx, dz); if (d < 2.3 + e.r) hitEnemy(e, S.dmgMul, dx / (d || 1), dz / (d || 1), 9); } } }
+  return out; };
+
+/* ---------- 打擊 ---------- */
+const hitEnemy33 = hitEnemy; hitEnemy = function (e, dmg, nx, nz, kb) { if (S.cane33 && UT('cane') && dmg < 900) dmg *= 1 + .1 * S.cane33; return hitEnemy33.call(this, e, dmg, nx, nz, kb); };
+const seal33 = seal; seal = function (e) { const out = seal33.apply(this, arguments); if (UT('pomelo') && e && e.sealed > 0 && !e.isBoss && e.type !== 'boss') e.sealed *= 1.4; return out; };
+const attack33 = attack; attack = function () { const t0 = P.comboT; const out = attack33.apply(this, arguments);
+  if (UT('grapes') && S.mode === 'run' && P.combo === 3 && P.comboT === .6 && t0 !== .6 && !S.boons.wave) { const dir = aimDir(); shootP(P.x, P.z, dir.x, dir.z, 12, 1.2 * S.dmgMul, true, 0xb080e0, .6); }
+  return out; };
+const talisman33 = talisman; talisman = function () { const was = P.talCd; const out = talisman33.apply(this, arguments);
+  if (S.carryRun === 'rice' && was <= 0 && P.talCd > 0 && S.mode === 'run') { burst(P.x, .6, P.z, 18, 'spark'); ringFx(P.x, P.z, 2.6, 0xf2ecdc, .55);
+    for (const e of enemies) { if (!e.alive || e.state === 'spawn' || e.hid || e.isBoss) continue; const dx = e.x - P.x, dz = e.z - P.z, d = Math.hypot(dx, dz) || 1; if (d < 2.6 + e.r) { e.kvx += dx / d * 10; e.kvz += dz / d * 10; } } }
+  return out; };
+
+/* ---------- 祭品重抽 ---------- */
+const reCost33 = () => (UT('banana') && !S.reFree33 ? 0 : Math.min(80, 10 * Math.pow(2, S.reRun33 || 0)));
+const offerBoons33 = offerBoons; offerBoons = function (o) {
+  if (!S.re33) { S.boonArgs33 = (o && typeof o === 'object') ? Object.assign({}, o) : {}; S.reFree33 = false;
+    if (S.carryRun === 'redline' && !S.carryUsed) { S.carryUsed = true; S.boonArgs33.rare = true; setTimeout(() => toast('手上的紅線緊了一下。<small>這一份有稀有的。</small>', 1800), 300); } }
+  const out = offerBoons33.call(this, S.boonArgs33);
+  let re = $('boonRe'); if (!re) { re = document.createElement('button'); re.id = 'boonRe'; re.className = 'boonburn'; const burn = $('boonBurn'); (burn || ui.boonCards).after(re); re.onclick = () => reroll33(); }
+  const c = reCost33(); re.disabled = (S.incense || 0) < c; re.textContent = `R · 重抽${c ? `（香火 ${c}）` : '（香蕉：這次不用香火）'}`;
+  return out; };
+function reroll33() { if (S.mode !== 'boon' || S.boonPicking) return; const c = reCost33(); if ((S.incense || 0) < c) { sfx.whisper(); return; }
+  if (c) { S.incense -= c; S.reRun33 = (S.reRun33 || 0) + 1; hudInc(true); } else S.reFree33 = true;
+  const ctx = S.boonCtx, after = S.boonAfter; S.re33 = true; try { offerBoons(Object.assign({}, S.boonArgs33, {ctx, after})); } finally { S.re33 = false; }
+  burst(P.x, 1, P.z, 8, 'paper'); }
+addEventListener('keydown', (e) => { if (S.mode === 'boon' && e.code === 'KeyR' && !e.repeat) reroll33(); });
+
+/* ---------- 每一格：橘子、雞啼、魚 ---------- */
+const updateHazards33 = updateHazards; updateHazards = function (dt) { const out = updateHazards33.apply(this, arguments);
+  if (area !== 'run' || S.mode !== 'run') return out;
+  if (S.orange33 > 0 && (S.orange33 -= dt) <= 0) offerBoons({ctx: 'npc', after: '橘子：吉。<small>供桌上的橘子，少了一顆。</small>'});
+  if (S.fish33 > 0 && (S.fish33 -= dt) <= 0) offerBoons({rare: true, ctx: 'npc', after: '魚：年年有餘。<small>盤子裡的魚，眼睛還是亮的。</small>'});
+  const ck = S.chick33; if (ck) { const live = enemies.filter((e) => e.alive && e.state !== 'spawn' && !e.hid && !e.isBoss && e.type !== 'boss');
+    if (live.length) { if ((ck.wait -= dt) <= 0) { S.chick33 = null; for (const e of live) { seal(e); e.sealed = 1.5; }
+      ringFx(P.x, P.z, 3.4, 0xfff0c8, .5); S.shake = Math.max(S.shake, .2); if (sfx.gongBig) sfx.chime(); toast('遠遠的，有一隻雞啼了。<small>它們全部停了一下。</small>', 1800); } } }
+  return out; };
+
 /* ================= menus：啟動畫面、標題選單、章節選擇、設定、暫停 ================= */
 const MENU_LAYERS = ['splash', 'pressLayer', 'titleLayer', 'panelLayer', 'introLayer', 'vidLayer', 'chapterCard', 'pauseLayer'];
 function screen(name) { for (const id of MENU_LAYERS) $(id).hidden = id !== name; const m = name && $(name).querySelector('.mlist button:not(:disabled), .chitem:not(:disabled), button'); if (m) setTimeout(() => m.focus(), 30); }
@@ -6668,7 +6900,7 @@ function settingsPanel(back) {
   $('sMaster').oninput = (e) => { SET.master = +e.target.value; saveSettings(); }; $('sMusic').oninput = (e) => { SET.music = +e.target.value; saveSettings(); }; $('sCam').oninput = (e) => { SET.cam = +e.target.value; saveSettings(); };
   bindSegs();
 }
-const DIFF_OPTS = [['easy', '安息'], ['normal', '守靈'], ['hard', '回魂']];
+const DIFF_OPTS = [['normal', '守靈'], ['hard', '回魂']];
 function bindSegs() {
   for (const g of document.querySelectorAll('.seg')) for (const b of g.querySelectorAll('button')) b.onclick = () => { const k = g.dataset.k; SET[k] = b.dataset.v === 'true' ? true : b.dataset.v === 'false' ? false : b.dataset.v; for (const o of g.querySelectorAll('button')) o.setAttribute('aria-pressed', o === b); saveSettings();
     if (k === 'diff' && $('diffNote')) $('diffNote').textContent = DIFF().note; };
