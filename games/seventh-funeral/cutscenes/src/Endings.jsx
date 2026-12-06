@@ -2,6 +2,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, Freeze, staticFile, useCurrentFrame, random} from 'remotion';
 import {Still, Sprite, Joss, Fog, Flicker, Vignette, Grain, Bars, Caption, FadeBlack, SERIF, lin, Px, P, Rows, Glitch} from './kit';
+import {t, big, subTitle, LATIN} from './i18n';
 import {A8} from './Opening';
 import priestData from '../public/taoist-priest.json';
 import motherData from '../public/mother.json';
@@ -217,8 +218,8 @@ const C3 = () => {
   const o1 = lin(f, 10, 40, 0, 1), o2 = lin(f, 70, 95, 0, 1), out = lin(f, 160, 180, 1, 0);
   return (
     <AbsoluteFill style={{background: '#000', alignItems: 'center', justifyContent: 'center', fontFamily: SERIF, color: '#efe8d8'}}>
-      <div style={{position: 'absolute', top: 360, fontSize: 120, fontWeight: 900, letterSpacing: '.25em', opacity: o1 * out, textShadow: '0 0 40px rgba(180,30,20,.5)'}}>第八次葬禮</div>
-      <div style={{position: 'absolute', top: 560, fontSize: 40, letterSpacing: '.2em', opacity: o2 * out, color: '#cfc4ad'}}>你又醒了。棺材蓋是開著的。</div>
+      <div style={{position: 'absolute', top: 360, ...big(120, .25), fontWeight: 900, opacity: o1 * out, textShadow: '0 0 40px rgba(180,30,20,.5)'}}>{t('第八次葬禮')}</div>
+      <div style={{position: 'absolute', top: 560, fontSize: 40, letterSpacing: LATIN ? '.04em' : '.2em', opacity: o2 * out, color: '#cfc4ad'}}>{t('你又醒了。棺材蓋是開著的。')}</div>
     </AbsoluteFill>
   );
 };
@@ -366,10 +367,10 @@ const D10 = () => {
   const o1 = Math.min(lin(f, 20, 50, 0, 1), lin(f, 140, 160, 1, 0)), o2 = Math.min(lin(f, 165, 190, 0, 1), lin(f, 220, 240, 1, 0));
   return (
     <AbsoluteFill style={{background: '#000', alignItems: 'center', justifyContent: 'center', fontFamily: SERIF, color: '#efe8d8'}}>
-      <div style={{position: 'absolute', fontSize: 72, letterSpacing: '.4em', opacity: o1}}>她守住了。</div>
+      <div style={{position: 'absolute', fontSize: 72, letterSpacing: LATIN ? '.08em' : '.4em', opacity: o1}}>{t('她守住了。')}</div>
       <div style={{position: 'absolute', textAlign: 'center', opacity: o2}}>
-        <div style={{fontSize: 96, fontWeight: 900, letterSpacing: '.22em'}}>第七次葬禮</div>
-        <div style={{marginTop: 22, fontSize: 32, letterSpacing: '.6em', color: '#b3a68c'}}>真結局　換你喊她</div>
+        <div style={{...big(96, .22), fontWeight: 900}}>{t('第七次葬禮')}</div>
+        <div style={{marginTop: 22, fontSize: 32, letterSpacing: LATIN ? '.12em' : '.6em', color: '#b3a68c'}}>{t('真結局　換你喊她')}</div>
       </div>
     </AbsoluteFill>
   );

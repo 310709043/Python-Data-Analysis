@@ -2,6 +2,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, random} from 'remotion';
 import {Still, Sprite, Joss, Fog, Flicker, Vignette, Grain, Bars, Caption, FadeBlack, SERIF, lin} from './kit';
+import {t, big, subTitle, LATIN} from './i18n';
 import motherData from '../public/mother.json';
 import priestData from '../public/taoist-priest.json';
 
@@ -211,10 +212,10 @@ const A9 = () => {
   const blur = lin(f, t0, t0 + 30, 8, 0);
   return (
     <AbsoluteFill style={{background: '#000', alignItems: 'center', justifyContent: 'center', fontFamily: SERIF, color: '#efe8d8'}}>
-      <div style={{position: 'absolute', fontSize: 64, letterSpacing: '.4em', opacity: o1}}>不要回應。</div>
+      <div style={{position: 'absolute', fontSize: 64, letterSpacing: LATIN ? '.08em' : '.4em', opacity: o1}}>{t('不要回應。')}</div>
       <div style={{position: 'absolute', textAlign: 'center', opacity: o2, filter: `blur(${blur}px)`}}>
-        <div style={{fontSize: 150, fontWeight: 900, letterSpacing: '.22em', color: '#f2ead8', textShadow: '0 0 40px rgba(180,30,20,.55)'}}>第七次葬禮</div>
-        <div style={{marginTop: 26, fontSize: 30, letterSpacing: '.9em', color: '#b3a68c'}}>THE SEVENTH FUNERAL</div>
+        <div style={{...big(150, .22), fontWeight: 900, color: '#f2ead8', textShadow: '0 0 40px rgba(180,30,20,.55)'}}>{t('第七次葬禮')}</div>
+        <div style={{marginTop: 26, fontSize: 30, letterSpacing: '.9em', color: '#b3a68c'}}>{subTitle()}</div>
       </div>
     </AbsoluteFill>
   );

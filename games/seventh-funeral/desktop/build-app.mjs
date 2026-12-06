@@ -29,7 +29,11 @@ for (const rel of new Set(ex)) {
 
 // 字型：fontsource（OFL）
 let css = '';
-const fonts = [['noto-serif-tc', ['500', '900']], ['noto-sans-tc', ['400', '500']], ['ibm-plex-mono', ['400', '500']]];
+const fonts = [['noto-serif-tc', ['500', '900']], ['noto-sans-tc', ['400', '500']], ['ibm-plex-mono', ['400', '500']],
+  // 其他語言：简中／日文／韓文（v0.36 語言切換）
+  ['noto-serif-sc', ['500', '900']], ['noto-sans-sc', ['400', '500']],
+  ['noto-serif-jp', ['500', '900']], ['noto-sans-jp', ['400', '500']],
+  ['noto-serif-kr', ['500', '900']], ['noto-sans-kr', ['400', '500']]];
 for (const [pkg, weights] of fonts) {
   const dir = path.join(nm, '@fontsource', pkg);
   for (const w of weights) {

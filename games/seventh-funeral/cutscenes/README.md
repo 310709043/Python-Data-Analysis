@@ -35,7 +35,17 @@ npm run audio
 npm run render
 ```
 
-輸出在 `out/`：`opening.mp4`、`surface-ending.mp4`、`true-ending.mp4`。想邊改邊看，用 `npm run studio`，會在瀏覽器開一個可以拖時間軸的預覽。
+輸出在 `out/`：`opening.mp4`、`surface-ending.mp4`、`true-ending.mp4`。
+
+### 其他語言的字幕版
+
+字幕和標題字卡是燒在畫面上的，所以每種語言各輸出一支。翻譯在 `src/i18n.js`，字型子集用 `node tools/fetch-fonts.mjs` 下載（改了字幕要重新跑）。輸出時加上 `--props`：
+
+```bash
+npx remotion render src/index.js Opening out/opening-full.en.mp4 --codec=h264 --crf=22 --scale=0.75 --props='{"lang":"en"}'
+```
+
+`lang` 可以是 `zh-CN`、`en`、`ja`、`ko`。遊戲用的版本再轉成 1280×720 的 mp4 和 webm，放在 `../prototype/video/<名字>.<語言>.mp4`（例如 `opening.en.mp4`），切到那個語言時遊戲會自動播對應的版本。想邊改邊看，用 `npm run studio`，會在瀏覽器開一個可以拖時間軸的預覽。
 
 ## 授權提醒
 

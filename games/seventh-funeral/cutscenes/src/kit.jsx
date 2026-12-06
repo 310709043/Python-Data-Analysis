@@ -1,12 +1,20 @@
 // 共用元件：遊戲截圖推鏡、像素角色動畫、紙錢、霧、燭光、膠片顆粒、黑邊、字幕
 import React from 'react';
 import {AbsoluteFill, Img, interpolate, Easing, random, staticFile, useCurrentFrame, useVideoConfig, delayRender, continueRender} from 'remotion';
+import {LANG, LATIN, t} from './i18n';
 
 // 字型：思源宋體（Noto Serif TC），只含影片用到的字，放在 public/fonts（用 Google Fonts 的 text= 子集下載）
-export const SERIF = 'SevenSerif';
+// 其他語言：serif400-<lang>.ttf（Noto Serif SC／JP／KR，英文用 Noto Serif），用 tools/fetch-fonts.mjs 下載
+// 非繁中版本另外載入繁中子集當後備（標題底下那行「第七次葬禮」）
+export const SERIF = LANG === 'zh-TW' ? 'SevenSerif' : 'SevenSerif, SevenSerifTC';
 if (typeof document !== 'undefined') {
   const h = delayRender('font');
-  Promise.all(['400', '900'].map((w) => new FontFace(SERIF, `url(${staticFile(`fonts/serif${w}.ttf`)}) format('truetype')`, {weight: w}).load().then((ff) => document.fonts.add(ff))))
+  const faces = [];
+  for (const w of ['400', '900']) {
+    faces.push(['SevenSerif', `fonts/serif${w}${LANG === 'zh-TW' ? '' : '-' + LANG}.ttf`, w]);
+    if (LANG !== 'zh-TW') faces.push(['SevenSerifTC', `fonts/serif${w}.ttf`, w]);
+  }
+  Promise.all(faces.map(([fam, file, w]) => new FontFace(fam, `url(${staticFile(file)}) format('truetype')`, {weight: w}).load().then((ff) => document.fonts.add(ff))))
     .then(() => continueRender(h)).catch((e) => { console.error(e); continueRender(h); });
 }
 
@@ -107,7 +115,7 @@ export const Caption = ({text, from, to, size = 40}) => {
   if (f < from || f > to) return null;
   return (
     <div style={{position: 'absolute', left: 0, right: 0, bottom: (BAR - size * 1.4) / 2, textAlign: 'center', fontFamily: SERIF, fontSize: size,
-      color: '#efe8d8', letterSpacing: '.18em', opacity: o, textShadow: '0 0 18px rgba(0,0,0,.9)'}}>{text}</div>
+      color: '#efe8d8', letterSpacing: LATIN ? '.03em' : '.18em', opacity: o, textShadow: '0 0 18px rgba(0,0,0,.9)'}}>{t(text)}</div>
   );
 };
 

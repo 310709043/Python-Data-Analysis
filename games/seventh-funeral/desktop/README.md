@@ -95,5 +95,5 @@ Electron 遊戲的 Steam 介面有時候會不出現。`main.js` 已經加了常
 ## 授權
 
 - three.js：MIT
-- Noto Serif TC、Noto Sans TC、IBM Plex Mono：SIL Open Font License 1.1。授權檔會被複製到 `app/fonts/`。
+- Noto Serif／Sans 的 TC、SC、JP、KR（繁中、简中、日文、韓文），IBM Plex Mono：SIL Open Font License 1.1。授權檔會被複製到 `app/fonts/`。
 - Electron、Chromium：授權檔在打包好的資料夾裡（`LICENSE.electron.txt`、`LICENSES.chromium.html`）。
