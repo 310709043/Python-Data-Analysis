@@ -55,3 +55,4 @@
 - [tasks.md](tasks.md)：待辦清單
 - [devlog.md](devlog.md)：開發日誌
 - [map-plan.md](map-plan.md)：地圖規劃（一區一張迷宮地圖）
+- [store/](store/README.md)：Steam 商店頁文字（五種語言的簡介、標籤、AI 揭露草稿）
