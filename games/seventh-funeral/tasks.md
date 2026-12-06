@@ -11,7 +11,7 @@
 - [ ] 找 5 個沒玩過的人試玩頭七～二七（看他們玩，不要教）
 - [ ] 想英文名，查中英文名有沒有撞名
 - [ ] 申請 Steamworks 帳號（100 美元、稅務表、銀行帳戶）
-- [ ] 製作群上的名字要寫什麼（目前是「（你的名字）」，在 `prototype/seventh-funeral.html` 搜尋 `CREDIT_NAME`）
+- [x] 製作群上的名字：老鷹工作室（要改就在 `prototype/seventh-funeral.html` 搜尋 `CREDIT_NAME`）
 - [ ] 在 Windows 電腦上照 `desktop/README.md` 跑一次 `npm install`、`npm start`，用手把打一間房
 - [ ] 換不換程式圖示（`desktop/build/icon.png`，遺照圓框加「七」）
 

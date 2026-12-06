@@ -25,7 +25,7 @@
     "appId": "tw.seventhfuneral.game",
     "productName": "SeventhFuneral",
     "executableName": "SeventhFuneral",
-    "copyright": "第七次葬禮",
+    "copyright": "© 2026 老鷹工作室",
     "asar": false,
     "directories": {
       "output": "dist"
@@ -69,5 +69,6 @@
       "zh-CN",
       "en-US"
     ]
-  }
+  },
+  "author": "老鷹工作室"
 }
