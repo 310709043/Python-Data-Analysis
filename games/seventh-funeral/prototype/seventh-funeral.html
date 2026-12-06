@@ -4959,6 +4959,288 @@ const v19Kill26 = v19Kill; v19Kill = function (e) { v19Kill26.apply(this, argume
 const enterRoom26 = enterRoom; enterRoom = function () { v24Init(); v26Init(); const out = enterRoom26.apply(this, arguments); v26Best(); return out; };
 const bestiaryPanel26 = bestiaryPanel; bestiaryPanel = function () { v24Init(); v26Init(); v24Best(); v26Best(); return bestiaryPanel26.apply(this, arguments); };
 
+/* ---------- v0.27：四七・辦桌喜堂的四隻新怪（側面、朝右）。喜堂是紅的，所以怪只用白和黑 ---------- */
+const V27ART = (() => {
+  const {Px, rot, sheet} = V24ART, C = {O: '#141218',
+    w0: '#f6f3ec', w1: '#dcd7cc', w2: '#aaa497', w3: '#6e695f', k0: '#4a4652', k1: '#26232b', k2: '#121016',
+    sk0: '#e4ded2', sk1: '#bdb5a6', sk2: '#857d70', st0: '#e8ecf0', st1: '#a8aeb6', st2: '#646a72', bam: '#b8b08a', bam2: '#7a7250'};
+
+  /* ================= 總鋪師：大肚子、白汗衫、黑圍裙、白雨鞋，肩上一條毛巾，手上一把大菜刀 ================= */
+  function cleaver(P, x, y, a, s = 1) { /* 刀：刀柄黑、刀身亮，一個掛刀的洞 */
+    const R = (dx, dy) => rot(x + dx * s, y + dy * s, x, y, a);
+    P.line(...R(0, 0), ...R(-4, 0), C.k2, 2);
+    P.poly([R(0, -2), R(11, -3), R(12, 6), R(1, 6)], C.st1); P.poly([R(0, -2), R(11, -3), R(11, -1), R(0, 0)], C.st0); P.line(...R(1, 6), ...R(12, 6), C.w0, 1);
+    P.dot(...R(9, 0), C.k1); }
+  function chef(o = {}) { const F = 64, P = Px(F, F), G = 62, b = o.b || 0, tilt = o.tilt || 0, lg = o.legs || [0, 0];
+    const R = (x, y) => rot(x, y + b, 30, G, tilt), L = (x0, y0, x1, y1, c, t) => P.line(...R(x0, y0), ...R(x1, y1), c, t), poly = (pts, c) => P.poly(pts.map((p) => R(...p)), c);
+    /* 腿：黑褲子、白雨鞋 */
+    const leg = (s, far) => { const ph = lg[s], hx = 26 + s * 7, fx = hx + ph; L(hx, 52, fx, G - 4, far ? C.k0 : C.k1, 5); poly([[fx - 3, G - 7], [fx + 3, G - 7], [fx + 5, G - 1], [fx + 5, G], [fx - 3, G]], far ? C.w2 : C.w1); P.line(...R(fx - 3, G - 7), ...R(fx + 3, G - 7), far ? C.w3 : C.w2, 1); };
+    if (!o.down) leg(0, true);
+    /* 遠的手：扶在肚子上 */
+    L(24, 28, 20, 38, C.sk1, 4); L(20, 38, 25, 44, C.sk1, 4);
+    /* 肚子、汗衫 */
+    P.ell(...R(31, 41), 14, 13, C.w1); P.ell(...R(29, 31), 11, 9, C.w0);
+    P.clipIn(() => { P.ell(...R(36, 46), 10, 8, C.w2); for (let k = 0; k < 6; k++) P.dot(...R(22 + k * 3, 35 + (k % 2)), C.w2); });
+    /* 圍裙：黑的、油亮 */
+    poly([[23, 33], [40, 32], [45, 42], [43, 55], [26, 56], [21, 45]], C.k1);
+    P.clipIn(() => { P.line(...R(40, 34), ...R(44, 50), C.k0, 1); P.line(...R(33, 36), ...R(35, 54), C.k0, 1); P.dot(...R(30, 46), C.w3); P.dot(...R(38, 40), C.w3); P.dot(...R(27, 51), C.w3); });
+    L(24, 33, 29, 24, C.k1, 1); L(40, 32, 37, 24, C.k1, 1);
+    if (!o.down) leg(1, false);
+    /* 頭：光頭、橫肉、兩個黑窟窿眼睛 */
+    const hx = 34 + (o.head || 0), hy = 16;
+    P.ell(...R(hx, hy), 7.5, 7.5, C.sk0); P.clipIn(() => { P.ell(...R(hx - 3, hy + 3), 6, 5, C.sk1); P.ell(...R(hx + 3, hy - 4), 3, 2, '#f4f0e6'); });
+    P.line(...R(hx + 1, hy - 3), ...R(hx + 6, hy - 2), C.sk2, 2); P.rect(...R(hx + 3, hy - 1), 2, 2, C.k2); P.dot(...R(hx + 7, hy + 1), C.sk1); P.line(...R(hx + 7, hy - 1), ...R(hx + 8, hy + 2), C.sk1, 1);
+    if (o.mouth) P.rect(...R(hx + 2, hy + 3), 4, o.mouth, C.k2); else P.line(...R(hx + 2, hy + 4), ...R(hx + 6, hy + 4), C.sk2, 1);
+    P.ell(...R(hx - 6, hy + 1), 2, 2.5, C.sk1);
+    /* 毛巾掛在脖子上 */
+    poly([[hx - 9, hy + 6], [hx + 4, hy + 7], [hx + 3, hy + 11], [hx - 8, hy + 12]], C.w0); P.line(...R(hx - 8, hy + 9), ...R(hx + 3, hy + 9), C.w2, 1); L(hx + 3, hy + 8, hx + 5, hy + 16, C.w0, 3); L(hx + 4, hy + 9, hx + 6, hy + 16, C.w2, 1);
+    /* 近的手：拿刀 */
+    const arm = o.arm || 'low';
+    if (arm === 'low') { L(37, 27, 44, 36, C.sk0, 4); L(44, 36, 49, 41, C.sk0, 4); if (!o.noCleaver) cleaver(P, ...R(51, 41), .3 + tilt); }
+    else if (arm === 'up') { L(37, 27, 33, 18, C.sk0, 4); L(33, 18, 30, 8, C.sk0, 4); if (!o.noCleaver) cleaver(P, ...R(31, 6), -1.9 + tilt); }
+    else if (arm === 'fwd') { L(37, 27, 46, 26, C.sk0, 4); L(46, 26, 54, 24, C.sk0, 4); P.rect(...R(54, 22), 3, 3, C.sk1); if (!o.noCleaver) cleaver(P, ...R(56, 24), -.2 + tilt); }
+    P.outline(C.O); return P.c; }
+  function chefSheet() { const fr = [], add = (o) => fr.push(chef(o)) - 1;
+    const i0 = add({}), i1 = add({b: 1}), w = [0, 1, 2, 3].map((k) => { const s = Math.sin(k / 4 * 6.28); return add({b: k % 2, legs: [s * 3, -s * 3], tilt: s * .03}); });
+    const e0 = add({noCleaver: true}), e1 = add({noCleaver: true, b: 1}), ew = [0, 1, 2, 3].map((k) => { const s = Math.sin(k / 4 * 6.28); return add({noCleaver: true, b: k % 2, legs: [s * 3, -s * 3], tilt: s * .03}); });
+    const u0 = add({arm: 'up', tilt: -.08, mouth: 2}), u1 = add({arm: 'up', tilt: -.12, mouth: 3, b: -1}), th = add({arm: 'fwd', noCleaver: true, tilt: .1, mouth: 2}), ch = add({arm: 'fwd', tilt: .14, mouth: 2});
+    const hu = add({tilt: -.12, mouth: 2, head: -1}), d0 = add({tilt: .2, mouth: 3, noCleaver: true}), d1 = add({tilt: .55, b: 4, down: true, noCleaver: true}), d2 = add({tilt: 1.1, b: 9, down: true, noCleaver: true});
+    return sheet(64, fr, {idle: [[i0, 600], [i1, 600]], walk: w.map((i) => [i, 170]), idle_e: [[e0, 600], [e1, 600]], walk_e: ew.map((i) => [i, 170]), wind: [[u0, 300], [u1, 500]], throw: [[th, 400]], chop: [[ch, 300]], hurt: [[hu, 200]], death: [[d0, 160], [d1, 200], [d2, 1600]]},
+      {idle: true, walk: true, idle_e: true, walk_e: true}, 'idle'); }
+
+  /* ================= 敬酒的紙客：黑西裝、白襯衫、黑領結；紙糊的臉畫著笑，舉著一杯白色的酒 ================= */
+  function toaster(o = {}) { const F = 64, P = Px(F, F), G = 62, b = o.b || 0, tilt = o.tilt || 0, lg = o.legs || [0, 0], crush = o.crush || 0;
+    const R = (x, y) => rot(x, G - (G - y - b) * (1 - crush), 34, G, tilt), L = (x0, y0, x1, y1, c, t) => P.line(...R(x0, y0), ...R(x1, y1), c, t), poly = (pts, c) => P.poly(pts.map((p) => R(...p)), c);
+    const leg = (s, far) => { const ph = lg[s], hx = 31 + s * 5; L(hx, 42, hx + ph, G - 2, far ? C.k0 : C.k1, 3); poly([[hx + ph - 2, G - 2], [hx + ph + 4, G - 2], [hx + ph + 4, G], [hx + ph - 2, G]], C.k2); };
+    if (!o.down) leg(0, true);
+    /* 遠的手垂著 */
+    L(30, 23, 27, 34, C.k0, 3); P.dot(...R(27, 36), C.w1);
+    /* 西裝 */
+    poly([[29, 21], [41, 21], [44, 30], [44, 44], [29, 44], [27, 31]], C.k1);
+    poly([[34, 21], [39, 21], [37, 32]], C.w0); P.rect(...R(35, 21), 3, 2, C.k2); P.dot(...R(34, 22), C.k2); P.dot(...R(38, 22), C.k2);
+    P.clipIn(() => { L(36, 32, 37, 44, C.k0, 1); P.dot(...R(38, 36), C.w3); P.dot(...R(38, 40), C.w3); L(41, 21, 44, 32, C.k0, 1); });
+    if (!o.down) leg(1, false);
+    /* 頭：紙糊的臉，摺痕；畫上去的眉毛眼睛和笑 */
+    const hx = 37 + (o.head || 0), hy = 12;
+    poly([[hx - 5, hy - 6], [hx + 4, hy - 7], [hx + 6, hy - 1], [hx + 5, hy + 6], [hx - 1, hy + 8], [hx - 5, hy + 4]], C.w0);
+    poly([[hx - 6, hy - 6], [hx + 4, hy - 8], [hx + 5, hy - 4], [hx - 4, hy - 3], [hx - 6, hy + 1]], C.k2); /* 畫的頭髮 */
+    P.clipIn(() => { L(hx - 1, hy - 3, hx, hy + 8, C.w2, 1); P.dot(...R(hx + 4, hy + 3), C.w2); });
+    L(hx + 1, hy - 2, hx + 4, hy - 2, C.k2, 1); P.dot(...R(hx + 3, hy), C.k2); P.dot(...R(hx - 1, hy), C.k2);
+    if (o.mouth) { P.ell(...R(hx + 2, hy + 4), 2, o.mouth, C.k2); } else { L(hx, hy + 4, hx + 4, hy + 4, C.k2, 1); P.dot(...R(hx - 1, hy + 3), C.k2); P.dot(...R(hx + 5, hy + 3), C.k2); }
+    L(hx - 1, hy + 7, hx, hy + 10, C.bam, 1); /* 竹骨脖子 */
+    /* 近的手：舉杯 */
+    const g = o.glass || 0; const gx = 45 + g * 6, gy = 14 + g * 5;
+    L(40, 23, 44, 30 - g * 2, C.k1, 3); L(44, 30 - g * 2, gx - 1, gy + 3, C.k1, 3); P.rect(...R(gx - 2, gy + 2), 2, 2, C.w1);
+    if (!o.noGlass) { poly([[gx - 1, gy - 4], [gx + 3, gy - 4], [gx + 2, gy + 1], [gx, gy + 1]], C.w0); P.dot(...R(gx + 1, gy + 2), C.w2); P.rect(...R(gx - 1, gy + 3), 4, 1, C.w2); P.rect(...R(gx, gy - 3), 2, 2, C.w1);
+      if (o.spill) for (let k = 0; k < 4; k++) P.dot(...R(gx + 3 + k, gy - 3 + k * 2), C.w1); }
+    P.outline(C.O); return P.c; }
+  function toasterSheet() { const fr = [], add = (o) => fr.push(toaster(o)) - 1;
+    const i0 = add({}), i1 = add({b: 1, tilt: .02}), i2 = add({tilt: -.02});
+    const w = [0, 1, 2, 3].map((k) => { const s = Math.sin(k / 4 * 6.28); return add({b: k % 2, legs: [s * 3, -s * 3], tilt: s * .06}); });
+    const t0 = add({glass: .5, mouth: 1}), t1 = add({glass: 1, mouth: 2.2, tilt: .1, spill: true}), t2 = add({glass: 1, mouth: 1.5, tilt: .06});
+    const hu = add({tilt: -.16, head: -1, mouth: 1.5}), d0 = add({crush: .2, tilt: .2, noGlass: true}), d1 = add({crush: .5, tilt: .4, down: true, noGlass: true}), d2 = add({crush: .8, tilt: .7, down: true, noGlass: true});
+    return sheet(64, fr, {idle: [[i0, 500], [i1, 400], [i0, 500], [i2, 400]], walk: w.map((i) => [i, 120]), toast: [[t0, 160], [t1, 300], [t2, 300]], hurt: [[hu, 200]], death: [[d0, 140], [d1, 180], [d2, 1600]]},
+      {idle: true, walk: true}, 'idle'); }
+
+  /* ================= 喜糖童：西瓜皮頭、白長衫、黑背心，手上一籃喜糖 ================= */
+  function kid(o = {}) { const F = 48, P = Px(F, F), G = 46, b = o.b || 0, tilt = o.tilt || 0, lg = o.legs || [0, 0];
+    const R = (x, y) => rot(x, y + b, 24, G, tilt), L = (x0, y0, x1, y1, c, t) => P.line(...R(x0, y0), ...R(x1, y1), c, t), poly = (pts, c) => P.poly(pts.map((p) => R(...p)), c);
+    const leg = (s, far) => { const ph = lg[s], hx = 22 + s * 4; L(hx, 37, hx + ph, G - 2, far ? C.k0 : C.k1, 3); P.rect(...R(hx + ph - 1, G - 2), 4, 2, far ? C.w2 : C.w1); };
+    if (!o.down) leg(0, true);
+    /* 籃子（遠的手提著） */
+    const bk = o.basket || 0; L(20, 24, 15, 31 + bk, C.w1, 2);
+    P.ell(...R(13, 34 + bk), 6, 4, C.k1); P.rect(...R(7, 31 + bk), 13, 2, C.k0); L(8, 30 + bk, 13, 26 + bk, C.k0, 1); L(13, 26 + bk, 18, 30 + bk, C.k0, 1);
+    for (let k = 0; k < 4; k++) P.dot(...R(9 + k * 3, 30 + bk), k % 2 ? C.w0 : C.w1);
+    /* 白長衫、黑背心 */
+    poly([[19, 21], [29, 21], [31, 31], [30, 39], [18, 39], [17, 30]], C.w0); poly([[20, 21], [28, 21], [29, 31], [19, 31]], C.k1);
+    P.clipIn(() => { P.line(...R(24, 22), ...R(24, 31), C.k0, 1); P.dot(...R(26, 25), C.w2); P.dot(...R(26, 28), C.w2); P.line(...R(18, 36), ...R(30, 36), C.w2, 1); });
+    if (!o.down) leg(1, false);
+    /* 頭：西瓜皮、白臉、黑點眼睛，嘴一直笑 */
+    const hx = 25, hy = 13 + (o.hy || 0);
+    P.ell(...R(hx, hy), 6.5, 6.5, C.sk0); P.clipIn(() => P.ell(...R(hx - 3, hy + 3), 5, 4, C.sk1));
+    poly([[hx - 7, hy], [hx - 6, hy - 6], [hx, hy - 8], [hx + 6, hy - 6], [hx + 7, hy - 2], [hx - 2, hy - 2], [hx - 5, hy + 2]], C.k2);
+    P.dot(...R(hx + 3, hy + 1), C.k2); P.dot(...R(hx + 6, hy + 1), C.k2);
+    if (o.mouth) P.rect(...R(hx + 3, hy + 4), 3, o.mouth, C.k2); else { P.line(...R(hx + 3, hy + 4), ...R(hx + 6, hy + 4), C.k2, 1); P.dot(...R(hx + 2, hy + 3), C.k2); }
+    /* 近的手：撒糖 */
+    const th = o.throw || 0;
+    if (th === 0) { L(28, 23, 31, 31, C.w0, 2); P.dot(...R(31, 32), C.sk1); }
+    else if (th === 1) { L(28, 23, 25, 15, C.w0, 2); P.rect(...R(24, 12), 2, 2, C.sk1); P.dot(...R(24, 11), C.w0); P.dot(...R(26, 10), C.w1); }
+    else { L(28, 23, 35, 17, C.w0, 2); P.rect(...R(35, 15), 2, 2, C.sk1); for (let k = 0; k < 4; k++) P.dot(...R(38 + k * 2, 13 - k * 2 + (k % 2)), k % 2 ? C.w0 : C.w1); }
+    P.outline(C.O); return P.c; }
+  function kidSheet() { const fr = [], add = (o) => fr.push(kid(o)) - 1;
+    const i0 = add({}), i1 = add({b: 1, basket: 1}), w = [0, 1, 2, 3].map((k) => { const s = Math.sin(k / 4 * 6.28); return add({b: k % 2 ? -1 : 0, legs: [s * 2.5, -s * 2.5], basket: k % 2, tilt: s * .05}); });
+    const t0 = add({throw: 1, mouth: 1, hy: -1}), t1 = add({throw: 2, mouth: 2}), hu = add({tilt: -.18, mouth: 2}), d0 = add({tilt: .3, mouth: 2}), d1 = add({tilt: .8, b: 3, down: true}), d2 = add({tilt: 1.3, b: 5, down: true, basket: 4});
+    return sheet(48, fr, {idle: [[i0, 400], [i1, 400]], walk: w.map((i) => [i, 120]), throw: [[t0, 260], [t1, 400]], hurt: [[hu, 200]], death: [[d0, 140], [d1, 180], [d2, 1600]]}, {idle: true, walk: true}, 'idle'); }
+
+  /* ================= 紙轎：白紙糊的轎子、黑頂黑框，轎簾上一個黑色的囍；底下四隻紙糊的腳 ================= */
+  function sedan(o = {}) { const F = 64, P = Px(F, F), G = 62, b = o.b || 0, tilt = o.tilt || 0, lg = o.legs || [0, 0, 0, 0], open = o.open || 0, fold = o.fold || 0;
+    const R = (x, y) => rot(x, y + b + fold * 8, 32, G, tilt), L = (x0, y0, x1, y1, c, t) => P.line(...R(x0, y0), ...R(x1, y1), c, t), poly = (pts, c) => P.poly(pts.map((p) => R(...p)), c);
+    /* 腳：四隻，竹骨糊紙，穿黑布鞋 */
+    const legX = [18, 25, 38, 45];
+    const leg = (i, far) => { const ph = lg[i], hx = legX[i], hy = 47, fx = hx + ph, fy = G - (ph > 1 ? 2 : 0) - fold * 8, kx = (hx + fx) / 2 + 2, ky = (hy + fy) / 2;
+      P.line(...R(hx, hy), kx, ky + b, far ? C.w2 : C.w1, 2); P.line(kx, ky + b, fx, fy - 1, far ? C.w2 : C.w1, 2); P.rect(fx - 1, fy - 2, 4, 2, C.k2); };
+    if (fold < 1) { leg(0, true); leg(2, true); }
+    /* 轎桿 */
+    L(3, 31, 61, 31, C.bam2, 2); L(3, 30, 61, 30, C.bam, 1); P.rect(...R(2, 29), 2, 3, C.k1); P.rect(...R(60, 29), 2, 3, C.k1);
+    /* 轎身 */
+    poly([[16, 18], [46, 18], [46, 48], [16, 48]], C.w1);
+    P.clipIn(() => { P.rect(...R(16, 18), 3, 30, C.w0); P.rect(...R(40, 18), 6, 30, C.w2); for (let k = 0; k < 12; k++) P.dot(...R(18 + (k * 11) % 26, 22 + (k * 7) % 24), C.w2); });
+    L(16, 18, 16, 48, C.k1, 1); L(46, 18, 46, 48, C.k1, 1); L(16, 47, 46, 47, C.k1, 2); L(16, 25, 40, 25, C.k1, 1);
+    /* 側窗：黑格子 */
+    P.rect(...R(21, 28), 12, 10, C.k2); for (let k = 0; k < 3; k++) { L(21 + k * 4 + 2, 28, 21 + k * 4 + 2, 37, C.w2, 1); } L(21, 32, 32, 32, C.w2, 1);
+    if (o.eye) { P.dot(...R(26, 33), C.w0); P.dot(...R(29, 33), C.w0); }
+    /* 轎頂：黑、翹角、頂上一顆白珠 */
+    poly([[11, 19], [51, 19], [46, 12], [31, 7], [16, 12]], C.k1); L(11, 19, 51, 19, C.w2, 1); L(16, 12, 46, 12, C.k0, 1); P.rect(...R(30, 3), 3, 4, C.w0); P.dot(...R(31, 2), C.w1);
+    L(11, 19, 8, 16, C.k1, 2); L(51, 19, 54, 16, C.k1, 2);
+    /* 前面的轎簾（朝右）：白布、一個黑色的囍 */
+    const cl = 49 - 0, top = 19, bot = 47 - open * 24;
+    if (open > 0) { P.rect(...R(46, 19), 6, 28, C.k2); const fx = 49, fy = 33; P.ell(...R(fx, fy), 3, 4, C.w0); P.dot(...R(fx + 1, fy - 1), C.k2); P.dot(...R(fx - 1, fy - 1), C.k2); P.line(...R(fx + 1, fy), ...R(fx + 1, fy + 4), C.k1, 1); P.line(...R(fx - 1, fy), ...R(fx - 2, fy + 4), C.k1, 1);
+      if (o.hand) { L(fx + 2, fy + 6, fx + 10, fy + 5, C.w1, 1); for (let k = 0; k < 3; k++) L(fx + 10, fy + 5, fx + 13, fy + 3 + k * 2, C.w0, 1); } }
+    poly([[46, top], [52, top], [52 + (o.flap || 0), bot], [46, bot]], C.w0); if (bot - top > 8) { const gy = top + 6; P.rect(...R(47, gy), 4, 1, C.k2); P.rect(...R(47, gy + 2), 4, 1, C.k2); P.rect(...R(48, gy + 1), 1, 4, C.k2); P.rect(...R(50, gy + 1), 1, 4, C.k2); P.rect(...R(47, gy + 5), 4, 1, C.k2); }
+    if (fold < 1) { leg(1, false); leg(3, false); }
+    if (o.crack) { L(20, 20, 26, 34, C.k1, 1); L(26, 34, 22, 44, C.k1, 1); L(40, 22, 36, 30, C.k1, 1); }
+    P.outline(C.O); return P.c; }
+  function sedanSheet() { const fr = [], add = (o) => fr.push(sedan(o)) - 1;
+    const i0 = add({}), i1 = add({b: 1, eye: true}), w = [0, 1, 2, 3].map((k) => { const s = Math.sin(k / 4 * 6.28); return add({b: k % 2, legs: [s * 3, -s * 3, -s * 3, s * 3], tilt: s * .03}); });
+    const c = [0, 1, 2, 3].map((k) => { const s = Math.sin(k / 4 * 6.28); return add({b: k % 2 ? -1 : 0, legs: [s * 5, -s * 5, -s * 5, s * 5], tilt: .08, flap: -3}); });
+    const o0 = add({open: .5, eye: true}), o1 = add({open: 1, hand: true}), o2 = add({open: 1, hand: true, b: 1});
+    const hu = add({tilt: -.1, eye: true, crack: true}), d0 = add({tilt: .12, crack: true, open: .4}), d1 = add({tilt: .25, crack: true, fold: .6, open: .7}), d2 = add({tilt: .4, crack: true, fold: 1, open: 1});
+    return sheet(64, fr, {idle: [[i0, 900], [i1, 300]], walk: w.map((i) => [i, 150]), charge: c.map((i) => [i, 80]), open: [[o0, 160], [o1, 300], [o2, 300]], hurt: [[hu, 200]], death: [[d0, 160], [d1, 200], [d2, 1600]]},
+      {idle: true, walk: true, charge: true, open: true}, 'idle'); }
+
+  /* 飛出去的菜刀、撒出來的喜糖：小貼圖 */
+  function cleaverTex() { const P = Px(20, 20); cleaver(P, 6, 9, 0, 1); P.outline(C.O); return P.c; }
+  function candyTex() { const P = Px(10, 8); P.rect(3, 2, 4, 4, C.w0); P.rect(1, 3, 2, 2, C.w1); P.rect(7, 3, 2, 2, C.w1); P.dot(4, 3, C.k1); P.dot(5, 4, C.k1); P.outline(C.O); return P.c; }
+  return {chefSheet, toasterSheet, kidSheet, sedanSheet, cleaverTex, candyTex};
+})();
+
+/* ================= v0.27：四七・辦桌喜堂 —— 總鋪師、敬酒的紙客、喜糖童、紙轎 ================= */
+const V27T = ['zongpu', 'jingjiu', 'xitang', 'zhijiao'];
+v24Sheet('zongpu', V27ART.chefSheet(), 2.7, 1);
+v24Sheet('jingjiu', V27ART.toasterSheet(), 2.4, 1);
+v24Sheet('xitang', V27ART.kidSheet(), 1.7, 1);
+v24Sheet('zhijiao', V27ART.sedanSheet(), 2.9, 1);
+const V27 = {init: false};
+function v27Init() { if (V27.init) return; V27.init = true;
+  Object.assign(ETYPES, {
+    zongpu: {sheet: 'zongpu', w: 2.7, h: 2.7, hp: 14, r: .6, speed: 1.2, talY: .5, burnCol: 0xf6f3ec, splat: 0x141218},
+    jingjiu: {sheet: 'jingjiu', w: 2.4, h: 2.4, hp: 6, r: .42, speed: 2.2, talY: .55, burnCol: 0xf6f3ec, splat: 0x141218},
+    xitang: {sheet: 'xitang', w: 1.7, h: 1.7, hp: 5, r: .38, speed: 2.0, talY: .5, burnCol: 0xf6f3ec, splat: 0x141218},
+    zhijiao: {sheet: 'zhijiao', w: 2.9, h: 2.9, hp: 16, r: .7, speed: 1.1, talY: .45, burnCol: 0xf6f3ec, splat: 0x141218}}); }
+Object.assign(WCOST, {zongpu: 2.4, jingjiu: 1.3, xitang: 1.6, zhijiao: 2.6}); WONE.push('zhijiao', 'zongpu'); ELITE_NO.push('zhijiao');
+
+/* ---------- 四七的戰鬥房 ---------- */
+CHAPTERS[3].waves = [W2([['guest', 1], ['jingjiu', 2]], [['zongpu', 1], ['bride', 1], ['xitang', 1]]), W2([['xitang', 1], ['guest', 2]], [['zhijiao', 1], ['jingjiu', 1], ['guest', 1]])];
+
+/* ---------- 圖鑑 ---------- */
+const V27BEST = [
+  {k: 'zongpu', sheet: 'zongpu', anim: 'walk', name: '總鋪師', ch: 3, lore: '辦桌的總鋪師，天還沒亮就開始剁。菜單寫了十二道，第十三道空著，等主人家把名字填上去。', tip: '菜刀丟出去會飛回來，去程、回程都砍得到人。刀不在手上的時候，就是靠近它的機會。'},
+  {k: 'jingjiu', sheet: 'jingjiu', anim: 'toast', name: '敬酒的紙客', ch: 3, lore: '喜宴上一桌一桌敬過來的客人。臉是畫上去的，笑也是畫上去的。它敬的酒，你不能不喝。', tip: '被它敬到，兩秒內方向會顛倒。已經醉了又被敬一杯，會受傷。'},
+  {k: 'xitang', sheet: 'xitang', anim: 'throw', name: '喜糖童', ch: 3, lore: '捧著喜糖籃的小孩，見人就撒。撿起來的糖，糖紙上印的不是囍字，是你的生辰。', tip: '撒出去的糖，落地會變成小紙人。先打倒它，小紙人就散了。'},
+  {k: 'zhijiao', sheet: 'zhijiao', anim: 'walk', name: '紙轎', ch: 3, lore: '迎親的轎子。轎夫沒有來，轎子就自己長了腳。簾子掀起來的時候，裡面那個人一直在哭。', tip: '它先對準你（地上一條白線），再整頂衝過來。衝完會掀開轎簾把你往裡吸，按衝刺掙脫。'}];
+function v27Best() { try { BESTIARY.length; } catch (e) { return; }
+  for (const b of V27BEST) if (!BESTIARY.some((o) => o.k === b.k)) { const i = BESTIARY.findIndex((o) => o.k === 'xipo'); BESTIARY.splice(i < 0 ? BESTIARY.length : i, 0, b); } }
+
+/* ---------- 聲音 ---------- */
+const sfx27 = {
+  whir() { if (!AC) return; const t = AC.currentTime; noise(t, 'bandpass', 2400, 4, .1, .01, .25, master, .3, 900); },
+  chop() { if (!AC) return; const t = AC.currentTime; tone('square', 150, t, .002, .25, .1, master, .3, 60); noise(t, 'lowpass', 900, 1, .3, .002, .12, master, .2); },
+  clink() { if (!AC) return; const t = AC.currentTime; tone('sine', 2637, t, .002, .12, .5, master, .6); tone('sine', 3520, t + .01, .002, .07, .4, master, .5); },
+  candy() { if (!AC) return; const t = AC.currentTime; for (let k = 0; k < 5; k++) noise(t + k * .03 + Math.random() * .02, 'highpass', 3000, 2, .1, .001, .03, master, .05); },
+  thud() { if (!AC) return; const t = AC.currentTime; tone('sine', 70, t, .005, .3, .25, master, .3, 45); noise(t, 'lowpass', 300, 1, .2, .005, .15, master, .2); },
+  sob() { if (!AC) return; const t = AC.currentTime; tone('sine', 520, t, .15, .05, .9, master, .7, 380); tone('triangle', 260, t + .1, .2, .04, .9, master, .7, 200); } };
+
+/* ---------- 飛出去的菜刀、撒出來的喜糖 ---------- */
+const pxTex27 = (c) => { const t = new THREE.CanvasTexture(c); t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; return t; };
+const cleaverTex27 = pxTex27(V27ART.cleaverTex()), candyTex27 = pxTex27(V27ART.candyTex());
+const spr27 = (map, s) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({map, transparent: true, depthWrite: false})); m.scale.setScalar(s); scene.add(m); return m; };
+const inB27 = (x, z, m = .5) => x > bounds.minX + m && x < bounds.maxX - m && z > bounds.minZ + m && z < bounds.maxZ - m;
+
+/* ---------- 敬酒：方向顛倒（updatePlayer 裡讀 P.drunkT），畫面跟著晃 ---------- */
+(() => { const st = document.createElement('style'); st.textContent = '@keyframes sfDrunk{0%,100%{transform:rotate(-.8deg) translateX(-4px)}50%{transform:rotate(.8deg) translateX(4px)}} .sf-drunk{animation:sfDrunk 1.1s ease-in-out infinite;filter:blur(.6px)}'; document.head.appendChild(st); })();
+function v27Drunk(on) { const c = renderer.domElement; if (on !== c.classList.contains('sf-drunk')) c.classList.toggle('sf-drunk', on); }
+
+/* ---------- 牠們的動作 ---------- */
+function v27AI(e, dt, dx, dz, d, ux, uz) { let mvx = 0, mvz = 0, tint = 0; e.moving = false;
+  if (e.type === 'zongpu') { e.kvx *= .4; e.kvz *= .4;
+    if (!e.kn) { e.kn = spr27(cleaverTex27, 1.25); e.kn.visible = false; e.tl = hzMesh(tieGeo, 0xffffff, 0); e.extra = [e.kn, e.tl]; e.cd = Math.max(e.cd, 1.5 + Math.random()); }
+    const k = e.knife;
+    if (k) { /* 刀在飛：去程直直的，回程追著主人 */
+      if (k.ph === 'out') { k.x += k.vx * dt; k.z += k.vz * dt; k.go += 11 * dt; if (k.go > 7.5 || !inB27(k.x, k.z, .3)) { k.ph = 'back'; k.hit = false; sfx27.whir(); } }
+      else { const hx = e.x - k.x, hz = e.z - k.z, hd = Math.hypot(hx, hz) || 1; k.x += hx / hd * 12 * dt; k.z += hz / hd * 12 * dt;
+        if (hd < .6) { e.knife = null; e.kn.visible = false; e.cd = Math.max(e.cd, 1.6); sfx27.chop(); } }
+      if (e.knife) { e.kn.visible = true; e.kn.position.set(k.x, .95, k.z); e.kn.material.rotation -= dt * 20 * (k.vx > 0 ? 1 : -1);
+        if (!k.hit && Math.hypot(P.x - k.x, P.z - k.z) < .7) { k.hit = true; hurtPlayer(e); hitSpark(k.x, .9, k.z, 0xe8ecf0, 5); } } }
+    if (e.state === 'chase') { e.face = dx > 0 ? 1 : -1; e.tl.material.opacity = 0;
+      if (d > 1.5) { mvx = ux * e.speed * (e.knife ? 1.25 : 1); mvz = uz * e.speed * (e.knife ? 1.25 : 1); e.moving = true; }
+      if (!e.knife && e.cd <= 0) { if (d < 1.8) { e.state = 'chop'; e.t = .5; sfx.windup(); } else if (d < 9) { e.state = 'wind'; e.t = .75; sfx.windup(); } } }
+    else if (e.state === 'wind') { e.face = dx > 0 ? 1 : -1; tint = e.t < .25 ? 1 : 0; tieLine(e.tl, e.x, e.z, e.x + ux * 7.5, e.z + uz * 7.5, .05); e.tl.material.opacity = .08 + .3 * (1 - e.t / .75);
+      if (e.t <= 0) { e.knife = {x: e.x + ux * .6, z: e.z + uz * .6, vx: ux * 11, vz: uz * 11, go: 0, ph: 'out', hit: false}; e.tl.material.opacity = 0; e.state = 'throw'; e.t = .4; sfx27.whir();
+        if (!seen.zongpu) { seen.zongpu = true; toast('菜刀飛出去了——<small>它還會飛回來。刀不在手上的時候靠近它。</small>', 2800); } } }
+    else if (e.state === 'chop') { tint = e.t < .2 ? 1 : 0; if (e.t <= 0) { if (d < 2.1) hurtPlayer(e); sfx27.chop(); S.shake = Math.max(S.shake, .2); e.state = 'recover'; e.t = .6; e.cd = 1.8; } }
+    else if (e.t <= 0) e.state = 'chase';
+  } else if (e.type === 'jingjiu') {
+    if (e.state === 'chase') { e.face = dx > 0 ? 1 : -1; if (d > 1.0) { mvx = ux * e.speed; mvz = uz * e.speed; e.moving = true; }
+      if (d < 1.4 && e.cd <= 0) { e.state = 'toast'; e.t = .5; sfx27.clink(); } }
+    else if (e.state === 'toast') { e.face = dx > 0 ? 1 : -1; tint = e.t < .2 ? 1 : 0;
+      if (e.t <= 0) { if (d < 1.8 && P.dashT <= 0 && P.inv <= 0 && S.mode === 'run') { if (P.drunkT > 0) hurtPlayer(e); P.drunkT = 2.2; sfx27.clink(); ringFx(P.x, P.z, .9, 0xf6f3ec, .35);
+          toast(seen.jingjiu ? '乾杯！' : '乾杯！<small>你喝下去了。兩秒內，上下左右都反過來。</small>', seen.jingjiu ? 900 : 2800); seen.jingjiu = true; }
+        e.state = 'back'; e.t = 1.1; e.cd = 4 + Math.random(); } }
+    else if (e.state === 'back') { e.face = dx > 0 ? 1 : -1; mvx = -ux * e.speed * .8; mvz = -uz * e.speed * .8; e.moving = true; if (e.t <= 0) e.state = 'chase'; }
+    else if (e.t <= 0) e.state = 'chase';
+  } else if (e.type === 'xitang') {
+    if (!e.candy) { e.candy = []; e.extra = []; e.cd = Math.max(e.cd, 1.5 + Math.random()); }
+    for (let i = e.candy.length - 1; i >= 0; i--) { const c = e.candy[i]; c.t += dt; const f = Math.min(1, c.t / c.dur);
+      c.m.position.set(c.sx + (c.tx - c.sx) * f, .3 + 3.2 * f * (1 - f), c.sz + (c.tz - c.sz) * f); c.m.material.rotation += dt * 9;
+      if (f >= 1) { c.m.visible = false; e.candy.splice(i, 1); puff(c.tx, .1, c.tz, 3, 0xf6f3ec, .6); sfx27.candy();
+        const mine = enemies.filter((q) => q.alive && q.home === e).length;
+        if (mine < 3 && enemies.length < 10 && area === 'run') { const q = spawnEnemy('effigy', c.tx, c.tz, 0); q.sc = .62; q.hp = q.maxHp = 1; q.r = .26; q.speed *= 1.15; q.home = e; q.noDrop = true;
+          if (!seen.xitang) { seen.xitang = true; toast('糖落地，變成了小紙人。<small>先打撒糖的那個孩子。</small>', 2600); } } } }
+    if (e.state === 'chase') { e.face = dx > 0 ? 1 : -1;
+      if (d < 4) { mvx = -ux * e.speed; mvz = -uz * e.speed; e.moving = true; } else if (d > 6.5) { mvx = ux * e.speed; mvz = uz * e.speed; e.moving = true; }
+      else { mvx = -uz * e.speed * .5 * e.strafe; mvz = ux * e.speed * .5 * e.strafe; e.moving = true; }
+      if (e.cd <= 0 && d < 10) { e.state = 'throw'; e.t = .6; } }
+    else if (e.state === 'throw') { e.face = dx > 0 ? 1 : -1;
+      if (e.t <= 0) { for (let k = 0; k < 3; k++) { const a = Math.atan2(dz, dx) + (k - 1) * .45, r = Math.min(d, 5) * (.7 + Math.random() * .5);
+          let tx = e.x + Math.cos(a) * r, tz = e.z + Math.sin(a) * r; tx = clamp(tx, bounds.minX + .8, bounds.maxX - .8); tz = clamp(tz, bounds.minZ + .8, bounds.maxZ - .8);
+          const m = (e.pool && e.pool.find((s) => !s.visible)) || spr27(candyTex27, .45); m.visible = true; if (!e.extra.includes(m)) e.extra.push(m); e.pool = e.extra;
+          e.candy.push({m, sx: e.x, sz: e.z, tx, tz, t: 0, dur: .75 + k * .08}); }
+        sfx27.candy(); e.state = 'recover'; e.t = .5; e.cd = 3.5 + Math.random(); } }
+    else if (e.t <= 0) e.state = 'chase';
+  } else if (e.type === 'zhijiao') { e.kvx *= .25; e.kvz *= .25;
+    if (!e.tl) { e.tl = hzMesh(tieGeo, 0xffffff, 0); e.extra = [e.tl]; e.cd = Math.max(e.cd, 2 + Math.random()); }
+    if (e.state === 'chase') { e.face = dx > 0 ? 1 : -1; e.tl.material.opacity = 0; if (d > 2) { mvx = ux * e.speed; mvz = uz * e.speed; e.moving = true; }
+      if (e.cd <= 0 && d < 10) { e.state = 'aim'; e.t = .7; sfx.windup(); } }
+    else if (e.state === 'aim') { e.face = dx > 0 ? 1 : -1; tint = e.t < .25 ? 1 : 0; e.cx = ux; e.cz = uz;
+      tieLine(e.tl, e.x, e.z, e.x + ux * 11, e.z + uz * 11, .05); e.tl.scale.z = 6; e.tl.material.opacity = .06 + .22 * (1 - e.t / .7);
+      if (e.t <= 0) { e.state = 'charge'; e.t = 1.1; e.hitP = false; e.tl.material.opacity = 0; sfx27.thud();
+        if (!seen.zhijiao) { seen.zhijiao = true; toast('轎子衝過來了。<small>停下來之後，它會掀開轎簾。衝刺掙脫。</small>', 2600); } } }
+    else if (e.state === 'charge') { e.face = e.cx > 0 ? 1 : -1; mvx = e.cx * 10; mvz = e.cz * 10; if (Math.random() < dt * 8) puff(e.x, .1, e.z, 1, 0xdcd7cc, .7);
+      if (!e.hitP && d < e.r + .55) { e.hitP = true; hurtPlayer(e); S.shake = Math.max(S.shake, .3); }
+      const past = dx * e.cx + dz * e.cz < -1.2; /* 衝過頭一點就停，回頭掀簾 */
+      if (e.t <= 0 || past || !inB27(e.x + e.cx * .6, e.z + e.cz * .6, .6)) { e.state = 'open'; e.t = 1.4; sfx27.sob(); S.shake = Math.max(S.shake, .2); } }
+    else if (e.state === 'open') { e.face = dx > 0 ? 1 : -1;
+      if (d < 4.6 && P.dashT <= 0 && S.mode === 'run') { const k = 3 * dt; P.x = clamp(P.x - ux * k, bounds.minX + .4, bounds.maxX - .4); P.z = clamp(P.z - uz * k, bounds.minZ + .4, bounds.maxZ - .4); if (Math.random() < dt * 10) scrap(P.x, .6, P.z, 0xf6f3ec, .5); }
+      if (d < 1.05) { hurtPlayer(e); P.bindT = Math.max(P.bindT || 0, .5); P.bindNote = T + 1; e.t = Math.min(e.t, .2); }
+      if (e.t <= 0) { e.state = 'recover'; e.t = .9; e.cd = 3.5 + Math.random(); } }
+    else { e.tl.material.opacity = 0; if (e.t <= 0) e.state = 'chase'; }
+  }
+  return [mvx, mvz, tint];
+}
+function v27Anim(e) {
+  if (e.type === 'zongpu') { if (e.state === 'wind') return 'wind'; if (e.state === 'throw') return 'throw'; if (e.state === 'chop') return e.t < .2 ? 'chop' : 'wind';
+    return e.knife ? (e.moving ? 'walk_e' : 'idle_e') : (e.moving ? 'walk' : 'idle'); }
+  if (e.type === 'jingjiu') return e.state === 'toast' ? 'toast' : e.moving ? 'walk' : 'idle';
+  if (e.type === 'xitang') return e.state === 'throw' ? 'throw' : e.moving ? 'walk' : 'idle';
+  if (e.type === 'zhijiao') return e.state === 'charge' ? 'charge' : e.state === 'open' ? 'open' : (e.moving || e.state === 'aim') ? 'walk' : 'idle';
+  return null;
+}
+const v24AI27 = v24AI; v24AI = function (e) { return V27T.includes(e.type) ? v27AI.apply(this, arguments) : v24AI27.apply(this, arguments); };
+const v24Anim27 = v24Anim; v24Anim = function (e) { return v27Anim(e) || v24Anim27(e); };
+
+const enterRoom27 = enterRoom; enterRoom = function () { v27Init(); P.drunkT = 0; v27Drunk(false); const out = enterRoom27.apply(this, arguments); v27Best(); return out; };
+const bestiaryPanel27 = bestiaryPanel; bestiaryPanel = function () { v27Init(); v27Best(); return bestiaryPanel27.apply(this, arguments); };
+
 /* ================= menus：啟動畫面、標題選單、章節選擇、設定、暫停 ================= */
 const MENU_LAYERS = ['splash', 'pressLayer', 'titleLayer', 'panelLayer', 'introLayer', 'vidLayer', 'chapterCard', 'pauseLayer'];
 function screen(name) { for (const id of MENU_LAYERS) $(id).hidden = id !== name; const m = name && $(name).querySelector('.mlist button:not(:disabled), .chitem:not(:disabled), button'); if (m) setTimeout(() => m.focus(), 30); }
@@ -5699,7 +5981,7 @@ function updateEnemy(e, dt) {
           if (Math.hypot(P.x - (e.x + lx * k), P.z - (e.z + lz * k)) < .7 && P.dashT <= 0) { hurtPlayer(e); P.vx -= lx / L * 10; P.vz -= lz / L * 10; }
           sfx.dbell(); e.tl.material.opacity = 0; e.state = 'recover'; e.t = .5; } }
       else if (e.t <= 0) e.state = 'chase'; }
-  } else if (e.type === 'zhima' || e.type === 'zhicuo' || e.type === 'jianghu' || V26T.includes(e.type)) { [mvx, mvz, tint] = v24AI(e, dt, dx, dz, d, ux, uz);
+  } else if (e.type === 'zhima' || e.type === 'zhicuo' || e.type === 'jianghu' || V26T.includes(e.type) || V27T.includes(e.type)) { [mvx, mvz, tint] = v24AI(e, dt, dx, dz, d, ux, uz);
   } else if (e.type === 'jiangshi') {
     e.hopT = (e.hopT || 0) - dt;
     if (e.hopT <= 0) { e.big = d < 4 && Math.random() < .35; e.hopDur = e.big ? .95 : .62; e.hopT = e.hopDur; e.hdx = ux; e.hdz = uz; if (!(e.hurtA > 0)) playAnim(e.an, 'hop', true); e.face = dx > 0 ? 1 : -1; if (e.big) sfx.windup(); else if (d < 9) sfx.land(); }
@@ -6124,7 +6406,7 @@ function talkTo(n) { S.reacted = S.reacted || {}; if (n.an) playAnim(n.an, n.kin
 function updatePlayer(dt) {
   let mx = joy.x, mz = joy.y;
   if (keys.KeyW || keys.ArrowUp) mz -= 1; if (keys.KeyS || keys.ArrowDown) mz += 1; if (keys.KeyA || keys.ArrowLeft) mx -= 1; if (keys.KeyD || keys.ArrowRight) mx += 1;
-  const len = Math.hypot(mx, mz); if (len > 1) { mx /= len; mz /= len; } P.ix = mx; P.iz = mz; P.moving = len > .1;
+  const len = Math.hypot(mx, mz); if (len > 1) { mx /= len; mz /= len; } if (P.drunkT > 0) { P.drunkT -= dt; mx = -mx; mz = -mz; } v27Drunk(P.drunkT > 0 && S.mode === 'run'); P.ix = mx; P.iz = mz; P.moving = len > .1;
   if (P.moving) { P.mdx = mx / (len || 1); P.mdz = mz / (len || 1); if (P.atkT <= 0 && Math.abs(mx) > .1) P.face = mx > 0 ? 1 : -1; }
   P.atkT -= dt; P.comboT -= dt; P.dashCd -= dt; P.wailCd -= dt; P.talCd = (P.talCd || 0) - dt; P.inv -= dt; P.buffer -= dt;
   if (P.buffer > 0 && P.atkT <= 0 && P.dashT <= 0) { P.buffer = 0; attack(); }
