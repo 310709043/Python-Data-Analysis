@@ -12,11 +12,19 @@ SEG=[ # kind, name, src_start, length, extra
  ('card','c4',0,105,{}),
  ('clip','scare',8,55,{}),
  ('card','c5',0,60,{}),
- ('clip','yin',20,120,{}),('clip','boss0',20,120,{}),('clip','boss5',15,120,{}),('clip','boss6',10,140,{}),
+ ('clip','yin',40,105,{}),('clip','boss0',20,120,{}),('clip','boss5',15,120,{}),('clip','boss6',10,140,{}),
  ('end','end',0,210,{}),
 ]
 os.makedirs('out/frames',exist_ok=True)
 cache={}
+def shade():
+    if 'shade' not in cache:
+        import numpy as np
+        y=np.linspace(0,1,1080)[:,None]; x=np.linspace(-1,1,1920)[None,:]
+        a=np.clip((y-0.45)/0.25,0,1)*0.78*np.clip(1.25-np.abs(x)*0.6,0,1)
+        arr=np.zeros((1080,1920,4),np.uint8); arr[...,3]=(a*255).astype(np.uint8); arr[...,:3]=8
+        cache['shade']=Image.fromarray(arr,'RGBA')
+    return cache['shade']
 def card(n):
     if n not in cache: cache[n]=Image.open(f'cards/{n}.png').convert('RGBA')
     return cache[n]
@@ -36,6 +44,7 @@ for k,(kind,name,s0,L,ex) in enumerate(SEG):
             im=Image.open(f'trailer/{name}/{s0+i:05d}.jpg').convert('RGBA')
             if 'over' in ex and i>=ex['over_from']:
                 o=card(ex['over']).copy(); a=min(1,(i-ex['over_from'])/12); a=min(a,(L-i)/10)
+                sh=shade().copy(); sh.putalpha(sh.getchannel('A').point(lambda v:int(v*a))); im.alpha_composite(sh)
                 o.putalpha(o.getchannel('A').point(lambda v:int(v*a))); im.alpha_composite(o)
             a=fade(i,L,fi,fo)
             if a<1: im=Image.blend(Image.new('RGBA',im.size,BG+(255,)),im,a)

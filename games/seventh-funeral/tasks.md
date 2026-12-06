@@ -14,6 +14,9 @@
 - [x] 製作群上的名字：老鷹工作室（要改就在 `prototype/seventh-funeral.html` 搜尋 `CREDIT_NAME`）
 - [ ] 在 Windows 電腦上照 `desktop/README.md` 跑一次 `npm install`、`npm start`，用手把打一間房
 - [ ] 換不換程式圖示（`desktop/build/icon.png`，遺照圓框加「七」）
+- [ ] 選 logo：A 訃聞體／B 毛筆（目前用的）／C 紙紮字，比較圖在 `art/steam/logo/options-on-capsule.png`
+- [ ] 看一遍預告片 `art/steam/trailer/seventh-funeral-trailer.mp4`，不喜歡的鏡頭或字卡寫下來
+- [ ] 開好 Steamworks 後，照 `art/steam/README.md` 上傳圖片和預告片（後台會檢查尺寸）
 
 ## 這週
 
