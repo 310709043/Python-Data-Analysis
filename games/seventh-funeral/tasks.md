@@ -9,7 +9,7 @@
 - [ ] 決定：這款要不要排在回聲病棟前面；不改用 Godot 重寫，直接把網頁版包成桌面程式
 - [ ] 自己從頭七打到尾七一輪，記下每區花幾分鐘、死在哪裡
 - [ ] 找 5 個沒玩過的人試玩頭七～二七（看他們玩，不要教）
-- [ ] 想英文名，查中英文名有沒有撞名
+- [x] 想英文名，查中英文名有沒有撞名：**The Seventh Funeral**（`reports/2026-12-06-english-title.md`；上架前再查一次台灣和美國的商標資料庫）
 - [ ] 申請 Steamworks 帳號（100 美元、稅務表、銀行帳戶）
 - [x] 製作群上的名字：老鷹工作室（要改就在 `prototype/seventh-funeral.html` 搜尋 `CREDIT_NAME`）
 - [ ] 在 Windows 電腦上照 `desktop/README.md` 跑一次 `npm install`、`npm start`，用手把打一間房
@@ -17,6 +17,9 @@
 - [x] 選 logo：定案 B 毛筆（2026-12-06）。A／C 留在 `art/steam/logo/` 備用
 - [ ] 看一遍預告片 `art/steam/trailer/seventh-funeral-trailer.mp4`，不喜歡的鏡頭或字卡寫下來
 - [ ] 開好 Steamworks 後，照 `art/steam/README.md` 上傳圖片和預告片（後台會檢查尺寸）
+- [ ] 請會日文、韓文的玩家各試玩 20 分鐘，看譯文自然不自然（對照表：`i18n/glossary.md`）
+- [ ] 製作群的英文名：目前寫「Eagle Studio」（老鷹工作室），要換在 `i18n/tr/b009.txt` 的第 1386 行
+- [ ] 商店頁的簡介、特色、標籤：寫英文、简中、日文、韓文版本
 
 ## 這週
 
