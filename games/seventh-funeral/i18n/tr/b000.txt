@@ -1,0 +1,112 @@
+0|The Seventh Funeral game view|七度目の葬式 ゲーム画面|일곱 번째 장례식 게임 화면
+1|Attack|攻撃|공격
+2|Dash|ダッシュ|대시
+3|Wail|哭喪|곡
+4|Binding Talisman|金縛りの符|정신부
+5|The First Funeral|一度目の葬式|첫 번째 장례식
+6|Mourning Hall|霊堂|빈소
+7|Incense|香火|향불
+8|Coffin Bearer|棺担ぎ|상여꾼
+9|E / Space / Click to continue|E／スペース／クリックで続ける|E / 스페이스 / 클릭으로 계속
+10|This game contains horror, death, and funeral folklore.|本作には恐怖、死、葬送の民俗に関する内容が含まれます。|이 게임에는 공포, 죽음, 장례 민속에 관한 내용이 포함되어 있습니다.
+11|It includes sudden jump scares and flashing images that cannot be turned off.|突然の驚かし演出と明滅する映像があり、オフにはできません。|갑작스러운 점프 스케어와 번쩍이는 화면이 있으며, 끌 수 없습니다.
+12|Headphones and a quiet room are recommended.|ヘッドホンを付けて、静かな場所で遊ぶことをおすすめします。|헤드폰을 끼고 조용한 곳에서 플레이하는 것을 권장합니다.
+13|The Seventh Funeral|七度目の葬式|일곱 번째 장례식
+14|Press any key|いずれかのキーを押してください|아무 키나 누르세요
+15|Continue|つづきから|이어하기
+16|New Game|はじめから|새 게임
+17|Chapters|章選択|챕터 선택
+18|Bestiary|怪異図鑑|괴이 도감
+19|Relic Cabinet|遺品棚|유품장
+20|Cutscenes|映像|영상
+21|Settings|設定|설정
+22|How to Play|操作説明|조작 방법
+23|Credits|クレジット|제작진
+24|Playable demo v0.16 · Seven zones, eight random rooms each · Die and you return to the mourning hall; your incense stays|体験版 v0.16 · 七つのエリア、各八部屋ランダム · 死ぬと霊堂へ戻る。香火は残る|플레이 가능한 데모 v0.16 · 일곱 구역, 구역마다 무작위 방 여덟 개 · 죽으면 빈소로 돌아가며 향불은 남는다
+25|Back|戻る|뒤로
+26|Press any key to skip|いずれかのキーでスキップ|아무 키나 눌러 건너뛰기
+27|Paused|ポーズ|일시 정지
+28|Back to Title|タイトルへ戻る|타이틀로
+29|Someone burned something for you|誰かが、あなたに何かを焼いてくれた|누군가 당신에게 무언가를 태워 보냈다
+30|Choose an offering|供物を一つ選ぶ|제물을 하나 고르세요
+31|7 funerals across 7 zones: Funeral Road, Paper Effigy Shop, Grave Plaza, Ghost Wedding Hall, Soul-Leading Troupe, Underworld Ferry, Your Family's Kitchen|七度の葬式に七つのエリア：野辺送りの道、紙紮屋、墓前の広場、冥婚の式場、牽亡陣、冥府の渡し、あなたの家の台所|일곱 번의 장례식, 일곱 구역: 상여 길, 종이 인형 가게, 묘 마당, 영혼결혼 예식장, 견망진, 저승 나루, 너희 집 부엌
+32|6 funeral weapons (mourning staff, soul-calling banner, coin sword, paper umbrella, shroud needle, suona), each with 3 styles|葬具の武器6種（哭喪棒、招魂幡、銅銭剣、紙傘、死装束の針、チャルメラ）、それぞれ3つの流派|장례 무기 6종(곡상봉, 초혼번, 동전검, 종이우산, 수의 바늘, 태평소), 무기마다 3가지 유파
+33|Every zone has its own taboos (don't answer when your name is called, don't turn your back on the paper figures, don't break the incense-ash line…). Break one and something worse comes.|エリアごとに禁忌がある（名を呼ばれても応えない、紙人形に背を向けない、香灰の線を踏み切らない……）。破れば、もっと恐ろしいものが来る|구역마다 금기가 있다(이름을 불러도 대답하지 말 것, 종이 인형에게 등을 보이지 말 것, 향재 선을 끊지 말 것……). 어기면 더 끔찍한 것이 찾아온다
+34|60+ offerings, 7 relatives to talk to, about 150 conversations; every death moves the story forward|60種以上の供物、話せる親族7人、会話は約150。死ぬたびに物語が進む|제물 60종 이상, 대화할 수 있는 친족 7명, 대화 약 150개. 죽을 때마다 이야기가 진행된다
+35|About 40 minutes per run, about 15 hours to finish; around 30 hours with the family side stories and the hard "First Seven" mode|一周約40分、クリアまで約15時間。親族のサイドストーリーと高難度「初七日」モード込みで約30時間|한 판 약 40분, 클리어까지 약 15시간. 친족 이야기와 고난도 '첫 이레' 모드까지 약 30시간
+36|Back to the Mourning Hall|霊堂へ戻る|빈소로 돌아가기
+37|ATK|攻|공
+38|DSH|走|대
+39|WL|哭|곡
+40|TAL|符|부
+64|The Coffin Bearer broke the incense-ash line.|棺担ぎが香灰の線を踏み切った。|상여꾼이 향재 선을 끊었다.
+65|Something in the grave woke up.|墓の中の何かが目を覚ました。|무덤 속의 무언가가 깨어났다.
+66|The incense-ash line is broken.|香灰の線が切れた。|향재 선이 끊어졌다.
+67|The Golden Boy and Jade Girl will restore each other.|金童と玉女は互いを直し合う。|금동과 옥녀는 서로를 되살린다.
+68|Defeat both together, or seal one with a Binding Talisman first.|二体同時に倒すか、先に金縛りの符で一体を封じること。|둘을 함께 쓰러뜨리거나, 먼저 정신부로 하나를 묶어 두세요.
+69|Hanged Ghost|首吊り幽霊|목맨 귀신
+70|A rope is hanging down from above.|上から縄が垂れてきた。|위에서 밧줄이 늘어져 내려왔다.
+71|Hit her and the rope will snap.|彼女を叩けば、縄が切れる。|그녀를 치면 밧줄이 끊어진다.
+72|The funeral procession is coming through.|葬列が通る。|상여 행렬이 지나간다.
+73|Stay out of its way. Or lure the monsters into it.|道をふさぐな。怪物を誘い込んでもいい。|길을 막지 마세요. 괴물을 그쪽으로 유인해도 됩니다.
+74|The paper figure has had its eyes dotted.|紙人形に目が入れられた。|종이 인형에 눈이 그려졌다.
+75|It has come alive.|それは生き返った。|그것이 살아났다.
+76|You ate food from the wedding feast.|婚礼の宴のものを食べてしまった。|혼례 잔칫상의 음식을 먹어 버렸다.
+77|All the guests turn to look at you. The matchmaker will be fiercer at the ceremony.|客たちが一斉にこちらを振り向く。婚礼の儀で、仲人婆がいっそう凶暴になる。|하객들이 모두 고개를 돌려 당신을 본다. 혼례 때 중매쟁이가 더 사나워진다.
+78|You moved while the gong was sounding.|銅鑼の音の中で動いてしまった。|징이 울리는 동안 움직였다.
+79|A piece of your life was led away: max HP -1 for this run.|命を少し連れて行かれた：この周の最大体力 -1。|목숨 한 자락을 끌려갔다: 이번 판 최대 체력 -1.
+80|…the gong is about to sound…|……銅鑼が鳴る……|……징이 울린다……
+81|[GONG] Don't move|【銅鑼】動くな|【징】 움직이지 마
+82|You looked back.|振り返ってしまった。|뒤를 돌아봤다.
+83|What stands behind you is not a person.|後ろに立っているのは、人ではない。|뒤에 서 있는 것은 사람이 아니다.
+84|The voice drifted away.|声が遠ざかっていった。|목소리가 멀어져 갔다.
+85|←　…A-sheng… look back…|←　……アシェン……振り返って……|←　……아성아……돌아봐……
+86|…A-sheng… look back…　→|……アシェン……振り返って……　→|……아성아……돌아봐……　→
+87|Funeral|出棺|발인
+92|Taoist Priest|道士|도사
+93|Ma|母さん|엄마
+95|Open the relic cabinet|遺品棚を開ける|유품장 열기
+96|Altar Table|供物台|제사상
+97|Offer incense at the altar table (permanent upgrades)|供物台に線香をあげる（永続強化）|제사상에 향 올리기(영구 강화)
+98|First Seven|初七日|첫 이레
+99|Funeral Road|野辺送りの道|상여 길
+100|Bamboo Lane|竹林の小道|대숲 길
+101|Rain of Spirit Money|紙銭の雨|지전 비
+102|Gate of Rebirth|往生の牌坊|왕생 패방
+103|Path-Clearing God|開路神|개로신
+104|A three-person-tall paper Path-Clearing God on bamboo stilts, blocking the gate.|人の三倍の背丈がある紙の開路神。竹の高足で牌坊の前に立ちはだかる。|사람 셋 키만 한 종이 개로신. 대나무 죽마를 타고 패방 앞을 막아선다.
+105|The village is holding your first funeral. The funeral road runs east.|村があなたの一度目の葬式を出す。野辺送りの道は東へ続く。|마을이 당신의 첫 번째 장례식을 치른다. 상여 길은 동쪽으로 나 있다.
+106|When the Path-Clearing God falls, a funeral list drops out of its paper body. The last line is your name. The ink is still wet.|開路神が倒れると、紙の体から葬列の名簿が落ちた。最後の行はあなたの名前。墨はまだ乾いていない。|개로신이 쓰러지자 종이 몸에서 장례 명단이 떨어졌다. 마지막 줄은 당신의 이름이다. 먹이 아직 마르지 않았다.
+107|Second Seven|二七日|두 이레
+108|Paper Effigy Shop|紙紮屋|종이 인형 가게
+109|Shopfront|店先|가게 앞
+110|Pasting Room|紙貼りの間|풀칠 방
+111|The Old Master's Workbench|老職人の作業台|노장인의 작업대
+112|Effigy Master|紙紮職人|종이 인형 장인
+113|The old master has been sewn into one of his own paper figures.|老職人は、自分の作った紙人形の中に縫い込まれていた。|노장인은 자신이 만든 종이 인형 속에 꿰매어져 있었다.
+114|Grandma passed last night, her mouth full of incense ash. The effigy shop says your paper figure is ready.|おばあちゃんが昨夜亡くなった。口の中は香灰でいっぱいだった。紙紮屋は、あなたの紙人形はもうできていると言う。|외할머니가 어젯밤 돌아가셨다. 입안이 향재로 가득했다. 종이 인형 가게에서는 당신의 종이 인형이 이미 다 됐다고 한다.
+115|The ledger says: three days before you died, Ma bought seven bolts of white cloth.|帳簿にはこうある：あなたが死ぬ三日前、母さんは白い布を七反買っていた。|장부에 이렇게 적혀 있다: 당신이 죽기 사흘 전, 엄마가 흰 천 일곱 필을 샀다.
+116|Third Seven|三七日|세 이레
+117|Grave Plaza|墓前の広場|묘 마당
+118|The Chen Ancestral Graves|陳家の先祖の墓|천씨 집안 선산
+119|Incense-Ash Maze|香灰の陣|향재 진
+120|The coffin on its shoulder is knocking.|肩の上の棺が、叩いている。|어깨 위의 관이 두드리고 있다.
+121|Second Uncle died in the fire at the effigy shop. On the Third Seven, you go to the ancestral graves.|叔父さんは紙紮屋の大火で死んだ。三七日には、先祖の墓へ行く。|작은아버지는 종이 인형 가게 화재로 돌아가셨다. 세 이레가 되는 날에는 선산에 간다.
+122|The coffin opens. Inside lies Ma in a red paper wedding dress. She opens her eyes and says, "It's still too early."|棺が開いた。中には紙紮の赤い花嫁衣装を着た母さんが横たわっていた。彼女は目を開けて言った。「まだ早い」|관이 열렸다. 안에는 종이로 만든 붉은 혼례복을 입은 엄마가 누워 있었다. 엄마는 눈을 뜨고 말했다. "아직 너무 일러."
+123|Fourth Seven|四七日|네 이레
+124|Ghost Wedding Hall|冥婚の式場|영혼결혼 예식장
+125|Bridal Road|迎えの道|신부 맞이 길
+126|Wedding Feast|婚礼の宴|잔칫상
+127|The Ceremony|婚礼の儀|혼례
+128|The Matchmaker|仲人婆|중매쟁이
+129|A matchmaker hanging from red thread. There is no face under her veil.|赤い糸に吊られた仲人婆。被り物の下に顔はない。|붉은 실에 매달린 중매쟁이. 면사포 아래에 얼굴이 없다.
+130|The white cloth in the mourning hall has been replaced with red. Over the character for "mourning," someone has pasted "double happiness."|霊堂の白い布が赤い布に替えられた。「奠」の字の上に「囍」が貼られている。|빈소의 흰 천이 붉은 천으로 바뀌었다. '전(奠)' 자 위에 '쌍희(囍)'가 붙어 있다.
+131|The invitation reads: On the night of the Final Seven, Chen A-sheng and Lin Hsiu-lien shall be bound in a ghost marriage.|招待状にはこうある：七七日の夜、チェン・アシェンとリン・シウリェン、冥縁を結ぶ。|청첩장에는 이렇게 적혀 있다: 마지막 이레 밤, 천아성과 린슈롄이 저승의 연을 맺는다.
+132|Fifth Seven|五七日|다섯 이레
+133|Soul-Leading Troupe|牽亡陣|견망진
+134|Red Cord Maze|赤い縄の陣|붉은 끈 진
+135|The Gong|銅鑼の音|징 소리
+136|Soul-Leading Stage|牽亡の舞台|견망 무대
+137|The Silent Mourner|声なき泣き女|소리 없는 곡비
+138|She is crying. You can't hear her.|彼女は泣いている。あなたには聞こえない。|그녀는 울고 있다. 당신에게는 들리지 않는다.
+139|Cousin A-yu has gone missing. The troupe's gong rang all night.|従姉のアユが行方不明になった。牽亡陣の銅鑼が一晩中鳴っていた。|사촌 누나 아위가 실종됐다. 견망진의 징이 밤새 울렸다.

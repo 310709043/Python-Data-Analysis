@@ -1,0 +1,148 @@
+140|In the corner of your coffin lies a piece of tongue, wrapped in red paper. The paper says: "Too loud."|あなたの棺の隅に、赤い紙に包まれた舌が一切れ。紙にはこうある：「うるさすぎる」|당신의 관 구석에 붉은 종이에 싼 혀 한 토막이 있다. 종이에는 이렇게 적혀 있다: "너무 시끄러워."
+141|Sixth Seven|六七日|여섯 이레
+142|Underworld Ferry|冥府の渡し|저승 나루
+143|Black Water Shore|黒い水の岸|검은 물가
+144|Paper Figures Waiting for the Boat|舟を待つ紙人形|배를 기다리는 종이 인형
+145|The Ferry Landing|渡し場|나루터
+146|The Ferryman|渡し守|뱃사공
+147|The man poling the boat casts no shadow. Under the hull, something is sucking on fingers.|竿をさす男には影がない。舟の底で、何かが指をしゃぶっている。|장대를 젓는 사내에게는 그림자가 없다. 배 밑에서 무언가가 손가락을 빨고 있다.
+148|A-tsai is gone. The Golden Boy is wearing his shoes.|アツァイがいなくなった。金童が、彼の靴を履いている。|아차이가 사라졌다. 금동이 그 아이의 신발을 신고 있다.
+149|The jar broke. The thing inside has a face exactly like yours.|甕が割れた。中にいたものは、あなたとまったく同じ顔をしていた。|항아리가 깨졌다. 안에 있던 것은 당신과 똑같은 얼굴을 하고 있었다.
+150|Final Seven|七七日|마지막 이레
+151|Your Family's Kitchen|あなたの家の台所|너희 집 부엌
+152|The Doorway|戸口|문간
+153|The Stove|かまど|아궁이
+154|Ma waits for you at the stove, in a paper wedding dress.|紙の花嫁衣装を着た母さんが、かまどの前であなたを待っている。|종이 혼례복을 입은 엄마가 아궁이 앞에서 당신을 기다린다.
+155|The seventh time. The stove is still warm. The pot holds the salty rice porridge you loved as a child.|七度目。かまどはまだ温かい。鍋では、あなたが子どもの頃好きだった塩粥が煮えている。|일곱 번째다. 아궁이는 아직 따뜻하다. 솥에는 당신이 어릴 때 좋아하던 짭짤한 죽이 끓고 있다.
+156|[TABOO] When someone calls your name, don't answer.|【禁忌】名を呼ばれても、応えてはいけない。|【금기】 누가 이름을 불러도 대답하지 마라.
+157|You can only walk. Don't attack, don't dash.|歩くことしかできない。攻撃もダッシュもしてはいけない。|걷기만 할 수 있다. 공격하지 말고, 대시하지 마라.
+158|[TABOO] Don't turn your back on a paper figure for more than three seconds.|【禁忌】紙人形に三秒以上背を向けてはいけない。|【금기】 종이 인형에게 3초 넘게 등을 보이지 마라.
+159|The eyes of the paper figures behind you slowly light up.|背後の紙人形の目が、ゆっくりと光り出す。|등 뒤의 종이 인형들 눈에 천천히 불이 켜진다.
+160|[TABOO] Don't break the incense-ash lines on the ground.|【禁忌】地面の香灰の線を踏み切ってはいけない。|【금기】 바닥의 향재 선을 끊지 마라.
+161|Break a line and the thing in the grave wakes up.|線が切れると、墓の中のものが目を覚ます。|선이 끊기면 무덤 속의 것이 깨어난다.
+162|[TABOO] Don't eat anything from the wedding feast.|【禁忌】婚礼の宴のものを食べてはいけない。|【금기】 잔칫상의 음식을 먹지 마라.
+163|Those steaming bowls on the ground are not for you.|地面で湯気を立てているあの椀は、あなたのためのものではない。|바닥에서 김이 나는 저 그릇들은 당신 몫이 아니다.
+164|[TABOO] When the gong sounds, don't move.|【禁忌】銅鑼が鳴ったら、動いてはいけない。|【금기】 징이 울리면 움직이지 마라.
+165|Don't walk, don't attack. Everything will stop.|歩くな、手を出すな。すべてが止まる。|걷지도, 공격하지도 마라. 모든 것이 멈춘다.
+166|[TABOO] Don't look back.|【禁忌】振り返ってはいけない。|【금기】 뒤돌아보지 마라.
+167|Someone is calling you from behind. Don't turn around.|誰かが背後から呼んでいる。振り向くな。|누군가 뒤에서 당신을 부른다. 돌아서지 마라.
+168|[TABOO] Don't answer your mother.|【禁忌】母さんに応えてはいけない。|【금기】 엄마에게 대답하지 마라.
+169|Her voice will come from behind you.|彼女の声は、背後から聞こえてくる。|그녀의 목소리는 등 뒤에서 들려온다.
+170|Three-Way Crossing|三叉路|세 갈래 길
+171|Footbridge by the Creek|小川の仮橋|개울가 외나무다리
+172|The Funeral Procession|葬列|상여 행렬
+173|Pile of Spirit-Money Ash|紙銭の灰の山|지전 재 더미
+174|Under the Old Banyan|ガジュマルの老木の下|늙은 반얀나무 아래
+175|Empty Betel Nut Stand|無人のビンロウ屋台|빈 빈랑 가판대
+176|Bamboo-Frame Storeroom|竹骨の倉庫|대나무 뼈대 창고
+177|Painting Room|色付けの部屋|채색실
+178|Back Yard of Drying Paper|紙を干す裏庭|종이 말리는 뒷마당
+179|Paper House Street|紙の家の通り|종이 집 거리
+180|Long Paper-Cutting Table|切り紙の長机|종이 오리는 긴 탁자
+181|Upstairs Storeroom|二階の倉庫|위층 창고
+182|Mass Graves|無縁墓地|난장 무덤
+183|Bone-Gathering Pavilion|骨拾いの東屋|뼈 수습 정자
+184|Unclaimed Lone Grave|主なき孤墳|주인 없는 외로운 무덤
+185|Before the Earth God Shrine|土地公の祠の前|토지신 사당 앞
+186|Path Through the Graveyard|墓場の小道|공동묘지 오솔길
+187|Freshly Dug Pit|掘ったばかりの穴|갓 파낸 구덩이
+188|Bridal Chamber|新床の間|신방
+189|Dowry Room|嫁入り道具の部屋|혼수 방
+190|Red Lantern Alley|赤提灯の路地|붉은 등롱 골목
+191|Bridal Sedan|花嫁の輿|꽃가마
+192|Behind the Wedding Curtain|婚礼の帳の裏|혼례 휘장 뒤
+193|Kitchen Steamers|台所の蒸籠|부엌 찜통
+194|Crossing the Bridge|橋渡り|다리 건너기
+195|Seven-Star Lamps|七星灯|칠성등
+196|The Priest's Altar|法師の祭壇|법사의 제단
+197|Mourning Tent|哭きの小屋|곡하는 천막
+198|Under the Paper Bridge|紙の橋の下|종이 다리 밑
+199|Gong and Drum Troupe|銅鑼と太鼓の陣|징과 북 행렬
+200|Drowned Bodies Beach|水死体の浜|익사체 여울
+201|Reed Thicket|葦の茂み|갈대숲
+202|Jar Yard|甕の広場|항아리 마당
+203|The Pier|桟橋|부두
+204|Where the Boats Are Burned|舟を焼く場所|배를 태우는 곳
+205|The Water Ghost's Steps|水鬼の石段|물귀신의 돌계단
+206|Dining Room|食堂|식당
+207|Courtyard|中庭|안마당
+208|Back Door|裏口|뒷문
+209|Woodshed|薪小屋|장작 헛간
+210|Family Shrine Room|神棚の間|신위를 모신 방
+211|Ma's Room|母さんの部屋|엄마의 방
+212|Roadside Pavilion|道端の東屋|길가 정자
+213|The Master's Tea Table|職人の茶卓|장인의 찻상
+214|Grave Keeper's Hut|墓守の小屋|묘지기 초막
+215|The Matchmaker's Side Room|仲人婆の離れ|중매쟁이의 곁방
+216|Backstage|舞台裏|무대 뒤
+217|The Boatman's Hut|船頭の小屋|뱃사공의 오두막
+218|Your Room|あなたの部屋|당신의 방
+221|Mourning Hall · FUNERAL HALL|霊堂 · FUNERAL HALL|빈소 · FUNERAL HALL
+222|Awake again? …It's fine. We'll just bury you again.|また起きたのか？……かまわん。もう一度埋めればいい。|또 깨어났나? ……괜찮다. 다시 묻으면 그만이다.
+223|The village rule: the dead need seven funerals and seven soul-binding nails, or they come back.|村の決まりだ。死人には葬式を七度出し、鎮魂釘を七本打つ。そうしないと戻ってくる。|마을의 규칙이다. 죽은 자는 장례를 일곱 번 치르고 진혼 못 일곱 개를 박아야 돌아오지 않는다.
+224|Remember: if someone on the road calls your name, don't answer. Answer, and you have to stay with it.|覚えておけ。道で誰かに名を呼ばれても、応えるな。応えたら、そいつと一緒に残ることになる。|기억해라. 길에서 누가 네 이름을 불러도 대답하지 마라. 대답하면 그것과 함께 남아야 한다.
+225|The funeral road runs east. Jiangshi fear talismans. Paper figures fear fire.|野辺送りの道は東だ。キョンシーは符を怖がり、紙人形は火を怖がる。|상여 길은 동쪽이다. 강시는 부적을 무서워하고, 종이 인형은 불을 무서워한다.
+226|The second time. The shroud you're wearing was sewn by your mother's own hands.|二度目だな。お前が着ている死装束は、母親が自分の手で縫ったものだ。|두 번째구나. 네가 입은 수의는 네 어미가 손수 지은 것이다.
+227|She sewed seven of them. I told her three was enough.|七着縫った。三着で十分だと言ったんだがな。|일곱 벌이나 지었지. 세 벌이면 충분하다고 말렸는데.
+228|The Golden Boy and Jade Girl beside the coffin were ordered by your mother.|棺の横の金童と玉女は、お前の母親が注文したものだ。|관 옆의 금동과 옥녀는 네 어미가 맞춘 것이다.
+229|Paper effigies must never have their eyes dotted. Dot them and they come alive. …Last night, who took my cinnabar brush?|紙紮には目を入れてはならん。入れれば生き返る。……昨夜、わしの朱の筆を持っていったのは誰だ？|종이 인형에는 눈을 그려 넣으면 안 된다. 그리면 살아난다. ……어젯밤 내 주사 붓을 가져간 게 누구냐?
+230|On the First Seven, I scattered incense ash at the door.|初七日に、わしは戸口に香灰をまいた。|첫 이레 날, 나는 문간에 향재를 뿌렸다.
+231|In the morning there were footprints in the ash. …Walking inward.|朝起きると、灰に足跡があった。……内へ向かっていた。|아침에 일어나 보니 재 위에 발자국이 있었다. ……안쪽으로 걸어 들어온.
+232|Something under the coffin is eating. Not the body. The crying.|棺の下で何かが食っている。食っているのは死体ではない。泣き声だ。|관 밑에서 무언가가 먹고 있다. 시신이 아니라 울음소리를 먹는다.
+233|Your mother cries every night, calling your name as she cries.|お前の母親は毎晩泣いている。泣きながら、お前の名を呼んでいる。|네 어미는 밤마다 운다. 울면서 네 이름을 부른다.
+234|Every time she calls, you wake once more. A-sheng, how many times have you answered her?|あの人が呼ぶたび、お前は一度目を覚ます。アシェン、お前はいったい何度あの人に応えた？|그 사람이 부를 때마다 너는 한 번씩 깨어난다. 아성아, 대체 몇 번이나 대답한 거냐?
+235|One more to go.|あと一度だ。|이제 한 번 남았다.
+236|Under your mother's pillow, I found a red slip of paper with a birth date and hour on it.|お前の母親の枕の下に、生年月日と時刻を書いた赤い紙があった。|네 어미의 베개 밑에서 생년월일시가 적힌 붉은 종이를 찾았다.
+237|It isn't yours. It's her own.|お前のものではない。あの人自身のものだ。|네 것이 아니다. 그 사람 자신의 것이다.
+238|The seventh time.|七度目だ。|일곱 번째다.
+239|If you wake up again this time, don't walk out that door again. Stay here, with your mother.|今度また目を覚ましたら、もうあの戸から出るな。ここに残って、母親のそばにいろ。|이번에도 깨어나거든 다시는 저 문밖으로 나가지 마라. 여기 남아서 네 어미 곁에 있어라.
+240|…Or go to the Grave Plaza. See who the Coffin Bearer is really carrying.|……あるいは、墓前の広場へ行け。棺担ぎが本当は誰を担いでいるのか、見てこい。|……아니면 묘 마당에 가 봐라. 상여꾼이 대체 누구를 메고 있는지 보고 와라.
+241|"They said seven times would be enough. Ma doesn't want seven."|「みんな七度でいいって言うの。母さんは七度じゃいや」|"다들 일곱 번이면 된다고 했어. 엄마는 일곱 번은 싫어."
+242|"Ma wants you to stay awake. Always."|「母さんはね、あなたにずっと起きていてほしいの」|"엄마는 네가 계속 깨어 있었으면 좋겠어."
+243|On the night of the vigil, mirrors must be covered with red cloth.|通夜の晩には、鏡を赤い布で覆うこと。|밤샘하는 밤에는 거울을 붉은 천으로 덮어야 한다.
+244|Spirit money must burn all the way. What doesn't burn, someone will come to collect.|紙銭は燃やし尽くすこと。燃え残ったものは、誰かが拾いに来る。|지전은 다 태워야 한다. 타다 남은 것은 누군가 주우러 온다.
+245|Paper effigies must not have their eyes dotted. Dot them and they come alive.|紙紮の人形に目を入れてはならない。入れれば、生き返る。|종이 인형에 눈을 그려 넣으면 안 된다. 그리면 살아난다.
+246|On the First Seven the soul returns; scatter incense ash at the door and look for footprints.|初七日には魂が戻る。戸口に香灰をまいて、足跡を見ること。|첫 이레에는 혼이 돌아온다. 문간에 향재를 뿌리고 발자국을 살펴라.
+247|If someone calls your name, don't answer.|名を呼ばれても、応えてはならない。|누가 이름을 불러도 대답하지 마라.
+248|The crying must never stop. If it stops, the one in the coffin will wake.|泣き声を絶やしてはならない。絶えれば、棺の中の者が目を覚ます。|곡소리가 끊겨서는 안 된다. 끊기면 관 속의 사람이 깨어난다.
+249|The seventh soul-binding nail must be driven by someone of the same blood.|七本目の鎮魂釘は、血を分けた者が打たねばならない。|일곱 번째 진혼 못은 피를 나눈 사람이 박아야 한다.
+250|They put you back in the coffin and drove the first soul-binding nail.|彼らはあなたを棺に戻し、一本目の鎮魂釘を打った。|그들은 당신을 다시 관에 넣고 첫 번째 진혼 못을 박았다.
+251|Your mother burned the second shroud. The ashes are still warm.|母さんが二着目の死装束を燃やした。灰はまだ温かい。|엄마가 두 번째 수의를 태웠다. 재가 아직 따뜻하다.
+252|The paper effigies line up to take one last look at you. They all have your face.|紙人形たちが列を作り、最後にあなたを見に来る。どれもあなたの顔をしている。|종이 인형들이 줄지어 당신을 마지막으로 보러 온다. 모두 당신의 얼굴을 하고 있다.
+253|Chewing comes from under the coffin. It doesn't eat flesh. It eats crying.|棺の下から咀嚼の音がする。肉は食わない。泣き声を食う。|관 밑에서 씹는 소리가 난다. 그것은 살을 먹지 않는다. 울음을 먹는다.
+254|The priest says two more to go. Your mother says it isn't enough.|道士はあと二度だと言う。母さんは、足りないと言う。|도사는 두 번 남았다고 한다. 엄마는 모자라다고 한다.
+255|This time, no one cried. But you still woke up.|今度は誰も泣かなかった。それでも、あなたは目を覚ました。|이번에는 아무도 울지 않았다. 그런데도 당신은 깨어났다.
+256|After the seventh, will there be an eighth?|七度目の後に、八度目はあるのだろうか？|일곱 번째 다음에도 여덟 번째가 있을까?
+257|Spirit Money|紙銭|지전
+258|Attack damage +50%.|攻撃ダメージ +50%。|공격 피해 +50%.
+259|Burned for you. You can't take it with you, but you can spend it.|あなたのために焼かれたもの。持っては行けないが、使うことはできる。|당신을 위해 태운 것. 가져갈 수는 없지만, 쓸 수는 있다.
+260|Incense Ash|香灰|향재
+261|Dashing leaves a trail of burning ash that hurts enemies who step on it.|ダッシュすると燃える香灰が残り、踏んだ敵が傷を負う。|대시하면 타는 향재가 남아 밟은 적이 피해를 입는다.
+262|Three sticks of incense, burned for seven days and seven nights.|三本の線香を、七日七晩焚き続けた。|향 세 대를 이레 밤낮으로 태웠다.
+263|Soul-Calling Bell|招魂の鈴|초혼 방울
+264|Wail cooldown -40%, range +30%.|哭喪のクールダウン -40%、範囲 +30%。|곡 재사용 대기시간 -40%, 범위 +30%.
+265|Each ring of the bell calls your name once.|鈴が一度鳴るたび、あなたの名が一度呼ばれる。|방울이 한 번 울릴 때마다 당신의 이름을 한 번 부른다.
+266|Filial Staff|孝杖|효장
+267|Combo|連撃|연타
+268|The third hit of your combo fires a white shockwave that passes through enemies.|三段目の連撃で白い衝撃波が飛び、敵を貫通する。|3단 연타에서 흰 충격파가 나가 적을 관통한다.
+269|The son must carry it, walking in front of the coffin.|息子はこれを持ち、棺の前を歩かねばならない。|아들은 이것을 들고 관 앞에서 걸어야 한다.
+270|White Candle|白い蝋燭|흰 초
+271|Life|命|생명
+272|Max HP +1, and restore 2 HP.|最大体力 +1、体力を2回復。|최대 체력 +1, 체력 2 회복.
+273|The one keeping vigil fell asleep. The candle didn't.|通夜の番人は眠ってしまった。蝋燭は眠らなかった。|밤을 지키던 사람은 잠들었다. 촛불은 잠들지 않았다.
+274|Ghost Marriage|冥婚|영혼결혼
+275|Companion|仲間|동료
+276|A paper bride follows you, attacking the nearest enemy every 2.5 seconds.|紙の花嫁がついてきて、2.5秒ごとに一番近い敵を攻撃する。|종이 신부가 따라다니며 2.5초마다 가장 가까운 적을 공격한다.
+277|Her birth chart matches yours well. She's dead too.|彼女の八字はあなたとよく合う。彼女も死んでいる。|그녀의 사주는 당신과 잘 맞는다. 그녀도 죽었다.
+278|Burial Shroud|死装束|수의
+279|Defense|防御|방어
+280|When hit, 30% chance to take no damage at all.|攻撃を受けたとき、30%の確率で一切ダメージを受けない。|공격받을 때 30% 확률로 피해를 전혀 받지 않는다.
+281|The third one your mother sewed. The tightest stitches.|母さんが縫った三着目。いちばん針目が細かい。|엄마가 지은 세 번째 수의. 바늘땀이 가장 촘촘하다.
+282|The door is open.|扉が開いた。|문이 열렸다.
+283|2 extra HP, enemy HP -30%, enemies move slower. For players who want to see the story through.|体力+2、敵の体力 -30%、動きも遅くなる。物語をじっくり楽しみたい人向け。|체력 2칸 추가, 적 체력 -30%, 적이 느려진다. 이야기를 끝까지 보고 싶은 분께.
+284|The difficulty as designed. You will die, but you learn something every time.|本来想定された難易度。死ぬが、死ぬたびに何かを学べる。|원래 설계된 난이도. 죽지만, 죽을 때마다 배우는 것이 있다.
+285|1 less HP, tougher and faster enemies, shorter invincibility after getting hit. Stand still on the map for more than 4 seconds and something underground will grab you.|体力-1、敵はより硬く速く、被弾後の無敵時間が短い。マップで4秒以上立ち止まると、地の底のものが掴みに来る。|체력 1칸 감소, 적이 더 단단하고 빨라지며 피격 후 무적 시간이 짧아진다. 맵에서 4초 넘게 가만히 있으면 땅속의 무언가가 붙잡으러 온다.
+286|A black cat slipped in.|黒猫が一匹、するりと入ってきた。|검은 고양이 한 마리가 슬그머니 들어왔다.
+287|The old folks say: if a cat leaps over a coffin, the dead sit up. Catch it before it jumps.|年寄りは言う。猫が棺を跳び越えると、死人が起き上がる。跳ぶ前に捕まえろ。|노인들은 말한다. 고양이가 관을 뛰어넘으면 죽은 사람이 일어나 앉는다고. 뛰기 전에 붙잡아라.
+288|A golden paper effigy is running.|金色の紙人形が走っている。|금빛 종이 인형이 달리고 있다.
+289|Who is it meant to be burned for? Catch it and the joss paper on it is yours.|誰に焼くためのものだろう？捕まえれば、その身の金紙はあなたのものだ。|누구에게 태워 줄 것일까? 붙잡으면 그 몸의 금지는 당신 것이다.

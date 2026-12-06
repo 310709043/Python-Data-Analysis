@@ -1,0 +1,133 @@
+870|"Help me out. They're coming."|「手を貸してくれ。奴らが来た」|"좀 도와줘. 놈들이 온다."
+871|"The coffin… I'll go find it myself."|「棺は……自分で探しに行く」|"관은…… 내가 직접 찾으러 갈게."
+872|"You go first. Don't look back."|「あんたが先に行け。振り返るな」|"네가 앞장서. 뒤돌아보지 마."
+873|She raises her head.|彼女が顔を上げた。|그녀가 고개를 든다.
+874|She didn't come here to wail. She came to find someone to keep her company.|彼女は哭きに来たのではない。道連れを探しに来たのだ。|그녀는 곡하러 온 것이 아니다. 함께 갈 사람을 찾으러 온 것이다.
+875|"…Good. That was good wailing."|「……いいね。いい哭きっぷりだ」|"……좋아. 곡 잘하네."
+876|"Take this book of laments. Wail from it, and your cry won't break."|「この哭き歌の本をあげる。この通りに哭けば、声は途切れない」|"이 곡 노래책을 줄게. 이대로 곡하면 소리가 끊기지 않아."
+877|(Wail cooldown -25% until the end of this run.)|（この周が終わるまで、哭喪のクールダウン -25%）|(이번 판이 끝날 때까지 곡 재사용 대기시간 -25%)
+878|A grave lamp lights up.|墓灯が点いた。|무덤 등이 켜졌다.
+879|All three grave lamps are lit.|墓灯が三つとも点いた。|무덤 등 세 개가 모두 켜졌다.
+880|The old grave keeper bows. Your wounds don't hurt anymore.|墓守のおじさんが一礼した。傷の痛みが消えた。|묘지기 아저씨가 허리 숙여 인사한다. 상처가 더는 아프지 않다.
+881|They crawl in over the walls.|奴らが壁の外から這い込んでくる。|놈들이 담 너머에서 기어 들어온다.
+882|The Coffin Carrier shoulders his pole. The door opens.|棺担ぎの男が担ぎ棒を肩に載せた。扉が開いた。|관 메는 이가 멜대를 어깨에 걸친다. 문이 열렸다.
+883|You look again. There's no one there.|もう一度見ると、そこには誰もいない。|다시 보니 거기엔 아무도 없다.
+884|The person by the road keeps their head down and doesn't look at you.|道端の人はうつむいたまま、あなたを見ない。|길가의 사람은 고개를 숙인 채 당신을 보지 않는다.
+885|Bring the red shoe back to Little Brother|赤い靴を坊やに届ける|빨간 신발을 꼬마에게 가져다주기
+886|Find Little Brother's red shoe (in another room)|坊やの赤い靴を探す（別の部屋）|꼬마의 빨간 신발 찾기(다른 방)
+887|Light the grave lamps {0}/3|墓灯を点す {0}／3|무덤 등 켜기 {0}/3
+888|Wail once beside the Road Mourner (Wail)|道で哭くものの隣で一声哭く（哭喪）|길에서 곡하는 이 옆에서 한 번 곡하기(곡)
+889|Drive off what's following the Coffin Carrier|棺担ぎの男についてくるものを追い払う|관 메는 이를 따라오는 것을 쫓아내기
+890|Night Patrol|夜回り|야경꾼
+891|Something is walking toward you out of the fog.|霧の中から何かが歩いてくる。|안개 속에서 무언가 걸어온다.
+892|It's much taller than you. If you can't beat it, leave by the door.|あなたよりずっと背が高い。勝てないなら、扉から逃げろ。|당신보다 훨씬 크다. 이길 수 없으면 문으로 빠져나가라.
+893|The floor under your feet is creaking.|足もとの床が鳴っている。|발밑의 바닥이 삐걱거린다.
+894|Something is clawing from below. Don't stand still.|下で何かが引っかいている。立ち止まるな。|아래에서 무언가 긁고 있다. 가만히 서 있지 마라.
+895|You broke free.|振りほどいた。|뿌리쳤다.
+896|They shrink back underground.|奴らは地の底へ引っ込んだ。|놈들이 땅속으로 움츠러들었다.
+897|They've grabbed you.|掴まれた。|놈들에게 붙잡혔다.
+898|Move! Keep moving to break free.|動け！動き続けないと振りほどけない。|움직여! 계속 움직여야 빠져나갈 수 있다.
+899|You picked up a tiny red shoe.|小さな赤い靴を拾った。|작은 빨간 신발 한 짝을 주웠다.
+900|Go back to Little Brother.|坊やのところへ戻ろう。|꼬마에게 돌아가자.
+901|A child's shoe. It's still warm.|子どもの靴だ。まだぬくもりがある。|아이 신발이다. 아직 온기가 남아 있다.
+911|Vigil Notes · First Seven|通夜の心得・初七日|밤샘 수칙 · 첫 이레
+912|Tonight someone on the road will call your name.|今夜、道で誰かがあなたの名を呼ぶ。|오늘 밤 길에서 누군가 당신의 이름을 부를 것이다.
+913|Don't answer. Just walk. Don't attack, and don't run.|応えるな。ただ歩け。手を出すな、走るな。|대답하지 마라. 그냥 걸어라. 공격하지도, 뛰지도 마라.
+914|Vigil Notes · Second Seven|通夜の心得・二七日|밤샘 수칙 · 두 이레
+915|The paper figures' eyes are dotted only after you turn around.|紙人形の目は、あなたが背を向けてから入れられる。|종이 인형의 눈은 당신이 돌아선 뒤에야 그려진다.
+916|Don't let them stay behind you too long.|奴らを背後に長く置いておくな。|그것들을 등 뒤에 오래 두지 마라.
+917|Vigil Notes · Third Seven|通夜の心得・三七日|밤샘 수칙 · 세 이레
+918|Those lines of incense ash on the ground are thresholds drawn for the ones in the graves.|地面の幾筋かの香灰は、墓の中の者のために引かれた敷居だ。|바닥의 향재 선 몇 줄은 무덤 속 사람을 위해 그어 둔 문턱이다.
+919|Break one, and the door opens.|踏み切れば、扉が開く。|끊으면 문이 열린다.
+920|Vigil Notes · Fourth Seven|通夜の心得・四七日|밤샘 수칙 · 네 이레
+921|The bowls at the wedding feast are still steaming.|婚礼の宴の椀は、まだ湯気を立てている。|잔칫상의 그릇에서 아직 김이 오른다.
+922|They are not for you to eat.|あれは、あなたが食べるためのものではない。|그건 당신이 먹을 것이 아니다.
+923|Vigil Notes · Fifth Seven|通夜の心得・五七日|밤샘 수칙 · 다섯 이레
+924|When the gong sounds, everything stops to listen.|銅鑼が鳴れば、何もかもが止まって耳を澄ます。|징이 울리면 모든 것이 멈추고 귀를 기울인다.
+925|You too: don't walk, don't attack.|あなたも同じ。歩くな、手を出すな。|당신도 마찬가지다. 걷지 말고, 공격하지 마라.
+926|Vigil Notes · Sixth Seven|通夜の心得・六七日|밤샘 수칙 · 여섯 이레
+927|At the ferry, someone calls you from behind.|渡し場で、誰かが背後からあなたを呼ぶ。|나루에서 누군가 뒤에서 당신을 부른다.
+928|Don't look back.|振り返るな。|뒤돌아보지 마라.
+929|Vigil Notes · Final Seven|通夜の心得・七七日|밤샘 수칙 · 마지막 이레
+930|Your mother will call you from behind.|母さんが背後からあなたを呼ぶ。|엄마가 뒤에서 당신을 부를 것이다.
+931|Don't answer her.|彼女に応えるな。|그녀에게 대답하지 마라.
+932|Funeral Motorcade|葬列の車|장례 차량 행렬
+933|By the Gold Furnace|金炉のそば|금로 옆
+934|Banquet Tables|振る舞いの宴席|잔치 자리
+935|Behind the Funeral Tent|葬式テントの裏|장례 천막 뒤
+936|Alley Mouth|路地の入口|골목 어귀
+937|Funeral Tent|葬式テント|장례 천막
+938|The Woman Who Crawls at Midnight|夜中に這い寄る女|한밤중에 기어 오는 여자
+939|White clothes, long hair hiding her face, crawling on the ground. Walk toward her and she stops; turn your back and she crawls faster. She has to reach you and look at your face.|白い服、長い髪が顔を覆い、地面を這っている。近づけば止まり、背を向ければ速く這う。どうしてもあなたの目の前まで這ってきて、顔を見なければ気が済まない。|흰 옷, 긴 머리카락이 얼굴을 덮은 채 바닥을 긴다. 다가가면 멈추고, 등을 보이면 더 빨리 긴다. 그녀는 기어코 당신 앞까지 와서 당신의 얼굴을 봐야 한다.
+940|She only appears once you've gone quiet. At most once per run.|あなたが静かになったときにだけ現れる。一周に一度まで。|당신이 조용해졌을 때만 나타난다. 한 판에 최대 한 번.
+941|Seen|遭遇済み|만남
+942|Not yet appeared|まだ現れていない|아직 나타나지 않음
+943|Paper Horse|紙の馬|종이 말
+944|A paper horse burned for the dead to ride. Bamboo frame, white paper, the mane cut into strips, a red tag on its forehead. A pair of black cloth shoes is tied to the saddle, and the mud on the soles is from your front door.|死者が乗るために焼く紙の馬。竹の骨に白い紙、たてがみは細く切られ、額には赤い札。鞍には黒い布靴が一足結ばれていて、靴底の泥はあなたの家の戸口のものだ。|죽은 이가 타라고 태우는 종이 말. 대나무 뼈대에 흰 종이를 바르고, 갈기는 가닥가닥 오렸으며, 이마에 붉은 쪽지가 붙어 있다. 안장에 검은 헝겊신 한 켤레가 묶여 있는데, 밑창의 진흙은 당신 집 문간의 것이다.
+945|It backs up and paws the ground, and a red line lights up on the floor; once the line stops following you, it charges straight across the room. Dodge sideways and let it hit the wall — hit it while it's stunned.|後ずさりして前脚で地面をかくと、床に赤い線が光る。線があなたを追わなくなったら、部屋をまっすぐ突っ切ってくる。横へかわして壁にぶつけろ——ぶつかって目を回した瞬間に叩け。|뒤로 물러나 앞발로 땅을 긁으면 바닥에 붉은 선이 빛난다. 선이 더 이상 당신을 따라 움직이지 않으면 방을 곧장 가로질러 돌진한다. 옆으로 피해 벽에 박게 하고, 기절한 틈에 쳐라.
+946|Paper House|紙の家|종이 집
+947|A two-story paper house burned for the dead to live in. Red tiles, swallowtail eaves, windows painted blue-green. In the upstairs window lies a thin white human shape.|死者が住むために焼く二階建ての紙の家。赤い瓦、燕尾の棟、窓は青緑に塗られている。二階の窓の中に、薄っぺらな白い人の形が横たわっている。|죽은 이가 살라고 태우는 2층 종이 집. 붉은 기와, 제비꼬리 용마루, 창문은 청록색으로 칠했다. 2층 창 안에 얇은 흰 사람 형상이 누워 있다.
+948|It doesn't move. When its door opens, little paper servants run out. Tear down the house first: when it falls, the servants that came out burn with it.|動かない。扉が開くと、小さな紙の召使いが走り出てくる。先に家を壊せ。家が倒れれば、出てきた召使いも一緒に燃える。|움직이지 않는다. 문이 열리면 작은 종이 하인들이 뛰쳐나온다. 먼저 집을 부숴라. 집이 무너지면 뛰쳐나온 하인들도 함께 탄다.
+949|Paste Bucket|糊の桶|풀 통
+950|An effigy shop apprentice who was pasting paper figures late into the night and fell into the paste bucket. The red paper on the bucket bears his name, half covered in paste.|紙紮屋の弟子。夜中まで紙人形を貼っていて、糊の桶に落ちた。桶の赤い紙には彼の名前があり、半分が糊で塞がれている。|종이 인형 가게의 견습생. 한밤중까지 종이 인형을 바르다가 풀 통에 빠졌다. 통에 붙은 붉은 종이에 그의 이름이 적혀 있는데, 절반이 풀로 덮였다.
+951|It throws paste at you: a red circle lights up on the floor first, then it lands as a puddle that slows you if you step in it. Don't fight other monsters while standing in paste.|糊を投げつけてくる。先に床に赤い輪が光り、落ちると水たまりになって、踏むと遅くなる。糊の上で他の怪物と戦うな。|당신에게 풀을 던진다. 먼저 바닥에 붉은 원이 빛나고, 떨어지면 웅덩이가 되어 밟으면 느려진다. 풀 위에서 다른 괴물과 싸우지 마라.
+952|The paper horse slams into the wall and its bamboo frame bends. Now's your chance.|紙の馬が壁にぶつかり、竹の骨がゆがんだ。今だ。|종이 말이 벽에 부딪혀 대나무 뼈대가 휘었다. 지금이다.
+957|The paper figures on the shelves all turn their heads to look at you at once.|棚の紙人形が、一斉に首を回してあなたを見た。|선반 위의 종이 인형들이 일제히 고개를 돌려 당신을 본다.
+958|…Hello? A-sheng, can you hear me? It's Uncle Nine.|……もしもし？アシェン、聞こえるか？九おじだ。|……여보세요? 아성아, 들리냐? 구 영감이다.
+959|Don't go touching things in the effigy shop. All of that is meant to be burned for you.|紙紮屋の物には、むやみに触るな。あれは全部、お前に焼くためのものだ。|종이 인형 가게 물건은 함부로 만지지 마라. 그건 다 너한테 태워 줄 것들이다.
+960|…A-sheng, you're awake again.|……アシェン、また目を覚ましたな。|……아성아, 또 깼구나.
+961|Is your mother making a fuss over you again? Ignore her. Be good and sleep.|また母親が騒いでいるのか？相手にするな。おとなしく眠れ。|네 어미가 또 시끄럽게 구느냐? 상대하지 마라. 얌전히 자거라.
+962|Your grandma passed very peacefully.|お前のばあさんは、安らかに逝った。|네 외할머니는 아주 편안히 가셨다.
+963|In her last few days she kept looking for a slip of paper. If you see it, bring it to me. Don't show it to your mother.|最期の数日、あの人はずっと一枚の紙を探していた。見つけたら、わしに持ってこい。母親には見せるな。|마지막 며칠 동안 그분은 종이 한 장을 계속 찾았다. 보거든 나한테 가져와라. 네 어미한테는 보여 주지 말고.
+964|Your grandma found that slip of paper too, didn't she.|お前のばあさんも、あの紙を見つけたのだろう。|네 외할머니도 그 종이를 찾았지.
+965|…That's why she went so quickly.|……だから、あんなに早く逝ったのだ。|……그래서 그렇게 빨리 가신 게다.
+966|The old master pasted together a body for you, exactly like you.|老職人がお前の体を一つ貼ってくれた。お前とそっくりだ。|노장인이 너한테 몸을 하나 발라 만들어 주었다. 너와 똑같지.
+967|When you're tired, lie down in it. Fall asleep, and it won't hurt anymore.|疲れたら、その中で横になれ。眠ってしまえば、もう痛くない。|피곤하면 그 안에 누워라. 잠들면 더는 아프지 않다.
+968|The old master pasted together a body for you.|老職人がお前の体を一つ貼ってくれた。|노장인이 너한테 몸을 하나 발라 만들어 주었다.
+969|This time, don't let your mother wake you.|今度こそ、母親に起こされるな。|이번에는 네 어미가 너를 깨우게 두지 마라.
+970|Radio · Uncle Nine|ラジオ・九おじ|라디오 · 구 영감
+973|The candle flame flickers…|蝋燭の火が揺れた……|촛불이 흔들렸다……
+974|Relighting the screen. If it doesn't come back, please reload the page (your progress is kept).|画面を灯し直しています。戻らない場合はページを再読み込みしてください（進行状況は保存されています）。|화면에 다시 불을 켜는 중입니다. 돌아오지 않으면 페이지를 새로 고침하세요(진행 상황은 유지됩니다).
+975|F I R S T　M E E T I N G|初 見|첫 만 남
+977|Press any key to continue|いずれかのキーで続ける|아무 키나 눌러 계속
+979|Bone Gatherer|骨拾い師|뼈 수습꾼
+980|Bone-gathering has to be finished before dawn. Wherever the headlamp shines, that's where the bones are picked up, brushed clean one by one, and laid in the jar in order. He gathered other people's bones his whole life, and still no one has come to gather his.|骨拾いは夜明け前に終えねばならない。ヘッドライトが照らしたところから拾い、一本ずつきれいに磨き、順番に甕に収める。彼は一生、他人の骨を拾ってきた。だが、彼の骨を拾いに来る者はまだいない。|뼈 수습은 날이 밝기 전에 끝내야 한다. 헤드램프가 비추는 곳부터 주워 한 대씩 깨끗이 닦아 순서대로 항아리에 넣는다. 그는 평생 남의 뼈를 수습했지만, 아직 그의 뼈를 수습하러 온 사람은 없다.
+981|If its headlamp catches you, you freeze for a moment. Hit it from the front and the brush blocks most of the damage; get behind it for double damage.|ヘッドライトに照らされると、一瞬動けなくなる。正面から叩くとブラシで大半を防がれる。背後に回り込めばダメージ2倍。|헤드램프에 비치면 잠시 굳는다. 정면에서 치면 솔이 대부분 막아 낸다. 등 뒤로 돌아가 치면 피해 2배.
+982|Bone Jar|金斗甕|금두옹
+983|Gathered bones must be laid in order: feet at the bottom, head at the top, then the lid, then a red paper with the name. This jar was packed upside down.|拾った骨は順番に収める。足が下、頭が上、最後に蓋をして、名を書いた赤い紙を貼る。この甕は逆さに収められている。|수습한 뼈는 순서대로 넣어야 한다. 발은 아래, 머리는 위, 마지막에 뚜껑을 덮고 이름을 적은 붉은 종이를 붙인다. 이 항아리는 거꾸로 담겼다.
+984|Break it and the bones scatter across the floor, then reassemble one by one. Scatter them again before they're put back together.|割ると中の骨が床に散らばり、一本ずつ組み直される。組み上がる前に、また散らせ。|깨면 안의 뼈가 바닥에 흩어졌다가 한 대씩 다시 맞춰진다. 다 맞춰지기 전에 다시 흩어 놓아라.
+985|Bones in the Jar|甕の中の骨|항아리 속의 뼈
+986|From the jar that was packed upside down. The skull keeps trying to get back on top, so it keeps climbing to high places — climbing up you.|逆さに収められたあの甕のもの。頭蓋骨はずっと一番上に戻ろうとして、高いところへ這い上がる——あなたの体へ。|거꾸로 담긴 그 항아리의 것. 머리뼈가 자꾸 맨 위로 돌아가려고 높은 곳으로 기어오른다. 당신 몸 위로.
+987|While it's scattered on the floor, every hit makes it fall apart and start over. Once it's whole, it crawls over on all fours and pounces.|床に散らばっているあいだは、叩くたびにばらけて組み直しになる。組み上がると四つ足で這ってきて、飛びかかる。|바닥에 흩어져 있는 동안은 칠 때마다 다시 흩어져 처음부터 맞춘다. 다 맞춰지면 네 발로 기어 와서 덮친다.
+988|The One Behind the Headstone|墓石の陰の人|묘비 뒤의 사람
+989|Half the name carved on the stone has been washed away by rain. The half that's left is your surname. It keeps hiding behind the stone, waiting for someone to look back.|墓石に刻まれた名は、雨で半分消えている。残った半分は、あなたと同じ姓だ。それはずっと墓石の陰に隠れて、誰かが振り返るのを待っている。|묘비에 새긴 이름의 절반은 빗물에 씻겨 나갔다. 남은 절반은 당신과 같은 성이다. 그것은 묘비 뒤에 숨어 누군가 뒤돌아보기를 기다린다.
+990|While you face it, it doesn't move; it just watches you. Turn away and it draws a little closer. Don't keep your back to it too long.|あなたが向き合っているあいだは動かず、ただ見つめている。背を向けると、少し近づく。長く背を向けるな。|당신이 마주 보는 동안은 움직이지 않고 바라보기만 한다. 돌아서면 조금씩 다가온다. 오래 등을 보이지 마라.
+991|Soul-Calling Banner|招魂幡|초혼번
+992|The white soul-calling banner points the lost back toward home. This one was planted on the wrong grave. Whichever way the wind blows, it's the same: it's calling you.|魂を招く白い幡は、迷った者に家への道を示す。この一本は墓を間違えて立てられた。風がどちらに吹こうと同じこと。呼んでいるのは、あなただ。|혼을 부르는 흰 깃발은 길 잃은 이에게 집으로 가는 길을 가리킨다. 이것은 무덤을 잘못 찾아 꽂혔다. 바람이 어느 쪽으로 불든 마찬가지다. 그것이 부르는 건 당신이다.
+993|First it beckons (a white line connects to you), then it pulls you toward it. Dash to break free; cut down the banner pole to stop it.|まず手招きし（白い線があなたにつながる）、それからあなたを引き寄せる。ダッシュで振りほどける。幡竿を切り倒せば止まる。|먼저 손짓하고(흰 선이 당신에게 이어진다), 이어서 당신을 끌어당긴다. 대시로 빠져나갈 수 있고, 깃대를 베어 내면 멈춘다.
+994|The headlamp is on you.|ヘッドライトに照らされた。|헤드램프에 비쳤다.
+995|Your feet won't move. Get behind it — it turns slowly.|足が動かない。背後に回れ——振り向くのは遅い。|발이 움직이지 않는다. 등 뒤로 돌아가라. 돌아서는 게 느리다.
+996|The bones are back together.|骨が組み上がった。|뼈가 다 맞춰졌다.
+997|Break the next jar before it reassembles.|次の甕は、組み上がる前に散らせ。|다음 항아리는 맞춰지기 전에 흩어 놓아라.
+998|It stops behind the headstone and watches you.|それは墓石の陰で止まり、あなたを見ている。|그것은 묘비 뒤에 멈춰 당신을 본다.
+999|While you watch it, it doesn't move.|見ているあいだは、動かない。|당신이 보고 있으면 움직이지 않는다.
+1000|It's calling you over.|それがあなたを呼んでいる。|그것이 당신을 부르고 있다.
+1001|Dash to break free; cut down the banner pole.|ダッシュで振りほどけ。幡竿を切り倒せ。|대시로 빠져나가라. 깃대를 베어 내라.
+1002|Hitting it from the front barely works.|正面からはほとんど効かない。|정면에서는 거의 먹히지 않는다.
+1003|Get behind it.|背後に回れ。|등 뒤로 돌아가라.
+1004|Banquet Chef|総舗師|잔치 요리사
+1005|The banquet chef starts chopping before dawn. The menu lists twelve dishes; the thirteenth is blank, waiting for the host family to fill in a name.|宴席の総料理長は、夜明け前から刻み始める。献立は十二品。十三品目は空欄で、施主が名を書き入れるのを待っている。|잔치 요리사는 날이 밝기도 전에 칼질을 시작한다. 차림표에는 열두 가지가 적혀 있고, 열세 번째는 비어 있다. 주인집이 이름을 채워 넣기를 기다린다.
+1006|Its thrown cleaver flies back, cutting on the way out and on the way back. While the cleaver's out of its hand, that's your chance to get close.|投げた包丁は戻ってくる。行きも帰りも人を斬る。包丁が手にないときが、近づく好機だ。|던진 식칼은 되돌아온다. 갈 때도 올 때도 벤다. 칼이 손에 없을 때가 다가갈 기회다.
+1007|Toasting Paper Guest|乾杯する紙の客|건배하는 종이 하객
+1008|A guest making the rounds of the wedding tables, toasting each one. Its face is painted on; so is its smile. You can't refuse the wine it offers.|婚礼の宴で、卓から卓へ酒を注いで回る客。顔は描かれたもの、笑顔も描かれたもの。注がれた酒は、断れない。|잔칫상을 한 상씩 돌며 술을 권하는 하객. 얼굴도 그려 넣었고, 웃음도 그려 넣었다. 그것이 권하는 술은 거절할 수 없다.
+1009|If it toasts you, your controls are reversed for two seconds. Get toasted again while you're already drunk and you take damage.|乾杯されると、二秒間方向が逆になる。酔っているところへもう一杯注がれると、傷を負う。|건배를 받으면 2초 동안 방향이 뒤바뀐다. 이미 취했는데 또 한 잔 받으면 피해를 입는다.
+1010|Wedding Candy Child|祝い飴の子|잔치 사탕 아이
+1011|A child carrying a basket of wedding candy, scattering it at everyone. On the wrappers of the candy you pick up, it isn't "double happiness" that's printed — it's your birth date.|祝い飴の籠を抱えた子ども。人を見ればまき散らす。拾った飴の包み紙に刷られているのは「囍」ではなく、あなたの生年月日だ。|잔치 사탕 바구니를 든 아이. 사람만 보면 뿌린다. 주운 사탕 껍질에 찍힌 것은 '쌍희(囍)' 자가 아니라 당신의 생년월일시다.
+1012|Scattered candy turns into little paper figures when it lands. Defeat the child first and the little figures scatter.|まかれた飴は、落ちると小さな紙人形になる。先に子どもを倒せば、紙人形は散る。|뿌린 사탕은 땅에 떨어지면 작은 종이 인형이 된다. 먼저 아이를 쓰러뜨리면 종이 인형들은 흩어진다.
+1013|Paper Sedan|紙の輿|종이 가마
+1014|The bridal sedan. The bearers never came, so the sedan grew legs of its own. When the curtain lifts, the one inside is still crying.|花嫁を迎える輿。担ぎ手が来なかったので、輿は自分で足を生やした。簾が上がると、中の人はずっと泣いている。|신부를 맞으러 가는 가마. 가마꾼이 오지 않자 가마가 스스로 다리를 길렀다. 발이 걷히면 안에 있는 사람은 계속 울고 있다.
+1015|It takes aim at you first (a white line on the ground), then charges as a whole. After charging, it lifts its curtain and sucks you in; dash to break free.|まず狙いを定め（地面に白い線）、それから輿ごと突っ込んでくる。突っ込んだ後は簾を上げてあなたを吸い込む。ダッシュで振りほどけ。|먼저 당신을 겨냥하고(바닥에 흰 선), 가마째 돌진한다. 돌진한 뒤 발을 걷어 당신을 빨아들인다. 대시로 빠져나가라.
+1016|The cleaver is flying—|包丁が飛んだ――|식칼이 날아갔다——
+1017|It'll come back. Get close while the cleaver's out of its hand.|戻ってくるぞ。包丁が手にないうちに近づけ。|되돌아온다. 칼이 손에 없을 때 다가가라.
+1018|Cheers!|乾杯！|건배!
+1019|You drank it. For two seconds, up, down, left, and right are all reversed.|飲んでしまった。二秒間、上下左右が逆になる。|마셔 버렸다. 2초 동안 상하좌우가 모두 뒤바뀐다.

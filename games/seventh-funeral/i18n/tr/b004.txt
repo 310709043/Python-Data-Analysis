@@ -1,0 +1,141 @@
+573|"I hid the marriage contract. Has he found it?"|「婚書は隠したよ。あいつ、見つけた？」|"혼서는 내가 숨겼어. 그 사람이 찾아냈니?"
+574|"The bride has to be your mother. The bride has to be your mother…"|「花嫁はあんたの母さんじゃなきゃ。花嫁は、どうしても母さんじゃなきゃ……」|"신부는 네 엄마여야 해. 신부는 꼭 네 엄마여야 해……"
+575|(Only her lips move) "A… sheng…"|（口の形だけ）「ア……シェン……」|(입 모양만) "아…… 성……"
+576|(Only her lips move) "Under the coffin… there's a mouth."|（口の形だけ）「棺の下に……口がある」|(입 모양만) "관 밑에…… 입이 있어."
+577|(Only her lips move) "Let me finish crying. Please let me finish."|（口の形だけ）「最後まで哭かせて。お願い、最後まで」|(입 모양만) "곡을 끝내게 해 줘. 제발 끝까지 하게 해 줘."
+578|"A-sheng—"|「アシェン兄ちゃん――」|"아성이 형——"
+579|"It's so cramped in here. I can't straighten my arms."|「ここ、すごく狭いよ。腕がまっすぐ伸ばせない」|"여기 너무 좁아. 팔을 똑바로 못 펴겠어."
+580|"I'm inside the Golden Boy. Don't burn the Golden Boy. Please don't burn it."|「ぼく、金童の中にいるの。金童を燃やさないで。お願い、燃やさないで」|"나 금동 안에 있어. 금동 태우지 마. 제발 태우지 마."
+581|You answered.|応えてしまった。|대답해 버렸다.
+582|It heard you. It's behind you too.|それに聞こえた。それも、あなたの後ろにいる。|그것이 들었다. 그것도 당신 뒤에 있다.
+583|Nail Room|釘の部屋|못 방
+584|You've already pulled this one out.|この一本は、もう引き抜いた。|이 못은 이미 뽑았다.
+585|Walk over and press E or attack to pull it out.|近づいて、Eか攻撃ボタンで引き抜く。|다가가서 E나 공격 키를 눌러 뽑으세요.
+586|A soul-binding nail is driven into the coffin lid. {0}|棺の蓋に、鎮魂釘が一本打ち込まれている。{0}|관 뚜껑에 진혼 못이 하나 박혀 있다. {0}
+587|Recovered po-soul #{0:n}: "{1}"|第{0}の魄「{1}」を取り戻した|{0:n}번째 백 '{1}'을(를) 되찾았다
+588|Seven po-souls: {2} / 7. As you pull it out, you can smell yourself.|七魄：{2}／7。引き抜いたとき、自分の体の匂いがした。|칠백: {2} / 7. 뽑아 드는 순간 자기 몸 냄새가 났다.
+589|{0}　Pull out the soul-binding nail|{0}　鎮魂釘を引き抜く|{0}　진혼 못 뽑기
+590|Ma has not become the paper bride. She sits at the stove, sewing the last stitch.|母さんは紙の花嫁にならなかった。かまどの前に座り、最後の一針を縫っている。|엄마는 종이 신부가 되지 않았다. 아궁이 앞에 앉아 마지막 한 땀을 꿰매고 있다.
+591|Don't answer. Don't attack. Walk to her side.|応えるな。手を出すな。彼女のそばまで歩け。|대답하지 마라. 공격하지 마라. 그녀 곁으로 걸어가라.
+592|"A-sheng, A-sheng, Ma's right here. Turn around."|「アシェン、アシェン、母さんはここよ。振り向いて」|"아성아, 아성아, 엄마 여기 있어. 돌아봐."
+593|The one standing behind you is yourself. He smiles at you. His voice is an old man's.|背後に立っていたのは、あなた自身だった。彼はあなたに微笑んだ。その声は老人のものだった。|등 뒤에 서 있는 것은 당신 자신이었다. 그가 당신에게 웃어 보인다. 목소리는 노인의 것이다.
+594|Ma finishes the last stitch, bites off the thread, stands, and drapes the eighth shroud over you.|母さんは最後の一針を縫い終え、糸を噛み切り、立ち上がって、八着目の死装束をあなたの肩に掛けた。|엄마는 마지막 한 땀을 마치고 실을 이로 끊더니 일어나 여덟 번째 수의를 당신에게 걸쳐 준다.
+595|This one is sewn right side out.|この一着は、表向きに縫われている。|이 옷은 바로 지어졌다.
+596|The voice behind you keeps calling: "A-sheng, A-sheng, Ma's right here. Turn around."|背後の声は呼び続けている。「アシェン、アシェン、母さんはここよ。振り向いて」|등 뒤의 목소리는 계속 부른다. "아성아, 아성아, 엄마 여기 있어. 돌아봐."
+597|Ma holds your face in her hands. Her lips move. She tries three times.|母さんはあなたの顔を両手で包み、唇を動かした。三度、試した。|엄마가 당신의 얼굴을 감싸 쥐고 입술을 달싹인다. 세 번을 시도한다.
+598|"…Zhong Jiu."|「……鍾九」|"……종주."
+599|The voice behind you stops.|背後の声が止んだ。|등 뒤의 목소리가 멈췄다.
+600|Final Seven · The Last Night|七七日 · 最後の夜|마지막 이레 · 마지막 밤
+601|Mourning Hall · The Last Night|霊堂 · 最後の夜|빈소 · 마지막 밤
+602|In the night, every candle burns green.|夜、蝋燭はどれも緑色に燃えている。|밤이 되자 모든 촛불이 초록빛이다.
+603|The priest stands in front of your coffin.|道士があなたの棺の前に立っている。|도사가 당신의 관 앞에 서 있다.
+604|The Paper Priest|紙の道士|종이 도사
+605|The priest's paper body. He rings a ritual bell and summons a Golden Boy and Jade Girl.|道士の紙の体。帝鐘を鳴らし、金童と玉女を一対呼び出す。|도사의 종이 몸. 제종을 흔들어 금동과 옥녀 한 쌍을 불러낸다.
+606|[TABOO] Don't burn the Golden Boy.|【禁忌】金童を燃やしてはいけない。|【금기】 금동을 태우지 마라.
+607|Ninety-One Years Old|九十一歳|아흔한 살
+608|Your coffin lid lifts by itself. The old man who crawls out is wearing your first shroud.|あなたの棺の蓋がひとりでに持ち上がった。這い出てきた老人は、あなたの一着目の死装束を着ている。|당신의 관 뚜껑이 저절로 열렸다. 기어 나온 노인은 당신의 첫 번째 수의를 입고 있다.
+609|A crack has opened in the Golden Boy.|金童に一筋のひびが入った。|금동에 금이 하나 갔다.
+610|Someone inside is crying: "A-sheng, it hurts…"|中で誰かが泣いている。「アシェン兄ちゃん、痛いよ……」|안에서 누군가 운다. "아성이 형, 너무 아파……"
+611|"Don't burn the Golden Boy, please don't burn it…"|「金童を燃やさないで、お願い、燃やさないで……」|"금동 태우지 마, 제발 태우지 마……"
+612|He walks in through the door, sets down the coffin on his shoulder, and stands in front of you.|彼は戸口から入ってきて、肩の棺を下ろし、あなたの前に立ちはだかった。|그가 문으로 걸어 들어와 어깨의 관을 내려놓고 당신 앞을 막아선다.
+613|It's Dad.|父さんだ。|아빠다.
+614|He's caught you.|捕まった。|그에게 붙잡혔다.
+615|Shell swap: your blood flows into him.|殻の入れ替え：あなたの血が、彼の体へ流れ込む。|껍데기 바꾸기: 당신의 피가 그에게로 흘러간다.
+616|The paper body splits down the middle.|紙の体が真ん中から裂けた。|종이 몸이 한가운데서 갈라진다.
+617|It's empty inside.|中は空っぽだ。|속은 텅 비어 있다.
+618|Ma (His Face)|母さん（彼の顔）|엄마 (그의 얼굴)
+619|"Hurry. Drive it in, quickly."|「早く。早く打ち込め」|"서둘러라. 어서 박아라."
+620|"A-sheng… it will hurt Ma…"|「アシェン……母さん、痛いのよ……」|"아성아…… 엄마가 아플 거야……"
+621|The Seventh Soul-Binding Nail|七本目の鎮魂釘|일곱 번째 진혼 못
+622|He falls. Something very thin crawls out of the old man's shell and lunges at your body.|彼は倒れた。とても薄いものが老人の殻から這い出し、あなたの体に飛びかかる。|그가 쓰러진다. 아주 얇은 무언가가 노인의 껍데기에서 기어 나와 당신의 몸에 달려든다.
+623|Ma throws herself in front of you. The marriage contract bursts into flame against her chest.|母さんがあなたの前に立ちはだかった。懐の婚書が燃え上がる。|엄마가 당신 앞을 막아선다. 품속의 혼서가 불타오른다.
+624|He's drawn into Ma's body. Ma kneels on the ground, half her face hers, half his.|彼は母さんの体に吸い込まれた。母さんは地面にひざまずく。顔の半分は彼女、半分は彼だ。|그가 엄마의 몸속으로 빨려 들어간다. 엄마가 땅에 무릎 꿇는다. 얼굴의 반은 엄마, 반은 그다.
+625|"A-sheng. Drive it in."|「アシェン、打って」|"아성아, 박아."
+626|(Hold the attack button for five seconds to drive in the seventh soul-binding nail.)|（攻撃ボタンを五秒押し続け、七本目の鎮魂釘を打ち込む）|(공격 키를 5초 동안 눌러 일곱 번째 진혼 못을 박으세요.)
+627|True Ending · Your Turn to Call Her|真エンディング · 今度はあなたが呼ぶ|진엔딩 · 이번엔 네가 부를 차례
+628|"Your name is A-an. 'An,' as in peace."|「あなたの名前はアアン。平安の『安』」|"네 이름은 아안이야. 평안할 안(安)."
+629|There's a cut on his arm from the edge of the paper. He says it doesn't hurt.|彼の腕には紙で切れた傷がある。痛くないと言う。|그의 팔에 종이에 베인 상처가 있다. 그는 아프지 않다고 한다.
+630|He's wearing his own shoes.|足には自分の靴を履いている。|발에는 자기 신발을 신고 있다.
+631|The rule is that the seventh nail must be driven by her own blood. You are her son. The nameless thing under the coffin crawls out and presses its ear to Ma's coffin. It isn't hungry anymore. On the day of the funeral, you are the one who walks in front of the coffin. A-tsai holds the hem of your clothes, {0}At the ferry, you see Ma standing in the boat, holding the hand of a very small child. You call out: "Ma—" She doesn't look back. She held on.|決まりでは、七本目は実の子が打たねばならない。あなたは彼女が産んだ子だ。棺の下の名のないものが這い出してきて、母さんの棺に耳を当てる。もう飢えてはいない。出棺の日、棺の前を歩いたのはあなただった。アツァイがあなたの服の裾を握り、{0}渡し場で、あなたは舟の上に立つ母さんを見た。とても小さな子の手を引いている。あなたは呼んだ。「母さん――」彼女は振り向かなかった。彼女は、守り抜いた。|규칙상 일곱 번째 못은 친자식이 박아야 한다. 당신은 그녀가 낳은 아이다. 관 밑의 이름 없는 것이 기어 나와 엄마의 관에 귀를 댄다. 그것은 더 이상 배고프지 않다. 발인하는 날, 관 앞에서 걸은 사람은 당신이었다. 아차이가 당신의 옷자락을 붙잡고, {0}나루에 이르러 당신은 배 위에 선 엄마를 본다. 아주 작은 아이의 손을 잡고 있다. 당신은 불렀다. "엄마——" 그녀는 돌아보지 않았다. 그녀는 지켜 냈다.
+632|Little Roadside Earth God Shrine|道端の小さな土地公の祠|길가의 작은 토지신 사당
+633|Abandoned Betel Nut Shack|廃れたビンロウ小屋|버려진 빈랑 오두막
+634|Path Through the Bamboo|竹林の小道|대숲 오솔길
+635|Coffin Shed|棺を置く小屋|관을 두는 초막
+636|Unlit Fork in the Road|灯りのない分かれ道|불빛 없는 갈림길
+637|Attic Full of Paper Figures|紙人形を積んだ屋根裏|종이 인형을 쌓아 둔 다락
+638|Paste Room|糊の部屋|풀 방
+639|The Old Master's Room|老職人の部屋|노장인의 방
+640|Back Alley|裏路地|뒷골목
+641|Burned Counter|焼けた帳場|불탄 계산대
+642|Columbarium|納骨堂|납골당
+643|The Grave Keeper's Well|墓守の井戸|묘지기의 우물
+644|End of the Path|小道の突き当たり|오솔길 끝
+645|Earth God Temple|土地公の廟|토지신 사당
+646|Bone Gatherer's Tool Shed|骨拾い師の道具小屋|뼈 수습꾼의 연장 창고
+647|Bride's Room|花嫁の部屋|신부의 방
+648|Corridor Hung with Red Lanterns|赤提灯の並ぶ廊下|붉은 등롱이 가득한 복도
+649|Well in the Back Yard|裏庭の井戸|뒷마당 우물
+650|The Matchmaker's Room|仲人婆の部屋|중매쟁이의 방
+651|Head of the Paper Bridge|紙の橋のたもと|종이 다리 어귀
+652|The Ritual Master's Rest Tent|法師の休む小屋|법사가 쉬는 천막
+653|Empty Opera Stage|誰もいない芝居小屋|빈 무대
+654|Pile of Offerings|供え物の山|제물 더미
+655|Behind the Mourning Tent|哭きの小屋の裏|곡하는 천막 뒤
+656|Boathouse|舟小屋|배 창고
+657|Where the Jars Are Stacked|甕を積んだ場所|항아리를 쌓아 둔 곳
+658|Ferry Notice Board|渡し場の立て札|나루 게시판
+659|Little Shrine on the Shore|岸辺の小さな祠|물가의 작은 사당
+660|Pile of Fishing Nets|漁網の山|그물 더미
+661|Hallway|廊下|복도
+662|A-sheng's Childhood Room|アシェンの子ども部屋|아성의 어린 시절 방
+663|Drying Yard|物干し場|빨래 너는 마당
+664|Behind the Family Shrine Room|神棚の間の裏|신위 모신 방 뒤
+665|Storage Room|物置|광
+666|Funeral Road Crossing|出棺の辻|발인 갈림목
+667|Effigy Shop Entrance|紙紮屋の入口|종이 인형 가게 입구
+668|Grave Plaza Entrance|墓前の広場の入口|묘 마당 입구
+669|Wedding Hall Entrance|式場の入口|예식장 입구
+670|Outside the Soul-Leading Troupe|牽亡陣の外|견망진 밖
+671|Road to the Ferry|渡し場への道|나루로 가는 길
+672|Your Front Door|家の戸口|집 대문 앞
+673|Fork|分かれ道|갈림길
+674|Entrance|入口|입구
+675|Zone Boss|エリアボス|구역 보스
+676|Vigil|通夜|밤샘
+677|Combat|戦闘|전투
+678|Explore|探索|탐색
+679|{0} rooms walked|{0}部屋を歩いた|방 {0}개를 지남
+685|Coin Sword|銅銭剣|동전검
+686|Attack range +25%.|攻撃範囲 +25%。|공격 범위 +25%.
+687|One hundred and eight copper coins, strung on red thread.|百八枚の銅銭を、赤い糸で連ねたもの。|동전 백여덟 닢을 붉은 실로 꿴 것.
+688|Condolence Envelope|香典袋|부의 봉투
+689|+1 incense for every ghost killed.|鬼を一体倒すごとに香火 +1。|귀신을 하나 죽일 때마다 향불 +1.
+690|Funeral gifts must be odd amounts.|香典は奇数で包むもの。|부의금은 홀수로 내야 한다.
+691|Rice Wine|米酒|쌀술
+692|Restore 3 HP.|体力を3回復。|체력 3 회복.
+693|A toast to you. You can't drink it, so the earth will.|一杯どうぞ。あなたには飲めないから、地面が飲む。|한 잔 올린다. 당신은 마실 수 없으니 땅이 마신다.
+694|Straw Sandals|草鞋|짚신
+695|Dash cooldown -30%.|ダッシュのクールダウン -30%。|대시 재사용 대기시간 -30%.
+696|The dead are buried in new shoes, so they can walk far.|埋葬には新しい靴を履かせる。遠くまで歩けるように。|장례 때는 새 신을 신겨야 먼 길을 갈 수 있다.
+697|Yellow Talisman|黄色い符|노란 부적
+698|Binding Talisman cooldown -40%.|金縛りの符のクールダウン -40%。|정신부 재사용 대기시간 -40%.
+699|The priest drew all night. His hands are shaking.|道士は一晩中描いていた。手が震えている。|도사는 밤새 그렸다. 손이 떨린다.
+700|Hemp Mourning Robe|麻の喪服|삼베 상복
+701|Invincibility after getting hit +50%.|被弾後の無敵時間 +50%。|피격 후 무적 시간 +50%.
+702|Filial sons wear hemp. The coarser, the more devoted.|孝行息子は麻を着る。粗いほど孝が深い。|효자는 삼베를 입는다. 거칠수록 효성이 깊다.
+703|Paper Horse|紙の馬|종이 말
+704|Movement|移動|이동
+705|Movement speed +15%.|移動速度 +15%。|이동 속도 +15%.
+706|Burned for you, so you can walk faster down there.|あなたのために焼いたもの。あちらで少しでも速く歩けるように。|당신을 위해 태운 것. 저승에서 조금 더 빨리 걸으라고.
+707|Scattered Beans|豆まき|콩 뿌리기
+708|When a dash ends, nearby ghosts take 1 damage.|ダッシュが終わったとき、近くの鬼に1ダメージ。|대시가 끝날 때 주변 귀신이 피해 1을 입는다.
+709|Red beans and black beans, scattered on the threshold.|小豆と黒豆を、敷居にまく。|팥과 검은콩을 문턱에 뿌린다.
+710|Everlasting Lamp|長明灯|장명등
+711|Restore 1 HP for every room cleared.|部屋を一つ片付けるごとに体力を1回復。|방을 하나 정리할 때마다 체력 1 회복.
+712|The lamp must not go out. If it does, you won't find your way back.|灯を消してはならない。消えたら、帰り道が分からなくなる。|등불은 꺼지면 안 된다. 꺼지면 돌아오는 길을 찾지 못한다.
+713|Firecrackers|爆竹|폭죽
+714|Wail damage +2.|哭喪のダメージ +2。|곡 피해 +2.
+715|Funerals set off firecrackers to scare away the things on the road.|出棺には爆竹を鳴らし、道のものどもを追い払う。|발인 때는 폭죽을 터뜨려 길 위의 것들을 쫓아낸다.
+716|Gold Joss Paper|金紙|금지
+717|Hits on ghosts at full HP deal ×2 damage.|体力満タンの鬼に当てると、ダメージ ×2。|체력이 가득한 귀신을 맞히면 피해 ×2.
+718|Burn the gold paper first, then the silver. The order matters.|先に金紙、次に銀紙を焼く。順番を間違えてはいけない。|금지를 먼저 태우고 은지를 나중에 태운다. 순서를 틀리면 안 된다.

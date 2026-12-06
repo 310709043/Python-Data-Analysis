@@ -1,0 +1,151 @@
+719|Cinnabar|辰砂|주사
+720|Ghosts held by a Binding Talisman take a further +50% damage.|金縛りの符で止められた鬼が受けるダメージ、さらに +50%。|정신부에 묶인 귀신이 받는 피해 추가 +50%.
+721|Dotted between the brows, red as blood.|眉間に点じる。血のように赤い。|미간에 찍는다. 피처럼 붉다.
+722|Seven-Star Sword|七星剣|칠성검
+723|Third combo hit deals ×2 damage.|三段目の連撃のダメージ ×2。|3단 연타 피해 ×2.
+724|The Big Dipper is engraved on the blade. The seventh star is red.|刃には北斗七星が刻まれている。七つ目の星だけが赤い。|칼날에 북두칠성이 새겨져 있다. 일곱 번째 별만 붉다.
+725|Soul-Guiding Banner|引魂幡|인혼번
+726|Killing a ghost has a 30% chance to release a will-o'-wisp that chases and burns the nearest ghost.|鬼を倒すと30%の確率で鬼火を放ち、一番近い鬼を追って焼く。|귀신을 죽이면 30% 확률로 도깨비불이 나가 가장 가까운 귀신을 쫓아가 태운다.
+727|One wave of the banner and the dead all follow.|幡をひと振りすれば、死者はみなついてくる。|깃발을 한 번 흔들면 죽은 것들이 모두 따라온다.
+728|Five Thunders Talisman|五雷符|오뢰부
+729|When a Binding Talisman hits, lightning strikes, dealing 3 damage to nearby ghosts.|金縛りの符が当たると雷が落ち、周囲の鬼に3ダメージ。|정신부가 맞으면 벼락이 떨어져 주변 귀신에게 피해 3.
+730|Five bolts of heavenly thunder, by decree.|天雷五道、勅令。|하늘 벼락 다섯 줄기, 칙령.
+731|Bagua Mirror|八卦鏡|팔괘경
+732|Will-o'-wisps that hit you have a 50% chance to bounce back.|鬼火が当たったとき、半分の確率で跳ね返す。|도깨비불에 맞으면 절반 확률로 되튕긴다.
+733|Hung over a door, it makes whatever it reflects take a step back.|戸口に掛ければ、映ったものはみな一歩退く。|문 위에 걸어 두면 비친 것들이 모두 한 걸음 물러선다.
+734|Straw Effigy|藁人形|짚 인형
+735|Stand-in|身代わり|대역
+736|One more stand-in: when you die, you get back up with half HP.|身代わりがもう一回：死んだとき、体力半分で立ち上がる。|대역 한 번 추가: 죽으면 체력 절반으로 다시 일어난다.
+737|Made of straw, with your birth date stuck to its face.|藁で作られ、顔にはあなたの生年月日が貼られている。|짚으로 엮었고, 얼굴에 당신의 생년월일시가 붙어 있다.
+738|Soul Lamp|魂の灯|혼등
+739|Max HP +2, and fully heal.|最大体力 +2、全回復。|최대 체력 +2, 체력 전부 회복.
+740|Seven lamps, one for each po-soul. This one is yours.|灯は七つ、一つにつき魄一つ。この灯は、あなたのもの。|등불 일곱 개, 하나에 백 하나. 이 등불은 당신의 것이다.
+741|Sacrificial Meats|供物の肉|제물 고기
+742|Restore 1 HP for every 8 ghosts killed.|鬼を8体倒すごとに体力を1回復。|귀신을 8마리 죽일 때마다 체력 1 회복.
+743|Three meats and five fruits on the table. No one dares touch them.|三牲五果を卓に供える。誰も手を出そうとしない。|삼생오과를 상에 올린다. 아무도 손대지 못한다.
+744|Ritual Bell|帝鐘|제종
+745|Wail freezes ghosts for 1.5 seconds.|哭喪で鬼が1.5秒止まる。|곡으로 귀신을 1.5초 동안 묶는다.
+746|The brass bell in the priest's hand. One shake, and ghosts stand still.|道士が手にする銅の鈴。ひと振りで、鬼は立ち止まる。|도사 손의 구리 방울. 한 번 흔들면 귀신이 멈춰 선다.
+747|Borrowed Life|命を借りる|빌린 목숨
+748|Attack damage ×2.|攻撃ダメージ ×2。|공격 피해 ×2.
+749|Max HP -2.|最大体力 -2。|최대 체력 -2.
+750|Borrowed from below. It must be paid back.|あちらから借りたもの。返さねばならない。|저승에서 빌린 것이다. 갚아야 한다.
+751|Hell Money|冥銭|저승돈
+752|Incense gained ×2.|得られる香火 ×2。|얻는 향불 ×2.
+753|Ghosts after this have +25% HP.|以後の鬼の体力 +25%。|이후 귀신 체력 +25%.
+754|Money from below can't be spent up here.|あちらの金は、こちらでは使えない。|저승의 돈은 이승에서 쓸 수 없다.
+755|Eye-Dotting|目入れ|점정
+756|Attack speed +40%.|攻撃速度 +40%。|공격 속도 +40%.
+757|Lose 1 extra HP every time you're hit.|被弾するたび、体力がさらに1減る。|피격될 때마다 체력 1 추가 감소.
+758|Once a paper figure's eyes are dotted, it moves. So do you.|紙人形に目を入れれば、動き出す。あなたも同じだ。|종이 인형에 눈을 그리면 움직인다. 당신도 마찬가지다.
+759|Broken Sevens|断たれた七|끊긴 이레
+760|Dash cooldown -70%.|ダッシュのクールダウン -70%。|대시 재사용 대기시간 -70%.
+761|When you stand still, the things underground crawl out ×2 as fast.|立ち止まっていると、地の底のものが這い出てくる速さ ×2。|가만히 서 있으면 땅속의 것들이 기어 나오는 속도 ×2.
+762|The sevens were cut off before they were done. The ones below refuse to leave.|七日の供養が終わる前に断たれた。あちらの者は去ろうとしない。|이레 제사를 다 치르기도 전에 끊겼다. 저승의 사람이 떠나려 하지 않는다.
+763|Yin Peach Blossom|陰の桃花|음의 도화살
+764|Gain the paper bride companion; she attacks ×2 as fast.|紙の花嫁の仲間を得る。攻撃の速さ ×2。|종이 신부 동료를 얻는다. 그녀의 공격 속도 ×2.
+765|Lose 1 HP for every room cleared (won't kill you).|部屋を一つ片付けるごとに体力が1減る（死にはしない）。|방을 하나 정리할 때마다 체력 1 감소(죽지는 않는다).
+766|She says: you promised to marry me.|彼女は言う。お嫁にもらうって、約束したでしょう。|그녀가 말한다. 나랑 결혼하겠다고 약속했잖아.
+767|Rare|稀少|희귀
+768|Taboo|禁忌|금기
+769|Cost: {0}|代償：{0}|대가: {0}
+770|4 · Take none, burn the offerings (incense +{0})|4 · どれも取らず、供物を焼く（香火 +{0}）|4 · 아무것도 받지 않고 제물을 태운다(향불 +{0})
+771|You accepted it.|受け取った。|받아 들였다.
+772|You throw all three offerings into the gold furnace. The smoke rises, and the door opens.|三つの供物をまとめて金炉に放り込む。煙が昇り、扉が開いた。|제물 세 가지를 한꺼번에 금로에 던진다. 연기가 올라가고 문이 열렸다.
+773|The paper bride whispers in your ear: "This room counts as mine, too."|紙の花嫁が耳元でささやく。「この部屋も、わたしの分ね」|종이 신부가 귓가에 속삭인다. "이 방도 내 몫이야."
+774|Red-Robed|赤衣|붉은 옷
+775|Giant|巨大|거대
+776|Split|分身|분신
+777|Amulet|護符|호신부
+778|Bloodthirsty|血に飢えた|피에 굶주린
+779|Netherfire|冥火|저승불
+780|Fell · {0}|凶・{0}|흉 · {0}
+781|This one is different. Defeat it and the offerings will be better.|この一体は違う。倒せば、供物が良くなる。|이것은 다르다. 쓰러뜨리면 제물이 더 좋아진다.
+782|The One Who Carried the Wrong Coffin|棺を担ぎ違えたもの|관을 잘못 멘 것
+783|The One Who Pasted Its Own Effigy|自分で自分の紙人形を貼ったもの|제 손으로 제 종이 인형을 바른 것
+784|The One in the Wrong Grave|墓を間違えて眠るもの|엉뚱한 무덤에 잠든 것
+785|The One Who Missed the Wedding Wine|婚礼の酒を飲みそびれたもの|잔칫술을 못 마신 것
+786|The One Who Can't Stop Dancing|踊りが止まらなくなったもの|춤을 멈추지 못하는 것
+787|The One Who Missed the Boat|舟に乗れなかったもの|배에 오르지 못한 것
+788|The One Who Stole the Offerings|供え物を盗み食いしたもの|제물을 훔쳐 먹은 것
+789|{1}. Its body is covered in yellow talismans.|{1}。その体には黄色い符がびっしり貼られている。|{1}. 그 몸에 노란 부적이 빽빽이 붙어 있다.
+790|It's down.|倒れた。|쓰러졌다.
+791|The yellow talismans burn one by one. The offerings in this room will be better.|黄色い符が一枚ずつ燃えていく。この部屋の供物は良くなる。|노란 부적이 한 장씩 타오른다. 이 방의 제물은 더 좋아진다.
+792|The Night Patrol is down.|夜回りが倒れた。|야경꾼이 쓰러졌다.
+793|The lantern in its hand rolls to your feet. It's still lit.|それの手の提灯があなたの足もとに転がってきた。灯はまだ点いている。|그것이 들고 있던 등롱이 당신 발치로 굴러왔다. 불이 아직 켜져 있다.
+794|The face of the Road Mourner slowly dissolves into paper ash.|道で哭くもののあの顔が、紙の灰の中でゆっくり崩れていった。|길에서 곡하던 것의 얼굴이 종이 재 속에서 천천히 흩어졌다.
+795|Little Brother|坊や|꼬마
+796|A child is crouched in the corner, staring at his feet.|子どもが一人、壁の隅にしゃがんで、ずっと自分の足を見ている。|아이 하나가 벽 구석에 쪼그려 앉아 계속 자기 발을 보고 있다.
+797|Old Grave Keeper|墓守のおじさん|묘지기 아저씨
+798|Someone is standing here holding a lantern. The lantern is dark.|誰かが提灯を提げて立っている。灯は消えている。|누군가 등롱을 들고 서 있다. 등롱은 꺼져 있다.
+799|Joss Paper Granny|金紙売りのおばあさん|금지 파는 할머니
+800|Someone has set up a stall by the road. What she sells isn't for the living.|道端で誰かが店を広げている。売っているのは、生きている者のための物ではない。|길가에 누군가 좌판을 벌여 놓았다. 그녀가 파는 것은 산 사람을 위한 물건이 아니다.
+801|Road Mourner|道で哭くもの|길에서 곡하는 이
+802|A woman in hemp mourning clothes kneels in the middle of the road. She's crying, but there's no sound.|麻の喪服の女が道の真ん中にひざまずいている。泣いているが、声がない。|삼베 상복을 입은 여자가 길 한가운데 무릎 꿇고 있다. 울고 있지만 소리가 없다.
+803|Coffin Carrier|棺担ぎの男|관 메는 이
+804|A coffin bearer squats on the ground, panting. The coffin is gone; only the carrying pole is left.|棺担ぎが一人、地面にしゃがんで息を切らしている。棺はなく、担ぎ棒だけが残っている。|상여꾼 하나가 땅에 쪼그려 앉아 숨을 몰아쉰다. 관은 사라지고 멜대만 남았다.
+805|"You can't look back on a funeral road. You just did."|「野辺送りの道で振り返ってはいけない。今、振り返ったね」|"상여 길에서는 뒤돌아보면 안 돼. 방금 돌아봤지."
+806|"I've walked this road seven times. Every time, it was the same person we were seeing off."|「この道を七度歩いた。毎回、送ったのは同じ人だった」|"이 길을 일곱 번 걸었어. 매번 보낸 건 같은 사람이었지."
+807|"Don't step on the spirit money. That's meant for someone else."|「紙銭を踏むな。あれは他の人のものだ」|"지전 밟지 마. 그건 다른 사람 몫이야."
+808|"When paper things are made too lifelike, they start wanting to be people."|「紙紮があんまり本物そっくりにできると、人になりたがるんだ」|"종이 인형은 너무 진짜처럼 만들면 사람이 되고 싶어 해."
+809|"The master says you have to dot the eyes with your own blood."|「親方は、目入れには自分の血を使えって」|"장인님 말로는 눈은 자기 피로 그려야 한대."
+810|"The shroud you're wearing was ordered here."|「あんたが着てる死装束、ここで注文されたものだよ」|"네가 입은 수의, 여기서 맞춘 거야."
+811|"When they dug the grave open, it was empty."|「墓を掘り返したら、中は空っぽだった」|"무덤을 파 보니 안이 비어 있었어."
+812|"The gravedigger says this plot has buried you twice."|「墓掘りが言うには、この土地には、あんたが二度埋められたそうだ」|"묘꾼 말로는 이 땅에 네가 두 번 묻혔대."
+813|"Don't break the incense ash. Someone's sleeping down there."|「香灰を踏み切るな。下で誰かが眠ってる」|"향재 끊지 마. 밑에서 누가 자고 있어."
+814|"The wedding wine is cold. The groom hasn't come yet."|「祝いの酒は冷めてる。花婿はまだ来ない」|"잔칫술이 식었어. 신랑이 아직 안 왔어."
+815|"The birth charts match. It's just that one is living, and one is dead."|「八字は合った。ただ、片方は生きてて、片方は死んでる」|"사주는 맞았어. 다만 하나는 산 사람이고 하나는 죽은 사람이지."
+816|"Don't turn the bowls over. Turned over, it's an invitation for ghosts to eat."|「椀をひっくり返すな。ひっくり返したら、鬼を食事に招くことになる」|"그릇 뒤집지 마. 뒤집으면 귀신한테 먹으라고 청하는 거야."
+817|"Three strikes of the gong, and the road changes."|「銅鑼が三度鳴ると、道が入れ替わる」|"징이 세 번 울리면 길이 바뀌어."
+818|"The spirit medium says the one calling you isn't your mother."|「童乩が言ってた。あんたを呼んでるのは、母さんじゃないって」|"무당 말로는 너를 부르는 건 네 엄마가 아니래."
+819|"Follow the procession. Don't step outside it."|「列について歩け。外に出るな」|"행렬을 따라 걸어. 바깥으로 나가지 마."
+820|"Paid the boat fare? If you haven't, you'll be waiting here a long time."|「舟賃は払ったか？払ってない者は、ここで長く待つことになる」|"뱃삯은 냈어? 안 낸 사람은 여기서 오래 기다려야 해."
+821|"The ones in the water are counting. When they get to you, it's your turn to go down."|「水の中の者たちが数えてる。あんたの番になったら、あんたが沈む」|"물속의 것들이 세고 있어. 네 차례가 되면 네가 들어가는 거야."
+822|"Don't look back at the shore."|「岸を振り返るな」|"물가를 돌아보지 마."
+823|"The fire in the stove can't go out. If it does, there's no one waiting for you to come home and eat."|「かまどの火を消しちゃいけない。消えたら、ご飯を食べに帰るあんたを待つ人がいなくなる」|"아궁이 불은 꺼지면 안 돼. 꺼지면 밥 먹으러 올 너를 기다리는 사람이 없어져."
+824|"This is your home. Do you remember what's behind the door?"|「ここはあんたの家だ。扉の向こうに何があるか、覚えてるか？」|"여기는 너희 집이야. 문 뒤에 뭐가 있었는지 기억나?"
+825|"Ma is in the kitchen. She always has been."|「母さんは台所にいる。ずっといる」|"엄마는 부엌에 있어. 늘 거기 있었어."
+826|"…You can see me?"|「……わたしが見えるの？」|"……내가 보여?"
+827|"I'm waiting for someone here. I've been waiting a long time."|「ここで人を待ってる。もうずいぶん待ってる」|"여기서 사람을 기다려. 오래 기다렸어."
+828|"Excuse me."|「通してくれ」|"좀 지나갈게."
+829|"Where's my face?"|「わたしの顔は？」|"내 얼굴은?"
+830|"Were you buried too?"|「あんたも埋められたの？」|"너도 묻힌 거야?"
+831|Talisman-Sealed Room|符の貼られた部屋|부적이 붙은 방
+832|{0} · Fell Room|{0} · 凶の部屋|{0} · 흉방
+833|The door is covered in yellow talismans.|扉には黄色い符がびっしり貼られている。|문에 노란 부적이 빽빽이 붙어 있다.
+834|This room has been sealed.|この部屋は封じられている。|이 방은 봉해져 있다.
+835|Talk to {0}|{0}と話す|{0}와(과) 이야기하기
+836|Buy an offering from {1} for {0} incense|香火 {0} で{1}から供物を一つ買う|향불 {0}으로 {1}에게서 제물 하나 사기
+837|Give the red shoe back to Little Brother|赤い靴を坊やに返す|빨간 신발을 꼬마에게 돌려주기
+838|Help the Coffin Carrier drive off what's following him|棺担ぎの男についてくるものを追い払う|관 메는 이를 따라오는 것을 쫓아 주기
+839|"Big brother, have you seen my shoe? It's red."|「お兄ちゃん、ぼくの靴見なかった？赤いの」|"형, 내 신발 봤어? 빨간 거."
+840|"When they put them on me, one fell off."|「履かせてもらったとき、片方落ちちゃったの」|"신겨 줄 때 한 짝이 떨어졌어."
+841|"Without shoes, I can't get across."|「靴がないと、向こうへ渡れないの」|"신발이 없으면 건너갈 수가 없어."
+842|(The little red shoe you're carrying looks like it's his.)|（あなたが持っている小さな赤い靴は、どうやら彼のものらしい）|(당신이 가진 작은 빨간 신발이 아무래도 그 아이 것 같다.)
+843|(Somewhere in this zone, in one of the rooms, there's a little red shoe.)|（このエリアのどこかの部屋に、小さな赤い靴がある）|(이 구역 어느 방에 작은 빨간 신발이 하나 있다.)
+844|"That's the one!"|「これだ！」|"이거야!"
+845|"Big brother, your shoes are new too."|「お兄ちゃんの靴も新しいね」|"형 신발도 새 거네."
+846|"…Are you crossing over too?"|「……お兄ちゃんも、向こうへ行くの？」|"……형도 건너가는 거야?"
+847|He puts on the shoe and runs off toward the gate.|彼は靴を履いて、牌坊の方へ走っていった。|아이는 신발을 신고 패방 쪽으로 달려갔다.
+848|There are no footprints on the ground.|地面に足跡はない。|땅에 발자국이 없다.
+849|Where Little Brother ran past, he left an offering behind.|坊やが走り抜けた場所に、供物が一つ残されていた。|꼬마가 달려간 자리에 제물 하나가 남아 있다.
+850|"A red one. Just one is enough."|「赤いの。片方だけでいいの」|"빨간 거. 한 짝이면 돼."
+851|"The lamps have gone out. All three grave lamps here have gone out."|「灯が消えた。ここの墓灯が三つとも消えちまった」|"등불이 꺼졌어. 여기 무덤 등 세 개가 다 꺼졌어."
+852|"If the lamps aren't lit, the ones below can't find their way, so they'll come up looking."|「灯が点いてないと、下の者は道が分からなくて、上まで探しに来る」|"등불이 안 켜져 있으면 아래 있는 것들이 길을 못 찾아서 위로 찾으러 올라와."
+853|"Walk up to them and they'll light. The living carry fire."|「あんたが近づけば灯は点く。生きてる者は火を持ってるからね」|"네가 다가가면 불이 켜질 거야. 산 사람 몸에는 불이 있거든."
+854|"{0} more to go."|「あと{0}つ」|"{0}개 남았어."
+855|"Thank you."|「ありがとう」|"고마워."
+856|"…The fire in you is a little smaller than before."|「……あんたの火、さっきより少し小さくなったね」|"……네 몸의 불이 아까보다 조금 작아졌네."
+857|"Sold out. What's left is to be burned for myself."|「売り切れだよ。残りは、わたし自身に焼いてもらう分さ」|"다 팔렸어. 남은 건 나 자신한테 태울 거야."
+858|"Your kind never have enough incense on you."|「あんたらみたいなのは、香火が足りないんだよ」|"너 같은 것들은 몸에 향불이 모자라."
+859|"{0} sticks of incense. Not one less."|「線香{0}本。一本でも欠けちゃだめだよ」|"향 {0}대. 한 대라도 모자라면 안 돼."
+860|"All right. Pick one."|「よし。一つ選びな」|"좋아. 하나 골라."
+861|"That's the last one."|「最後の一つだよ」|"마지막 하나야."
+862|The granny plants your incense in front of her stall. The smoke drifts downward.|おばあさんはあなたの線香を店先に挿した。煙が下へ流れていく。|할머니가 당신의 향을 좌판 앞에 꽂는다. 연기가 아래로 흐른다.
+863|"…I can't cry anymore."|「……もう泣けない」|"……이제 울 수가 없어."
+864|"This family hired me to wail. I wailed for seven days, and my tears dried up."|「この家に頼まれて哭きに来たの。七日哭いて、涙が涸れた」|"이 집에서 곡해 달라고 불렀어. 이레 동안 곡했더니 눈물이 말랐어."
+865|"Wail once for me. Right beside me. A little louder."|「わたしの代わりに一声哭いて。わたしの隣で、もっと大きく」|"나 대신 한 번 곡해 줘. 내 옆에서, 좀 더 크게."
+866|(Stand beside her and use Wail.)|（彼女の隣で「哭喪」を使う）|(그녀 옆에 서서 '곡'을 쓰세요.)
+867|"Louder."|「もっと大きく」|"더 크게."
+868|"You hear it too, don't you… that voice behind us."|「あんたにも聞こえるだろ……後ろの、あの声」|"너도 들리지…… 뒤에서 나는 그 소리."
+869|"It's been following me since the grave hill. They stole the coffin right off me."|「墓山の方からずっとついてきて、棺も奴らに奪われた」|"묘산에서부터 계속 따라왔어. 관도 그것들한테 뺏겼어."

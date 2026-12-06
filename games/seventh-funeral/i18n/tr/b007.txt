@@ -1,0 +1,148 @@
+1020|The candy hits the ground and turns into little paper figures.|飴が落ちて、小さな紙人形になった。|사탕이 땅에 떨어져 작은 종이 인형이 되었다.
+1021|Hit the child scattering the candy first.|先に飴をまいている子を叩け。|사탕 뿌리는 아이부터 쳐라.
+1022|The sedan is charging.|輿が突っ込んでくる。|가마가 돌진해 온다.
+1023|Once it stops, it lifts its curtain. Dash to break free.|止まったら簾を上げる。ダッシュで振りほどけ。|멈추면 발을 걷는다. 대시로 빠져나가라.
+1024|Troupe Drummer|陣頭の太鼓打ち|행렬 북잡이
+1025|The soul-leading troupe beats drums the whole way, so those who've wandered far can hear which way is home. This last one is always half a beat behind the others. No one remembers hiring him.|牽亡の行列は道中ずっと太鼓を打つ。遠くへ行ってしまった者に、帰る方角が聞こえるように。最後尾のこの一人だけは、いつも半拍遅れる。誰も彼を呼んだ覚えがない。|견망 행렬은 내내 북을 친다. 멀리 간 이가 돌아올 방향을 들을 수 있도록. 맨 뒤의 이 하나는 늘 남들보다 반 박자 느리다. 아무도 그를 부른 기억이 없다.
+1026|Every drumbeat pushes a blue-green shockwave ring across the floor, in sets of three. Dash through on the beat.|太鼓をひとつ打つごとに、床に青緑の衝撃波の輪が広がる。三つで一組。拍子に合わせてダッシュで抜けろ。|북을 한 번 칠 때마다 바닥에 청록색 충격파 고리가 퍼진다. 세 번이 한 세트다. 박자에 맞춰 대시로 뚫고 지나가라.
+1027|Rope-Led Paper Figures|縄に引かれた紙人形|끈에 이끌린 종이 인형
+1028|One red rope leads five paper figures, one behind another. None of them can let go. The one that lets go can never get home.|一本の赤い縄が五体の紙人形を引き、一体ずつ連なって歩く。誰も手を離してはならない。離した者は、家に帰れない。|붉은 끈 하나가 종이 인형 다섯을 이끌고, 하나씩 줄지어 걷는다. 아무도 손을 놓아선 안 된다. 손을 놓은 하나는 집에 돌아가지 못한다.
+1029|The whole line follows you like a snake. Defeat any one of them and the rope snaps; the rest wander off aimlessly.|列全体が蛇のようについてくる。どれか一体を倒せば赤い縄が切れ、残りはでたらめに歩き出す。|줄 전체가 뱀처럼 당신을 따라온다. 아무거나 하나를 쓰러뜨리면 붉은 끈이 끊어지고, 나머지는 제멋대로 걷는다.
+1030|Censer|香炉|향로
+1031|The great censer before the temple, crammed too full of incense, its ash piled too thick. Every stick of incense is a prayer, and it swallowed them all.|廟の前の大香炉。線香を挿しすぎ、灰が積もりすぎた。一本一本の線香はひとつの言葉。それをすべて呑み込んだ。|사당 앞의 큰 향로. 향을 너무 많이 꽂고 재가 너무 두껍게 쌓였다. 향 한 대 한 대가 한마디 말이고, 그것은 그 말을 전부 삼켰다.
+1032|It doesn't move. It spits scalding incense ash at your feet. When a circle appears on the ground, step away; the ash burns for a while.|動かない。熱い香灰をあなたの足もとへ吐き出す。地面に輪が出たら離れろ。灰はしばらく燃える。|움직이지 않는다. 뜨거운 향재를 당신 발치에 뱉는다. 바닥에 원이 보이면 비켜라. 재가 한동안 탄다.
+1033|Lantern-Bearing Child|灯籠を提げた子|등롱 든 아이
+1034|A child carrying a lantern to light the way for departed souls. Wherever the white lantern shines, the strays gather.|亡魂のために灯籠を提げて道案内する子ども。白い灯籠が照らした場所に、はぐれた者たちが集まる。|망자를 위해 등롱을 들고 길을 밝히는 아이. 흰 등롱이 비추는 곳으로 흩어진 것들이 모여든다.
+1035|While it holds up the lantern, other monsters get faster. Defeat it first; once the lantern goes out, the others are lost for a while.|灯籠を掲げているあいだ、他の怪物が速くなる。先に倒せ。灯が消えれば、他の怪物はしばらく迷う。|등롱을 들어 올리는 동안 다른 괴물이 빨라진다. 먼저 쓰러뜨려라. 등불이 꺼지면 다른 괴물들은 한동안 길을 잃는다.
+1036|The Mute Mourner|声なく哭く人|소리 없이 곡하는 이
+1037|One of the kneeling mourners, with a strip of red paper over her mouth. She never stops crying. No one can hear it.|哭きの列にひざまずく人。口に赤い紙が一枚貼られている。ずっと泣いているのに、誰にも聞こえない。|곡하는 무리 속에 무릎 꿇은 사람. 입에 붉은 종이 한 줄이 붙어 있다. 계속 울고 있지만 아무도 듣지 못한다.
+1038|Its crying makes no sound. Watch the ash on the floor: the ring where the ash is pushed aside is the cry. Dash through it.|泣き声に音はない。床の灰を見ろ。灰が押しのけられた輪が泣き声だ。ダッシュで抜けろ。|그것의 울음에는 소리가 없다. 바닥의 재를 봐라. 재가 밀려나는 고리가 울음소리다. 대시로 뚫고 지나가라.
+1039|The drumbeat pushes out a shockwave ring.|太鼓の音が衝撃波の輪を押し出す。|북소리가 충격파 고리를 밀어낸다.
+1040|Sets of three. Dash through on the beat.|三つで一組。拍子に合わせてダッシュで抜けろ。|세 번이 한 세트. 박자에 맞춰 대시로 뚫어라.
+1041|The red rope snapped.|赤い縄が切れた。|붉은 끈이 끊어졌다.
+1042|The remaining paper figures start wandering aimlessly.|残った紙人形たちがでたらめに歩き出した。|남은 종이 인형들이 제멋대로 걷기 시작했다.
+1043|The censer spits out a cloud of incense ash.|香炉が香灰の塊を吐き出した。|향로가 향재 덩어리를 뱉어 냈다.
+1044|The circle on the ground will catch fire. Move away.|地面の輪が燃え上がる。離れろ。|바닥의 원에 불이 붙는다. 비켜라.
+1045|Wherever the lantern shines, they gather there.|灯籠が照らした場所に、奴らは集まる。|등롱이 비추는 곳으로 놈들이 모여든다.
+1046|Defeat the lantern-bearing child first.|先に灯籠の子を倒せ。|등롱 든 아이부터 쓰러뜨려라.
+1047|It's crying. You can't hear it.|泣いている。あなたには聞こえない。|울고 있다. 당신에게는 들리지 않는다.
+1048|Watch the ash on the floor; the ring where the ash is pushed aside is the cry. Dash through it.|床の灰を見ろ。灰が押しのけられた輪が泣き声だ。ダッシュで抜けろ。|바닥의 재를 봐라. 재가 밀려나는 고리가 울음소리다. 대시로 뚫어라.
+1049|The lantern went out.|灯が消えた。|등불이 꺼졌다.
+1050|They can't find you. Only for a moment.|奴らはあなたを見失った。ほんの少しのあいだだけ。|놈들이 당신을 놓쳤다. 잠깐뿐이다.
+1051|Hands in the Reeds|葦の中の手|갈대 속의 손
+1052|The reeds at the ferry grow taller than a person. When the wind blows, the whole stand beckons. A few of them aren't reeds.|渡し場の葦は人の背丈より高い。風が吹くと、一面で手招きする。そのうちいくつかは、葦ではない。|나루의 갈대는 사람 키보다 크다. 바람이 불면 온통 손짓한다. 그중 몇은 갈대가 아니다.
+1053|It looks just like a clump of reeds. Get too close and hands reach out to grab your feet. Hit it from a distance first.|見た目はただの葦の茂み。近づきすぎると、中から手が伸びて足を掴む。遠くから先に叩け。|겉보기엔 그냥 갈대 덤불이다. 너무 다가가면 안에서 손이 뻗어 나와 발을 붙잡는다. 멀리서 먼저 쳐라.
+1054|People waiting in line for the boat, each standing in place, none of them speaking. The boat carries only one at a time, so no one is allowed to cut in line.|舟を待つ列の人々。一人ずつきちんと並び、誰も口をきかない。舟は一度に一人しか乗せないから、誰も割り込んではいけない。|배를 기다리는 줄의 사람들. 하나씩 가지런히 서서 아무도 말하지 않는다. 배는 한 번에 한 명만 태우니 누구도 새치기해선 안 된다.
+1055|They don't move. Attack from the back of the line and each one falls as you hit it; pass in front of the line or touch them and the whole row turns to chase you.|動かない。列の後ろから叩けば、一体ずつ倒れる。列の前を横切ったり触れたりすると、列全体が振り向いて追ってくる。|움직이지 않는다. 줄 뒤쪽부터 치면 하나씩 쓰러진다. 줄 앞을 지나가거나 건드리면 줄 전체가 돌아서서 당신을 쫓는다.
+1056|Floating Corpse|水死体|떠도는 시신
+1057|A body drifting down the creek, face down, its back swelling bigger and bigger. No one dares turn it over to look.|川を流れてきた人。うつ伏せで、背中がどんどん膨れていく。誰もひっくり返して見ようとしない。|개울을 떠내려온 사람. 엎드린 채 등이 점점 부풀어 오른다. 아무도 뒤집어 볼 엄두를 내지 못한다.
+1058|It drifts slowly toward you and bursts when close, spraying a puddle of black water that roots you in place. Killing it also bursts it, so attack from a distance.|ゆっくり漂ってきて、近づくと破裂し、黒い水をまき散らして動けなくする。倒しても破裂するので、離れて叩け。|천천히 떠내려와 가까워지면 터지면서 검은 물웅덩이를 뿜어 당신을 못 움직이게 한다. 죽여도 터지니 멀리서 쳐라.
+1059|Jar Imp|甕っ子|항아리 귀신
+1060|A row of little jars at the ferry's edge, their mouths sealed with white paper. The one whose paper has torn keeps its mouth open.|渡し場の端に並ぶ小さな甕。口はどれも白い紙で封じられている。紙が破れた一つだけ、口を開けたままだ。|나루 가에 늘어선 작은 항아리들. 주둥이는 모두 흰 종이로 봉해져 있다. 종이가 찢어진 하나만 입을 벌리고 있다.
+1061|It sucks away your Wail, and you can't Wail after that. Break the jar to get your Wail back.|あなたの哭喪を吸い取る。吸われると哭けなくなる。甕を割れば、哭喪が戻る。|당신의 곡을 빨아들인다. 빨리면 곡을 할 수 없다. 항아리를 깨면 곡이 돌아온다.
+1062|The Poling Shadow|竿をさす影|장대 젓는 그림자
+1063|The ferryman's pole. The ferryman has no shadow, so his shadow poles the water by itself.|渡し守の竿。渡し守には影がないから、影がひとりで水の中で竿をさしている。|뱃사공의 장대. 뱃사공에게는 그림자가 없어서, 그림자가 혼자 물속에서 장대를 젓는다.
+1064|You can't hit it while it's sunk underwater. When a ring of ripples appears on the ground, dodge; the bamboo pole will thrust up from there. After the thrust it surfaces — hit it then.|水底に沈んでいるあいだは叩けない。地面に波紋の輪が出たら避けろ。そこから竹竿が突き上がってくる。突いた後に水面へ浮かぶ。そのときに叩け。|물밑에 가라앉아 있을 때는 칠 수 없다. 바닥에 물결 고리가 생기면 피해라. 거기서 대나무 장대가 찔러 올라온다. 찌른 뒤 물 위로 떠오르니 그때 쳐라.
+1065|Hands reach out of the reeds and grab your feet.|葦から手が伸びて、足を掴まれた。|갈대에서 손이 뻗어 나와 발을 붙잡았다.
+1066|That clump isn't reeds. Hit it from a distance first.|あの茂みは葦じゃない。遠くから先に叩け。|저 덤불은 갈대가 아니다. 멀리서 먼저 쳐라.
+1067|The floating corpse burst.|水死体が破裂した。|떠도는 시신이 터졌다.
+1068|The black water sticks to your feet. When you see it swelling, run.|黒い水が足にまとわりつく。膨らみ始めたら逃げろ。|검은 물이 발에 들러붙는다. 부풀어 오르는 게 보이면 도망쳐라.
+1069|The jar imp sucked away your Wail.|甕っ子にあなたの哭喪を吸い取られた。|항아리 귀신이 당신의 곡을 빨아들였다.
+1070|Break it to get your Wail back.|割らないと哭喪は戻らない。|깨야 곡이 돌아온다.
+1071|The bamboo pole thrusts up from under the water.|竹竿が水底から突き上がってきた。|대나무 장대가 물밑에서 찔러 올라왔다.
+1072|Dodge when you see ripples on the ground. After the thrust it surfaces — hit it then.|地面に波紋が見えたら避けろ。突いた後に浮かんでくるから、そのときに叩け。|바닥에 물결이 보이면 피해라. 찌른 뒤 떠오르니 그때 쳐라.
+1073|The whole row of paper figures turns to look at you.|列の紙人形が一斉に振り向いてあなたを見た。|줄지은 종이 인형들이 일제히 돌아서서 당신을 본다.
+1074|You cut in line. Next time, attack from the back of the line.|割り込んでしまった。次は列の後ろから叩け。|새치기했다. 다음엔 줄 뒤쪽부터 쳐라.
+1075|It's sunk underwater. You can't hit it.|水底に沈んでいる。叩けない。|물밑에 가라앉아 있다. 칠 수 없다.
+1076|Wait for it to thrust and surface.|突いて浮かんでくるのを待て。|찌르고 떠오를 때까지 기다려라.
+1077|Your Wail is back.|哭喪が戻ってきた。|곡이 돌아왔다.
+1078|Foot-of-the-Bed Rice|足元飯|발치 밥
+1079|When someone has just died, a bowl of rice is placed at their feet, with an egg and two chopsticks standing straight up in the rice. No one eats it. Later, it began floating on its own.|人が亡くなったばかりのとき、足もとに飯を一椀、卵を一つ、箸二本をまっすぐ飯に立てて置く。誰も食べない。そのうち、それはひとりでに浮かび上がった。|사람이 막 숨을 거두면 발치에 밥 한 그릇과 달걀 하나를 놓고 젓가락 두 짝을 밥에 꼿꼿이 꽂는다. 아무도 먹지 않는다. 그러다 그것이 저절로 떠올랐다.
+1080|It floats circles around you. When it pulls out its chopsticks and aims at you, a white line appears on the ground. Take one step aside and the chopsticks miss.|あなたの周りを漂う。箸を抜いてこちらに狙いを定めると、地面に白い線が出る。横へ一歩ずれれば、箸は外れる。|당신 주위를 떠돈다. 젓가락을 뽑아 당신을 겨누면 바닥에 흰 선이 생긴다. 옆으로 한 걸음 비키면 젓가락이 빗나간다.
+1081|Boiling Porridge Pot|煮えたぎる粥の鍋|끓는 죽 솥
+1082|The pot of salty porridge on the stove has been boiling since the day you died. The lid keeps jumping, because someone inside is pushing.|かまどの塩粥の鍋は、あなたが死んだ日からずっと煮えたぎっている。蓋が跳ね続けているのは、中で誰かが押しているからだ。|아궁이 위의 짭짤한 죽 솥은 당신이 죽은 날부터 지금까지 끓고 있다. 뚜껑이 계속 들썩이는 건 안에서 누군가 밀고 있기 때문이다.
+1083|When the lid jumps hard, it's about to pour out the porridge. The scalding porridge flows toward you in a line; a circle appears on the ground first. Don't stand in it.|蓋が激しく跳ねたら、粥をぶちまける合図。煮えたぎる粥がこちらへ一筋に流れてくる。先に地面に輪が出るから、その中に立つな。|뚜껑이 세게 들썩이면 죽을 쏟아 낼 참이다. 뜨거운 죽이 당신 쪽으로 한 줄기 흘러온다. 바닥에 먼저 원이 생기니 그 안에 서 있지 마라.
+1084|You as a Child|子どもの頃のあなた|어린 시절의 당신
+1085|The year you were seven, you hid behind the stove, and Ma searched for you all afternoon. To the very end, she never said she'd found you.|七つの年、あなたはかまどの裏に隠れ、母さんは午後じゅうあなたを探した。最後まで、見つけたとは言わなかった。|일곱 살 되던 해, 당신은 아궁이 뒤에 숨었고 엄마는 오후 내내 당신을 찾았다. 엄마는 끝내 찾았다고 말하지 않았다.
+1086|He won't hit you, and you can't hit him. While he's hiding and counting, dash over and grab him; Ma will say something to you, and you'll recover a little HP. Take too long and he disappears.|彼はあなたを叩かないし、あなたも彼を叩けない。隠れて数を数えているあいだにダッシュで捕まえれば、母さんが一言話しかけてくれて、体力も少し戻る。もたもたしていると消えてしまう。|그는 당신을 때리지 않고, 당신도 그를 칠 수 없다. 그가 숨어서 숫자를 세는 동안 대시로 다가가 붙잡으면 엄마가 한마디 해 주고 체력도 조금 회복된다. 너무 오래 못 잡으면 사라진다.
+1087|Measuring Tape|採寸の巻き尺|치수 재는 줄자
+1088|Three days before you died, Ma bought seven bolts of white cloth. She took this tape and measured you while you were asleep.|あなたが死ぬ三日前、母さんは白い布を七反買った。この巻き尺で、あなたが眠っているあいだに寸法を測った。|당신이 죽기 사흘 전, 엄마는 흰 천 일곱 필을 샀다. 그리고 이 줄자로 당신이 자는 동안 치수를 쟀다.
+1089|It wriggles across the floor toward you, and when it touches you it wraps around you loop by loop to take your measurements. Dash to break free while wrapped; once it's done measuring, you get hurt.|床をくねりながら這ってきて、触れると一巻きずつ巻きついて、あなたの寸法を測る。巻かれたらダッシュで振りほどけ。測り終えられると傷を負う。|바닥을 꿈틀거리며 기어 와서, 닿으면 한 바퀴씩 감겨 당신의 치수를 잰다. 감기면 대시로 빠져나가라. 다 재고 나면 피해를 입는다.
+1090|The chopsticks stick into you.|箸があなたに突き刺さった。|젓가락이 당신에게 꽂혔다.
+1091|When it aims at you, step to the side.|狙いを定められたら、横へ一歩ずれろ。|당신을 겨누면 옆으로 한 걸음 비켜라.
+1092|The porridge is boiling.|粥が煮えたぎっている。|죽이 펄펄 끓는다.
+1093|When the lid jumps hard, get out from in front of it.|蓋が激しく跳ねたら、前から離れろ。|뚜껑이 세게 들썩이면 그 앞에서 비켜라.
+1094|"A-sheng, ready yet? Ma's going to start looking."|「アシェン、もういいかい？母さん、探しはじめるよ」|"아성아, 다 숨었니? 엄마 이제 찾는다."
+1095|"Hiding behind the stove? Ma can see your feet."|「かまどの裏に隠れてるの？足が見えてるよ」|"아궁이 뒤에 숨었니? 엄마 눈에 발이 보인다."
+1096|"It's getting dark. Stop hiding. Come out and eat."|「暗くなったよ。もう隠れないで、出てきてご飯にしよう」|"날 저물었다. 그만 숨고 나와서 밥 먹자."
+1097|"If you keep hiding, Ma won't be able to find you."|「まだ隠れてたら、母さん、見つけられなくなっちゃう」|"계속 숨으면 엄마가 너를 못 찾아."
+1098|"Found you. …This time Ma will hide. Don't come looking."|「見つけた。……今度は母さんが隠れる番。探しちゃだめよ」|"찾았다. ……이번엔 엄마가 숨을게. 찾지 마."
+1099|Behind the stove, a little kid is counting.|かまどの裏で、小さな子が数を数えている。|아궁이 뒤에서 어린아이가 숫자를 세고 있다.
+1100|That's you. Go catch him.|あれはあなただ。捕まえに行け。|그건 당신이다. 가서 붙잡아라.
+1101|He's hidden.|隠れてしまった。|그가 숨었다.
+1102|You can't find him.|見つけられない。|그를 찾을 수 없다.
+1103|Caught him.|捕まえた。|붙잡았다.
+1104|Ma's voice comes from behind the stove: {0}|かまどの裏から母さんの声：{0}|아궁이 뒤에서 엄마 목소리가 들린다: {0}
+1105|The tape wraps around you loop by loop. It's measuring you.|巻き尺が一巻きずつ巻きついてくる。あなたを測っている。|줄자가 한 바퀴씩 감겨 온다. 당신을 재고 있다.
+1106|Dash to break free. Once it's done measuring, it's too late.|ダッシュで振りほどけ。測り終えられたら手遅れだ。|대시로 빠져나가라. 다 재고 나면 늦는다.
+1107|Measurements taken.|測り終えた。|치수를 다 쟀다.
+1110|{0:n} chi {1}.|{0}尺{1}。|{0:n}척 {1}.
+1111|You can't hit him.|叩けない。|그를 칠 수 없다.
+1112|He's just playing hide-and-seek with Ma. Walk over and catch him.|彼は母さんとかくれんぼをしているだけだ。歩いていって捕まえろ。|그는 엄마랑 숨바꼭질을 하고 있을 뿐이다. 걸어가서 붙잡아라.
+1113|Paper Musician|紙紮の楽士|종이 악사
+1114|The band hired for the funeral never came. A row of paper musicians stands by the road, rouge painted on their faces, horns raised to their lips. What comes out isn't music.|出棺の日に呼んだ楽隊は来なかった。道端には紙紮の楽士が一列に並び、顔には紅を差し、ラッパを口元に掲げている。吹き出されるのは音楽ではない。|발인 날 부른 악대는 오지 않았다. 길가에 종이 악사들이 한 줄로 서 있다. 얼굴엔 연지를 그렸고 나팔을 입가에 대고 있다. 나오는 것은 음악이 아니다.
+1115|When it plants its feet and raises its horn, a fan shape lights up on the ground in front of it — that's where the sound will hit. Circle behind it; it turns slowly, and hits from behind hurt.|立ち止まってラッパを掲げると、前方の地面に扇形が光る。それが音の当たる場所だ。背後に回り込め。振り向きは遅く、背後からの攻撃はよく効く。|멈춰 서서 나팔을 들면 앞쪽 바닥에 부채꼴이 빛난다. 소리가 덮칠 자리다. 등 뒤로 돌아가라. 돌아서는 게 느리고, 등 뒤에서 치면 아프다.
+1116|Banner-Bearing Child|幡を掲げる子|깃발 든 아이
+1117|At a funeral, the one at the very front holding the soul banner should be the eldest grandson. No one knows whose child this is.|出棺のとき、先頭で魂幡を掲げるのは長孫のはずだ。この子は、どこの家の子か分からない。|발인 때 맨 앞에서 혼번을 드는 건 장손이어야 한다. 이 아이는 누구네 아이인지 모른다.
+1118|It won't attack you. Whoever its soul banner points at becomes faster and tougher. When you see a magenta line on the ground, go hit the banner-bearing child first.|あなたを攻撃はしない。魂幡が指した相手は速く、硬くなる。地面に赤紫の線が見えたら、先に幡の子を叩け。|당신을 공격하지는 않는다. 혼번이 가리키는 것은 빨라지고 단단해진다. 바닥에 자홍색 선이 보이면 깃발 든 아이부터 쳐라.
+1119|Money-Gathering Granny|銭拾いのおばあさん|돈 줍는 할머니
+1120|The funeral procession passed, and the road was covered in spirit money. A granny followed behind picking it up, all the way down the road, her back bending lower and lower.|葬列が通り過ぎ、道は紙銭だらけになった。おばあさんが一人、後ろからずっと拾いながらついてきた。道すがら拾い続け、腰はどんどん曲がっていく。|상여 행렬이 지나가자 길에 지전이 가득 깔렸다. 할머니 하나가 뒤따르며 내내 주웠고, 허리가 점점 굽어 간다.
+1121|Among the piles of spirit money on the road, a few have her hidden underneath. Get too close and she lunges at you. After lunging she crouches to pick up money — that's the best time to hit her.|道の紙銭の山のいくつかの下に、彼女が隠れている。近づきすぎると飛びかかってくる。飛びかかった後はしゃがんで銭を拾うので、そのときが叩きどきだ。|길 위 지전 더미 몇 개 아래에 그녀가 숨어 있다. 너무 다가가면 덮쳐 온다. 덮친 뒤에는 쪼그려 앉아 돈을 주우니 그때가 칠 때다.
+1122|The horn sounds. It isn't music.|ラッパが鳴った。音楽ではない。|나팔이 울린다. 음악이 아니다.
+1123|When the fan shape lights up, get out from in front of it. Circle behind and hit it.|扇形が光ったら前から離れろ。背後に回って叩け。|부채꼴이 빛나면 그 앞에서 비켜라. 등 뒤로 돌아가 쳐라.
+1124|The soul banner is pointing at it.|魂幡がそれを指している。|혼번이 그것을 가리키고 있다.
+1125|Whatever it points at becomes faster and tougher. Hit the banner-bearing child first.|指されたものは速く、硬くなる。先に幡の子を叩け。|가리켜진 것은 빨라지고 단단해진다. 깃발 든 아이부터 쳐라.
+1126|Under the spirit money is a granny.|紙銭の下にいたのは、おばあさんだった。|지전 밑에 할머니가 있었다.
+1127|After she lunges she crouches to pick up money. Hit her then.|飛びかかった後はしゃがんで銭を拾う。そのときに叩け。|덮친 뒤에는 쪼그려 앉아 돈을 줍는다. 그때 쳐라.
+1128|Hit it from behind.|背後から叩け。|등 뒤에서 쳐라.
+1129|It turns slowly.|振り向くのは遅い。|돌아서는 게 느리다.
+1130|This room is packed.|この部屋はぎっしりだ。|이 방은 꽉 찼다.
+1131|More than the other rooms.|他の部屋より多い。|다른 방보다 많다.
+1132|The things in this room are in a hurry.|この部屋のものは、せっかちだ。|이 방의 것들은 서두른다.
+1133|They move faster.|動きが速い。|더 빨리 움직인다.
+1134|"A-sheng? …Where are you? The porridge is getting cold."|「アシェン？……どこにいるの？お粥が冷めちゃうよ」|"아성아? ……어디 있니? 죽 식는다."
+1135|"Hello? Hello? …Is that you? It's so noisy where you are."|「もしもし？もしもし？……あなたなの？そっち、すごくうるさいね」|"여보세요? 여보세요? ……너니? 거기 엄청 시끄럽다."
+1136|"Don't come back. Listen to Ma. This time, don't come back."|「帰ってこないで。母さんの言うことを聞いて。今度は帰ってきちゃだめ」|"돌아오지 마. 엄마 말 들어. 이번엔 돌아오지 마."
+1137|"Ma's waiting for you. The door isn't locked."|「母さんは待ってるよ。鍵は開いてる」|"엄마가 기다린다. 문은 안 잠겼어."
+1138|"…Can you hear it too? Someone keeps counting."|「……あなたにも聞こえる？誰かがずっと数えてるの」|"……너도 들리니? 누가 계속 숫자를 세고 있어."
+1139|Someone on the other end of the line is crying. They cry for a long time, then hang up.|電話の向こうで誰かが泣いている。長いこと泣いて、それから切れた。|전화 너머에서 누군가 울고 있다. 한참을 울더니 끊었다.
+1140|On the other end there's only the sound of chanting sutras, repeating the same line over and over.|電話の向こうには読経の声だけ。同じ一節を繰り返している。|전화 너머에는 독경 소리뿐이다. 같은 구절을 계속 되풀이한다.
+1141|Someone on the other end is reading names. When they reach yours, they pause.|電話の向こうで誰かが名前を読み上げている。あなたの名前のところで、少し止まった。|전화 너머에서 누군가 이름을 읽고 있다. 당신 이름에 이르자 잠시 멈췄다.
+1142|Eat a bite of rice from the altar|供物台の飯をひと口食べる|제사상의 밥 한 술 먹기
+1143|The rice is cold. You eat it all anyway.|飯は冷たい。それでも全部食べた。|밥이 차다. 그래도 다 먹었다.
+1144|You recovered a little HP.|体力が少し戻った。|체력이 조금 회복됐다.
+1145|The rice on the altar was meant for you in the first place.|供物台の飯は、もともとあなたのためのものだった。|제사상의 밥은 원래 당신 몫이었다.
+1146|You take a bite. Someone nearby seems to let out a breath of relief.|ひと口食べた。そばで誰かがほっと息をついた気がした。|한 술 먹었다. 옆에서 누군가 안도의 숨을 내쉰 것 같다.
+1147|Offer a stick of incense|線香を一本挿す|향 한 대 꽂기
+1148|The smoke drifts down, not up.|煙は上ではなく、下へ流れていく。|연기가 위가 아니라 아래로 흐른다.
+1149|Incense increased a little.|香火が少し増えた。|향불이 조금 늘었다.
+1150|The incense you planted burns faster than the others.|あなたが挿した線香は、他のより早く燃える。|당신이 꽂은 향이 다른 것들보다 빨리 탄다.
+1151|The ash in the censer is warm.|香炉の灰が温かい。|향로의 재가 따뜻하다.
+1152|Funeral Portrait|遺影|영정
+1153|Look closely at the person in the photo|写真の人をよく見る|사진 속 사람을 자세히 보기
+1154|The person in the photo turns to look at you.|写真の中の人が、振り向いてあなたを見た。|사진 속 사람이 고개를 돌려 당신을 본다.
+1155|That face is yours.|その顔は、あなただ。|그 얼굴은 당신이다.
+1156|The person in the photo is smiling. You don't remember having this taken.|写真の中の人が笑っている。こんな写真を撮った覚えはない。|사진 속 사람이 웃고 있다. 이런 사진을 찍은 기억이 없다.
+1157|There's a date in the corner of the photo. It's next week.|写真の隅に日付がある。来週の日付だ。|사진 구석에 날짜가 적혀 있다. 다음 주다.
+1158|The photo has just been developed. The paper is still wet.|写真は焼き増ししたばかりだ。印画紙はまだ湿っている。|사진은 방금 인화한 것이다. 인화지가 아직 축축하다.
+1159|Red Envelope|紅包|붉은 봉투
+1160|Pick up the red envelope on the ground|地面の紅包を拾う|바닥의 붉은 봉투 줍기
+1161|You pick up the red envelope.|紅包を拾った。|붉은 봉투를 주웠다.
+1162|You must never pick up a red envelope by the road. Pick it up, and you've said yes.|道端の紅包を拾ってはいけない。拾えば、承諾したことになる。|길가의 붉은 봉투는 주우면 안 된다. 주우면 승낙한 것이 된다.
+1163|Here to Marry You|あなたを娶りに来た者|당신을 데리러 온 것
+1164|Telephone|電話|전화
+1165|Answer the phone|電話に出る|전화 받기
+1166|(Wail is ready to use right away.)|（哭喪がすぐに使えるようになった）|(곡을 바로 쓸 수 있게 되었다.)
+1167|Burn a stack of joss paper|金紙を一束焼く|금지 한 묶음 태우기
+1168|Whoever it's burned for comes to collect it.|焼いた相手が、受け取りに来る。|태워 준 상대가 가지러 온다.
+1169|The joss paper burns fiercely.|金紙が勢いよく燃える。|금지가 활활 탄다.

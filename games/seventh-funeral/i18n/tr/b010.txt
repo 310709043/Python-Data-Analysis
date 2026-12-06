@@ -1,0 +1,163 @@
+1490|Master Volume|マスター音量|전체 음량
+1491|Music|音楽|음악
+1492|Graphics Quality|画質|화질
+1493|Camera Distance|カメラ距離|카메라 거리
+1494|Near: characters are big and easy to see. Far: you see more of the map. You can also adjust it in-game with the mouse wheel or the − / = keys.|近い：キャラクターが大きく見やすい。遠い：マップが広く見える。ゲーム中もマウスホイールか − ／ = キーで調整できる。|가까이: 캐릭터가 크고 잘 보인다. 멀리: 지도가 더 많이 보인다. 게임 중에도 마우스 휠이나 − ／ = 키로 조절할 수 있다.
+1495|Screen Shake|画面の揺れ|화면 흔들림
+1496|Woodcut Flash Frames|版画のフラッシュ|판화 점멸 프레임
+1497|Difficulty|難易度|난이도
+1498|Auto|自動|자동
+1499|High|高|높음
+1500|Low|低|낮음
+1501|Vigil|通夜|밤샘
+1502|Revenant|魂返り|귀혼
+1503|Choose Difficulty|難易度を選ぶ|난이도 선택
+1504|You can change this anytime later in "Settings."|あとから「設定」でいつでも変更できる。|나중에 '설정'에서 언제든 바꿀 수 있습니다.
+1505|Begin the Vigil|通夜をはじめる|밤샘 시작
+1506|WASD / Arrow keys|WASD／方向キー|WASD／방향키
+1507|J / Left click|J／左クリック|J／마우스 왼쪽 버튼
+1508|Space / Shift|スペース／Shift|스페이스／Shift
+1509|K / Middle click|K／ホイールクリック|K／마우스 가운데 버튼
+1510|L / Right click|L／右クリック|L／마우스 오른쪽 버튼
+1511|Talk in the mourning hall|霊堂で話す|빈소에서 대화하기
+1512|Each chapter is one funeral with its own taboos. Breaking a taboo won't kill you outright, but it brings something worse. On mobile: drag on the left half to move; use the buttons at the bottom right to act.|一章がひとつの葬式で、それぞれに禁忌がある。禁忌を破ってもすぐには死なないが、もっと悪いものを呼び寄せる。スマホ：左半分をドラッグで移動、右下のボタンで攻撃。|각 장은 하나의 장례식이고 저마다 금기가 있다. 금기를 어겨도 바로 죽지는 않지만, 더 나쁜 것을 불러온다. 모바일: 왼쪽 절반을 드래그해 이동하고, 오른쪽 아래 버튼으로 공격한다.
+1513|Game Design · Writing|ゲームデザイン・シナリオ|게임 디자인・시나리오
+1514|Pixel Art|ドット絵|픽셀 아트
+1515|Drawn with Pixelwright|Pixelwright で制作|Pixelwright로 제작
+1516|3D and Effects|3D とエフェクト|3D와 이펙트
+1517|Music and Sound|音楽と効果音|음악과 효과음
+1518|Procedurally synthesized (to be replaced with live recordings)|プログラムで合成（のちに生録音へ差し替え予定）|프로그램으로 합성(추후 실제 녹음으로 교체 예정)
+1519|Special Thanks|スペシャルサンクス|특별히 감사한 분들
+1520|Everyone who has ever kept vigil in a mourning hall|霊堂で夜を明かした、すべての人へ|빈소에서 밤을 지새운 모든 이들
+1521|Start a new funeral?|新しい葬式をはじめる？|새 장례를 시작할까요?
+1522|Your current progress will be overwritten.|今の進行状況は上書きされる。|현재 진행 상황이 덮어써집니다.
+1523|Start Over|はじめから|처음부터
+1524|Chapter {0}|第{0}章|제{0}장
+1525|Final Seven · Surface Ending|七七日 · 表エンディング|마지막 이레 · 표면 엔딩
+1526|The paper wedding dress has burned away. Ma lies collapsed before the stove, a needle still pinched in her fingers.|紙の嫁衣は燃え尽きた。母さんはかまどの前に倒れ、指にはまだ針を一本つまんでいる。|종이 혼례복이 다 타 버렸다. 엄마는 아궁이 앞에 쓰러져 있고, 손에는 아직 바늘 하나를 쥐고 있다.
+1527|The Taoist priest places the seventh soul-binding nail in your hand: "The rule is, the seventh must be driven by blood kin. She bore you." You drive it in. The next morning, the villagers say the Chen family's A-sheng has come back to life. He walks a little like an old man. The unfinished burial robe falls to the floor, and Ma's blood runs along the black thread, finishing the last stitch on its own. Only then do you see it clearly: the eighth burial robe was sewn backward.|道士は七本目の鎮魂釘をあなたの手に置いた。「決まりでな、七本目は血を分けた者が打つ。お前はあの人が産んだ子だ」あなたは打ち込んだ。翌朝、村の者たちは、陳家のアシェンが生き返ったと言った。その歩き方は、どこか年寄りのようだった。縫いかけの死装束が床に落ち、母さんの血が黒い糸を伝って、最後のひと針をひとりでに縫い上げた。あなたはそこでようやく気づく。八着目の死装束は、裏返しに縫われていた。|도사가 일곱 번째 진혼 못을 당신 손에 쥐여 준다. "규칙이 그래. 일곱 번째는 핏줄이 박아야 해. 넌 그 사람이 낳은 자식이다." 당신은 못을 박았다. 이튿날 아침, 마을 사람들은 천씨네 아성이 살아났다고 했다. 그의 걸음걸이는 어딘가 노인 같았다. 다 깁지 못한 수의가 바닥에 떨어지고, 엄마의 피가 검은 실을 타고 흘러 마지막 한 땀을 스스로 마저 기웠다. 그제야 당신은 똑똑히 본다. 여덟 번째 수의는 거꾸로 기워져 있었다.
+1528|Chapter {0} · {1} · Done|第{0}章 · {1} · 終わった|제{0}장 · {1} · 마침
+1529|Next funeral: {0}　{1}. Go back to the mourning hall; the Taoist priest will tell you a little more.|次の葬式：{0}　{1}。霊堂へ戻れば、道士がもう少し話してくれる。|다음 장례: {0}　{1}. 빈소로 돌아가면 도사가 조금 더 말해 줄 것이다.
+1530|The ferryman sinks to his knees. The jar on his back cracks open.|渡し守がひざまずいた。背中の甕が割れた。|뱃사공이 무릎을 꿇었다. 등에 진 항아리가 갈라졌다.
+1531|The thing in the jar has a face exactly like yours.|甕の中のものは、あなたとそっくり同じ顔をしていた。|항아리 속 그것은 당신과 똑같은 얼굴을 하고 있다.
+1532|No one ever gave it a name.|誰も名前をつけてやらなかった。|아무도 이름을 지어 준 적이 없다.
+1533|You answered.|応えてしまった。|대답하고 말았다.
+1534|"Good boy." She smiles, so happy.|「いい子」彼女はとても嬉しそうに笑った。|"착하지." 그녀가 무척 기쁘게 웃는다.
+1535|You took a bite.|ひと口食べてしまった。|한 입 먹고 말았다.
+1536|Salty. You're standing at the door again, like coming home from school as a kid.|しょっぱい。あなたはまた戸口に立っている。子どもの頃、学校から帰ってきたときのように。|짜다. 당신은 또 문간에 서 있다. 어릴 적 학교에서 돌아왔을 때처럼.
+1537|The gravedigger can't cross the incense-ash line.|墓掘りは香灰の線を越えられない。|묘꾼은 향재 선을 넘지 못한다.
+1538|As long as the line holds, it can only circle outside it.|線がある限り、線の外をうろつくしかない。|선이 남아 있는 한 선 밖에서 맴돌 수밖에 없다.
+1539|Strips of hemp cloth wrap around your feet.|麻布の切れ端が足に絡みついた。|삼베 조각이 발에 감겼다.
+1540|You can't walk fast. You can still dash.|速くは歩けない。ダッシュはできる。|빨리 걸을 수 없다. 대시는 된다.
+1541|The paper figure at the other end of the red thread died, and your end hurts too.|赤い糸の向こうの紙人形が死に、こちらの端も痛む。|붉은 실 저쪽 끝의 종이 인형이 죽자, 이쪽 끝도 아프다.
+1542|Bound in life and death.|生死を共にする。|생사를 함께한다.
+1543|The mirror shattered.|鏡が割れた。|거울이 깨졌다.
+1544|The matchmaker tumbles out of the mirror — now's your chance.|仲人婆が鏡から転がり出た——今だ。|중매쟁이가 거울에서 굴러떨어졌다. 지금이다.
+1545|Bridal chamber, wedding candles.|新婚の間に、花燭。|신방에 화촉.
+1546|You've stayed inside too long.|中に長く居すぎた。|안에 너무 오래 있었다.
+1547|A needle pierces the hem of your clothes and sews you to the ground.|針があなたの裾を貫き、地面に縫いつけた。|바늘이 당신 옷자락을 꿰어 땅에 기워 붙였다.
+1548|Struggle a bit and it loosens.|少しもがけば、ほどける。|조금 버둥거리면 풀린다.
+1549|"…A-sheng, Ma is right here, turn around…"|「……アシェン、母さんはここよ、振り向いて……」|"……아성아, 엄마 여기 있어, 돌아봐……"
+1550|"…A-sheng…"|「……アシェン……」|"……아성아……"
+1551|It heard. It's right behind you.|聞こえてしまった。それはすぐ後ろにいる。|들었다. 그것이 바로 당신 뒤에 있다.
+1552|The Binding Talisman is on. It stopped moving.|金縛りの符が貼りついた。動かなくなった。|정신부가 붙었다. 움직이지 않는다.
+1553|It stopped.|止まった。|멈췄다.
+1554|While you're looking at it, it won't move.|見ているあいだは、動かない。|당신이 보고 있는 동안에는 움직이지 않는다.
+1555|It used your eyes to dot its own.|あなたの目で、自分の瞳を入れた。|당신의 눈으로 제 눈동자를 찍었다.
+1556|Now, even while you're looking at it, it creeps toward you.|今は、見ていてもじわじわ近づいてくる。|이제는 보고 있어도 천천히 다가온다.
+1557|The paper guest sits down to feast.|紙の客が席について宴を始めた。|종이 손님이 자리에 앉아 잔치를 시작했다.
+1558|Every bowl it eats makes it a size bigger and gives it more HP. Hit it while it has its head down shoveling rice and it can't eat.|一杯食べるごとに一回り大きくなり、体力も増える。うつむいてかき込んでいるときに叩けば、食べられない。|한 그릇 먹을 때마다 한 뼘 커지고 체력이 는다. 고개 숙이고 밥을 퍼먹을 때 치면 못 먹는다.
+1559|The child medium has gone into trance.|童乩に神が降りた。|동자 무당에게 신이 내렸다.
+1560|While the bell rings, things near it can't be hurt. Once it finishes ringing, the gong comes — catch it first and interrupt it.|鈴が鳴っているあいだ、周りのものは叩いても効かない。鈴を振り終えると銅鑼が来る——先に捕まえて止めろ。|방울이 울리는 동안 주변 것들은 공격이 안 먹힌다. 방울을 다 흔들면 징이 온다. 먼저 붙잡아 끊어라.
+1561|Something is bubbling up through the gaps in the planks behind you.|背後の板の隙間で、何かが泡を立てている。|등 뒤 판자 틈에서 뭔가 거품을 내고 있다.
+1562|It's not just a voice calling you to turn around.|振り返れと呼んでいるのは、声だけではない。|돌아보라고 부르는 것은 목소리만이 아니다.
+1563|The water ghost has grabbed you.|水鬼に掴まれた。|물귀신에게 붙잡혔다.
+1564|It's dragging you under. Hit it twice to break free — it always reaches for you from behind.|水へ引きずり込まれる。二度叩けば振りほどける——いつも背後から手を伸ばしてくる。|물속으로 끌고 간다. 두 번 쳐야 빠져나온다. 늘 등 뒤에서 손을 뻗는다.
+1565|You broke free.|振りほどいた。|빠져나왔다.
+1566|Paper A-sheng answers for you: "Ma, I'm here."|紙紮のアシェンが代わりに返事をした。「母さん、ここだよ」|종이 아성이 당신 대신 대답했다. "엄마, 나 여기 있어."
+1567|It froze. Hit it now — it'll hurt extra.|固まった。今叩けば、ひときわ効く。|멍하니 멈췄다. 지금 치면 특히 아프다.
+1568|That's your paper effigy.|あれは、あなたの紙紮だ。|그건 당신의 종이 인형이다.
+1569|When you walk, it walks the opposite way; when you swing, it swings too, half a beat late. Dodge after you attack.|あなたが歩けば、逆へ歩く。あなたが振れば、半拍遅れて振る。打ったら避けろ。|당신이 걸으면 반대로 걷고, 당신이 휘두르면 반 박자 늦게 휘두른다. 친 뒤엔 피해라.
+1570|The gilded paper effigy catches fire on its own.|金紙の紙紮がひとりでに燃え出した。|금박 종이 인형이 저절로 타올랐다.
+1571|It's been burned for the ones below. You won't see it again this cycle.|下の者たちへ焼かれていった。この周回では、もう会うことはない。|아래 사람들에게 태워 보내졌다. 이번 회차에서는 다시 만나지 않는다.
+1572|The White Wuchang turns and walks into the wall.|白無常は振り向いて、壁の中へ歩いていった。|백무상이 돌아서서 벽 속으로 걸어 들어갔다.
+1573|He'll come again — next cycle.|また来る——次の周回で。|다시 올 것이다. 다음 회차에.
+1574|He's behind you.|後ろにいる。|그가 당신 뒤에 있다.
+1575|A red thread wraps around your wrist.|赤い糸が手首に絡みついた。|붉은 실이 손목에 감겼다.
+1576|You can't get far. Hit her once to tear it; when the red thread flashes, dash to dodge.|遠くへは行けない。彼女を一度叩けば引きちぎれる。赤い糸が光ったら、ダッシュで避けられる。|멀리 가지 못한다. 그녀를 한 번 치면 끊어진다. 붉은 실이 번쩍일 때 대시로 피할 수 있다.
+1577|She's behind you.|彼女が背後にいる。|그녀가 당신 뒤에 있다.
+1578|When the veil lifts, get away from her fast.|被り物が上がったら、すぐ彼女から離れろ。|면사포가 걷히면 얼른 그녀 곁을 벗어나라.
+1579|The Path-Clearing God snapped one of its stilts.|開路神が高足を一本踏み折った。|개로신이 죽마 하나를 밟아 부러뜨렸다.
+1580|It isn't walking slowly anymore.|もうゆっくりとは歩かない。|더는 천천히 걷지 않는다.
+1581|The spirit money it scatters catches fire the moment it lands. Don't stand where the ground turns red first.|まき散らす紙銭は、地面に落ちたとたん燃え上がる。先に赤くなった場所に立つな。|뿌리는 지전은 땅에 닿자마자 불이 붙는다. 바닥이 먼저 붉어지는 곳에 서 있지 마라.
+1582|At the sound of the gong, all the paper vanguard soldiers lift their heads.|銅鑼が鳴ると、先払いの紙の兵が一斉に顔を上げた。|징이 울리자 길을 여는 종이 병사들이 일제히 고개를 들었다.
+1583|The old master tears open the paper over his own chest.|老職人が自分の胸の紙を引き裂いた。|늙은 장인이 제 가슴의 종이를 찢어 열었다.
+1584|Inside are bamboo ribs, and something that's beating.|中には竹の骨組みと、脈打つものがひとつ。|안에는 대나무 뼈대와, 뛰고 있는 무언가가 있다.
+1585|The paste sticks to your feet.|糊が足にくっつく。|풀이 발에 들러붙는다.
+1586|Step in it and you can barely move.|踏み込むと動けなくなる。|밟으면 움직이기 힘들어진다.
+1587|The old master lifts his brush and dots the paper figure's eyes.|老職人が筆を執り、紙人形の瞳を入れた。|늙은 장인이 붓을 들어 종이 인형의 눈을 찍었다.
+1588|He made them. They obey him.|彼が作ったものだ。彼の言うことを聞く。|그가 만든 것들이다. 그의 말을 듣는다.
+1589|The red threads snap one by one.|赤い糸が一本、また一本と切れていく。|붉은 실이 한 가닥씩 끊어진다.
+1590|A folded sheet of red paper falls from her sleeve — a corner of a marriage contract.|袖から、折りたたんだ赤い紙が一枚落ちた——婚書の端だ。|소매에서 접힌 붉은 종이 한 장이 떨어졌다. 혼서의 한 귀퉁이다.
+1591|A corner of the red veil slips down.|赤い被り物の端がずり落ちた。|붉은 면사포 한 귀퉁이가 흘러내렸다.
+1592|Underneath is Third Aunt's face. She's crying, but the corners of her mouth are smiling.|その下は叔母さんの顔だった。泣いているのに、口の端は笑っている。|그 아래는 고모의 얼굴이다. 울고 있는데 입꼬리는 웃고 있다.
+1593|The matchmaker takes up a red thread, tying one end to you and the other to a paper figure.|仲人婆が赤い糸を手に取り、一端をあなたに、もう一端を紙人形に結んだ。|중매쟁이가 붉은 실을 집어 한쪽은 당신에게, 한쪽은 종이 인형에게 묶었다.
+1594|If it dies, you'll hurt too. Cut it with a talisman, or wait for the red thread to loosen.|あれが死ねば、あなたも痛む。符で断ち切るか、赤い糸がゆるむのを待て。|그것이 죽으면 당신도 아프다. 부적으로 끊거나 붉은 실이 느슨해지길 기다려라.
+1595|She scatters wedding candy.|祝い飴をまいた。|혼례 사탕을 뿌린다.
+1596|Candy that hits the ground grows into little paper figures — stomp them.|地面に落ちた飴は小さな紙人形になる——踏み砕け。|땅에 떨어진 사탕은 작은 종이 인형이 된다. 밟아 부숴라.
+1597|Into the bridal chamber.|新婚の間へ送り込まれる。|신방으로 들여보내진다.
+1598|There's only one mirror in the red room. Break it.|赤い部屋には鏡が一枚あるだけ。割れ。|붉은 방에는 거울 하나뿐이다. 깨라.
+1599|When she falls, the red paper over her mouth is still sealed.|倒れたとき、口の赤い紙はまだ封じられたままだった。|그녀가 쓰러졌을 때도 입의 붉은 종이는 여전히 붙어 있었다.
+1600|To the very end, she never cried out loud.|最後まで、彼女は声を上げて泣けなかった。|끝내 그녀는 소리 내어 울지 못했다.
+1601|The red paper sealing her mouth splits open a crack.|口を封じていた赤い紙に、ひと筋の裂け目が入った。|그녀의 입을 막은 붉은 종이에 한 줄기 틈이 갈라졌다.
+1602|Still no sound.|それでも、音はない。|그래도 소리가 없다.
+1603|A…sheng…|ア……シェン……|아……성……
+1604|Under the coffin… there's a mouth.|棺の下に……口がある。|관 밑에……입이 있어.
+1605|Let me finish crying. Please let me finish crying.|泣き終わらせて。お願い、泣き終わらせて。|울음을 다 울게 해 줘. 제발 다 울게 해 줘.
+1606|(Her mouth is moving: "{0}")|（彼女の口が動いている。「{0}」）|(그녀의 입이 움직인다: "{0}")
+1607|She opens her mouth and cries. You hear nothing.|彼女は口を開けて泣いた。あなたには何も聞こえない。|그녀가 입을 벌리고 운다. 당신에겐 아무것도 들리지 않는다.
+1608|Watch the ash on the ground being blown apart — that's the sound wave. Dash through it.|地面の灰が吹き払われるのを見ろ——それが音の波だ。ダッシュで抜けろ。|바닥의 재가 흩어지는 걸 봐라. 그게 음파다. 대시로 뚫어라.
+1609|She kneels and kowtows.|彼女はひざまずいて額を地につけた。|그녀가 무릎 꿇고 머리를 조아린다.
+1610|Each kowtow cracks the ground. Watch where the red thread points.|額をつけるたび、地面に亀裂が走る。赤い糸の指す先を見ろ。|조아릴 때마다 땅이 한 줄씩 갈라진다. 붉은 실이 어디를 가리키는지 봐라.
+1611|He knocks the pole against the side of the boat.|彼は竿で舟べりを叩いた。|그가 장대로 뱃전을 두드렸다.
+1612|Two people waiting for the boat climb out of the water.|舟を待つ者がふたり、水から這い上がってきた。|배를 기다리던 둘이 물에서 기어 나왔다.
+1613|Leaning on his pole, he sinks into the black water, boat and all.|彼は竿にすがったまま、舟ごと黒い水へ沈んでいった。|그는 장대를 짚은 채 배와 함께 검은 물속으로 가라앉았다.
+1614|The surface of the water is quiet. Too quiet.|水面は静かだ。静かすぎる。|수면이 조용하다. 너무 조용하다.
+1615|Someone behind you calls your name.|後ろで誰かがあなたの名前を呼んだ。|뒤에서 누군가 당신 이름을 부른다.
+1616|Don't look back. Dodge to the side — he thrusts in straight lines.|振り返るな。横へ避けろ——突きはまっすぐだ。|돌아보지 마라. 옆으로 피해라. 그는 직선으로 찌른다.
+1617|He laughs. Something under the boat is counting heads.|彼が笑った。舟の底で、何かが人の頭を数えている。|그가 웃는다. 배 밑에서 뭔가 머릿수를 세고 있다.
+1618|The pole sticks into the mud on the bank and won't come out right away.|竿が岸の泥に刺さり、すぐには抜けない。|장대가 기슭의 진흙에 꽂혀 금방 빠지지 않는다.
+1619|Now's your chance.|今だ。|지금이다.
+1620|It shrinks back into the shards of the jar.|それは甕のかけらの中へ縮こまった。|그것이 항아리 조각 속으로 움츠러들었다.
+1621|Its mouth is still open. It's waiting for a name.|口はまだ開いている。名前を待っている。|입은 여전히 벌어져 있다. 이름을 기다리고 있다.
+1622|Its face scrunches up, imitating your crying.|顔をくしゃくしゃにして、あなたの泣き方を真似る。|얼굴을 일그러뜨리며 당신의 울음을 흉내 낸다.
+1623|Exactly the same.|そっくりそのまま。|똑같이.
+1624|It opens its mouth and inhales.|口を開けて、吸い込みはじめた。|입을 벌리고 안으로 빨아들인다.
+1625|It's not drawing in air. It's drawing in sound. Get farther away.|吸っているのは風ではない、声だ。もっと離れろ。|빨아들이는 건 바람이 아니라 소리다. 더 멀리 떨어져라.
+1626|It swallowed your voice.|あなたの声を呑み込んだ。|당신의 목소리를 삼켰다.
+1627|For five seconds, you can't cry.|五秒間、あなたは哭けない。|5초 동안 당신은 곡을 할 수 없다.
+1628|"Ma—"|「母さん——」|"엄마——"
+1629|That's your voice. You didn't call out.|あなたの声だ。あなたが呼んだのではない。|당신의 목소리다. 당신이 부른 게 아니다.
+1630|When the paper wedding dress catches fire, it's very quiet.|紙の嫁衣が燃えるときは、とても静かだった。|종이 혼례복이 탈 때는 아주 조용했다.
+1631|The porridge in the pot is still hot. This time, you didn't answer her.|鍋の粥はまだ温かい。今度は、あなたは応えなかった。|솥의 죽은 아직 따뜻하다. 이번에는 그녀에게 대답하지 않았다.
+1632|The cuffs of the paper wedding dress catch fire.|紙の嫁衣の袖口に火がついた。|종이 혼례복 소맷부리에 불이 붙었다.
+1633|She's still smiling. She says, "Just one more bite."|それでも彼女は笑っている。「あとひと口だけ」|그녀는 여전히 웃는다. "한 입만 더 먹자."
+1634|The porridge is getting cold.|お粥が冷めちゃう。|죽 식는다.
+1635|You loved this most when you were little.|小さい頃、これがいちばん好きだったでしょう。|어릴 때 이거 제일 좋아했잖니.
+1636|This time it's Ma's turn to see you off.|今度は、母さんがあなたを見送る番。|이번엔 엄마가 너를 배웅할 차례야.
+1637|(Ma: "{0}")|（母さん：「{0}」）|(엄마: "{0}")
+1638|"A-sheng, come eat."|「アシェン、ご飯よ」|"아성아, 와서 밥 먹어."
+1639|Ma is calling you.|母さんが呼んでいる。|엄마가 당신을 부른다.
+1640|Don't answer. Don't make a sound, and don't touch her.|応えるな。声を出すな。彼女に触れるな。|대답하지 마라. 소리 내지 말고, 그녀를 건드리지도 마라.
+1641|She can't reach you by calling.|呼んでも、あなたには届かない。|아무리 불러도 당신에게 닿지 않는다.
+1642|She freezes there, the bowl trembling in her hands.|彼女はその場で固まり、手の椀が震えている。|그녀가 그 자리에 멍하니 서 있고, 손에 든 그릇이 떨린다.
+1643|Ma flicks her needle up toward the sky.|母さんが針を空へ跳ね上げた。|엄마가 바늘을 하늘로 튕겨 올린다.
+1644|The needles will fall. If they sew you down, you can't move.|針が落ちてくる。縫いつけられたら、動けない。|바늘이 떨어진다. 꿰매이면 움직일 수 없다.
+1645|Ma comes after you with the porridge.|母さんがお粥を持って追ってくる。|엄마가 죽을 들고 쫓아온다.
+1646|Don't let her feed you. If she does, you start over from the beginning.|食べさせられるな。食べさせられたら、最初からやり直しだ。|먹여지지 마라. 먹으면 처음부터 다시 해야 한다.
+1647|The coffin on the bearer's shoulders splits open.|棺担ぎの肩の棺が裂けた。|상두꾼 어깨 위의 관이 갈라졌다.
+1648|What floats out is a paper figure in a red wedding dress.|中から漂い出たのは、赤い嫁衣を着た紙人形だった。|안에서 떠오른 것은 붉은 혼례복을 입은 종이 인형이다.
+1649|It crashed. Now's your chance!|ぶつかった。今だ！|부딪쳤다. 지금이다!
+1650|Died on the road? …It's fine. We'll just bury you again.|道中で死んだか？……かまわん。もう一度埋めればいい。|길에서 죽었나? ……괜찮다. 한 번 더 묻으면 된다.
+1651|You've picked up a lot of incense smell. Take it to the altar table before the coffin and burn it; burn it, and next time you'll make it a little farther.|あんた、香火の匂いがずいぶん染みついとる。霊前の供物台に持っていって焼きなさい。焼けば、次はもう少し先まで行ける。|너한테 향불 냄새가 잔뜩 뱄구나. 영전의 제사상에 가져가 태워라. 태우면 다음엔 조금 더 멀리 갈 수 있다.
+1653|Talk|話す|대화

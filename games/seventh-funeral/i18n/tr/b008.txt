@@ -1,0 +1,150 @@
+1170|Small Coffin|小さな棺|작은 관
+1171|Knock on the coffin lid|棺の蓋を叩く|관 뚜껑 두드리기
+1172|Someone inside knocks back.|中から誰かが叩き返してきた。|안에서 누군가 맞받아 두드린다.
+1173|…Then the lid opens by itself.|……そして蓋がひとりでに開いた。|……그러더니 뚜껑이 저절로 열렸다.
+1174|Inside the coffin is an offering.|棺の中には、供物がひとつ入っていた。|관 속에 든 것은 제물 하나였다.
+1175|It's coming out.|出てくる。|나오려 한다.
+1176|In the coffin|棺の中の|관 속의
+1177|Fortune Sticks|みくじ筒|점대 통
+1178|Draw a fortune stick|みくじを一本引く|점대 하나 뽑기
+1179|Good fortune.|上吉。|상길.
+1180|"The old road is cut; the new road not yet open. Traveler, don't look back. Someone will come to meet you."|「旧き道は断たれ、新しき道はまだ開かず。行く者よ振り返るな。迎えに来る者あり」|"옛길은 끊기고 새 길은 아직 열리지 않았다. 길 가는 이여 돌아보지 마라. 마중 올 이가 있으리라."
+1181|(HP fully restored.)|（体力が全回復した）|(체력이 가득 찼다.)
+1182|Middling fortune.|中吉。|중길.
+1183|"Within seven days, answer no one who calls your name."|「七日のうち、名を呼ぶ声に応えるなかれ」|"이레 안에는 이름 부르는 소리에 대답하지 마라."
+1184|(Incense increased a little.)|（香火が少し増えた）|(향불이 조금 늘었다.)
+1185|Worst fortune.|大凶。|대흉.
+1186|"No one inside the door. Someone outside the door."|「門の内に人なく、門の外に人あり」|"문 안에는 아무도 없고, 문 밖에는 누가 있다."
+1187|(The next combat room will have two extra things in it.)|（次の戦闘部屋に、ふたつ余計なものが出る）|(다음 전투 방에 두 개가 더 나온다.)
+1188|A Pair of Shoes|靴一足|신발 한 켤레
+1189|Put on the shoes|靴を履く|신발 신기
+1190|The shoes are exactly your size.|靴はちょうどあなたの寸法だった。|신발이 딱 당신 치수다.
+1191|New. The soles have never touched dirt. Dash cooldown is shorter.|新品で、靴底に土がついたことがない。ダッシュのクールダウンが短くなった。|새것이다. 밑창에 흙 한 번 묻은 적 없다. 대시 재사용 시간이 짧아졌다.
+1192|Lantern|灯籠|등롱
+1193|Light the lantern|灯籠に火をともす|등롱 밝히기
+1194|The lantern lights up. There's an extra shadow on the wall, and it isn't yours.|灯がともった。壁に影がひとつ増えた。あなたのではない。|불이 밝혀졌다. 벽에 그림자가 하나 더 생겼다. 당신 것이 아니다.
+1195|The lantern lights up. Now you can see this room clearly.|灯がともった。この部屋の様子がはっきり見えた。|불이 밝혀졌다. 이 방의 모습이 똑똑히 보인다.
+1196|The character written on the lantern is your family name.|灯籠に書かれた字は、あなたの姓だった。|등롱에 쓰인 글자는 당신의 성이다.
+1197|The worst fortune came true.|大凶が当たった。|대흉이 들어맞았다.
+1198|There are two more in this room.|この部屋はふたつ多い。|이 방에 둘이 더 있다.
+1199|The room has gone quiet.|部屋が静かになった。|방이 조용해졌다.
+1200|There's something in the corner. Walk over and press E.|隅に何かある。近づいて E を押せ。|구석에 뭔가 있다. 다가가서 E를 눌러라.
+1201|A Pair of White Candles|白い蝋燭一対|흰 초 한 쌍
+1202|A Stack of Spirit Money|紙銭の束|지전 한 묶음
+1203|A Pair of Straw Sandals|草鞋一足|짚신 한 켤레
+1204|Brass Bell|銅の鈴|구리 방울
+1205|Small Censer|小さな香炉|작은 향로
+1206|Apple|林檎|사과
+1207|Peace: in each room, the first hit you take costs no HP.|平安：各部屋で最初の一撃は体力が減らない。|평안: 방마다 처음 맞는 한 번은 체력이 깎이지 않는다.
+1208|Mandarin Orange|蜜柑|귤
+1209|Luck: every time you set out, you start with one offering.|吉：出発するたびに、まず供物をひとつもらえる。|길: 길을 나설 때마다 제물 하나를 먼저 받는다.
+1210|Pomelo|文旦|포멜로
+1211|Protection: Binding Talisman holds for +40% longer.|佑：金縛りの符の効果時間 +40%。|보우: 정신부로 묶는 시간 +40%.
+1212|Sugarcane|サトウキビ|사탕수수
+1213|Rising Step by Step: each room you clear without getting hurt gives +10% damage (max +30%). Getting hurt resets it.|節々高し：無傷で部屋をクリアするごとにダメージ +10%（最大 +30%）。被弾でリセット。|마디마디 높이: 다치지 않고 방을 클리어할 때마다 피해 +10%(최대 +30%). 다치면 초기화.
+1214|Banana|バナナ|바나나
+1215|Beckon: each time you choose an offering, the first reroll costs no incense.|招：供物を選ぶたび、最初の引き直しは香火がいらない。|부름: 제물을 고를 때마다 첫 번째 다시 뽑기는 향불이 들지 않는다.
+1216|Pineapple|パイナップル|파인애플
+1217|Incense gained this run ×1.5.|この周に得る香火 ×1.5。|이번 판에 얻는 향불 ×1.5.
+1218|Pineapple is never set out at a funeral: in Taiwanese it sounds like "here it comes again," and no one wants another death coming. Two extra elites every run.|葬儀にパイナップルは供えない。台湾語で「旺來（また来る）」と聞こえるからだ。毎周、精鋭が二体増える。|장례에는 파인애플을 올리지 않는다. 대만어로 '또 온다'처럼 들려서, 초상이 또 올까 꺼리기 때문이다. 판마다 정예가 둘 더 나온다.
+1219|Grapes|葡萄|포도
+1220|The third hit of your combo sends out an extra blade wave.|三段目の連撃で剣気がもう一筋出る。|3단 연타에 검기가 하나 더 나간다.
+1221|They come in bunches, and no one wants funerals coming one after another. Each time you're hurt, you lose 1 extra HP.|房になって連なる。葬式が続くのを嫌う。被弾するたび体力がさらに 1 減る。|송이송이 이어져 있어, 초상이 연달아 날까 꺼린다. 다칠 때마다 체력이 1칸 더 깎인다.
+1222|Pork|豚肉|돼지고기
+1223|When you're hit, nearby ghosts are knocked back and take 1 damage each.|攻撃を受けると、周りの霊が弾き飛ばされ、それぞれ 1 ダメージを受ける。|맞을 때 주변 귀신들이 튕겨 나가며 각각 1 피해를 입는다.
+1224|Whole Chicken|丸鶏|통닭
+1225|At the rooster's crow, ghosts scatter: when each combat room begins, the first wave is frozen for 1.5 seconds.|鶏が鳴けば霊は散る：戦闘部屋が始まるたび、最初の波の霊が 1.5 秒止まる。|닭이 울면 귀신이 흩어진다: 전투 방이 시작될 때마다 첫 무리가 1.5초 묶인다.
+1226|Fish|魚|생선
+1227|Surplus Year After Year: after defeating a zone boss, get one extra rare offering.|年々余りあり：エリアボスを倒すと、稀少な供物がひとつ増える。|해마다 넉넉히: 구역 보스를 쓰러뜨리면 희귀 제물이 하나 더 나온다.
+1228|Red Turtle Cake|紅亀粿|붉은 거북떡
+1229|Max HP +2.|最大体力 +2。|최대 체력 +2.
+1230|Longevity Noodles|麺線|국수
+1231|Longevity: when the stand-in paper figure saves you, you're fully healed. (The stand-in paper figure must be set out first.)|長寿：身代わりの紙人形に救われたとき、体力が全回復する。（先に身代わりの紙人形を供えること）|장수: 대역 종이 인형이 당신을 구할 때 체력이 가득 찬다. (대역 종이 인형을 먼저 올려 두어야 한다)
+1232|Tier One · Vegetarian Offerings|一段目 · 精進の供え|첫째 단 · 소찬
+1233|Tier Two · Five Fruits|二段目 · 五果|둘째 단 · 오과
+1234|Only after you've cleared the Second Seven is there room on the table for fruit.|二七日を越えて、ようやく卓に果物を供えられる。|둘째 이레를 넘겨야 상에 과일을 올릴 자리가 생긴다.
+1235|Tier Three · Three Meats and Cakes|三段目 · 三牲と粿|셋째 단 · 삼생과 떡
+1236|Only after you've cleared the Fourth Seven will someone slaughter a chicken and a pig for you.|四七日を越えて、ようやく誰かがあなたのために鶏と豚を捌いてくれる。|넷째 이레를 넘겨야 누군가 당신을 위해 닭과 돼지를 잡아 준다.
+1237|Set out|供えてある|올려 둠
+1238|Removed|下げた|내림
+1239|Remove|下げる|내리기
+1240|Put back|戻す|다시 올리기
+1241|Set out|供えた|올렸다
+1242|You earn incense by killing ghosts on the road and clearing rooms. Dying doesn't take any away. What's set out on the altar table follows you every time you wake. Taboo offerings can be removed at any time.|道中で霊を倒し、部屋をクリアすれば香火が手に入る。死んでも減らない。供物台に供えたものは、目覚めるたびについてくる。禁忌の供え物はいつでも下げられる。|길에서 귀신을 죽이고 방을 클리어하면 향불을 얻는다. 죽어도 줄지 않는다. 제사상에 올린 것은 깨어날 때마다 당신을 따라온다. 금기 제물은 언제든 내릴 수 있다.
+1243|Someone whispers: "That one can't go on the table."|誰かが小声で言った。「それは供えちゃいけない」|누군가 작게 말한다. "그건 올리면 안 돼."
+1244|The table is a little fuller.|卓がまた少し埋まった。|상이 조금 더 찼다.
+1245|{0} is set out on the altar table.|{0}を供物台に供えた。|{0}을(를) 제사상에 올렸다.
+1246|Set|供|올림
+1247|Peace Talisman|平安符|평안부
+1248|Blocks one hit.|一度だけダメージを防ぐ。|피해를 한 번 막는다.
+1249|"From the temple. The ones down below recognize this one too."|「お寺でもらったもの。下の者たちもこれは知ってる」|"절에서 받아 온 거야. 아래 것들도 이건 알아봐."
+1250|A Handful of Rice and Salt|ひと握りの米と塩|쌀과 소금 한 줌
+1251|Every time you throw a Binding Talisman, you also scatter rice and salt, pushing away every ghost around you.|金縛りの符を投げるたび、米と塩も一緒にまき、周りの霊をすべて押し返す。|정신부를 던질 때마다 쌀과 소금도 함께 뿌려 주변 귀신을 모두 밀어낸다.
+1252|"Scatter it, and they won't dare come close."|「まけば、あいつらは寄ってこられない」|"뿌리면 그것들이 감히 다가오지 못해."
+1253|Mugwort|よもぎ|쑥
+1254|Each room you clear restores 1 HP.|部屋をひとつクリアするごとに体力が 1 回復。|방 하나를 클리어할 때마다 체력 1칸 회복.
+1255|"It hung by the door. You take it; you'll need it more."|「戸口に掛けてたもの。あんたが持っていきな、そのほうが役に立つ」|"문간에 걸어 두던 거야. 네가 가져가. 너한테 더 쓸모 있을 테니."
+1256|Red Thread|赤い糸|붉은 실
+1257|The first offering this run is guaranteed to include a rare one.|この周の最初の供物は、必ず稀少なものが含まれる。|이번 판 첫 제물에는 반드시 희귀한 것이 들어 있다.
+1258|"Tie it on your wrist. Don't let anyone else untie it for you."|「手首に結んで。他の人にほどかせちゃだめよ」|"손목에 묶어. 남이 풀게 두면 안 돼."
+1259|A Bowl of Talisman Water|符水一椀|부적 물 한 사발
+1260|Wail cooldown +30%.|哭喪のクールダウン +30%。|곡 재사용 시간 +30%.
+1261|"The Taoist priest left it here. You drank this every year when you were little."|「道士さんがここに置いていった。あんたは小さいころ、毎年これを飲んでたんだよ」|"도사님이 여기 두고 간 거야. 너 어릴 때 해마다 이걸 마셨지."
+1262|Carrying|持っている|지님
+1263|You can carry only one thing at a time. Once it's used up, or you die on the road, it's gone.|一度に持てるのはひとつだけ。使い切るか、道中で死ねば、なくなる。|한 번에 하나만 지닐 수 있다. 다 쓰거나 길에서 죽으면 사라진다.
+1264|Things to take with you · Incense {0}|持って出るもの · 香火 {0}|가지고 나갈 것 · 향불 {0}
+1265|You're already carrying {0}. You can carry only one thing at a time; once it's used up, or you die on the road, it's gone.|もう{0}を持っている。一度に持てるのはひとつだけ。使い切るか、道中で死ねば、なくなる。|이미 {0}을(를) 지니고 있다. 한 번에 하나만 지닐 수 있고, 다 쓰거나 길에서 죽으면 사라진다.
+1266|Talk to the joss paper granny (carrying {0})|金紙売りのおばあさんと話す（{0}を所持）|금지 파는 할머니와 이야기하기 ({0} 지님)
+1267|Buy something to take with you from the granny|おばあさんから持って出るものを買う|할머니에게 가지고 나갈 것 사기
+1268|Sugarcane: rising step by step.|サトウキビ：節々高し。|사탕수수: 마디마디 높이.
+1269|Damage +{0}%. Getting hurt resets it.|ダメージ +{0}%。被弾でリセット。|피해 +{0}%. 다치면 초기화.
+1270|Longevity noodles: long life.|麺線：長寿。|국수: 장수.
+1271|As the stand-in paper figure burns, all your HP comes back.|身代わりの紙人形が燃えたとき、体力がすべて戻った。|대역 종이 인형이 타는 순간 체력이 모두 돌아왔다.
+1272|The peace talisman burned up.|平安符が燃え尽きた。|평안부가 타 버렸다.
+1273|It took a hit for you.|あなたの代わりに一撃を受けてくれた。|당신 대신 한 번 막아 주었다.
+1274|Apple: peace.|林檎：平安。|사과: 평안.
+1275|In this room, the first hit doesn't count.|この部屋では、最初の一撃は数えない。|이 방에서는 첫 한 대는 치지 않는다.
+1276|The red thread on your wrist tightens.|手首の赤い糸がきゅっと締まった。|손목의 붉은 실이 한 번 조여 왔다.
+1277|This one has a rare.|今回は稀少なものがある。|이번에는 희귀한 것이 있다.
+1278|(Banana: no incense this time)|（バナナ：今回は香火不要）|(바나나: 이번엔 향불 불필요)
+1279|R · Reroll{0}|R · 引き直し{0}|R · 다시 뽑기{0}
+1280|(Incense {0})|（香火 {0}）|(향불 {0})
+1281|Mandarin orange: luck.|蜜柑：吉。|귤: 길.
+1282|One of the oranges on the altar table is gone.|供物台の蜜柑が、ひとつ減っていた。|제사상의 귤이 하나 줄었다.
+1283|Fish: surplus year after year.|魚：年々余りあり。|생선: 해마다 넉넉히.
+1284|The fish on the plate still has bright eyes.|皿の魚の目は、まだ光っている。|접시 위 생선의 눈이 아직 반짝인다.
+1285|Far away, a rooster crows.|遠くで、鶏が一羽鳴いた。|멀리서 닭 한 마리가 울었다.
+1286|They all stop for a moment.|奴らが一斉に一瞬止まった。|그것들이 모두 잠깐 멈췄다.
+1287|Paper White Wuchang|紙紮の白無常|종이 백무상
+1288|At temple festivals, Seventh Lord walks at the very front: tall white hat, long tongue. This one is made of paper, and the character on its hat is missing a stroke. The real Seventh Lord would never stand up out of a hat lying on the ground.|廟の祭りでは、七爺がいちばん前を歩く。高い白帽に長い舌。この一体は紙紮で、帽子の字が一画足りない。本物の七爺は、地面の帽子の中から立ち上がったりしない。|사당 축제 때면 칠야가 맨 앞에서 걷는다. 높은 흰 모자, 긴 혀. 이것은 종이로 만든 것이고, 모자의 글자에 획 하나가 빠져 있다. 진짜 칠야는 바닥에 놓인 모자 속에서 일어서지 않는다.
+1289|Before it raises its hand, a white line lights up on the ground first — the path the iron chain will take. Get hooked and you're dragged over. Black and White must fall together: knock down only one, and the other will paste it back together within eight seconds.|手を上げる前に、地面に白い線が光る。それが鉄鎖の通る道だ。引っかかると引き寄せられる。黒と白は一緒に倒せ。片方だけ倒すと、もう片方が八秒以内に貼り直してしまう。|손을 들기 전에 바닥에 흰 선이 먼저 빛난다. 쇠사슬이 지나갈 길이다. 걸리면 끌려간다. 흑과 백은 함께 쓰러뜨려야 한다. 하나만 쓰러뜨리면 나머지가 8초 안에 다시 붙여 놓는다.
+1290|Paper Black Wuchang|紙紮の黒無常|종이 흑무상
+1291|Short and stout, black-faced, holding a command tablet. Its hat should read "Peace Under Heaven"; on this one, the character for "peace" is missing a dot.|背が低くて太っちょ、顔は黒く、手には令牌。帽子には「天下太平」とあるべきだが、この帽子の「平」は点がひとつ足りない。|작고 뚱뚱하며 얼굴이 검고, 손에 영패를 들었다. 모자에는 '천하태평'이라 적혀야 하는데, 이 모자의 '평' 자에는 점 하나가 빠져 있다.
+1292|When it raises the tablet high, a ring lights up under your feet: it's going to jump down and smash. After smashing it has to catch its breath — that's when hitting it hurts most.|令牌を高く掲げると、足もとに輪が光る。飛び降りて叩きつけてくる。叩きつけた後はひと息つくので、そのときに叩くといちばん効く。|영패를 높이 들면 발밑에 원이 빛난다. 뛰어내려 내리칠 참이다. 내리친 뒤 숨을 고르니, 그때 치면 가장 아프다.
+1293|Paper Ox-Head|紙紮の牛頭|종이 우두
+1294|A paper ox from the paper effigy shop, originally made to be burned for the dead. Someone pulled off its head, attached it to a paper figure, and stuffed a steel trident in its hand.|紙紮屋の紙の牛。もとは死者のために燃やすもの。誰かがその頭を外して紙人形に継ぎ、手に鋼の叉を握らせた。|종이 인형 가게의 종이 소. 원래 죽은 이에게 태워 주는 것이다. 누군가 그 머리를 떼어 종이 인형에 붙이고 손에 쇠삼지창을 쥐여 주었다.
+1295|When it lowers its head, a long strip of red lights up in front of it — the path it will charge. Dodge and let it hit the wall; it'll be stunned for a moment. Hit it then.|頭を下げると、前方に長い赤い帯が光る。それが突進の道だ。かわして壁にぶつけろ。ぶつかると少し目を回すので、そのときに叩け。|고개를 숙이면 앞쪽에 긴 붉은 띠가 빛난다. 돌진할 길이다. 피해서 벽에 박게 하라. 박으면 잠시 비틀거리니 그때 쳐라.
+1296|Paper Horse-Face|紙紮の馬頭|종이 마면
+1297|Paper horses are meant for departed souls to ride on their way. This one's face has been stretched very long. It stands up and walks on two legs.|紙の馬は、亡魂が乗って旅立つためのもの。この一頭は顔がひどく長く引き伸ばされ、立ち上がって二本足で歩く。|종이 말은 원래 망자가 타고 길을 떠나라고 만든 것이다. 이 말은 얼굴이 길게 늘어났고, 일어서서 두 발로 걷는다.
+1298|It runs circles around you. When hoofprints light up on the ground, it's about to stamp — three at a time, laid out along the direction you're moving. Don't stop inside the hoofprints.|あなたの周りを駆け回る。地面の蹄の跡が光ったら、踏みつけてくる。一度に三つ、あなたの進む方向に並ぶ。蹄の跡の中で止まるな。|당신 주위를 맴돌며 달린다. 바닥의 발굽 자국이 빛나면 밟으려는 것이다. 한 번에 셋, 당신이 가는 방향으로 늘어선다. 발굽 자국 안에 멈추지 마라.
+1299|Paper Judge|紙紮の判官|종이 판관
+1300|In the City God temple, the Judge holds the Book of Life and Death in one hand and a brush in the other. This paper Judge's book has only one name written in it: Chen A-sheng. The handwriting is the Taoist priest's.|城隍廟の判官は、片手に生死簿、片手に筆。この紙紮の判官の帳面には、名前がひとつだけ書かれている。チェン・アシェン。字は道士の字だ。|성황묘의 판관은 한 손에 생사부, 한 손에 붓을 든다. 이 종이 판관의 장부에는 이름이 하나뿐이다. 천아성. 글씨는 도사의 것이다.
+1301|While it writes, a red circle appears under your feet, follows you for a while, then stops and explodes. Every third time it swings a horizontal stroke, sweeping ink across a whole row of floor — dodge up or down.|字を書くあいだ、足もとに赤い輪が出る。しばらくついてきて、止まって、弾ける。三度に一度は横に一画を払い、床一列が墨で薙がれる。上か下へ避けろ。|글을 쓰는 동안 발밑에 붉은 원이 생긴다. 한동안 따라오다가 멈추고 터진다. 세 번에 한 번은 가로로 한 획을 그어 바닥 한 줄을 먹으로 쓸어 버린다. 위나 아래로 피해라.
+1302|The iron chain hooks you.|鉄鎖に引っかけられた。|쇠사슬에 걸렸다.
+1303|It's dragging you over. Dodge when a white line lights up on the ground.|引き寄せられている。地面に白い線が光ったら避けろ。|끌려가고 있다. 바닥에 흰 선이 빛나면 피해라.
+1304|The tablet smashes down.|令牌が叩きつけられた。|영패가 내리꽂혔다.
+1305|After smashing, it has to catch its breath. Hit it then.|叩きつけた後はひと息つく。そのときに叩け。|내리친 뒤엔 숨을 고른다. 그때 쳐라.
+1306|It hit the wall and is stunned.|壁にぶつかって、目を回した。|벽에 박고 비틀거린다.
+1307|Hit it now.|今だ、叩け。|지금 쳐라.
+1308|The hooves stamped on you.|蹄に踏まれた。|말발굽에 밟혔다.
+1309|Hoofprints come three at a time, laid out along the direction you're moving.|蹄の跡は一度に三つ、あなたの進む方向に並ぶ。|발굽 자국은 한 번에 셋, 당신이 가는 방향으로 늘어선다.
+1310|The red circle exploded.|赤い輪が弾けた。|붉은 원이 터졌다.
+1311|While it writes, the red circle follows you first. Once it stops, get away fast.|字を書くあいだ、赤い輪はまずついてくる。止まったらすぐ離れろ。|글을 쓰는 동안 붉은 원이 먼저 따라온다. 멈추면 얼른 벗어나라.
+1312|Paper Black and White Wuchang|紙紮の黒白無常|종이 흑백무상
+1313|Two tall hats lie on the ground, one white, one black.|地面に高帽がふたつ、白と黒。|바닥에 높은 모자 둘이 놓여 있다. 하나는 희고 하나는 검다.
+1314|The hats are made of paper. You can leave without touching them.|帽子は紙でできている。触れずに進んでもいい。|모자는 종이로 만든 것이다. 건드리지 않고 지나가도 된다.
+1315|The hats stand up on their own.|帽子がひとりでに立ち上がった。|모자가 저절로 일어섰다.
+1316|There's someone under the hats. Two of them.|帽子の下に誰かいる。ふたり。|모자 밑에 누가 있다. 둘이다.
+1317|Paper Ox-Head and Horse-Face|紙紮の牛頭馬頭|종이 우두마면
+1318|A paper ox head and a paper horse head lie discarded in the corner.|壁際に紙の牛の頭と、紙の馬の頭が転がっている。|벽 구석에 종이 소머리 하나, 종이 말머리 하나가 내버려져 있다.
+1319|Things from the paper effigy shop. You can leave without touching them.|紙紮屋のものだ。触れずに進んでもいい。|종이 인형 가게 물건이다. 건드리지 않고 지나가도 된다.

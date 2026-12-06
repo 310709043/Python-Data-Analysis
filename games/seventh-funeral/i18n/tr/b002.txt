@@ -1,0 +1,149 @@
+290|The White Wuchang has come.|白無常が来た。|백무상이 왔다.
+291|His hat says "One look brings fortune." Survive him or beat him, and the fortune is yours.|帽子には「一見生財」。耐え抜くか倒せば、その財はあなたのもの。|모자에 '일견생재(一見生財)'라고 적혀 있다. 버텨 내거나 쓰러뜨리면 그 재물은 당신 것이다.
+292|It's gone.|行ってしまった。|그것은 떠났다.
+293|You won't see it again this cycle.|この周回では、もう会うことはない。|이번 회차에서는 다시 만나지 않는다.
+294|You caught the black cat.|黒猫を捕まえた。|검은 고양이를 붙잡았다.
+295|It didn't make it over the coffin. HP fully restored.|棺を跳び越えられなかった。体力が全回復した。|관을 뛰어넘지 못했다. 체력이 가득 찼다.
+296|The golden effigy scatters into a pile of joss paper.|金の紙人形が散らばり、床一面の金紙になった。|금빛 종이 인형이 흩어져 바닥 가득 금지가 되었다.
+297|This run: max HP +1, damage +10%.|この周：最大体力 +1、ダメージ +10%。|이번 판: 최대 체력 +1, 피해 +10%.
+298|One look brings fortune.|一見生財。|일견생재.
+299|The White Wuchang's tall hat falls to the ground. This run: max HP +2, damage +25%.|白無常の高帽が地面に落ちた。この周：最大体力 +2、ダメージ +25%。|백무상의 높은 모자가 땅에 떨어졌다. 이번 판: 최대 체력 +2, 피해 +25%.
+300|The cat jumped over.|猫が跳び越えた。|고양이가 뛰어넘었다.
+301|Every dead thing sat up. You won't see it again this cycle.|死んだものが、みな起き上がった。この周回では、もう会うことはない。|죽은 것들이 모두 일어나 앉았다. 이번 회차에서는 다시 만나지 않는다.
+302|The altar table before the coffin trades incense for permanent upgrades.|霊前の供物台では、香火を永続強化と交換できる。|영전의 제사상에서 향불을 영구 강화로 바꿀 수 있다.
+303|The funeral road runs east. This time you're going to: {0}|野辺送りの道は東へ。今度の行き先：{0}|상여 길은 동쪽이다. 이번에 갈 곳: {0}
+304|Time has rewound. Everyone is still alive. Only you remember.|時間が巻き戻った。みんなまだ生きている。覚えているのは、あなただけ。|시간이 되감겼다. 모두 아직 살아 있다. 기억하는 사람은 당신뿐이다.
+305|You wake up. The coffin lid is open.|目が覚めた。棺の蓋は開いている。|당신은 깨어났다. 관 뚜껑이 열려 있다.
+306|You wake up again.|また目が覚めた。|또 깨어났다.
+307|They've changed you into another shroud.|また別の死装束に着替えさせられている。|그들이 또 수의를 갈아입혔다.
+308|This place is already cleared.|ここはもう片付いている。|이곳은 이미 정리됐다.
+309|You've come back here.|ここに戻ってきた。|이곳으로 돌아왔다.
+310|The doors are shut.|扉が閉まった。|문이 닫혔다.
+311|You haven't found everything she wants yet. (The relic cabinet shows the conditions for the true ending.)|彼女が求めるものは、まだ揃っていない。（真エンディングの条件は遺品棚で確認できる）|그녀가 원하는 것을 아직 다 찾지 못했다. (진엔딩 조건은 유품장에서 볼 수 있다)
+312|The Gate of Rebirth is open.|往生の牌坊が開いた。|왕생 패방이 열렸다.
+313|Walk through it and this funeral is done. …But somewhere in this zone, you hear a nail shifting in wood.|通り抜ければ、この葬式は終わる。……だがこのエリアのどこかで、釘が木の中で軋む音がする。|지나가면 이번 장례는 끝난다. ……그런데 이 구역 어딘가에서 못이 나무 속에서 삐걱이는 소리가 들린다.
+314|Walk through it and this funeral is done.|通り抜ければ、この葬式は終わる。|지나가면 이번 장례는 끝난다.
+315|The stand-in paper figure burned up.|身代わりの紙人形が燃え尽きた。|대역 종이 인형이 타 버렸다.
+316|It died once in your place.|あなたの代わりに、一度死んでくれた。|당신 대신 한 번 죽어 주었다.
+317|{0} · Over|{0} · 終わり|{0} · 끝
+318|Died at: {0}. You bring back {1} incense this run, and keep all of it. They'll hold your {2} again; back at the mourning hall, you can trade incense for permanent upgrades at the altar table.|死に場所：{0}。この周で持ち帰った香火 {1}、すべて残る。彼らはもう一度あなたの{2}を出す。霊堂に戻れば、供物台で香火を永続強化と交換できる。|죽은 곳: {0}. 이번 판에 가져온 향불 {1}은 모두 남는다. 그들이 당신의 {2}를 다시 치러 줄 것이다. 빈소로 돌아가면 제사상에서 향불을 영구 강화로 바꿀 수 있다.
+319|The Seventh Funeral · End of Demo|七度目の葬式 · 体験版おわり|일곱 번째 장례식 · 데모 끝
+320|The Coffin Bearer has fallen. The coffin opens by itself. Lying inside is your mother.|棺担ぎが倒れた。棺がひとりでに開く。中に横たわっていたのは、母さんだった。|상여꾼이 쓰러졌다. 관이 저절로 열린다. 안에 누워 있는 것은 엄마였다.
+321|She wears a red paper wedding dress and holds an eighth shroud. These seven funerals were her own ghost wedding. This is a vertical slice of about 15 minutes; the plan for the full game is below:|紙紮の赤い花嫁衣装を着て、手には八着目の死装束。この七度の葬式は、彼女自身の冥婚のためのものだったのだ。これは約15分の縦切り版。完全版の計画は以下のとおり：|종이 붉은 혼례복을 입고 손에는 여덟 번째 수의를 들고 있다. 이 일곱 번의 장례식은 그녀 자신의 영혼결혼을 위한 것이었다. 이것은 약 15분짜리 버티컬 슬라이스이며, 완성판 계획은 다음과 같다:
+322|Opening　The First Funeral|オープニング　一度目の葬式|오프닝　첫 번째 장례식
+323|Unlocks after starting a new game|はじめからを始めると解放|새 게임을 시작하면 해금
+324|Surface Ending　The Seventh Nail|表エンディング　七本目の釘|표면 엔딩　일곱 번째 못
+325|Unlocks after clearing the Final Seven|七七日をクリアすると解放|마지막 이레를 클리어하면 해금
+326|True Ending　Your Turn to Call Her|真エンディング　今度はあなたが呼ぶ|진엔딩　이번엔 네가 부를 차례
+327|Unlocks after reaching the true ending in the Eighth Funeral|八度目の葬式で真エンディングに到達すると解放|여덟 번째 장례식에서 진엔딩에 도달하면 해금
+328|Press again to skip|もう一度押すとスキップ|한 번 더 누르면 건너뜀
+329|Play|再生|재생
+330|Locked|未解放|잠김
+331|Watched|視聴済み|시청함
+332|Someone is crying outside.|外で誰かが泣いている。|밖에서 누군가 울고 있다.
+333|The suona outside has changed its tune. Grandma's seat is empty.|外のチャルメラの調子が変わった。おばあちゃんの席が空いている。|밖의 태평소 가락이 바뀌었다. 외할머니 자리가 비어 있다.
+334|The effigy shop burned all night. You can smell the smoke.|紙紮屋が一晩中燃えていた。煙の匂いがする。|종이 인형 가게가 밤새 탔다. 연기 냄새가 난다.
+335|The white cloth in the mourning hall has been replaced with red.|霊堂の白い布が、赤い布に替えられた。|빈소의 흰 천이 붉은 천으로 바뀌었다.
+336|The gong rang all night. A-yu never came back.|銅鑼が一晩中鳴っていた。アユは戻らなかった。|징이 밤새 울렸다. 아위는 돌아오지 않았다.
+337|It's raining outside. Someone is counting boat tickets.|外は雨。誰かが舟の切符を数えている。|밖에는 비가 온다. 누군가 뱃삯 표를 세고 있다.
+338|The seventh time. The stove is still warm.|七度目。かまどはまだ温かい。|일곱 번째다. 아궁이는 아직 따뜻하다.
+339|It's still warm inside the coffin.|棺の中はまだ温かい。|관 속은 아직 따뜻하다.
+340|Someone outside the coffin is counting: one, two, three…|棺の外で誰かが数えている。いち、に、さん……|관 밖에서 누군가 세고 있다. 하나, 둘, 셋……
+341|Ma is crying. You can tell she's crying for you.|母さんが泣いている。あなたのために泣いているのだと分かる。|엄마가 울고 있다. 당신 때문에 우는 것임을 알 수 있다.
+342|Your fingernails are full of splinters from the coffin boards.|爪の間は、棺の板の木くずでいっぱいだ。|손톱 밑에 관 널빤지 나무 부스러기가 가득하다.
+343|This time, you wake more slowly.|今度は、目覚めるのが少し遅い。|이번에는 조금 더 늦게 깨어난다.
+344|Thud, thud. …It's you knocking.|ドン、ドン。……叩いているのは、あなただ。|쿵, 쿵. ……두드리는 건 당신이다.
+345|Your funeral portrait hangs in the center of the mourning hall.|霊堂の真ん中に、あなたの遺影が掛かっている。|빈소 한가운데에 당신의 영정이 걸려 있다.
+346|The coffin lid wasn't nailed shut. You push once and it opens.|棺の蓋は釘で閉じられていなかった。一押しで開いた。|관 뚜껑은 못이 박혀 있지 않았다. 한 번 밀자 열렸다.
+347|In the portrait, your eyes have looked down a little further.|遺影の中のあなたの目が、また少し下を向いた。|영정 속 당신의 눈이 또 조금 아래를 향했다.
+348|Everlasting Candle|長明の蝋燭|장명촉
+349|Max HP +1|最大体力 +1|최대 체력 +1
+350|Thick Spirit Money|厚い紙銭|두꺼운 지전
+351|Attack damage +10%|攻撃ダメージ +10%|공격 피해 +10%
+352|Light Incense Steps|軽い香の足|가벼운 향 발걸음
+353|Dash cooldown -10%|ダッシュのクールダウン -10%|대시 재사용 대기시간 -10%
+354|Cry Louder|大声で哭く|크게 곡하기
+355|Wail cooldown -10%|哭喪のクールダウン -10%|곡 재사용 대기시간 -10%
+356|Stand-in Paper Figure|身代わりの紙人形|대역 종이 인형
+357|Once per run, dies in your place (restores half your HP)|一周につき一度、あなたの代わりに死ぬ（体力を半分回復）|한 판에 한 번 대신 죽어 준다(체력 절반 회복)
+358|Thriving Censer|盛んな香炉|번성하는 향로
+359|Incense gained +20%|得られる香火 +20%|얻는 향불 +20%
+360|Maxed|最大|최대
+361|Killing ghosts on the road and clearing rooms earns incense. Dying doesn't lose any. What you burn here follows you every time you wake.|道中で鬼を倒し、部屋を片付けると香火が得られる。死んでも減らない。ここで焼いたものは、目覚めるたびについてくる。|길에서 귀신을 죽이고 방을 정리하면 향불을 얻는다. 죽어도 줄지 않는다. 여기서 태운 것은 깨어날 때마다 당신을 따라온다.
+362|Altar Table　·　Incense {0}|供物台　·　香火 {0}|제사상　·　향불 {0}
+363|Grandma|おばあちゃん|외할머니
+364|Grandma's Shoes|おばあちゃんの靴|외할머니의 신발
+365|Grandma's cloth shoes, neatly placed. They're stuffed with incense ash.|おばあちゃんの布靴が、きちんと揃えて置いてある。中は香灰でいっぱいだ。|외할머니의 헝겊신이 가지런히 놓여 있다. 신발 안에 향재가 가득하다.
+366|"Lying back down again? …Grandma's right here. Grandma's not leaving."|「また横になったのかい？……おばあちゃんはここにいるよ。どこにも行かないよ」|"또 누웠니? ……할미 여기 있다. 할미는 안 간다."
+367|"Sheng-a, are you cold? Grandma will burn you a shirt."|「シェン坊、寒くないかい？おばあちゃんが服を焼いてあげるよ」|"우리 아성이, 춥지 않니? 할미가 옷 한 벌 태워 주마."
+368|"…The ones your mother sewed, Grandma can't bear to look at."|「……あんたの母さんが縫ったのは、おばあちゃん、怖くて見られないよ」|"……네 엄마가 지은 것들은 할미가 무서워서 못 보겠다."
+369|"When you were little you'd wander off to the graveyard in the middle of the night. Grandma carried you home on her back so many times. You don't remember."|「小さい頃、あんたは夜中に墓場まで歩いて行ってね。何度もおばあちゃんがおぶって連れ帰ったんだよ。覚えてないだろうね」|"어릴 때 넌 한밤중에 공동묘지까지 걸어가곤 했지. 할미가 몇 번이나 업어서 데려왔는데. 넌 기억 못 하지."
+370|"That slip of paper… Grandma can't read. Grandma thought the character meant a god."|「あの紙……おばあちゃんは字が読めないんだよ。神様の『神』だと思ってたんだ」|"그 종이…… 할미는 글을 모른다. 할미는 신령님의 '신' 자인 줄 알았다."
+371|Second Uncle|叔父さん|작은아버지
+372|Second Uncle's Shoes|叔父さんの靴|작은아버지의 신발
+373|Second Uncle's leather shoes, the soles scorched. The laces are tied very tight, as if someone tied them for him.|叔父さんの革靴。靴底が焦げている。靴紐はきつく結ばれていて、誰かが結んでやったかのようだ。|작은아버지의 가죽 구두. 밑창이 그을려 있다. 끈이 아주 단단히 묶여 있어, 누가 대신 묶어 준 것 같다.
+374|"Died again? You're more stubborn than your dad."|「また死んだのか？親父より強情だな」|"또 죽었냐? 네 아버지보다 고집이 세구나."
+375|"Your grandma, she just can't keep her mouth shut."|「お前のばあさんはな、口が軽いんだよ」|"네 외할머니는 말이야, 입이 가벼워."
+376|"A-sheng, whatever your uncle owes you, I'll pay it back down there."|「アシェン、叔父さんがお前に借りてる分は、あの世で返すよ」|"아성아, 작은아버지가 너한테 진 빚은 저승 가서 갚으마."
+377|"The old master at the effigy shop is a friend of mine. I told him to make your paper figures nice."|「紙紮屋の親方は俺の友達だ。お前の紙人形、いいのを作れって言っといたぞ」|"종이 인형 가게 노장인이 내 친구다. 네 종이 인형들 잘 만들어 달라고 해 뒀다."
+378|"When your grandma died, her mouth was full of incense ash. …What are you looking at me for? It wasn't me."|「お前のばあさんが死んだとき、口の中は香灰だらけだった。……なんで俺を見るんだ？俺じゃない」|"네 외할머니 돌아가실 때 입안이 향재투성이였지. ……왜 날 보냐? 난 아니다."
+379|Third Aunt|叔母さん|고모
+380|Third Aunt's Shoes|叔母さんの靴|고모의 신발
+381|Third Aunt's embroidered shoes, a length of red thread tied to the toes. The other end of the thread goes up to the rafters.|叔母さんの刺繍靴。つま先に赤い糸が結ばれている。糸のもう一方の端は、梁の上へ伸びている。|고모의 꽃신. 코끝에 붉은 실 한 가닥이 묶여 있다. 실의 다른 끝은 대들보 위로 올라가 있다.
+382|"Dying and waking, waking and dying. A-sheng, that's not a good birth chart."|「死んでは起き、起きては死ぬ。アシェン、それはいい八字じゃないよ」|"죽었다 깨고, 깼다 죽고. 아성아, 그건 좋은 팔자가 아니야."
+383|"Your mother keeps asking me about the rules of ghost marriage lately. I… I haven't told her anything."|「お義姉さん、最近ずっと冥婚の決まりを聞いてくるの。わたし……何も教えてないからね」|"요즘 새언니가 자꾸 영혼결혼 규칙을 물어봐. 나…… 나는 아무 말도 안 했어."
+384|"A-sheng, have you visited your dad's grave? …Go take a look."|「アシェン、お父さんのお墓は見に行った？……見ておいで」|"아성아, 네 아빠 무덤에 가 봤니? ……가 봐."
+385|"Thirty years as a matchmaker, and this is the first one I can't go through with."|「三十年仲人をやってきて、まとめられないのは初めてだよ」|"중매를 삼십 년 했는데, 성사 못 시키는 건 처음이야."
+386|"All that was left of Second Uncle after the fire was a pair of shoes. His mouth was stuffed with spirit money. Did you know?"|「叔父さんは焼けて、靴しか残らなかった。口の中には紙銭が詰まってたのよ。知ってた？」|"작은아버지는 타서 신발 한 켤레만 남았어. 입에 지전이 가득 쑤셔 넣어져 있었대. 알고 있었니?"
+387|A-yu|アユ|아위
+388|A-yu's Shoes|アユの靴|아위의 신발
+389|A-yu's shoes. Beside them is her mourning-song book, open to a page with no words at all.|アユの靴。そばには彼女の哭き歌の本。開かれたページには、一文字もない。|아위의 신발. 옆에는 그녀의 곡 노래책이 있다. 펼쳐진 쪽에는 글자가 하나도 없다.
+390|(She opens her mouth to wail a verse for you. No sound comes out.)|（彼女はあなたのために一節哭こうと口を開く。声は出ない）|(그녀가 당신을 위해 곡을 한 대목 하려고 입을 연다. 소리가 나지 않는다.)
+391|"I've wailed at funerals for so many years, and this is the first time no sound comes out. The tears come, but my voice is gone."|「何年も葬式で哭いてきたのに、声が出ないのは初めて。涙は流れるのに、声だけが消えたの」|"몇 년이나 장례식에서 곡을 했는데, 소리가 안 나오는 건 처음이야. 눈물은 흐르는데 목소리만 사라졌어."
+392|"A-sheng, I think something is listening."|「アシェン、何かが聞いてる気がするの」|"아성아, 뭔가가 듣고 있는 것 같아."
+393|"When you were little you said you'd marry me when you grew up. I said grow taller than me first. You did, later."|「小さい頃、大きくなったらわたしをお嫁さんにするって言ってたよね。わたしより背が高くなったらねって言ったら、あとで本当に高くなった」|"어릴 때 너 크면 나랑 결혼한다고 했잖아. 나보다 키 크면 생각해 본다고 했더니, 나중에 정말 컸지."
+394|"Third Aunt was hanged from the rafters of the wedding hall. With red thread. …Don't go to the wedding hall, okay?"|「叔母さんは式場の梁に吊られてた。赤い糸で。……式場には行かないで。ね？」|"고모는 예식장 대들보에 매달려 있었어. 붉은 실로. ……예식장엔 가지 마, 응?"
+395|A-tsai|アツァイ|아차이
+396|A-tsai's Seat|アツァイの席|아차이의 자리
+397|A-tsai's seat is empty. On the little stool sits a box of crayons, the red one missing.|アツァイの席は空いている。小さな腰掛けにはクレヨンの箱。赤だけが一本足りない。|아차이의 자리가 비어 있다. 작은 걸상 위에 크레파스 한 상자가 놓여 있는데, 빨간색만 없다.
+398|"A-sheng, you were knocking in the coffin just now. I heard you."|「アシェン兄ちゃん、さっき棺の中でずっと叩いてたでしょ。聞こえたよ」|"아성이 형, 아까 관 속에서 계속 두드렸지. 나 들었어."
+399|"A-sheng, someone came in in the middle of the night. He was really thin. Like paper."|「アシェン兄ちゃん、夜中に誰か入ってきたよ。すごく薄くて、紙みたいだった」|"아성이 형, 한밤중에 누가 들어왔어. 엄청 얇았어. 종이처럼."
+400|"I told the priest. The priest said I was dreaming."|「道士さんに言ったら、夢を見てたんだって」|"도사님한테 말했더니 꿈꾼 거래."
+401|"My dad says I can't play with you anymore. Why? You're not going to do anything."|「お父さんが、もうお兄ちゃんと遊んじゃだめって。なんで？お兄ちゃん、何もしないのに」|"아빠가 이제 형이랑 놀면 안 된대. 왜? 형은 아무 짓도 안 하는데."
+402|"The Golden Boy keeps looking at me. A-sheng, can paper people blink?"|「金童がずっとぼくを見てるの。アシェン兄ちゃん、紙の人って瞬きするの？」|"금동이 자꾸 나를 봐. 아성이 형, 종이 인형도 눈을 깜빡여?"
+403|"A-yu is gone. The grown-ups all say she ran off to Taipei. Her shoes are still here."|「アユ姉ちゃんがいなくなった。大人はみんな台北に行ったって言うけど、靴はここにあるよ」|"아위 누나가 없어졌어. 어른들은 다 타이베이로 갔대. 그런데 누나 신발은 아직 여기 있어."
+404|Dead again? …It's fine. We'll just bury you again.|また死んだのか？……かまわん。もう一度埋めればいい。|또 죽었나? ……괜찮다. 다시 묻으면 그만이다.
+405|I didn't nail the coffin lid shut. Do you know why?|棺の蓋は釘で閉じなかった。なぜか分かるか？|관 뚜껑에 못을 박지 않았다. 왜인지 아느냐?
+406|The things on the road remember you a little more each time you die. Go slower next time.|道のものどもは、お前が死ぬたびにお前を覚える。次はもっとゆっくり歩け。|길 위의 것들은 네가 죽을 때마다 너를 한 번씩 더 기억한다. 다음엔 천천히 걸어라.
+407|Your mother sewed another one. Her hands are slow, but she doesn't stop.|お前の母親がまた一着縫った。手は遅いが、止まらない。|네 어미가 또 한 벌을 지었다. 손은 느리지만 멈추질 않는다.
+408|The smell of incense on you keeps getting heavier. Don't waste it. Burn it at the altar table.|お前から香火の匂いがどんどん強くなっている。無駄にするな。供物台で焚け。|네게서 향불 냄새가 점점 짙어진다. 낭비하지 말고 제사상에 가서 태워라.
+409|Every time you die, a dog in the village barks all night.|お前が死ぬたびに、村の犬が一匹、一晩中吠える。|네가 죽을 때마다 마을에서 개 한 마리가 밤새 짖는다.
+410|Relic　5-1　A-yu's Mourning-Song Book　★|遺品　5-1　アユの哭き歌の本　★|유품　5-1　아위의 곡 노래책　★
+411|Funeral List|葬列の名簿|장례 명단
+412|The Chen family funeral list: Grandma, Second Uncle, Third Aunt, A-yu, A-tsai, Ma. At the bottom, someone has added a name in fresh ink: A-sheng. The ink is still wet.|陳家の葬列名簿：おばあちゃん、叔父さん、叔母さん、アユ、アツァイ、母さん。最後の行に、誰かが新しい墨で名を書き足している：アシェン。墨はまだ乾いていない。|천씨 집안 장례 명단: 외할머니, 작은아버지, 고모, 아위, 아차이, 엄마. 마지막 줄에 누군가 새 먹으로 이름 하나를 덧붙였다: 아성. 먹이 아직 마르지 않았다.
+413|Filial Staff by the Road|道端の孝杖|길가의 효장
+414|An old filial staff, creek mud stuck to its base, still wet. Fifteen years ago, your dad carried it in front of Grandpa's coffin.|古い孝杖。杖の先に川の泥がついていて、まだ湿っている。十五年前、父さんはこれを持って祖父の棺の前を歩いた。|오래된 효장. 지팡이 끝에 개울 진흙이 묻어 있는데 아직 축축하다. 십오 년 전, 아빠가 이걸 들고 할아버지의 관 앞을 걸었다.
+415|Torn White Envelope|破れた香典袋|찢어진 부의 봉투
+416|No money in the condolence envelope, only a lock of hair tied with red thread. It's your hair. The knot is the same one Ma uses to tie rice dumplings.|香典袋に金はなく、赤い糸で縛った髪がひと房。あなたの髪だ。糸の結び方は、母さんがちまきを縛るときと同じだった。|부의 봉투에 돈은 없고 붉은 실로 묶은 머리카락 한 줌뿐이다. 당신의 머리카락이다. 실을 묶은 방식이 엄마가 쭝쯔를 묶던 것과 똑같다.
+417|A Pair of Little Paper Shoes|小さな紙の靴|작은 종이 신발 한 켤레
+418|A child's paper shoes, left and right swapped. "Tsai" is written on the soles.|子どもの紙の靴。左右が逆になっている。靴底には「財」と書いてある。|아이의 종이 신발. 좌우가 바뀌어 있다. 밑창에 '재(財)'라고 적혀 있다.
+419|Order Slip|注文票|주문서
+420|One pair, Golden Boy and Jade Girl, rush order. Ordered by: Chen-Lin Hsiu-lien. Note: do not dot the eyes. (Someone has painted over the "not" in cinnabar.)|金童玉女一対、至急。注文者：陳林秀蓮。備考：目を入れないこと。（「ないこと」の部分が朱で塗りつぶされている）|금동옥녀 한 쌍, 급히. 주문자: 천린슈롄. 비고: 눈을 그리지 말 것. ('말 것'이 주사로 덧칠되어 지워져 있다)
+421|Cloth Shop Receipt|布屋の領収書|포목점 영수증
+422|Seven bolts of white cloth, for shrouds. Purchased by: Chen-Lin Hsiu-lien. Date: three days before A-sheng died.|白布七反、死装束用。購入者：陳林秀蓮。日付：アシェンが死ぬ三日前。|흰 천 일곱 필, 수의용. 구매자: 천린슈롄. 날짜: 아성이 죽기 사흘 전.
+423|Face Mold|顔の型|얼굴 틀
+424|A face mold made from paste and old newspaper. There's a small scar on the bridge of the nose — the one you got falling off a rock by the creek when you were seven.|糊と古新聞で作った顔の型。鼻筋に小さな傷跡がある——七つのとき、川辺の石から落ちてできたあの傷だ。|풀과 헌 신문으로 만든 얼굴 틀. 콧등에 작은 흉터가 있다. 일곱 살 때 개울가 바위에서 떨어져 생긴 그 흉터다.
+425|Half-Burned Joss Paper|燃え残った冥紙|타다 남은 저승돈
+426|Second Uncle's handwriting: "Thirty thousand, one birth chart, square." The half with the payee's name has burned away.|叔父さんの筆跡：「三万、八字一枚、これで貸し借りなし」受取人の半分は焼けてしまっている。|작은아버지의 글씨: "삼만, 사주 한 장, 이걸로 셈 끝." 받는 사람 쪽 절반은 타 버렸다.
+427|Grandma's Sewing Box|おばあちゃんの裁縫箱|외할머니의 반짇고리
+428|Under the bottom of the box is a note: "Hsiu-lien, I was the one who took you there. I misread one character on that paper. I've wronged the Chen family. I've wronged little Sheng."|箱の底に紙が一枚：「秀蓮、あんたを連れて行ったのはわたしだ。あの紙の字を一つ読み間違えた。陳家に申し訳ない。シェン坊に申し訳ない」|상자 바닥에 종이 한 장이 깔려 있다: "슈롄아, 너를 데려간 건 나다. 그 종이의 글자 하나를 잘못 읽었다. 천씨 집안에 미안하다. 우리 아성이에게 미안하다."
+429|A Handful of Incense Ash|ひと握りの香灰|향재 한 줌
+430|The incense ash scattered at the door on the First Seven, kept in a small cloth bag. The footprints in it are faint, so faint they seem to weigh nothing.|初七日に戸口にまいた香灰が、小さな布袋に入っている。灰の上の足跡はとても浅い。重さがないかのように。|첫 이레에 문간에 뿌린 향재가 작은 천 주머니에 담겨 있다. 재 위의 발자국은 아주 얕다. 무게가 없는 것처럼.
+431|Second Uncle's Gambling IOU|叔父さんの借用書|작은아버지의 노름빚 차용증
+432|Debt: thirty thousand. The creditor line has only one character, blurred by rain. It looks like "Jin," or maybe "Zhong."|借金三万。債権者の欄には一文字だけ、雨でにじんでいる。「金」にも見えるし、「鍾」にも見える。|빚 삼만. 채권자 칸에는 한 글자만 적혀 있는데 비에 번졌다. '금(金)'처럼도, '종(鍾)'처럼도 보인다.
+433|Scrap of a Red Wedding Dress|赤い花嫁衣装の切れ端|붉은 혼례복 조각
+434|The cuff of a paper wedding dress. Your name is sewn into it in black thread, the stitches crooked, as if traced from writing. The thread is hair.|紙で作った花嫁衣装の袖口。黒い糸であなたの名が縫い付けてある。針目はがたがたで、字をなぞったかのようだ。糸は髪の毛だ。|종이로 만든 혼례복 소맷부리. 검은 실로 당신의 이름이 수놓여 있는데, 바늘땀이 삐뚤빼뚤해 글자를 따라 그린 것 같다. 실은 머리카락이다.
+435|Dad's Gravestone|父さんの墓石|아빠의 묘비
+436|The grave of Chen Wen-hsiung. The grave is empty. On the back of the stone, someone has scratched words with their fingernails: The coffin is heavy.|陳文雄之墓。墓は空っぽだ。墓石の裏に、誰かが爪で字を刻んでいる：棺が重い。|천원슝의 묘. 무덤은 비어 있다. 묘비 뒷면에 누군가 손톱으로 글자를 새겨 놓았다: 관이 무겁다.
+437|Wedding Invitation|招待状|청첩장
+438|On the night of the Final Seven, Chen A-sheng and Lin Hsiu-lien shall be bound in a ghost marriage. A modest banquet will be served. The living will not be received.|七七日の夜、チェン・アシェンとリン・シウリェンの冥縁を結ぶ儀を執り行います。粗酒を用意しております。生者のおもてなしはご遠慮申し上げます。|마지막 이레 밤, 천아성과 린슈롄의 영혼결혼을 거행합니다. 조촐한 잔치를 마련했습니다. 산 사람은 모시지 않습니다.

@@ -1,0 +1,134 @@
+439|Wedding Feast Menu|婚礼の献立|잔치 차림표
+440|1. Soup of Weeping. 2. Platter of the Seven Po-Souls. 3. Longevity noodles (twenty-four years long). 4. Sweet rice balls (two per bowl: one filled, one hollow).|一、泣き声の汁。二、七魄の盛り合わせ。三、長寿麺（長さ二十四年）。四、甘い白玉（一椀に二つ、一つは餡入り、一つは空っぽ）。|1. 울음 국. 2. 칠백 모둠. 3. 장수면(길이 스물네 해). 4. 단 새알심(한 그릇에 두 알, 하나는 소가 있고 하나는 속이 비었다).
+441|Shroud on the Groom's Chair|花婿の椅子の死装束|신랑 의자 위의 수의
+442|The fifth shroud, folded perfectly. Embroidered inside the collar is one character: Wake.|きちんと畳まれた五着目の死装束。襟の内側に一文字の刺繍：醒。|가지런히 개어진 다섯 번째 수의. 깃 안쪽에 한 글자가 수놓여 있다: 깨어나라(醒).
+443|Third Aunt's Matchmaking Book|叔母さんの仲人帳|고모의 중매 장부
+444|"I've arranged the match your mother wanted. I checked the birth charts three times — a very good match. The marriage contract is hidden in the lining of this book. He mustn't know. She says it's the only way." (The lining is empty.)|「お義姉さんが望んだこの縁組、まとめたよ。八字は三度合わせた、よく合う。婚書はこの帳面の隠しに入れてある。あの子に知られちゃいけない。お義姉さんは、これしか方法がないって」（隠しは空っぽだ）|"새언니가 원한 이 혼사, 내가 성사시켰다. 사주는 세 번이나 맞춰 봤는데 아주 잘 맞는다. 혼서는 이 장부 속 숨은 칸에 넣어 뒀다. 그 애가 알아선 안 된다. 새언니 말로는 이것밖에 방법이 없단다." (숨은 칸은 비어 있다)
+445|A Page from Ma's Diary|母さんの日記の一頁|엄마의 일기 한 장
+446|Ma can't read or write; she spoke the diary aloud and A-yu wrote it down. "Every time he wakes, I get to live one more day."|母さんは字が書けない。日記は母さんが口で言い、アユが代わりに書いた。「あの子が一度目を覚ますたび、わたしは一日長く生きられる」|엄마는 글을 모른다. 일기는 엄마가 말하고 아위가 대신 썼다. "그 애가 한 번 깰 때마다 나는 하루를 더 산다."
+447|Soul-Leading Song|牽亡歌の歌詞|견망 노래 가사
+448|Leading you over the bridge, leading you over the river, leading you back for someone to wear.|橋を渡して、川を渡して、連れ戻して誰かに着せる。|다리 건너 이끌고, 강 건너 이끌고, 데려와서 누군가에게 입힌다.
+449|Red Paper Packet|赤い紙包み|붉은 종이 꾸러미
+450|Found in the corner of your coffin. A piece of tongue wrapped in red paper. The paper says: Too loud. The handwriting is very neat, like that of someone used to writing talismans.|あなたの棺の隅で見つけた。赤い紙に舌が一切れ包まれていて、紙にはこうある：うるさすぎる。字はとても端正で、符を書き慣れた者の字のようだ。|당신의 관 구석에서 찾았다. 붉은 종이에 혀 한 토막이 싸여 있고, 종이에는 이렇게 적혀 있다: 너무 시끄러워. 글씨가 아주 반듯해서 부적을 많이 써 본 사람의 글씨 같다.
+451|A-yu's Mourning-Song Book|アユの哭き歌の本|아위의 곡 노래책
+452|A professional mourner's handwritten book of laments. The last page: "At the seventh verse you have to call out the name. I called it, and something under the coffin swallowed. I called again, and it swallowed bigger. I don't dare call anymore."|泣き女が手で書き写した哭き歌の本。最後の頁：「七節目まで哭いたら名を呼ぶ。呼んだら、棺の下で何かが呑んだ。もう一度呼んだら、もっと大きく呑んだ。もう呼べない」|곡비가 손으로 베껴 쓴 곡 노래책. 마지막 장: "일곱째 대목까지 곡하면 이름을 불러야 한다. 불렀더니 관 밑에서 무언가 삼켰다. 다시 불렀더니 더 크게 삼켰다. 이제 부를 엄두가 안 난다."
+453|Red Paper Under the Pillow|枕の下の赤い紙|베개 밑의 붉은 종이
+454|Ma's birth chart, written in brush — in Third Aunt's hand. On the back, one crooked line of small characters, as if traced: Swap.|母さんの生年月日時、筆書きで、叔母さんの字だ。裏には、なぞったようながたがたの小さな字が一行：換。|엄마의 사주가 붓으로 적혀 있다. 고모의 글씨다. 뒷면에는 따라 그린 듯 삐뚤빼뚤한 작은 글씨가 한 줄 있다: 바꿔라(換).
+455|Ferry Ticket|渡し舟の切符|나룻배 표
+456|One ticket per passenger. Yours has already been signed by someone. Where the signature should be, the water has rotted the paper, leaving only a hook.|渡し舟は一人一枚。あなたの分には、もう誰かが署名している。署名の場所は水でふやけて、鉤の形だけが残っている。|나룻배는 한 사람에 한 장. 당신의 표에는 이미 누군가 서명했다. 서명한 자리는 물에 불어 갈고리 모양 하나만 남았다.
+457|A-tsai's Crayon Drawing|アツァイのクレヨン画|아차이의 크레파스 그림
+458|A paper Taoist priest, lying in big brother A-sheng's coffin, wearing big brother A-sheng's clothes. Next to it is written: "I wasn't dreaming."|紙の道士が、アシェン兄ちゃんの棺に寝ていて、アシェン兄ちゃんの服を着ている。横には「ぼく、夢なんか見てない」と書いてある。|종이 도사가 아성이 형의 관에 누워 아성이 형의 옷을 입고 있다. 옆에 이렇게 적혀 있다: "나 꿈꾼 거 아니야."
+459|Pot on the Stove|かまどの鍋|아궁이 위의 솥
+460|Salty rice porridge simmers in the pot, with lots of dried shrimp — the way you loved it as a kid. Still hot. Two bowls and two pairs of chopsticks are set beside it.|鍋には干し海老たっぷりの塩粥。子どもの頃、あなたがいちばん好きだったもの。まだ熱い。そばには茶碗と箸が二組。|솥에 말린 새우를 듬뿍 넣은 짭짤한 죽이 끓고 있다. 어릴 때 당신이 제일 좋아하던 것이다. 아직 뜨겁다. 옆에 그릇과 젓가락이 두 벌 놓여 있다.
+461|Family Photo|家族写真|가족사진
+462|Everyone's face has been cut out of the photo except yours and Ma's. You've seen the cut-out faces before, at the effigy shop.|写真の中の顔は、あなたと母さん以外すべて切り取られている。切り取られた顔は、紙紮屋で見たことがある。|사진 속 얼굴은 당신과 엄마 것만 빼고 모두 오려져 있다. 오려 낸 얼굴들은 종이 인형 가게에서 본 적이 있다.
+463|The Eighth Shroud|八着目の死装束|여덟 번째 수의
+464|Not finished yet. The needle is still in the cloth. The thread is black: Ma's hair. A big patch of Ma's hair is gone.|まだ縫い上がっていない。針は布に刺さったまま。糸は黒い。母さんの髪だ。母さんの髪が、大きく抜け落ちている。|아직 다 짓지 못했다. 바늘이 아직 천에 꽂혀 있다. 실은 검다. 엄마의 머리카락이다. 엄마 머리카락이 한 움큼 빠져 있다.
+465|Ritual Receipt|法事の領収書|법사 영수증
+466|Received: Chen-Lin Hsiu-lien, one ritual for conceiving a son. Note: on loan, to be returned in twenty-four years. The handler's name has been torn off, leaving only the "metal" radical.|受領：陳林秀蓮　子授けの法事一回。備考：貸し、二十四年後に返す。取扱人の名は破り取られ、金偏だけが残っている。|수령: 천린슈롄　득남 법사 1회. 비고: 빌려준 것, 스물네 해 뒤 돌려받음. 담당자 이름은 찢겨 나가고 쇠 금(金) 변만 남았다.
+467|Dad's Call|父さんの呼び声|아빠의 부름
+468|(Obtained by answering the voice on the road) "A-sheng, don't go back to that hall. The coffin is heavy. Dad has never been able to put it down."|（道中の呼び声に応えると手に入る）「アシェン、あの広間に戻るな。棺が重いんだ。父さんはずっと下ろせずにいる」|(길에서 부르는 소리에 대답하면 얻는다) "아성아, 그 방으로 돌아가지 마라. 관이 무겁다. 아빠는 아직도 내려놓질 못했어."
+469|The Effigy Master's Ledger|紙紮職人の帳簿|종이 인형 장인의 장부
+470|"Seven figures, faces made from photographs; the priest will bring the photos. Also: make the Golden Boy bigger. It needs to fit a child."|「七体、顔は写真をもとに作る。写真は道士が持ってくる。なお、金童は大きめに。子ども一人が入るように」|"일곱 구, 얼굴은 사진대로 만들 것. 사진은 도사가 가져옴. 또, 금동은 크게 만들 것. 아이 하나가 들어갈 수 있게."
+471|The Coffin Bearer's Shoe|棺担ぎの革靴|상여꾼의 가죽 구두
+472|A man's leather shoe, stuffed with creek sand. The size on the sole matches your dad's old shoes in the mourning hall.|男物の革靴が片方。中には川の砂が詰まっている。靴底のサイズは、霊堂にある父さんの古い靴と同じだ。|남자 가죽 구두 한 짝. 안에 개울 모래가 가득하다. 밑창 치수가 빈소에 있는 아빠의 낡은 구두와 같다.
+473|The Third Soul-Binding Nail|三本目の鎮魂釘|세 번째 진혼 못
+474|"Sparrow Yin" is carved into the nail head. When you pull it out, you can smell yourself — you'd forgotten you had a smell.|釘の頭に「雀陰」と刻まれている。引き抜いたとき、自分の体の匂いがした。自分に匂いがあることを、もう忘れていた。|못대가리에 '작음(雀陰)'이 새겨져 있다. 뽑아 들자 자기 몸 냄새가 났다. 자기에게 냄새가 있다는 걸 잊고 있었다.
+475|The Original Marriage Contract|婚書の原本|혼서 원본
+476|Found under the matchmaker's red veil. One character in the bride Lin Hsiu-lien's birth chart has been scratched out with a fingernail and replaced with another. The new character is written very neatly, like the hand of someone used to writing talismans.|仲人婆の赤い被り物の下で見つけた。花嫁リン・シウリェンの八字のうち一文字が爪で削られ、別の字に書き換えられている。書き換えた字はとても端正で、符を書き慣れた者の字のようだ。|중매쟁이의 붉은 면사포 밑에서 찾았다. 신부 린슈롄의 사주 중 한 글자가 손톱으로 긁혀 다른 글자로 고쳐져 있다. 고친 글자는 아주 반듯해서 부적을 많이 써 본 사람의 글씨 같다.
+477|Red Thread on the Rafters|梁の赤い糸|대들보의 붉은 실
+478|One end is tied to a copper coin; the other is an empty loop. The coin is engraved with "Loan."|一方の端には銅銭が一枚、もう一方は空の輪。銅銭には「借」と刻まれている。|한쪽 끝에는 동전 한 닢이, 다른 끝에는 빈 고리가 있다. 동전에는 '빌릴 차(借)'가 새겨져 있다.
+479|The Next Page of the Diary|日記の次の頁|일기의 다음 장
+480|Torn out and tucked into A-yu's mourning-song book. "Every time he wakes, I get to live one more day, and sew one more. Seven are done. One more to go. Ma's hands are slow. A-sheng, wait for Ma."|破り取られて、アユの哭き歌の本に挟まっていた。「あの子が一度目を覚ますたび、わたしは一日長く生きられて、一着多く縫える。七着縫い終えた。あと一着。母さんは手が遅いの。アシェン、母さんを待っていて」|찢겨서 아위의 곡 노래책에 끼워져 있었다. "그 애가 한 번 깰 때마다 나는 하루를 더 살고 한 벌을 더 지을 수 있다. 일곱 벌을 다 지었다. 한 벌 남았다. 엄마는 손이 느려. 아성아, 엄마를 기다려."
+481|Inside the Soul-Calling Bell|招魂の鈴の内側|초혼 방울의 안쪽
+482|The clapper is engraved with "Life." The other side bears a character that's been worn away; it feels like "Death."|鈴の舌に「生」の字が刻まれている。反対側にも一文字あるが、削られている。指でなぞると「死」のようだ。|방울 혀에 '날 생(生)'이 새겨져 있다. 반대쪽에도 한 글자가 있는데 닳아 없어졌다. 만져 보면 '죽을 사(死)' 같다.
+483|The Midwife's Record|産婆の記録|산파의 기록
+484|Lin Hsiu-lien, delivered twins: one living, one dead. The living one is named A-sheng. The dead one has no name; taken away by Taoist Zhong for handling. The family is instructed not to set up a memorial tablet and not to give it a name.|リン・シウリェン、双子を出産。一人は生、一人は死。生きた子の名はアシェン。死んだ子は名なし、鍾道士が引き取り処置。家族には位牌を立てず、名を付けぬよう言い含める。|린슈롄, 쌍둥이 출산. 하나는 살고 하나는 죽음. 산 아이의 이름은 아성. 죽은 아이는 이름 없음. 종 도사가 데려가 처리함. 가족에게 위패를 세우지도, 이름을 짓지도 말라고 당부함.
+485|Talisman Sealing the Jar|甕を封じた符|항아리를 봉한 부적
+486|The talisman over the jar's mouth has gone black. Its signature is identical to the one on the protective talisman water you drank for fifteen years.|甕の口の符はもう黒ずんでいる。符の落款は、あなたが十五年飲み続けた厄除けの符水の落款と、まったく同じだ。|항아리 주둥이의 부적은 이미 시커멓게 변했다. 부적의 낙관은 당신이 십오 년 동안 마신 평안 부적물의 낙관과 똑같다.
+487|What You Saw When You Looked Back|振り返って見たもの|돌아보고 본 것
+488|(Obtained by breaking the taboo and looking back at the ferry) You turn and see not a pursuer but a long row of paper figures waiting for the boat. Every one of them turns its head, and every face is yours. The last one has no face. It's copying the way you turn your head.|（渡し場で禁忌を破って振り返ると手に入る）振り返ると、そこにいたのは追っ手ではなく、舟を待つ紙人形の長い列。どれもがこちらへ首を向け、どの顔もあなただった。最後尾の一体だけ顔がない。それはあなたの首の向け方を真似ている。|(나루터에서 금기를 어기고 뒤돌아보면 얻는다) 돌아보니 쫓아오는 것이 아니라 배를 기다리는 종이 인형들이 길게 줄지어 있다. 하나같이 고개를 돌리고, 얼굴은 모두 당신이다. 맨 뒤의 하나만 얼굴이 없다. 그것은 당신이 고개 돌리는 모습을 흉내 내고 있다.
+489|Contract for a Borrowed Child|借り子の契約書|아이를 빌린 계약서
+490|I, Lin Hsiu-lien, hereby borrow one male child from the Zhong family, to be returned to the Zhong family as a body after twenty-four years, with no going back on this. Below are two bloody handprints: one large, one very small.|立契人リン・シウリェン、今ここに鍾氏より男の子を一人借り受け、二十四年後に体として鍾氏へ返す。反故にすることは許されない。下には血の手形が二つ。大きいのが一つ、とても小さいのが一つ。|계약인 린슈롄은 지금 종씨에게서 사내아이 하나를 빌리며, 스물네 해 뒤 몸으로 종씨에게 돌려주기로 하고 번복하지 않는다. 아래에 피 묻은 손도장이 두 개 있다. 하나는 크고, 하나는 아주 작다.
+491|The Ward Behind the Stove Door|かまどの扉の裏の禁|아궁이 문 뒤의 금제
+492|A talisman pasted inside the stove door, reading: Mouth Ward. Speak that surname, and the child will not wake.|かまどの扉の内側に貼られた符。「口禁」とある。その姓を口にしさえすれば、子どもは目覚めない。|아궁이 문 안쪽에 붙은 부적. '입 금제(口禁)'라고 적혀 있다. 그 성을 입에 올리기만 하면 아이는 깨어나지 않는다.
+493|Ma's Letter|母さんの手紙|엄마의 편지
+494|A-sheng,\nMa can't write, so A-yu is writing this letter for me.\nWhen you were little you asked me why your name was A-sheng. I lied and told you it was because you cried the loudest when you were born.\nThe truth is you had a little brother. He didn't cry when he was born. They carried him off before Ma even saw his face. I named you A-sheng — "life" — so you would live, for both of you.\nThat man says you were borrowed. What's borrowed must be returned.\nYou kicked inside me for nine months. I was sick for nine months. I gave birth to you. Ma won't give you back.\nMa sewed eight sets of clothes, each uglier than the last. Don't mind them.\nIn a little while, no matter what happens, don't fall asleep.|アシェンへ\n母さんは字が書けないから、この手紙はアユに書いてもらっています。\n小さい頃、どうして自分の名前はアシェンなのって聞いたよね。母さんは、生まれたときにいちばん大きな声で泣いたからだって嘘をついた。\n本当は、あなたには弟がいたの。あの子は生まれたとき泣かなかった。母さんはあの子の顔も見ないうちに、連れて行かれた。あなたをアシェン――「生」と名付けたのは、あの子の分まで生きてほしかったから。\nあの人は、あなたは借りものだと言う。借りたものは返さなきゃならないって。\nあなたは九か月、母さんのお腹を蹴った。母さんは九か月吐き続けた。あなたは母さんが産んだの。母さんは返さない。\n母さんは服を八着縫った。どれも前のより不格好だけど、嫌がらないでね。\nこれから何が起きても、眠っちゃだめよ。|아성아,\n엄마는 글을 몰라서 이 편지는 아위가 대신 써 주고 있다.\n어릴 때 네가 왜 이름이 아성이냐고 물었지. 엄마는 네가 태어날 때 제일 크게 울어서라고 거짓말을 했어.\n사실 너한테는 남동생이 있었다. 그 애는 태어날 때 울지 않았어. 엄마는 그 애 얼굴도 못 보고 빼앗겼다. 너한테 '날 생(生)' 자를 넣어 아성이라고 지어 준 건, 그 애 몫까지 살라는 뜻이었다.\n그 사람은 네가 빌린 아이라고 한다. 빌린 건 돌려줘야 한다고.\n너는 아홉 달 동안 엄마 배 속에서 발길질을 했고, 엄마는 아홉 달 동안 입덧을 했다. 너는 엄마가 낳은 아이다. 엄마는 돌려주지 않는다.\n엄마가 옷을 여덟 벌 지었는데, 갈수록 더 못생겼다. 싫어하지 마.\n이따가 무슨 일이 있어도 잠들면 안 된다.
+495|(Hidden)|（裏）|(이면)
+496|Placed in the relic cabinet.|遺品棚にしまった。|유품장에 넣었다.
+497|Relic　{0}　{1}{2}{3}|遺品　{0}　{1}{2}{3}|유품　{0}　{1}{2}{3}
+498|You sat by the brazier for a while.|火鉢のそばに少し座った。|화로 곁에 잠시 앉았다.
+499|HP fully restored.|体力が全回復した。|체력이 가득 찼다.
+500|Relics you pick up on the road are kept here, and aren't lost when you die. ★ marks a relative's last words. Every zone's vigil rest room always has one, and cleared rooms may drop one too. The 15 marked "Hidden" can only be found in the Eighth Funeral|道中で拾った遺品はここにしまわれ、死んでもなくならない。★は親族の遺言。各エリアの通夜の休憩部屋には必ず一枚あり、部屋を片付けたときにも落ちることがある。「裏」と記された15枚は、八度目の葬式でしか見つからない|길에서 주운 유품은 여기 보관되며 죽어도 사라지지 않는다. ★는 친족의 유언이다. 구역마다 밤샘 휴식방에 반드시 하나가 있고, 방을 정리하면 떨어지기도 한다. '이면' 표시가 붙은 15개는 여덟 번째 장례식에서만 찾을 수 있다
+501|Conditions for the True Ending|真エンディングの条件|진엔딩 조건
+502|From the First Seven to the Sixth Seven, each zone's map hides a nail room, each nail binding one po-soul. The seventh po-soul returns on its own on the night of the Final Seven.|初七日から六七日まで、各エリアのマップには釘の部屋が隠されていて、それぞれに魄が一つ釘付けにされている。七つ目の魄は、七七日の夜にひとりでに戻ってくる。|첫 이레부터 여섯 이레까지 구역마다 지도에 못 방이 하나씩 숨어 있고, 각각 백 하나가 박혀 있다. 일곱 번째 백은 마지막 이레 밤에 저절로 돌아온다.
+503|One of them can only be heard by answering Dad's call on the Funeral Road.|そのうち一つは、野辺送りの道で父さんの呼び声に応えないと聞けない。|그중 하나는 상여 길에서 아빠의 부름에 대답해야만 들을 수 있다.
+504|Hidden in the nail room of the Ghost Wedding Hall.|冥婚の式場の釘の部屋に隠されている。|영혼결혼 예식장의 못 방에 숨겨져 있다.
+505|Final Seven: don't answer, don't attack|七七日：応えるな、手を出すな|마지막 이레: 대답하지 말고, 공격하지 말 것
+506|With every condition met, Ma in the kitchen won't turn into the paper bride. Whoever calls you from behind, you can only walk.|条件がすべて揃えば、台所の母さんは紙の花嫁にならない。背後で誰が呼ぼうと、歩くことしかできない。|조건이 모두 갖춰지면 부엌의 엄마는 종이 신부로 변하지 않는다. 뒤에서 누가 불러도 걷기만 할 수 있다.
+507|Seven po-souls: {0} / 7|七魄：{0}／7|칠백: {0} / 7
+508|Relatives' last words ★: {2} / {3}|親族の遺言 ★：{2}／{3}|친족의 유언 ★: {2} / {3}
+509|Original marriage contract: {5}|婚書の原本：{5}|혼서 원본: {5}
+510|Found|発見済み|찾음
+511|Not found|未発見|못 찾음
+512|Relic Cabinet　·　{0} / {1}|遺品棚　·　{0}／{1}|유품장　·　{0} / {1}
+513|The seventh po-soul, "Stinking Lung," came back on its own.|七つ目の魄「臭肺」がひとりでに戻ってきた。|일곱 번째 백 '취폐'가 저절로 돌아왔다.
+514|On the night of the Final Seven, it always comes back.|七七日の夜、それは必ず戻ってくる。|마지막 이레 밤이면 그것은 언제나 돌아온다.
+515|Someone has left a fire burning for you, with things on the table. Sit for a while before you go.|誰かが火を残してくれていた。机の上に物が置いてある。少し座ってから行こう。|누군가 당신을 위해 불을 남겨 두었고, 탁자에 물건이 놓여 있다. 잠시 앉았다 가자.
+516|Corpse Dog|尸狗|시구
+517|Hidden Arrow|伏矢|복시
+518|Sparrow Yin|雀陰|작음
+519|Thief-Swallower|呑賊|탄적
+520|Not-Poison|非毒|비독
+521|Filth-Cleanser|除穢|제예
+522|Stinking Lung|臭肺|취폐
+523|The Eighth Funeral|八度目の葬式|여덟 번째 장례식
+524|The {0:Ordw} Funeral|{0}度目の葬式|{0:ko} 번째 장례식
+525|You wake up again. The coffin lid is open.|また目が覚めた。棺の蓋は開いている。|또 깨어났다. 관 뚜껑이 열려 있다.
+526|The suona outside is playing the tune of the First Seven.|外のチャルメラは、初七日の調べを吹いている。|밖의 태평소가 첫 이레의 가락을 불고 있다.
+527|You, in the portrait, are looking at you.|遺影の中のあなたが、あなたを見ている。|영정 속의 당신이 당신을 보고 있다.
+528|Awake again?|また起きたのか？|또 깨어났나?
+529|(He pauses for a long time, staring at the shroud you're wearing.)|（彼は長いこと黙り込み、あなたの死装束をじっと見つめている）|(그는 한참 동안 말없이 당신이 입은 수의를 뚫어지게 본다.)
+530|…It's fine. We'll just bury you again.|……かまわん。もう一度埋めればいい。|……괜찮다. 다시 묻으면 그만이다.
+531|Remember: if someone on the road calls your name, don't answer.|覚えておけ。道で誰かに名を呼ばれても、応えるな。|기억해라. 길에서 누가 네 이름을 불러도 대답하지 마라.
+532|…Why do you keep looking at me today?|……今日はなぜ、わしばかり見ている？|……오늘은 왜 자꾸 나를 보느냐?
+533|The second time. …What are you looking at my handwriting for?|二度目だな。……わしの字を見て、どうする？|두 번째구나. ……내 글씨는 왜 보느냐?
+534|My handwriting is very neat. People who write talismans all have neat handwriting.|わしの字は端正だろう。符を書く者は、みな字が端正なのだ。|내 글씨는 반듯하지. 부적을 쓰는 사람은 다 글씨가 반듯하다.
+535|I found the cinnabar brush. It was in your mother's sewing basket.|朱の筆が見つかった。お前の母親の裁縫かごの中にあった。|주사 붓을 찾았다. 네 어미의 반짇고리 안에 있더구나.
+536|…She didn't take it. I know she didn't take it.|……あの人が持っていったのではない。わしには分かっている。|……그 사람이 가져간 게 아니다. 나는 안다.
+537|You've been to the Grave Plaza, haven't you. The coffin on the Coffin Bearer's shoulder — I ordered it.|墓前の広場に行ったのだろう。棺担ぎが肩に担いでいるあの棺は、わしが注文したものだ。|묘 마당에 가 봤겠지. 상여꾼이 어깨에 멘 그 관은 내가 맞춘 것이다.
+538|Very expensive. The one who'll sleep in it is very important.|とても高かった。中で眠る者は、とても大事なのだ。|아주 비쌌지. 그 안에서 잠들 사람은 아주 중요하니까.
+539|The marriage contract in the wedding hall — don't touch it.|式場のあの婚書には、触るな。|예식장의 그 혼서에는 손대지 마라.
+540|I wrote it. …I mean, I was keeping it for your Third Aunt.|あれはわしが書いた。……いや、叔母さんの代わりに預かっていた、ということだ。|그건 내가 썼다. ……아니, 네 고모 대신 맡아 두었다는 말이다.
+541|I've signed your ferry ticket for you.|渡しの切符は、わしが代わりに署名しておいた。|나루 뱃삯 표는 내가 대신 서명해 두었다.
+542|No need to thank me. We were always family.|礼はいらん。わしらはもともと家族なのだから。|고마워할 것 없다. 우리는 원래 한 가족이니까.
+543|The seventh time. …No, you've miscounted.|七度目だな。……いや、数え間違えているぞ。|일곱 번째구나. ……아니, 네가 잘못 셌다.
+544|Tonight your mother will call you from behind. When she calls, turn around.|今夜、お前の母親が背後から呼ぶ。呼ばれたら、振り向け。|오늘 밤 네 어미가 뒤에서 너를 부를 것이다. 부르거든 돌아봐라.
+545|…Good boy.|……いい子だ。|……착하지.
+546|(For the first time she raises her head and gives you a small nod, then goes back to crying.)|（彼女は初めて顔を上げ、あなたに小さくうなずくと、また泣き続けた）|(그녀가 처음으로 고개를 들어 당신에게 살짝 고개를 끄덕이고는 다시 운다.)
+547|"I bought the cloth." (She looks at you and says it one word at a time.)|「布を買ったのは、わたし」（彼女はあなたを見て、一語一語区切るように言う）|"천은 내가 샀어." (그녀는 당신을 보며 한 글자 한 글자 또박또박 말한다.)
+548|"Just wake one more time. …You know, don't you?"|「あと一度だけ目を覚まして。……分かってるでしょう？」|"한 번만 더 깨어나면 돼. ……알지, 그렇지?"
+549|(She shows you the red thing. It's a marriage contract; the bride's birth chart is blank. She hides it again.)|（彼女はあの赤いものをあなたに見せた。婚書だ。花嫁の八字は空欄になっている。彼女はまたそれを隠した）|(그녀가 그 붉은 것을 보여 준다. 혼서다. 신부의 사주 칸이 비어 있다. 그녀는 다시 숨긴다.)
+550|"A-yu says she'll write for me. Ma speaks, A-sheng listens."|「アユが代わりに書いてくれるって。母さんが話して、アシェンが聞くの」|"아위가 대신 써 준대. 엄마가 말하고, 아성이가 듣는 거야."
+551|"A-sheng, don't fall asleep. Don't sign the ferry ticket."|「アシェン、眠っちゃだめ。渡しの切符に署名しちゃだめ」|"아성아, 잠들지 마. 뱃삯 표에 서명하지 마."
+552|(She's sewing the eighth one, counting as she sews: "one, two, three…" At nine, she stops.)|（彼女は八着目を縫っている。縫いながら数える。「いち、に、さん……」九まで数えて、止まった）|(그녀는 여덟 번째 옷을 짓고 있다. 바느질하며 센다. "하나, 둘, 셋……" 아홉에서 멈춘다.)
+553|(She kneels beside the coffin, crying and crying. She doesn't look up.)|（彼女は棺のそばにひざまずき、泣き続けている。顔を上げない）|(그녀는 관 옆에 무릎 꿇고 계속 울고 있다. 고개를 들지 않는다.)
+554|"I bought the cloth. A-sheng, I bought the cloth."|「布を買ったのは、わたし。アシェン、布を買ったのは、わたしなの」|"천은 내가 샀어. 아성아, 천은 내가 샀어."
+555|"Wake once more… just once more. Ma will sew you another one."|「もう一度目を覚まして……あと一度だけ。母さん、もう一着縫ってあげるから」|"한 번만 더 깨어…… 한 번만 더. 엄마가 한 벌 더 지어 줄게."
+556|(She's sewing something red. When she sees you, she hides it behind her back.)|（彼女は何か赤いものを縫っている。あなたを見ると、それを背中に隠した）|(그녀는 뭔가 붉은 것을 짓고 있다. 당신을 보자 등 뒤로 감춘다.)
+557|"A-sheng, don't fall asleep. Don't fall asleep even in the coffin."|「アシェン、眠っちゃだめ。棺の中でも眠っちゃだめよ」|"아성아, 잠들지 마. 관 속에서도 잠들면 안 돼."
+558|(She says nothing. She's sewing the eighth one.)|（彼女は何も言わない。八着目を縫っている）|(그녀는 아무 말도 하지 않는다. 여덟 번째 옷을 짓고 있다.)
+559|"Sheng-a, your eyes look different. Have you… already been through this once?"|「シェン坊、目つきが変わったね。あんた……もう一度通ってきたのかい？」|"아성아, 눈빛이 달라졌구나. 너…… 벌써 한 번 겪은 게냐?"
+560|"What are you looking at me for? …You know, don't you. You know, and you still call me Uncle."|「なんで俺を見る？……知ってるんだな。知ってて、まだ叔父さんって呼ぶのか」|"왜 날 보냐? ……알고 있구나. 알면서도 작은아버지라고 부르는 거냐."
+561|"Your mother is coming to see me tonight. Don't tell the priest."|「今夜、お義姉さんがわたしに会いに来るの。道士には言わないで」|"오늘 밤 네 엄마가 나를 찾아올 거야. 도사한테는 말하지 마."
+562|"I've got an idea, A-sheng. I won't make a sound. I'll write it." (She slips you a page from her mourning-song book.)|「思いついたの、アシェン。声は出さない、書くことにする」（彼女は哭き歌の本の一頁をあなたに押しつけた）|"생각났어, 아성아. 소리 내지 않고 글로 쓸게." (그녀가 곡 노래책 한 장을 당신 손에 쥐여 준다.)
+563|"A-sheng, I'm not going to sleep tonight. I'm going to see it clearly. Do you believe me?"|「アシェン兄ちゃん、ぼく今夜は寝ないで、ちゃんと見るんだ。信じてくれる？」|"아성이 형, 나 오늘 밤엔 안 자고 똑똑히 볼 거야. 형은 내 말 믿지?"
+564|Dad|父さん|아빠
+565|"A-sheng—"|「アシェン――」|"아성아——"
+566|"Don't go back. Don't go back to that hall."|「戻るな、あの広間に戻るな」|"돌아가지 마라, 그 방으로 돌아가지 마라."
+567|"The coffin is heavy, A-sheng. Dad has never been able to put it down."|「棺が重いんだ、アシェン。父さんはずっと下ろせずにいる」|"관이 무겁다, 아성아. 아빠는 아직도 내려놓질 못했어."
+568|"Sheng-a—"|「シェン坊――」|"아성아——"
+569|"Not 'shen' for a god… 'shen' for a body. Shen, the body…"|「神じゃない……身。体の『身』だよ……」|"신(神)이 아니라…… 신(身)이야. 몸 신 자……"
+570|"Grandma couldn't read that character. Grandma's so sorry."|「おばあちゃん、あの字が読めなかった。ごめんよ」|"할미가 그 글자를 몰랐다. 할미가 미안하다."
+571|"Thirty thousand. I sold you for thirty thousand."|「三万だ。俺はお前を三万で売った」|"삼만 원. 내가 너를 삼만 원에 팔았다."
+572|"Zhong… that man's surname is Zhong. Listen, his name is Zhong…"|「鍾……あいつの姓は鍾だ。よく聞け、鍾だ……」|"종…… 그자의 성은 종이다. 똑똑히 들어라, 종이다……"
