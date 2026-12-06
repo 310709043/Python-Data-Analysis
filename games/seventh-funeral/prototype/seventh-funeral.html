@@ -7241,7 +7241,7 @@ function gpPress35(btn, ctx) {
   if (btn === 9) { synth35('keydown', 'Escape'); synth35('keyup', 'Escape'); }
 }
 const GP_MAP35 = {0: 'KeyJ', 1: 'Space', 2: 'KeyE', 3: 'KeyK', 4: 'KeyL', 6: 'KeyL', 5: 'Space', 7: 'Space'};
-function gpLoop35() { requestAnimationFrame(gpLoop35);
+function gpLoop35() {
   let pads = []; try { pads = navigator.getGamepads ? [...navigator.getGamepads()].filter(Boolean) : []; } catch (e) {}
   const g = pads[0]; if (!g) { if (GP35.pads) { GP35.pads = 0; GP35.x = GP35.y = 0; if (S.mode === 'run' && !S.paused) pauseGame(); } return; } GP35.pads = pads.length;
   const btn = (i) => !!(g.buttons[i] && (g.buttons[i].pressed || g.buttons[i].value > .5));
@@ -7263,7 +7263,8 @@ function gpLoop35() { requestAnimationFrame(gpLoop35);
     const code = GP_MAP35[i]; if (!code) continue; synth35(now ? 'keydown' : 'keyup', code);
     if (now && i === 0) { S.atkHeld = true; } else if (!now && i === 0) S.atkHeld = false; }
   void inUi; }
-requestAnimationFrame(gpLoop35);
+/* 手把每 8 毫秒讀一次，不跟畫面更新綁在一起：電腦慢、畫面掉格時也不會漏按 */
+setInterval(gpLoop35, 8);
 addEventListener('keydown', (e) => { if (!e.__sf && GP35.on) { GP35.on = false; document.body.classList.remove('gp35'); } }, true);
 addEventListener('mousemove', () => { if (GP35.on) { GP35.on = false; document.body.classList.remove('gp35'); } });
 addEventListener('gamepadconnected', () => { if (!seen.gp35) { seen.gp35 = true; if (S.mode === 'run' || S.mode === 'hub') toast('接上手把了。<small>A 攻擊・B 衝刺・X 互動・Y 定身符・LB 哭喪・START 暫停</small>', 3200); } });
