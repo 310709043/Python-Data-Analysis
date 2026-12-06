@@ -49,13 +49,17 @@ for (const [pkg, weights] of fonts) {
 }
 fs.writeFileSync(path.join(out, 'fonts', 'fonts.css'), css);
 html = html.replace(/<link[^>]+fonts\.googleapis\.com[^>]*>\s*/g, '').replace(/<link[^>]+fonts\.gstatic\.com[^>]*>\s*/g, '');
+// 遊戲檔是沒有 <head> 的片段：補一個，不然下面的字型連結和 CSP 都插不進去（只補 head，不加 doctype，維持跟網頁版一樣的排版模式）
+if (!/<head[\s>]/i.test(html)) html = '<head>\n<meta charset="utf-8">\n</head>\n' + html;
+if (!html.includes('</head>')) throw new Error('找不到 </head>');
 html = html.replace('</head>', '<link rel="stylesheet" href="fonts/fonts.css">\n</head>');
 
 // 不准連外：CSP
 html = html.replace('<head>', `<head>\n<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:">`);
 
 const left = html.match(/https?:\/\/[^"'\s)]+/g) || [];
-const bad = left.filter((u) => !/^https?:\/\/(www\.w3\.org)/.test(u));
+// fonts.googleapis.com 那一條是網頁版的語言字型備援：只有找不到 fonts/fonts.css 才會用，桌面版一定有，而且 CSP 也會擋
+const bad = left.filter((u) => !/^https?:\/\/(www\.w3\.org)/.test(u) && !u.includes('family=Noto+Serif+${GF}'));
 if (bad.length) console.warn('還有外部網址：', [...new Set(bad)].slice(0, 10));
 
 fs.writeFileSync(path.join(out, 'index.html'), html);
