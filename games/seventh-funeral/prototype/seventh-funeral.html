@@ -6400,6 +6400,167 @@ const v19Kill31 = v19Kill; v19Kill = function (e) { v19Kill31.apply(this, argume
 const enterRoom31 = enterRoom; enterRoom = function () { v31Init(); const out = enterRoom31.apply(this, arguments); v31Best(); return out; };
 const bestiaryPanel31 = bestiaryPanel; bestiaryPanel = function () { v31Init(); v31Best(); return bestiaryPanel31.apply(this, arguments); };
 
+/* ---------- v0.32：房間裡可以碰的東西（正側面、32 格） ---------- */
+const V32ART = (() => {
+  const {Px} = V24ART, C = {O: '#0e0c10', w0: '#f2ecdc', w1: '#d2c8b2', w2: '#9e9480', k0: '#3a3438', k1: '#221e24', k2: '#121014',
+    r0: '#d8443a', r1: '#a82a24', r2: '#6e1814', g0: '#f0d27a', g1: '#c8a048', g2: '#806024', wd0: '#8a5e3c', wd1: '#5e3c24', wd2: '#3a2414',
+    br0: '#b89a5a', br1: '#7e6434', br2: '#4a3a1c', sk: '#c8bca8', grey0: '#a8a8a8', grey1: '#6e6e70', grey2: '#3e3e42', fr0: '#e8a040', fr1: '#a8c050', bam: '#c8b98a', bam2: '#867650', flame: '#ffd890'};
+  const mk = (w = 32, h = 32) => Px(w, h);
+  const fin = (P) => { P.outline(C.O); return P.c; };
+  /* 供桌：紅漆小桌，一碗白飯、三樣水果、兩根白蠟燭 */
+  function altar() { const P = mk(); P.rect(4, 17, 24, 3, C.r1); P.rect(4, 17, 24, 1, C.r0); P.rect(5, 20, 2, 11, C.r2); P.rect(25, 20, 2, 11, C.r2); P.rect(7, 20, 18, 2, C.r2);
+    P.ell(12, 15, 4, 2.5, C.w0); P.rect(9, 15, 7, 2, C.w1); P.ell(12, 13, 3, 1.5, C.w0); P.line(11, 9, 12, 13, C.k1); P.line(13, 9, 13, 13, C.k1);
+    P.ell(20, 15, 2, 2, C.fr0); P.ell(23, 15, 2, 2, C.fr1); P.ell(21.5, 13, 1.6, 1.6, C.r0);
+    for (const x of [6, 26]) { P.rect(x, 9, 2, 8, C.w0); P.dot(x, 9, C.w2); P.dot(x + 1, 7, C.flame); P.dot(x + 1, 8, C.g0); }
+    return fin(P); }
+  /* 香爐：銅綠三腳爐，插著三支香，冒一縷煙 */
+  function burner() { const P = mk(); P.ell(16, 22, 9, 6, C.br1); P.rect(7, 17, 18, 4, C.br0); P.ell(16, 17, 9, 2, C.br0); P.ell(16, 17, 7, 1.3, C.k1);
+    P.clipIn(() => { P.ell(12, 22, 3, 4, C.br0); P.rect(7, 25, 18, 3, C.br2); }); for (const x of [10, 16, 22]) P.rect(x - 1, 27, 2, 4, C.br2);
+    for (const [x, h] of [[13, 10], [16, 12], [19, 9]]) { P.line(x, 17, x, 17 - h, C.r2); P.dot(x, 17 - h, C.flame); }
+    return fin(P); }
+  /* 遺照：黑框黑白照，掛一朵黑緞花，立在小畫架上 */
+  function portrait(o = {}) { const P = mk(32, 40); P.line(10, 39, 14, 24, C.wd1, 2); P.line(22, 39, 18, 24, C.wd1, 2); P.line(16, 39, 16, 28, C.wd2, 1);
+    P.rect(7, 4, 18, 22, C.k2); P.rect(9, 6, 14, 18, C.grey1); P.rect(9, 6, 14, 6, C.grey2);
+    /* 照片裡的人：肩膀、臉 */
+    P.ell(16, 22, 6, 4, C.grey2); P.ell(16, 14, 3.5, 4.5, o.turn ? '#d0d0d0' : C.grey0);
+    if (o.turn) { P.rect(14, 13, 1, 2, C.k2); P.rect(17, 13, 1, 2, C.k2); P.rect(15, 17, 2, 2, C.k2); } else { P.dot(15, 14, C.grey2); P.dot(17, 14, C.grey2); P.line(15, 17, 17, 17, C.grey2); }
+    P.ell(16, 4, 4, 2.5, C.k1); P.ell(13, 3, 2, 2, C.k0); P.ell(19, 3, 2, 2, C.k0); P.line(14, 5, 12, 10, C.k1); P.line(18, 5, 20, 10, C.k1);
+    return fin(P); }
+  /* 紅包：路邊一個紅包，金色的字 */
+  function envelope() { const P = mk(); P.rect(10, 22, 12, 8, C.r1); P.rect(10, 22, 12, 2, C.r0); P.rect(14, 25, 4, 3, C.g0); P.dot(15, 26, C.r2); P.dot(16, 26, C.g1); P.line(10, 24, 16, 27, C.r2); P.line(22, 24, 16, 27, C.r2); return fin(P); }
+  /* 電話：紅色撥盤電話放在小板凳上，話筒擱在旁邊 */
+  function phone(o = {}) { const P = mk(); P.rect(8, 22, 16, 2, C.wd0); P.rect(9, 24, 2, 7, C.wd1); P.rect(21, 24, 2, 7, C.wd1);
+    P.poly([[10, 22], [22, 22], [20, 15], [12, 15]], C.r1); P.clipIn(() => P.rect(10, 15, 3, 7, C.r0)); P.ell(16, 18, 3, 2.2, C.w1); P.ell(16, 18, 1, 1, C.k1);
+    if (o.off) { P.poly([[22, 20], [29, 19], [29, 21], [22, 22]], C.r2); } else { P.rect(10, 12, 12, 3, C.r2); P.rect(9, 11, 3, 3, C.r1); P.rect(20, 11, 3, 3, C.r1); }
+    P.line(22, 20, 26, 26, C.k1); P.line(26, 26, 24, 30, C.k1); return fin(P); }
+  /* 金紙堆：一疊金紙、一個燒得發黑的鐵桶 */
+  function joss() { const P = mk(); P.rect(15, 18, 12, 12, C.grey1); P.rect(15, 18, 12, 2, C.grey0); P.clipIn(() => { P.rect(15, 18, 3, 12, C.grey0); P.rect(15, 24, 12, 3, C.k1); }); P.ell(21, 18, 6, 1.5, C.k2);
+    for (let k = 0; k < 5; k++) { P.rect(4 + (k % 2), 27 - k * 2, 10, 2, k % 2 ? C.g1 : C.g0); P.dot(8 + (k % 2), 27 - k * 2, C.r1); }
+    P.rect(3, 29, 12, 2, C.g2); return fin(P); }
+  /* 小棺材：一具沒上漆的小棺材，蓋子沒釘死 */
+  function coffin(o = {}) { const P = mk(); P.poly([[3, 24], [6, 18], [27, 19], [29, 25], [27, 30], [5, 30]], C.wd1); P.clipIn(() => { P.rect(3, 18, 26, 3, C.wd0); P.rect(3, 27, 26, 3, C.wd2); P.line(10, 21, 10, 30, C.wd2); });
+    P.poly([[5, 18 - (o.open || 0)], [8, 14 - (o.open || 0)], [26, 15 - (o.open || 0) * .5], [28, 19]], C.wd0); P.line(8, 15 - (o.open || 0), 26, 16, C.wd1);
+    P.rect(14, 20, 4, 2, C.r1); P.dot(15, 20, C.g0); if (o.open) { P.rect(9, 17, 14, 2, C.k2); P.rect(13, 16, 3, 2, C.sk); } return fin(P); }
+  /* 籤筒：竹筒裡插滿竹籤，旁邊一對紅色的筊 */
+  function sticks() { const P = mk(); P.rect(11, 16, 10, 14, C.bam2); P.clipIn(() => { P.rect(11, 16, 3, 14, C.bam); P.rect(11, 20, 10, 1, C.wd1); P.rect(11, 27, 10, 1, C.wd1); });
+    for (let k = 0; k < 8; k++) { const x = 12 + k, h = 6 + (k * 7) % 5; P.line(x, 16, x + (k % 3 - 1), 16 - h, k === 4 ? C.r0 : C.bam); }
+    P.ell(5, 29, 3, 1.6, C.r1); P.ell(26, 29, 3, 1.6, C.r1); P.dot(5, 28, C.r0); return fin(P); }
+  /* 一雙鞋：擺得很整齊的黑布鞋，鞋尖朝外 */
+  function shoes() { const P = mk(); for (const [x, y] of [[7, 26], [16, 28]]) { P.poly([[x, y], [x + 2, y - 3], [x + 9, y - 3], [x + 11, y], [x + 11, y + 2], [x, y + 2]], C.k1); P.rect(x + 3, y - 3, 5, 1, C.k0); P.rect(x, y + 1, 11, 1, C.w1); } return fin(P); }
+  /* 白燈籠：竹竿挑著，寫一個字；點亮會發黃光 */
+  function lantern(o = {}) { const P = mk(32, 40); P.line(16, 39, 16, 6, C.bam2, 2); P.line(16, 6, 22, 4, C.bam2, 1); P.line(22, 4, 22, 8, C.k1);
+    P.ell(22, 15, 6, 7, o.lit ? '#fff0c0' : C.w0); P.clipIn(() => { P.ell(19, 15, 3, 6, o.lit ? '#ffe090' : C.w1); P.rect(16, 8, 12, 1, C.k1); P.rect(16, 21, 12, 1, C.k1); P.rect(19, 12, 6, 1, C.k0); P.rect(20, 15, 4, 1, C.k0); P.rect(19, 18, 6, 1, C.k0); P.rect(21, 12, 2, 7, C.k0); });
+    P.rect(19, 22, 6, 2, C.k1); P.line(22, 24, 22, 28, C.r1); return fin(P); }
+  return {altar, burner, portrait, envelope, phone, joss, coffin, sticks, shoes, lantern};
+})();
+
+/* ================= v0.32：每間房都不一樣；每間房都有東西可以碰 ================= */
+
+/* ---------- 戰鬥房：怪多一點、每間的組合不一樣、有些房間有自己的狀態 ---------- */
+genWaves = function (c, i, ci, r) {
+  const pool = wavePool(c), nW = i >= 4 ? 3 : 2, out = [], bud = (3.1 + i * .5 + ci * .4) * (DIFF().budget || 1);
+  const sig = pool.filter((t) => (WCOST[t] || 1.5) >= 1.4); /* 每一波先放一隻有個性的，再補雜兵 */
+  for (let w = 0; w < nW; w++) { let b = bud * (w === nW - 1 ? 1.25 : 1); const cnt = {};
+    if (sig.length) { const t = sig[r() * sig.length | 0]; if ((WCOST[t] || 1.5) <= b + .3) { cnt[t] = 1; b -= WCOST[t] || 1.5; } }
+    for (let guard = 0; guard < 40 && b > .9; guard++) { const ok = pool.filter((t) => (WCOST[t] || 1.5) <= b + .3 && !(WONE.includes(t) && cnt[t]) && (cnt[t] || 0) < 3); if (!ok.length) break;
+      const t = ok[r() * ok.length | 0]; cnt[t] = (cnt[t] || 0) + 1; b -= WCOST[t] || 1.5; }
+    out.push(Object.entries(cnt)); }
+  return out; };
+const V32 = {};
+const wSig32 = (W) => W.map((w) => w.map(([t, n]) => t + n).sort().join(',')).join('|');
+const cheap32 = (c) => wavePool(c).filter((t) => !WONE.includes(t)).sort((a, b) => (WCOST[a] || 1.5) - (WCOST[b] || 1.5))[0] || 'puppet';
+const ROOM_MODS = {swarm: '這一間擠滿了。<small>比別間多。</small>', haste: '這一間的東西很急。<small>它們動得比較快。</small>', dark: ''};
+
+/* ---------- 房間裡的東西 ---------- */
+const objTex32 = (cnv) => { const t = new THREE.CanvasTexture(cnv); t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; t.encoding = THREE.sRGBEncoding; return t; };
+const OBJ_TEX = {}; const otex = (k, o) => { const key = k + (o ? JSON.stringify(o) : ''); return OBJ_TEX[key] || (OBJ_TEX[key] = objTex32(V32ART[k](o))); };
+const NIANG_PHONE = ['「阿生？……你在哪裡？粥要涼了。」', '「喂？喂？……是你嗎？你那邊好吵。」', '「不要回來。聽娘的話，這次不要回來。」', '「娘在等你。門沒有鎖。」', '「……你也聽得到嗎？有人一直在數。」'];
+const PHONE_OTHER = ['電話那頭有人在哭。哭了很久，然後掛掉了。', '電話那頭只有誦經的聲音，一直重複同一句。', '電話那頭有人在念名字。念到你的時候，停了一下。'];
+const OBJ32 = {
+  altar: {name: '供桌', w: 1.35, h: 1.35, verb: '吃一口供桌上的飯', safe: true, use(n, R, ci) { P.hp = Math.min(P.maxHp, P.hp + 1); hudHp(); sfx.whisper();
+      toast(['飯是冷的。你還是吃完了。<small>回了一點血。</small>', '供桌上的飯，本來是給你吃的。<small>回了一點血。</small>', '你吃了一口。旁邊好像有人鬆了一口氣。<small>回了一點血。</small>'][Math.random() * 3 | 0], 2400); }},
+  burner: {name: '香爐', w: 1.3, h: 1.3, verb: '插一支香', safe: true, use(n, R, ci) { gainInc(4 + ci, n.x, n.z); for (let k = 0; k < 4; k++) wisp(n.x, 1.1, n.z, 0xd8d0c0, .3, 1.4, .5);
+      toast(['煙往下飄，不往上。<small>香火多了一點。</small>', '你插上去的那支香，燒得比別支快。<small>香火多了一點。</small>', '爐裡的香灰是溫的。<small>香火多了一點。</small>'][Math.random() * 3 | 0], 2200); }},
+  portrait: {name: '遺照', w: 1.3, h: 1.62, verb: '看清楚照片裡的人', safe: true, use(n, R, ci) {
+      if (Math.random() < .5) { n.alt = otex('portrait', {turn: 1}); swapTex32(n, n.alt); if (FACES.ghost) scare('ghost', {quick: true}); S.shake = Math.max(S.shake, .3); gainInc(6 + ci, n.x, n.z); toast('照片裡的人轉過頭來看你。<small>那張臉，是你。</small>', 2800); }
+      else toast(['照片裡的人在笑。你不記得有拍過這張。', '照片的角落寫著日期。是下個禮拜。', '照片是新洗的。相紙還是濕的。'][Math.random() * 3 | 0], 2600); }},
+  envelope: {name: '紅包', w: .9, h: .9, verb: '撿起地上的紅包', use(n, R, ci) { gainInc(14 + 2 * ci, n.x, n.z); n.mesh.visible = false; sfx.whisper(); toast('你撿起紅包。<small>路邊的紅包不能撿。撿了，就是答應了。</small>', 2800);
+      setTimeout(() => { if (S.mode !== 'run' || curRoom() !== R) return; const e = spawnEnemy(ETYPES.bride ? 'bride' : chapterBase(curCh()), n.x, n.z - 1.2, .2); makeElite(e, ['red'], '來娶你的'); sfx.gongBig(); }, 1400); }},
+  phone: {name: '電話', w: 1.3, h: 1.3, verb: '接起電話', safe: true, ring: true, use(n, R, ci) { swapTex32(n, otex('phone', {off: 1})); P.wailCd = 0; P.dashCd = 0;
+      const ln = ci === 6 || Math.random() < .5 ? NIANG_PHONE[Math.random() * NIANG_PHONE.length | 0] : null;
+      say(ln ? [['電話', ln], ['', '（哭喪可以馬上用了。）']] : [['', PHONE_OTHER[Math.random() * PHONE_OTHER.length | 0]], ['', '（哭喪可以馬上用了。）']]); }},
+  joss: {name: '金紙', w: 1.3, h: 1.3, verb: '燒一疊金紙', use(n, R, ci) { gainInc(5 + ci, n.x, n.z); for (let k = 0; k < 8; k++) wisp(n.x + .3, .8, n.z, k % 2 ? 0xffb040 : 0xff7020, .35, .8, 1.2); puff(n.x, .8, n.z, 4, 0x6a6a70, 1.4);
+      if (Math.random() < .4) { toast('燒給誰，誰就來拿。', 2200); setTimeout(() => { if (S.mode !== 'run' || curRoom() !== R) return; for (let k = 0; k < 2; k++) spawnEnemy(ETYPES.joss ? 'joss' : 'puppet', n.x + (k ? 1.4 : -1.4), n.z - .6, .3 + k * .2); }, 900); }
+      else toast('金紙燒得很旺。<small>香火多了一點。</small>', 2000); }},
+  coffin: {name: '小棺材', w: 1.4, h: 1.4, verb: '敲敲棺材蓋', use(n, R, ci) { swapTex32(n, otex('coffin', {open: 3})); sfx.whisper();
+      if (Math.random() < .55) { toast('裡面有人敲回來。<small>……然後蓋子自己開了。</small>', 2400); setTimeout(() => { if (S.mode === 'run' && curRoom() === R) offerBoons({ctx: 'npc', after: '棺材裡放的，是一份祭品。'}); }, 1500); }
+      else { toast('裡面有人敲回來。<small>它要出來了。</small>', 2200); setTimeout(() => { if (S.mode !== 'run' || curRoom() !== R) return; const e = spawnEnemy(ETYPES.jiangshi ? 'jiangshi' : chapterBase(curCh()), n.x, n.z - 1, .1); makeElite(e, ['split'], '棺材裡的'); S.shake = Math.max(S.shake, .4); }, 1200); } }},
+  sticks: {name: '籤筒', w: 1.3, h: 1.3, verb: '抽一支籤', safe: true, use(n, R, ci) { const r = Math.random();
+      if (r < .3) { P.hp = P.maxHp; hudHp(); say([['', '上籤。'], ['', '「舊路已斷，新路未開。行者莫回頭，自有人來接。」'], ['', '（血補滿了。）']]); }
+      else if (r < .65) { gainInc(8 + ci, n.x, n.z); say([['', '中籤。'], ['', '「七日之內，勿應人名。」'], ['', '（香火多了一點。）']]); }
+      else { S.badLot = (S.badLot || 0) + 1; say([['', '下下籤。'], ['', '「門內無人，門外有人。」'], ['', '（下一間戰鬥房，會多出兩個東西。）']]); } }},
+  shoes: {name: '一雙鞋', w: 1.2, h: 1.2, verb: '把鞋子穿上', once: true, use(n, R, ci) { n.mesh.visible = false; S.dashCdMul = (S.dashCdMul || 1) * .88; toast('鞋子剛好是你的尺寸。<small>新的，鞋底沒有沾過土。衝刺冷卻變短了。</small>', 2800); }},
+  lantern: {name: '燈籠', w: 1.3, h: 1.62, verb: '把燈籠點亮', safe: true, use(n, R, ci) { swapTex32(n, otex('lantern', {lit: 1})); n.lit = true; pointLight(0xffd890, 1.4, 6, n.x + .3, 1.3, n.z); gainInc(3 + ci, n.x, n.z);
+      toast(['燈亮了。牆上多了一個影子，不是你的。', '燈亮了。你看清楚了這一間的樣子。', '燈籠上寫的字，是你的姓。'][Math.random() * 3 | 0], 2400); }}};
+const CH_OBJ = [
+  ['altar', 'burner', 'portrait', 'envelope', 'joss', 'shoes', 'lantern', 'phone'],
+  ['altar', 'burner', 'portrait', 'joss', 'coffin', 'lantern', 'sticks'],
+  ['burner', 'portrait', 'coffin', 'joss', 'lantern', 'shoes', 'sticks'],
+  ['altar', 'envelope', 'portrait', 'lantern', 'sticks', 'burner', 'phone'],
+  ['burner', 'sticks', 'joss', 'lantern', 'altar', 'portrait', 'coffin'],
+  ['shoes', 'lantern', 'coffin', 'joss', 'portrait', 'burner', 'envelope'],
+  ['altar', 'phone', 'portrait', 'burner', 'lantern', 'shoes', 'sticks']];
+function swapTex32(n, t) { const m = n.mesh && n.mesh.material; if (!m || !t) return; m.map = t; m.emissiveMap = t; m.needsUpdate = true; if (n.mesh.customDepthMaterial) { n.mesh.customDepthMaterial.map = t; n.mesh.customDepthMaterial.needsUpdate = true; } }
+function planObjs32() { const rooms = S.runRooms; if (!rooms) return; const ci = Math.min(S.chapter || 0, 6), pool = CH_OBJ[ci], used = {};
+  const pick = (safe) => { const ok = pool.filter((k) => (!safe || OBJ32[k].safe) && !(OBJ32[k].once && used[k])); ok.sort((a, b) => (used[a] || 0) - (used[b] || 0) || Math.random() - .5); const k = ok[0] || 'burner'; used[k] = (used[k] || 0) + 1; return k; };
+  for (const R of rooms) { if (R.boss || R.nail || R.final || R.objs) continue;
+    const n = R.type === 'explore' ? (R.npc ? 1 : 2) : 1; R.objs = []; for (let i = 0; i < n; i++) R.objs.push({k: pick(R.start || R.rest), used: false}); } }
+function objSpot32() { const b = bounds; for (let k = 0; k < 60; k++) { const x = (Math.random() < .5 ? -1 : 1) * (b.maxX - 1.6) * (.3 + Math.random() * .6), z = b.minZ + 1.5 + Math.random() * (b.maxZ - b.minZ - 3);
+    if (blockedAt(x, z, .5) || doorBlock(x, z) || Math.hypot(x - P.x, z - P.z) < 2.4) continue; if ((S.rnpcs || []).some((n) => Math.hypot(n.x - x, n.z - z) < 2)) continue; return {x, z}; } return null; }
+function spawnObjs32(R, fresh) { if (!R || !R.objs || area !== 'run') return; S.ring32 = null;
+  for (const o of R.objs) { if (o.gone) continue; if (o.x == null) { const p = objSpot32(); if (!p) continue; o.x = p.x; o.z = p.z; }
+    const D = OBJ32[o.k], tex = o.used ? (o.k === 'portrait' && o.turn ? otex('portrait', {turn: 1}) : o.k === 'phone' ? otex('phone', {off: 1}) : o.k === 'coffin' ? otex('coffin', {open: 3}) : o.k === 'lantern' ? otex('lantern', {lit: 1}) : otex(o.k)) : otex(o.k);
+    const n = npc('obj', {tex}, D.w, D.h, o.x, o.z, 1, o.used ? null : D.name); n.obj = o.k; n.o = o; n.R = R; n.rnpc = true; S.rnpcs.push(n);
+    if (o.used && o.k === 'lantern') pointLight(0xffd890, 1.4, 6, o.x + .3, 1.3, o.z);
+    if (fresh) { puff(o.x, .4, o.z, 3, 0x8a8a90, 1); }
+    if (!o.used && D.ring) S.ring32 = {n, t: .6}; } }
+const npcVerb32 = npcVerb; npcVerb = function (n) { return n && n.obj ? OBJ32[n.obj].verb : npcVerb32.apply(this, arguments); };
+const useRunNpc32 = useRunNpc; useRunNpc = function (n) { if (!n || !n.obj) return useRunNpc32.apply(this, arguments);
+  const o = n.o, D = OBJ32[n.obj]; if (o.used) return; o.used = true; n.name = null; if (D.once || n.obj === 'envelope') o.gone = true; if (n.obj === 'phone') S.ring32 = null;
+  D.use(n, n.R, Math.min(S.chapter || 0, 6)); if (n.obj === 'portrait' && n.alt) o.turn = true; };
+
+/* ---------- 接進房間流程 ---------- */
+const planRun32 = planRun; planRun = function () { const out = planRun32.apply(this, arguments); const rooms = S.runRooms; if (!rooms) return out;
+  const c = curCh(), ci = Math.min(S.chapter || 0, 6), seen = new Set();
+  const combats = rooms.filter((R) => R.type === 'combat' && !R.boss).sort((a, b) => a.d - b.d);
+  combats.forEach((R, k) => { if (R.elite) { seen.add(wSig32(R.waves)); return; }
+    if (R.waves === c.waves[0] || R.waves === c.waves[1] || !R.waves.length) R.waves = genWaves(c, Math.min(6, 1 + k), ci, Math.random);
+    for (let g = 0; g < 8 && seen.has(wSig32(R.waves)); g++) R.waves = genWaves(c, Math.min(6, 1 + k), ci, Math.random);
+    seen.add(wSig32(R.waves));
+    if (R.d >= 1 && Math.random() < .4) { const m = ['swarm', 'swarm', 'haste', 'dark'][Math.random() * 4 | 0]; R.mod = m;
+      if (m === 'swarm') { const t = cheap32(c), L = R.waves[R.waves.length - 1], f = L.find((q) => q[0] === t); if (f) f[1] += 2; else L.push([t, 2]); }
+      if (m === 'dark') R.dark = true; } });
+  planObjs32(); return out; };
+const enterRoom32 = enterRoom; enterRoom = function () { const out = enterRoom32.apply(this, arguments); const R = curRoom();
+  if (isMapRoom(R) && area === 'run') {
+    if (R.type === 'combat' && !R.cleared && !R.boss) {
+      if (S.badLot > 0 && R.waves.length) { S.badLot--; const c = curCh(), L = R.waves[R.waves.length - 1]; L.push([chapterBase(c), 1], [cheap32(c), 1]); setTimeout(() => { if (curRoom() === R) toast('下下籤應驗了。<small>這一間多了兩個。</small>', 2200); }, 2600); }
+      else if (R.mod && ROOM_MODS[R.mod]) setTimeout(() => { if (curRoom() === R && !R.cleared) toast(ROOM_MODS[R.mod], 2200); }, 2700); }
+    if (R.type !== 'combat' || R.cleared) spawnObjs32(R, false); }
+  return out; };
+const roomCleared32 = roomCleared; roomCleared = function () { const R = curRoom(), was = R && R.cleared; const out = roomCleared32.apply(this, arguments);
+  if (isMapRoom(R) && R.type === 'combat' && !was && R.objs && R.objs.some((o) => !o.gone)) setTimeout(() => { if (S.mode === 'run' && curRoom() === R) { spawnObjs32(R, true); if (!S.objHint32) { S.objHint32 = true; toast('房間安靜下來了。<small>角落有東西，走過去按 E。</small>', 2400); } } }, 900);
+  return out; };
+/* 被祟到的房間：怪動得快一點 */
+const updateEnemy32 = updateEnemy; updateEnemy = function (e, dt) { const R = S.runRooms && curRoom();
+  if (!R || R.mod !== 'haste' || !e || !e.alive) return updateEnemy32.apply(this, arguments);
+  const sp = e.speed; e.speed = sp * 1.18; try { return updateEnemy32.apply(this, arguments); } finally { e.speed = sp; } };
+/* 電話一直響 */
+const sfx32 = {ring() { if (!AC) return; const t = AC.currentTime; for (let k = 0; k < 2; k++) { tone('sine', 440, t + k * .45, .01, .07, .35, master, .3); tone('sine', 480, t + k * .45, .01, .07, .35, master, .3); } }};
+const updateHazards32 = updateHazards; updateHazards = function (dt) { const out = updateHazards32.apply(this, arguments);
+  const g = S.ring32; if (g && S.mode === 'run' && g.n.name) { g.t -= dt; if (g.t <= 0) { g.t = 3; sfx32.ring(); g.n.mesh.position.x = g.n.x + .03; setTimeout(() => { if (g.n.mesh) g.n.mesh.position.x = g.n.x; }, 120); } }
+  return out; };
+
 /* ================= menus：啟動畫面、標題選單、章節選擇、設定、暫停 ================= */
 const MENU_LAYERS = ['splash', 'pressLayer', 'titleLayer', 'panelLayer', 'introLayer', 'vidLayer', 'chapterCard', 'pauseLayer'];
 function screen(name) { for (const id of MENU_LAYERS) $(id).hidden = id !== name; const m = name && $(name).querySelector('.mlist button:not(:disabled), .chitem:not(:disabled), button'); if (m) setTimeout(() => m.focus(), 30); }
