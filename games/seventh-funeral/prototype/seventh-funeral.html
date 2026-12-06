@@ -5837,6 +5837,312 @@ const v19Kill29 = v19Kill; v19Kill = function (e) { v19Kill29.apply(this, argume
 const enterRoom29 = enterRoom; enterRoom = function () { v29Init(); for (const p of V29.pools) scene.remove(p.m); V29.pools.length = 0; V29.pend.length = 0; const out = enterRoom29.apply(this, arguments); v29Best(); return out; };
 const bestiaryPanel29 = bestiaryPanel; bestiaryPanel = function () { v29Init(); v29Best(); return bestiaryPanel29.apply(this, arguments); };
 
+/* ---------- v0.30：尾七・你家的廚房的四隻新怪（側面、朝右）。廚房是紅磚＋暖黃燈，所以怪用紙白和黑 ---------- */
+const V30ART = (() => {
+  const {Px, rot, sheet} = V24ART, C = {O: '#0c0a0a',
+    w0: '#f6f2e8', w1: '#ddd6c6', w2: '#b2aa98', w3: '#7c7466', k0: '#3c3836', k1: '#232020', k2: '#121010',
+    sk0: '#ece4d6', sk1: '#c8bca8', sk2: '#8e8270', rice: '#fbf8ee', rice2: '#d8d2c0', yolk: '#e8c86a', tick: '#1a1616', num: '#b0281e',
+    fe0: '#5a5654', fe1: '#2e2a2a', fe2: '#1a1717', blue: '#6a7c94', blue2: '#4a5a72', brass: '#b8a070', brass2: '#7a6844', wood: '#6a4a32', wood2: '#40281a'};
+  const mk = (F, cx, G, o) => { const P = Px(F, F), b = o.b || 0, tilt = o.tilt || 0;
+    const R = (x, y) => rot(x, y + b, cx, G, tilt), L = (x0, y0, x1, y1, c, t) => P.line(...R(x0, y0), ...R(x1, y1), c, t), poly = (pts, c) => P.poly(pts.map((p) => R(...p)), c);
+    return {P, R, L, poly}; };
+
+  /* ================= 腳尾飯：放在死人腳邊的那碗飯，白飯堆得尖尖的，一顆蛋，兩支筷子直直插在飯上 ================= */
+  function bowl(o = {}) { const {P, R, L, poly} = mk(48, 24, 40, o), lift = o.lift || 0, aim = o.aim || 0, gone = o.gone, crack = o.crack || 0;
+    /* 浮在半空：底下一圈淡影 */
+    if (!o.down) P.ell(...R(24, 45), 8, 1.5, C.k1);
+    /* 碗：白瓷，碗口一圈黑線，碗腹一道藍灰的釉線 */
+    poly([[12, 26], [36, 26], [34, 33], [29, 37], [19, 37], [14, 33]], C.w0);
+    P.clipIn(() => { P.poly([[12, 26], [16, 26], [18, 37], [14, 33]].map((p) => R(...p)), C.w1); P.rect(...R(28, 26), 8, 11, C.w1); P.rect(...R(12, 32), 24, 1, C.blue); P.rect(...R(12, 34), 24, 1, C.blue2); });
+    P.rect(...R(19, 37), 10, 2, C.w2);
+    if (crack) { L(28, 27, 26, 31, C.k0, 1); L(26, 31, 28, 35, C.k0, 1); if (crack > 1) { L(17, 28, 19, 33, C.k0, 1); L(19, 33, 17, 36, C.k0, 1); } }
+    /* 飯：尖尖一堆；瞄準的時候，飯裡睜開一隻眼 */
+    if (!o.spill) { poly([[13, 26], [17, 21], [22, 18], [27, 18], [31, 21], [35, 26]], C.rice);
+      P.clipIn(() => { for (const [x, y] of [[16, 23], [20, 20], [25, 21], [29, 23], [32, 25], [22, 24], [18, 25], [27, 25]]) P.dot(...R(x, y), C.rice2); P.rect(...R(13, 25), 22, 1, C.rice2); });
+      /* 蛋：剝好的白煮蛋，切一半，蛋黃朝外 */
+      P.ell(...R(30, 21), 3, 2.5, C.w0); P.ell(...R(31, 21), 1.5, 1.4, C.yolk);
+      if (aim) for (const [x, y] of [[18, 16], [24, 13], [29, 15], [21, 11], [27, 10]].slice(0, aim * 2)) P.rect(...R(x, y - aim), 1, 1, C.rice); }
+    else { for (const [x, y] of [[10, 38], [14, 40], [34, 39], [38, 41], [8, 41], [40, 38]]) P.rect(...R(x, y), 2, 1, C.rice); }
+    /* 兩支筷子：直插在飯上；瞄準時拔起來、轉向前面 */
+    if (!gone) { const a = aim ? -1.5 + aim * .55 : -1.57, by = 21 - lift;
+      for (const [sx, off] of [[21, 0], [25, 1]]) { const x0 = sx + Math.cos(a + 1.57) * off, y0 = by, x1 = x0 + Math.cos(a) * 17, y1 = y0 + Math.sin(a) * 17;
+        L(x0, y0, x1, y1, C.k1, 1); L(x0 + Math.cos(a) * 11, y0 + Math.sin(a) * 11, x1, y1, C.k0, 1); } }
+    P.outline(C.O); return P.c; }
+  function bowlSheet() { const fr = [], add = (o) => fr.push(bowl(o)) - 1;
+    const f = [0, 1, 2, 3].map((k) => add({b: [0, -1, -2, -1][k], tilt: [0, .03, 0, -.03][k]}));
+    const a0 = add({lift: 4, aim: 1, b: -1}), a1 = add({lift: 7, aim: 2, b: -2}), a2 = add({lift: 7, aim: 3, b: -2, tilt: -.05});
+    const s0 = add({gone: true, aim: 2, b: 1, tilt: .08}), s1 = add({gone: true, b: 0});
+    const hu = add({crack: 1, tilt: .12, b: 1}), d0 = add({crack: 2, tilt: .3, b: 3}), d1 = add({crack: 2, tilt: .9, b: 6, spill: true, gone: true}), d2 = add({crack: 2, tilt: 1.57, b: 8, spill: true, gone: true, down: true});
+    return sheet(48, fr, {float: f.map((i) => [i, 240]), aim: [[a0, 160], [a1, 200], [a2, 400]], shoot: [[s0, 140], [s1, 500]], hurt: [[hu, 200]], death: [[d0, 120], [d1, 180], [d2, 1600]]}, {float: true}, 'float'); }
+  function chopTex() { const P = Px(30, 4); P.line(0, 1, 29, 1, C.k1, 1); P.line(0, 2, 20, 2, C.k0, 1); P.line(20, 2, 29, 2, C.k2, 1); P.rect(0, 1, 3, 2, C.w3); P.outline(C.O); return P.c; }
+
+  /* ================= 滾粥的鍋：黑鐵大鼎，鍋蓋一直跳；滾起來的時候，有一隻白手從裡面把鍋蓋推開 ================= */
+  function pot(o = {}) { const {P, R, L, poly} = mk(64, 32, 60, o), G = 60, lid = o.lid || 0, hand = o.hand || 0, boil = o.boil || 0, sp = o.spill || 0;
+    P.ell(...R(32, G - 1), 20, 3, C.k1);
+    /* 灶口的火光：暖黃，從鍋底舔上來 */
+    /* 鍋身：圓肚，兩邊兩個耳 */
+    P.ell(...R(32, 44), 18, 13, C.fe1); P.rect(...R(14, 32), 36, 10, C.fe1);
+    P.clipIn(() => { P.ell(...R(24, 42), 7, 10, C.fe0); P.ell(...R(22, 40), 2, 5, C.w3); P.ell(...R(40, 50), 10, 7, C.fe2); P.rect(...R(14, 32), 36, 2, C.fe2);
+      for (const x of [20, 30, 40]) P.dot(...R(x, 53), C.k2); });
+    for (const s of [-1, 1]) { const ex = 32 + s * 19; P.rect(...R(ex - 2, 33), 4, 3, C.fe2); P.dot(...R(ex, 34), C.fe0); }
+    /* 粥滿出來：白白一層，沿鍋邊流下來 */
+    if (boil) { P.ell(...R(32, 32), 18, 2.5, C.w0); for (const [x, l] of [[18, 4 + boil * 2], [27, 2 + boil], [38, 5 + boil * 2], [46, 3 + boil]]) { P.rect(...R(x, 32), 2, l, C.w0); P.dot(...R(x, 32 + l), C.w1); }
+      for (const [x, y] of [[22, 30], [30, 29], [40, 30]].slice(0, boil + 1)) { P.ell(...R(x, y - boil), 2, 1.5, C.w0); P.dot(...R(x - 1, y - boil - 1), C.w1); } }
+    if (sp) { poly([[48, 34], [56, 38], [62, 50], [60, 58], [50, 58], [52, 48]], C.w0); P.clipIn(() => { P.line(...R(52, 40), ...R(58, 56), C.w1, 1); P.dot(...R(56, 52), C.rice2); }); }
+    /* 手：從鍋蓋縫裡伸出來，指頭扣著鍋蓋 */
+    const ly = 30 - lid;
+    /* 鍋蓋：木頭的，中間一個把手 */
+    if (!o.noLid) { const lt = (o.lidT || 0); const Rl = (x, y) => rot(x, y, 32, ly, lt);
+      P.poly([[13, ly + 1], [51, ly + 1], [47, ly - 3], [17, ly - 3]].map((p) => Rl(p[0], p[1] + (o.b || 0))), C.wood);
+      P.poly([[13, ly + 1], [51, ly + 1], [51, ly + 2], [13, ly + 2]].map((p) => Rl(p[0], p[1] + (o.b || 0))), C.wood2);
+      P.poly([[29, ly - 3], [35, ly - 3], [34, ly - 6], [30, ly - 6]].map((p) => Rl(p[0], p[1] + (o.b || 0))), C.wood2);
+      P.poly([[17, ly - 3], [24, ly - 3], [23, ly - 1], [16, ly - 1]].map((p) => Rl(p[0], p[1] + (o.b || 0))), '#86644a'); }
+    /* 蒸氣 */
+    /* 手：從鍋蓋縫裡伸出來，整隻慘白的手扣住鍋蓋邊往上推 */
+    if (hand) { const hx = 22, top = ly - (hand > 1 ? 3 : 1);
+      P.rect(...R(hx, top + 3), 6, 31 - top, C.sk0); P.rect(...R(hx, top + 3), 2, 31 - top, C.sk1); P.rect(...R(hx + 5, top + 3), 1, 31 - top, C.sk2);
+      for (let k = 0; k < 4; k++) { const fx = hx - 1 + k * 2; P.rect(...R(fx, top - 1), 2, 4, k % 2 ? C.sk0 : C.sk1); P.dot(...R(fx, top - 1), C.sk2); }
+      P.rect(...R(hx + 6, top + 4), 2, 3, C.sk1); }
+    if (o.steam) for (const [x, y, r] of [[20, 22 - lid, 3], [34, 18 - lid, 4], [44, 24 - lid, 2.5], [28, 12 - lid, 2.5]].slice(0, o.steam + 1)) P.ell(...R(x, y), r, r * .8, C.w1);
+    if (o.crack) { L(36, 36, 32, 46, C.w3, 1); L(32, 46, 36, 54, C.w3, 1); }
+    P.outline(C.O); return P.c; }
+  function potSheet() { const fr = [], add = (o) => fr.push(pot(o)) - 1;
+    const i0 = add({}), i1 = add({lid: 1, lidT: .05}), i2 = add({lid: 0, lidT: -.04});
+    const h0 = add({b: 1}), h1 = add({b: -3, lid: 1}), h2 = add({b: -5, lid: 2, lidT: .1}), h3 = add({b: -1});
+    const b0 = add({lid: 2, lidT: .1, boil: 1, steam: 1}), b1 = add({lid: 5, lidT: -.15, boil: 1, hand: 1, steam: 2}), b2 = add({lid: 9, lidT: .3, boil: 2, hand: 2, steam: 3});
+    const s0 = add({lid: 3, lidT: .2, boil: 2, spill: 1, tilt: .12, steam: 2}), s1 = add({lid: 1, boil: 1, spill: 1, tilt: .05, steam: 1});
+    const hu = add({lid: 3, lidT: -.2, crack: true, b: 1}), d0 = add({lid: 8, lidT: .6, crack: true, boil: 2, tilt: .15}), d1 = add({noLid: true, crack: true, spill: 1, tilt: .35, b: 2, steam: 2}), d2 = add({noLid: true, crack: true, spill: 1, tilt: .5, b: 3, steam: 0});
+    return sheet(64, fr, {idle: [[i0, 220], [i1, 90], [i2, 90], [i0, 500]], hop: [[h0, 90], [h1, 110], [h2, 120], [h3, 90]], boil: [[b0, 200], [b1, 220], [b2, 400]], spill: [[s0, 300], [s1, 400]], hurt: [[hu, 200]], death: [[d0, 140], [d1, 200], [d2, 1600]]}, {idle: true, hop: true}, 'idle'); }
+
+  /* ================= 小時候的你：西瓜皮頭、白背心、黑短褲、光腳。在跟娘玩捉迷藏 ================= */
+  function kid(o = {}) { const {P, R, L, poly} = mk(48, 24, 46, o), G = 46, lg = o.legs || [0, 0], pose = o.pose || 'stand', fade = o.fade || 0;
+    if (pose === 'hide') { /* 蹲下來，兩手摀著眼睛數數 */
+      P.ell(...R(24, G - 1), 7, 1.5, C.k1);
+      poly([[17, 34], [29, 34], [30, 44], [16, 44]], C.k1); P.rect(...R(17, 43), 4, 2, C.sk1); P.rect(...R(26, 43), 4, 2, C.sk1);
+      poly([[18, 27], [29, 27], [30, 36], [17, 36]], C.w0); P.clipIn(() => { P.rect(...R(17, 27), 3, 10, C.w1); });
+      P.ell(...R(25, 22), 5.5, 5.5, C.sk0); P.clipIn(() => P.ell(...R(22, 25), 4, 3, C.sk1));
+      poly([[19, 21], [20, 16], [25, 15], [30, 17], [31, 21]], C.k2); P.rect(...R(19, 20), 13, 1, C.k1);
+      /* 兩隻手蓋在臉上 */
+      L(28, 29, 29, 23, C.sk1, 2); P.rect(...R(27, 21), 4, 4, C.sk0); P.dot(...R(30, 21), C.sk2); P.dot(...R(30, 23), C.sk2);
+      if (o.peek) { P.rect(...R(27, 24), 4, 2, C.sk0); P.dot(...R(28, 21), C.k2); }
+    } else {
+      const leg = (s, far) => { const ph = lg[s], hx = 21 + s * 4; L(hx, 34, hx + ph, G - 2, far ? C.sk2 : C.sk1, 2); P.rect(...R(hx + ph - 1, G - 2), 3, 2, far ? C.sk2 : C.sk1); };
+      leg(0, true);
+      /* 短褲 */
+      poly([[18, 29], [29, 29], [30, 35], [24, 34], [18, 35]], C.k1);
+      /* 白背心：肩帶很細，胸口薄到透出一點膚色 */
+      poly([[19, 18], [28, 18], [29, 30], [18, 30]], C.w0);
+      P.clipIn(() => { P.rect(...R(18, 18), 3, 12, C.w1); P.rect(...R(22, 18), 3, 2, C.sk0); P.rect(...R(18, 29), 12, 1, C.w2); });
+      const arm = o.arm || 0; L(27, 20, 28 + arm * 3, 27 - arm * 4, C.sk1, 2); P.rect(...R(27 + arm * 3, 27 - arm * 4), 2, 2, C.sk0);
+      leg(1, false);
+      /* 頭：西瓜皮，瀏海剪得齊齊的 */
+      const hx = 24, hy = 11;
+      P.ell(...R(hx, hy), 5.5, 6, C.sk0); P.clipIn(() => P.ell(...R(hx - 2, hy + 3), 4.5, 4, C.sk1));
+      poly([[hx - 6, hy + 1], [hx - 6, hy - 4], [hx - 2, hy - 7], [hx + 3, hy - 7], [hx + 6, hy - 4], [hx + 6, hy - 1], [hx - 1, hy - 1], [hx - 3, hy + 2]], C.k2);
+      P.line(...R(hx - 5, hy - 5), ...R(hx + 2, hy - 6), C.k0, 1);
+      if (o.look) { P.rect(...R(hx + 1, hy), 2, 2, C.k2); P.rect(...R(hx + 4, hy), 1, 2, C.k2); P.line(...R(hx + 2, hy + 4), ...R(hx + 3, hy + 4), C.sk2, 1); }
+      else { P.rect(...R(hx + 3, hy), 1, 2, C.k2); P.line(...R(hx + 3, hy + 4), ...R(hx + 4, hy + 4), C.sk2, 1); }
+    }
+    if (fade) { const d = P.g.getImageData(0, 0, 48, 48), a = d.data; for (let i = 0; i < a.length; i += 4) if (a[i + 3]) { const y = (i / 4 / 48) | 0, x = (i / 4) % 48; if (((x * 7 + y * 13) % 10) < fade * 3.4) a[i + 3] = 0; } P.g.putImageData(d, 0, 0); }
+    P.outline(C.O); return P.c; }
+  function kidSheet() { const fr = [], add = (o) => fr.push(kid(o)) - 1;
+    const i0 = add({}), i1 = add({b: 1});
+    const r = [[3, -3], [1, -1], [-3, 3], [-1, 1]].map((lg, k) => add({legs: lg, b: k % 2 ? 0 : -1, tilt: .1, arm: k % 2 ? .3 : -.3}));
+    const h0 = add({pose: 'hide'}), h1 = add({pose: 'hide', b: 1}), pk = add({pose: 'hide', peek: true});
+    const c0 = add({look: true}), c1 = add({look: true, arm: 1}), hu = add({look: true, tilt: -.15, b: 1});
+    const d0 = add({look: true, fade: 1}), d1 = add({look: true, fade: 2}), d2 = add({look: true, fade: 2.9});
+    return sheet(48, fr, {idle: [[i0, 700], [i1, 500]], run: r.map((i) => [i, 80]), hide: [[h0, 900], [h1, 500], [pk, 300], [h0, 700]], caught: [[c0, 400], [c1, 1400]], hurt: [[hu, 200]], death: [[d0, 200], [d1, 260], [d2, 1600]]}, {idle: true, run: true, hide: true}, 'idle'); }
+
+  /* ================= 量身的軟尺：裁縫用的布尺，白底黑刻度、每十格一個紅字，前頭是一塊銅片 ================= */
+  function tape(o = {}) { const {P, R, L, poly} = mk(64, 32, 60, o), G = 60, ph = o.ph || 0, mode = o.mode || 'crawl', cut = o.cut;
+    const band = (pts) => { /* 沿著一條線畫一條 3 像素寬的布尺 */
+      for (let i = 0; i < pts.length - 1; i++) { const [x0, y0] = pts[i], [x1, y1] = pts[i + 1]; L(x0, y0, x1, y1, C.w2, 3); }
+      for (let i = 0; i < pts.length - 1; i++) { const [x0, y0] = pts[i], [x1, y1] = pts[i + 1]; L(x0, y0 - 1, x1, y1 - 1, C.w0, 1); L(x0, y0, x1, y1, C.w1, 1); }
+      for (let i = 1; i < pts.length - 1; i++) { const [x, y] = pts[i]; P.dot(...R(x, y), i % 5 ? C.tick : C.num); if (i % 5 === 0) P.dot(...R(x, y - 1), C.num); } };
+    if (mode === 'crawl') { /* 貼著地面像蛇一樣扭 */
+      P.ell(...R(32, G - 1), 26, 2, C.k1);
+      const pts = []; for (let i = 0; i <= 40; i++) { const x = 6 + i * 1.25, y = G - 5 - Math.sin(i * .38 - ph * 1.57) * 3 * (.4 + i / 50) - (i > 34 ? (i - 34) * (o.rear || 0) : 0); pts.push([x, y]); }
+      band(pts); const [hx, hy] = pts[pts.length - 1]; P.rect(...R(hx - 1, hy - 3), 3, 5, C.brass); P.dot(...R(hx + 1, hy - 3), C.brass2); P.dot(...R(hx, hy), C.brass2);
+      /* 尾巴：還捲著一小捲沒拉開 */
+      P.ell(...R(6, G - 6), 4, 4, C.w1); P.ell(...R(6, G - 6), 2, 2, C.w2); P.dot(...R(6, G - 6), C.k0);
+    } else if (mode === 'rear') { /* 抬起頭來量你 */
+      P.ell(...R(30, G - 1), 18, 2, C.k1);
+      const pts = []; for (let i = 0; i <= 44; i++) { const t = i / 44; let x, y; if (t < .5) { x = 10 + t * 2 * 22; y = G - 5 - Math.sin(t * 9 - ph) * 2; } else { const u = (t - .5) * 2; x = 32 + Math.sin(u * 2.4) * 10; y = G - 5 - u * 34; } pts.push([x, y]); }
+      band(pts); const [hx, hy] = pts[pts.length - 1]; P.rect(...R(hx - 1, hy - 3), 4, 3, C.brass); P.dot(...R(hx + 2, hy - 3), C.brass2);
+      P.ell(...R(10, G - 6), 4, 4, C.w1); P.ell(...R(10, G - 6), 2, 2, C.w2);
+    } else { /* 纏起來：一圈一圈繞成一個人的形狀，從腳纏到肩膀 */
+      const n = o.n || 6;
+      for (let k = 0; k < n; k++) { const y = G - 4 - k * 5, w = k < 4 ? 7 : k < 6 ? 8 : 6, back = [];
+        for (let i = 0; i <= 12; i++) { const a = i / 12 * Math.PI; back.push([32 - Math.cos(a) * w, y - 2 - Math.sin(a) * 1.5 + i * .3]); }
+        for (let i = 0; i < back.length - 1; i++) L(...back[i], ...back[i + 1], C.w3, 2); }
+      for (let k = 0; k < n; k++) { const y = G - 4 - k * 5, w = k < 4 ? 7 : k < 6 ? 8 : 6, pts = [];
+        for (let i = 0; i <= 14; i++) { const a = i / 14 * Math.PI; pts.push([32 - Math.cos(a) * w, y + Math.sin(a) * 1.5 - i * .25]); }
+        band(pts); }
+      const top = G - 4 - (n - 1) * 5; P.rect(...R(38, top - 6), 3, 5, C.brass); P.dot(...R(40, top - 6), C.brass2);
+      if (o.num) { P.rect(...R(42, top - 4), 1, 3, C.num); P.rect(...R(44, top - 4), 2, 1, C.num); P.rect(...R(45, top - 3), 1, 2, C.num); P.rect(...R(44, top - 2), 2, 1, C.num); }
+    }
+    if (cut) { L(30, G - 9, 34, G - 3, C.k0, 1); }
+    P.outline(C.O); return P.c; }
+  function tapeSheet() { const fr = [], add = (o) => fr.push(tape(o)) - 1;
+    const c = [0, 1, 2, 3].map((k) => add({ph: k}));
+    const r0 = add({mode: 'crawl', ph: 1, rear: 1.2}), r1 = add({mode: 'rear', ph: 0}), r2 = add({mode: 'rear', ph: 1, b: -1});
+    const w = [2, 4, 6, 7].map((n) => add({mode: 'wrap', n})), wn = add({mode: 'wrap', n: 7, num: true});
+    const hu = add({ph: 2, cut: true, tilt: .05}), d0 = add({ph: 0, cut: true, tilt: .1}), d1 = add({mode: 'crawl', ph: 0, cut: true, b: 2}), d2 = add({mode: 'crawl', ph: 2, cut: true, b: 3, tilt: -.05});
+    return sheet(64, fr, {crawl: c.map((i) => [i, 120]), rear: [[r0, 140], [r1, 200], [r2, 400]], wrap: [[w[0], 90], [w[1], 90], [w[2], 90], [w[3], 200], [wn, 1200]], hurt: [[hu, 200]], death: [[d0, 120], [d1, 180], [d2, 1600]]}, {crawl: true, rear: true}, 'crawl'); }
+
+  return {bowlSheet, potSheet, kidSheet, tapeSheet, chopTex, C};
+})();
+
+/* ================= v0.30：尾七・你家的廚房 —— 腳尾飯、滾粥的鍋、小時候的你、量身的軟尺 ================= */
+const V30T = ['wanku', 'guozhou', 'xiaoshi', 'ruanchi'];
+v24Sheet('wanku', V30ART.bowlSheet(), 1.7, 1);
+v24Sheet('guozhou', V30ART.potSheet(), 2.6, 1);
+v24Sheet('xiaoshi', V30ART.kidSheet(), 1.5, 1);
+v24Sheet('ruanchi', V30ART.tapeSheet(), 2.6, 1);
+const V30 = {init: false, shots: [], pools: []};
+function v30Init() { if (V30.init) return; V30.init = true;
+  Object.assign(ETYPES, {
+    wanku: {sheet: 'wanku', w: 1.7, h: 1.7, hp: 4, r: .36, speed: 2.8, talY: .55, burnCol: 0xf6f2e8, splat: 0x232020},
+    guozhou: {sheet: 'guozhou', w: 2.6, h: 2.6, hp: 9, r: .6, speed: 1.6, talY: .45, burnCol: 0xf6f2e8, splat: 0x121010},
+    xiaoshi: {sheet: 'xiaoshi', w: 1.5, h: 1.5, hp: 3, r: .32, speed: 4.4, talY: .55, burnCol: 0xece4d6, splat: 0x232020},
+    ruanchi: {sheet: 'ruanchi', w: 2.6, h: 2.6, hp: 6, r: .45, speed: 3.1, talY: .25, burnCol: 0xddd6c6, splat: 0x232020}}); }
+Object.assign(WCOST, {wanku: 1.5, guozhou: 2.2, xiaoshi: 1.0, ruanchi: 1.6}); WONE.push('xiaoshi', 'guozhou'); ELITE_NO.push('xiaoshi');
+
+/* ---------- 尾七的戰鬥房 ---------- */
+CHAPTERS[6].waves = [W2([['wanku', 2], ['puppet', 1]], [['ruanchi', 1], ['guozhou', 1], ['xiaoshi', 1]]), W2([['guozhou', 1], ['wanku', 1], ['bride', 1]], [['ruanchi', 2], ['paper', 1], ['xiaoshi', 1]])];
+
+/* ---------- 圖鑑 ---------- */
+const V30BEST = [
+  {k: 'wanku', sheet: 'wanku', anim: 'aim', name: '腳尾飯', ch: 6, lore: '人剛走的時候，要在他腳邊放一碗飯，一顆蛋，兩支筷子直直插在飯上。沒有人吃。後來它自己飄起來了。', tip: '它會繞著你飄，筷子拔起來、對準你的時候，地上有一條白線。往旁邊走一步，筷子就射空了。'},
+  {k: 'guozhou', sheet: 'guozhou', anim: 'boil', name: '滾粥的鍋', ch: 6, lore: '灶上那一鍋鹹粥，從你死的那天一直滾到現在。鍋蓋一直跳，因為裡面有人在推。', tip: '鍋蓋跳得很兇的時候，它要把粥倒出來了。滾燙的粥會往你這邊流成一條，地上先出現圈，不要站在裡面。'},
+  {k: 'xiaoshi', sheet: 'xiaoshi', anim: 'hide', name: '小時候的你', ch: 6, lore: '七歲那年，你躲在灶腳後面，娘找了你一整個下午。她到最後都沒有說找到了。', tip: '他不會打你，也打不到他。他躲起來數數的時候，衝刺過去抓住他，娘會跟你說一句話，你也會回一點血。太久沒抓到，他就不見了。'},
+  {k: 'ruanchi', sheet: 'ruanchi', anim: 'wrap', name: '量身的軟尺', ch: 6, lore: '你死前三天，娘就買了七疋白布。她拿著這條軟尺，趁你睡著的時候量過你。', tip: '它在地上扭著爬過來，碰到你就一圈一圈纏上來量你的身。被纏住的時候按衝刺掙脫，量完了會受傷。'}];
+function v30Best() { try { BESTIARY.length; } catch (e) { return; }
+  for (const b of V30BEST) if (!BESTIARY.some((o) => o.k === b.k)) { const i = BESTIARY.findIndex((o) => o.k === 'niang'); BESTIARY.splice(i < 0 ? BESTIARY.length : i, 0, b); } }
+
+/* ---------- 聲音 ---------- */
+const sfx30 = {
+  clink() { if (!AC) return; const t = AC.currentTime; tone('triangle', 2400, t, .002, .08, .25, master, .2); tone('sine', 3300, t + .03, .002, .05, .2, master, .15); },
+  shoot() { if (!AC) return; const t = AC.currentTime; noise(t, 'highpass', 2600, 1, .22, .005, .18, master, .12, 900); },
+  lid() { if (!AC) return; const t = AC.currentTime; for (let k = 0; k < 3; k++) tone('square', 160 + Math.random() * 60, t + k * .06, .002, .05, .04, master, .03); noise(t, 'bandpass', 1200, 3, .12, .002, .1, master, .2); },
+  hiss() { if (!AC) return; const t = AC.currentTime; noise(t, 'highpass', 1800, 1, .3, .05, .4, master, 1.1, 600); tone('sine', 90, t, .05, .2, .8, master, .6); },
+  giggle() { if (!AC) return; const t = AC.currentTime; for (let k = 0; k < 4; k++) tone('sine', 880 - k * 60 + Math.random() * 40, t + k * .09, .01, .05, .07, master, .06); },
+  count() { if (!AC) return; const t = AC.currentTime; tone('sine', 660, t, .01, .05, .25, master, .2); tone('sine', 664, t, .01, .04, .25, master, .2); },
+  found() { if (!AC) return; const t = AC.currentTime; tone('sine', 392, t, .05, .1, 1.4, master, 1.2); tone('sine', 494, t + .25, .05, .08, 1.4, master, 1.2); tone('sine', 587, t + .5, .05, .06, 1.6, master, 1.4); },
+  tick() { if (!AC) return; const t = AC.currentTime; tone('square', 1800, t, .001, .04, .02, master, .015); },
+  snap() { if (!AC) return; const t = AC.currentTime; noise(t, 'bandpass', 2200, 2, .3, .002, .12, master, .1, 800); } };
+
+/* ---------- 小東西 ---------- */
+const chopTex30 = (() => { const t = new THREE.CanvasTexture(V30ART.chopTex()); t.magFilter = t.minFilter = THREE.NearestFilter; return t; })();
+const inB30 = (x, z, m = .7) => x > bounds.minX + m && x < bounds.maxX - m && z > bounds.minZ + m && z < bounds.maxZ - m;
+/* 一支飛出去的筷子 */
+function v30Shot(x, z, vx, vz) { const m = new THREE.Sprite(new THREE.SpriteMaterial({map: chopTex30, transparent: true, depthWrite: false})); m.scale.set(1.1, .15, 1);
+  m.material.rotation = Math.atan2(-vz * .72, vx); m.position.set(x, .85, z); scene.add(m); V30.shots.push({x, z, vx, vz, life: 1.3, m}); }
+/* 一灘滾燙的粥：先出一圈白線，再燒起來 */
+function v30Pool(x, z, r, delay) { const m = hzMesh(hzDisc, 0xf2ecd8, 0, false), g = hzMesh(hzRing, 0xfff4dc, 0); m.position.set(x, .035, z); g.position.set(x, .04, z); m.scale.setScalar(r); g.scale.setScalar(r);
+  V30.pools.push({x, z, r, age: -delay - .45, life: 4.8, m, g, tick: 0}); }
+function v30Clear() { for (const s of V30.shots) scene.remove(s.m); for (const p of V30.pools) scene.remove(p.m, p.g); V30.shots.length = 0; V30.pools.length = 0; }
+const updateHazards30 = updateHazards; updateHazards = function (dt) { const out = updateHazards30.apply(this, arguments);
+  for (let i = V30.shots.length - 1; i >= 0; i--) { const s = V30.shots[i]; s.life -= dt; s.x += s.vx * dt; s.z += s.vz * dt; s.m.position.set(s.x, .85, s.z);
+    let dead = s.life <= 0 || !inB30(s.x, s.z, .2);
+    if (!dead && S.mode === 'run' && P.dashT <= 0 && Math.hypot(P.x - s.x, P.z - s.z) < .42) { hurtPlayer({x: s.x - s.vx * .05, z: s.z - s.vz * .05}); dead = true;
+      if (!seen.wankuHit) { seen.wankuHit = true; toast('筷子插在你身上。<small>它對準你的時候，往旁邊走一步。</small>', 2400); } }
+    if (dead) { burst(s.x, .8, s.z, 3, 'spark'); scene.remove(s.m); V30.shots.splice(i, 1); } }
+  for (let i = V30.pools.length - 1; i >= 0; i--) { const p = V30.pools[i]; p.age += dt;
+    if (p.age < 0) { p.g.material.opacity = .25 + .35 * Math.abs(Math.sin(T * 14)); p.m.material.opacity = 0; continue; }
+    const k = p.age / p.life; p.g.material.opacity = Math.max(0, .35 * (1 - k * 2)); p.m.material.opacity = .85 * Math.min(1, p.age * 6) * (1 - k * k);
+    if (Math.random() < dt * 5) wisp(p.x + (Math.random() - .5) * p.r * 1.4, .15, p.z + (Math.random() - .5) * p.r, 0xfff4e4, .2, .7, .8);
+    p.tick -= dt; if (S.mode === 'run' && k < .85 && P.dashT <= 0 && p.tick <= 0 && Math.hypot(P.x - p.x, P.z - p.z) < p.r * .88) { p.tick = .9; hurtPlayer({x: p.x, z: p.z});
+      if (!seen.guozhouBurn) { seen.guozhouBurn = true; toast('粥是滾的。<small>鍋蓋跳得很兇的時候，離開它前面。</small>', 2400); } }
+    if (k >= 1) { scene.remove(p.m, p.g); V30.pools.splice(i, 1); } }
+  return out; };
+
+/* 娘找到你的時候說的話 */
+const NIANG30 = ['「阿生，好了沒？娘要開始找囉。」', '「躲在灶腳後面喔？娘看到你的腳了。」', '「天黑了，不要躲了，出來吃飯。」', '「你再躲，娘就找不到你了。」', '「找到了。……這次換娘躲，你不要找。」'];
+function v30FarSpot(e) { let best = null, bd = -1; for (let k = 0; k < 10; k++) { const x = bounds.minX + 1 + Math.random() * (bounds.maxX - bounds.minX - 2), z = bounds.minZ + 1 + Math.random() * (bounds.maxZ - bounds.minZ - 2), d = Math.hypot(x - P.x, z - P.z) - Math.hypot(x - e.x, z - e.z) * .3; if (d > bd) { bd = d; best = {x, z}; } } return best; }
+
+/* ---------- 牠們的動作 ---------- */
+function v30AI(e, dt, dx, dz, d, ux, uz) { let mvx = 0, mvz = 0, tint = 0; e.moving = false;
+  if (e.type === 'wanku') {
+    if (!e.tl) { e.tl = hzMesh(tieGeo, 0xfff0d0, 0); e.extra = [e.tl]; e.cd = Math.max(e.cd, 1.4 + Math.random()); e.strafe = e.strafe || (Math.random() < .5 ? 1 : -1); }
+    if (e.state === 'chase') { e.face = dx > 0 ? 1 : -1; e.tl.material.opacity = 0;
+      if (d > 5.2) { mvx = ux * e.speed; mvz = uz * e.speed; } else if (d < 3) { mvx = -ux * e.speed * .8; mvz = -uz * e.speed * .8; }
+      else { mvx = -uz * e.speed * .75 * e.strafe; mvz = ux * e.speed * .75 * e.strafe; if (!inB30(e.x + mvx * .4, e.z + mvz * .4)) e.strafe *= -1; }
+      e.moving = true; if (e.cd <= 0 && d < 9) { e.state = 'aim'; e.t = .8; e.ax = ux; e.az = uz; sfx30.clink(); } }
+    else if (e.state === 'aim') { e.face = e.ax > 0 ? 1 : -1; tint = e.t < .25 ? 1 : 0; const k = clamp(1 - e.t / .8, 0, 1);
+      if (e.t > .3) { e.ax = ux; e.az = uz; } /* 最後一下鎖住方向 */
+      tieLine(e.tl, e.x, e.z, e.x + e.ax * 10, e.z + e.az * 10, .05); e.tl.scale.z = 1.4; e.tl.material.opacity = .03 + .13 * k;
+      if (e.t <= 0) { e.tl.material.opacity = 0; for (const sp of [-.07, .07]) { const c = Math.cos(sp), s = Math.sin(sp), vx = e.ax * c - e.az * s, vz = e.ax * s + e.az * c; v30Shot(e.x + vx * .5, e.z + vz * .5, vx * 12, vz * 12); }
+        sfx30.shoot(); e.state = 'shoot'; e.t = .9; e.cd = 2.6 + Math.random() * 1.2; } }
+    else if (e.state === 'shoot') { e.face = dx > 0 ? 1 : -1; if (e.t <= 0) e.state = 'chase'; }
+    else { e.tl.material.opacity = 0; if (e.t <= 0) e.state = 'chase'; }
+  } else if (e.type === 'guozhou') {
+    if (!e.init30) { e.init30 = true; e.cd = Math.max(e.cd, 2 + Math.random()); }
+    if (e.state === 'chase') { e.face = dx > 0 ? 1 : -1; const hop = Math.max(0, Math.sin(T * 5 + e.x)); if (d > 2.4) { mvx = ux * e.speed * hop * 1.6; mvz = uz * e.speed * hop * 1.6; e.moving = hop > .1; }
+      if (Math.random() < dt * .7) sfx30.lid();
+      if (e.cd <= 0 && d < 5.5) { e.state = 'boil'; e.t = 1.0; e.ax = ux; e.az = uz; sfx30.lid(); sfx.windup(); } }
+    else if (e.state === 'boil') { e.face = e.ax > 0 ? 1 : -1; tint = e.t < .3 ? 1 : 0; if (Math.random() < dt * 10) sfx30.tick(); if (Math.random() < .3) wisp(e.x, 1.4, e.z, 0xfff4e4, .3, .6, 1.2);
+      if (e.t > .45) { e.ax = ux; e.az = uz; }
+      if (e.t <= 0) { e.state = 'spill'; e.t = .9; sfx30.hiss(); S.shake = Math.max(S.shake, .15);
+        for (let k = 0; k < 3; k++) { const dd = 1.3 + k * 1.15, x = clamp(e.x + e.ax * dd, bounds.minX + .6, bounds.maxX - .6), z = clamp(e.z + e.az * dd, bounds.minZ + .6, bounds.maxZ - .6); if (V30.pools.length < 12) v30Pool(x, z, .9 + k * .12, k * .12); } } }
+    else if (e.state === 'spill') { if (e.t <= 0) { e.state = 'recover'; e.t = .6; e.cd = 4 + Math.random() * 1.5; } }
+    else if (e.t <= 0) e.state = 'chase';
+  } else if (e.type === 'xiaoshi') { e.kvx = 0; e.kvz = 0;
+    if (!e.init30) { e.init30 = true; e.life30 = 16; e.state = 'run'; e.goal = v30FarSpot(e); if (!seen.xiaoshi) { seen.xiaoshi = true; toast('灶腳後面有個小孩在數數。<small>那是你。去抓他。</small>', 2800); } }
+    e.life30 -= dt; if (!enemies.some((o) => o.alive && o !== e && o.type !== 'xiaoshi')) e.life30 = Math.min(e.life30, 3);
+    if (e.state !== 'caught' && e.life30 <= 0) { e.gone30 = true; toast('他躲起來了。<small>你找不到他。</small>', 1600); hitEnemy(e, 999, 0, 0, 0); return [0, 0, 0]; }
+    if (e.state !== 'caught' && d < e.r + .5 && S.mode === 'run') { e.state = 'caught'; e.t = 1.5; e.face = dx > 0 ? 1 : -1; sfx30.found();
+      const n = (S.kidN = (S.kidN || 0) + 1), line = n >= 4 && Math.random() < .5 ? NIANG30[4] : NIANG30[Math.floor(Math.random() * 4)];
+      toast(`抓到了。<small>娘的聲音從灶後面傳來：${line}</small>`, 3200); P.hp = Math.min(P.maxHp, P.hp + 1); hudHp(); ringFx(e.x, e.z, 1.2, 0xfff4e4, .6); return [0, 0, 0]; }
+    if (e.state === 'run' || e.state === 'chase') { const g = e.goal || (e.goal = v30FarSpot(e)), gx = g.x - e.x, gz = g.z - e.z, gd = Math.hypot(gx, gz);
+      if (gd < .4) { e.state = 'hide'; e.t = 2 + Math.random() * 2; sfx30.count(); } else { e.face = gx > 0 ? 1 : -1; mvx = gx / gd * e.speed; mvz = gz / gd * e.speed; e.moving = true; if (Math.random() < dt * 1.5) sfx30.giggle(); } }
+    else if (e.state === 'hide') { e.face = dx > 0 ? 1 : -1; if (Math.random() < dt * 1.2) sfx30.count();
+      if (d < 2.6) { e.state = 'peek'; e.t = .45; sfx30.giggle(); } else if (e.t <= 0) { e.goal = v30FarSpot(e); e.state = 'run'; } }
+    else if (e.state === 'peek') { if (e.t <= 0) { e.goal = v30FarSpot(e); e.state = 'run'; } }
+    else if (e.state === 'caught') { if (e.t <= 0) { e.gone30 = true; hitEnemy(e, 999, 0, 0, 0); } }
+    else if (e.t <= 0) { e.state = 'run'; e.goal = v30FarSpot(e); }
+  } else if (e.type === 'ruanchi') {
+    if (!e.init30) { e.init30 = true; e.cd = Math.max(e.cd, .8); }
+    if (e.state === 'chase') { e.face = dx > 0 ? 1 : -1; const wig = .7 + .3 * Math.sin(T * 9 + e.x * 3); mvx = (ux + -uz * Math.sin(T * 4 + e.z) * .4) * e.speed * wig; mvz = (uz + ux * Math.sin(T * 4 + e.z) * .4) * e.speed * wig; e.moving = true;
+      if (d < 1.1 && e.cd <= 0 && P.dashT <= 0 && P.inv <= 0 && S.mode === 'run') { e.state = 'rear'; e.t = .35; sfx30.snap(); } }
+    else if (e.state === 'rear') { e.face = dx > 0 ? 1 : -1; tint = 1;
+      if (e.t <= 0) { if (d < 1.5 && P.dashT <= 0 && S.mode === 'run') { e.state = 'wrap'; e.t = 1.7; e.tk = 0; e.wrapAt = T;
+          if (!seen.ruanchi) { seen.ruanchi = true; toast('軟尺一圈一圈纏上來，在量你。<small>按衝刺掙脫。量完就來不及了。</small>', 2600); } }
+        else { e.state = 'recover'; e.t = .5; e.cd = 1.2; } } }
+    else if (e.state === 'wrap') { e.kvx = 0; e.kvz = 0; e.x = P.x; e.z = P.z + .06; e.face = P.face || 1; P.bindT = Math.max(P.bindT || 0, .2); P.bindNote = T + .5;
+      e.tk -= dt; if (e.tk <= 0) { e.tk = .3; sfx30.tick(); }
+      if (P.dashT > 0 && T - e.wrapAt > .08) { e.state = 'flung'; e.t = 1.1; P.bindT = 0; const a = Math.random() * 6.28; e.kvx = Math.cos(a) * 7; e.kvz = Math.sin(a) * 7; sfx30.snap(); scrap(e.x, .6, e.z, 0xf6f2e8, .8); }
+      else if (e.t <= 0) { const ch = 4 + Math.floor(Math.random() * 2), cun = Math.floor(Math.random() * 10); hurtPlayer(e); P.bindT = .3;
+        toast(`量好了。<small>${'零一二三四五六七八九'[ch]}尺${cun ? '零一二三四五六七八九'[cun] + '寸' : ''}。</small>`, 1600); e.state = 'recover'; e.t = .8; e.cd = 3; const a = Math.random() * 6.28; e.kvx = Math.cos(a) * 4; e.kvz = Math.sin(a) * 4; } }
+    else if (e.state === 'flung') { if (e.t <= 0) { e.state = 'chase'; e.cd = 1.5; } }
+    else if (e.t <= 0) e.state = 'chase';
+  }
+  return [mvx, mvz, tint];
+}
+function v30Anim(e) {
+  if (e.type === 'wanku') return e.state === 'aim' ? 'aim' : e.state === 'shoot' ? 'shoot' : 'float';
+  if (e.type === 'guozhou') return e.state === 'boil' ? 'boil' : e.state === 'spill' ? 'spill' : e.moving ? 'hop' : 'idle';
+  if (e.type === 'xiaoshi') return e.state === 'caught' ? 'caught' : e.state === 'hide' || e.state === 'peek' ? 'hide' : e.moving ? 'run' : 'idle';
+  if (e.type === 'ruanchi') return e.state === 'wrap' ? 'wrap' : e.state === 'rear' ? 'rear' : e.state === 'flung' ? 'hurt' : 'crawl';
+  return null;
+}
+const v24AI30 = v24AI; v24AI = function (e) { return V30T.includes(e.type) ? v30AI.apply(this, arguments) : v24AI30.apply(this, arguments); };
+const v24Anim30 = v24Anim; v24Anim = function (e) { return v30Anim(e) || v24Anim30(e); };
+
+/* 小時候的你打不到，只能抓 */
+const hitEnemy30 = hitEnemy; hitEnemy = function (e, dmg, nx, nz, kb) {
+  if (e && e.alive && dmg < 900 && e.type === 'xiaoshi') { if (e.state === 'hide') { e.state = 'peek'; e.t = .2; }
+    if (!seen.xiaoshiHit) { seen.xiaoshiHit = true; toast('打不到他。<small>他只是在跟娘玩捉迷藏。走過去抓住他。</small>', 2200); } return; }
+  return hitEnemy30.call(this, e, dmg, nx, nz, kb); };
+/* 腳尾飯碎掉，筷子掉一地 */
+const v19Kill30 = v19Kill; v19Kill = function (e) { if (e && e.type === 'xiaoshi' && e.gone30) { e.noDrop = true; }
+  v19Kill30.apply(this, arguments); if (!e || area !== 'run') return;
+  if (e.type === 'wanku') { sfx30.clink(); burst(e.x, .6, e.z, 6, 'spark'); }
+  if (e.type === 'guozhou' && V30.pools.length < 12) { sfx30.hiss(); v30Pool(e.x, e.z, 1.2, 0); } };
+
+const enterRoom30 = enterRoom; enterRoom = function () { v30Init(); v30Clear(); const out = enterRoom30.apply(this, arguments); v30Best(); return out; };
+const bestiaryPanel30 = bestiaryPanel; bestiaryPanel = function () { v30Init(); v30Best(); return bestiaryPanel30.apply(this, arguments); };
+
 /* ================= menus：啟動畫面、標題選單、章節選擇、設定、暫停 ================= */
 const MENU_LAYERS = ['splash', 'pressLayer', 'titleLayer', 'panelLayer', 'introLayer', 'vidLayer', 'chapterCard', 'pauseLayer'];
 function screen(name) { for (const id of MENU_LAYERS) $(id).hidden = id !== name; const m = name && $(name).querySelector('.mlist button:not(:disabled), .chitem:not(:disabled), button'); if (m) setTimeout(() => m.focus(), 30); }
@@ -6577,7 +6883,7 @@ function updateEnemy(e, dt) {
           if (Math.hypot(P.x - (e.x + lx * k), P.z - (e.z + lz * k)) < .7 && P.dashT <= 0) { hurtPlayer(e); P.vx -= lx / L * 10; P.vz -= lz / L * 10; }
           sfx.dbell(); e.tl.material.opacity = 0; e.state = 'recover'; e.t = .5; } }
       else if (e.t <= 0) e.state = 'chase'; }
-  } else if (e.type === 'zhima' || e.type === 'zhicuo' || e.type === 'jianghu' || V26T.includes(e.type) || V27T.includes(e.type) || V28T.includes(e.type) || V29T.includes(e.type)) { [mvx, mvz, tint] = v24AI(e, dt, dx, dz, d, ux, uz);
+  } else if (e.type === 'zhima' || e.type === 'zhicuo' || e.type === 'jianghu' || V26T.includes(e.type) || V27T.includes(e.type) || V28T.includes(e.type) || V29T.includes(e.type) || V30T.includes(e.type)) { [mvx, mvz, tint] = v24AI(e, dt, dx, dz, d, ux, uz);
   } else if (e.type === 'jiangshi') {
     e.hopT = (e.hopT || 0) - dt;
     if (e.hopT <= 0) { e.big = d < 4 && Math.random() < .35; e.hopDur = e.big ? .95 : .62; e.hopT = e.hopDur; e.hdx = ux; e.hdz = uz; if (!(e.hurtA > 0)) playAnim(e.an, 'hop', true); e.face = dx > 0 ? 1 : -1; if (e.big) sfx.windup(); else if (d < 9) sfx.land(); }
