@@ -11,6 +11,24 @@
 
 ---
 
+## 2026-12-06（v0.35）
+- 做了：Steam 版的基本功，加上桌面版程式（`desktop/`，說明見 `desktop/README.md`；圖：`art/screenshots/desktop-title-v0.35.png`、`settings-v0.35.png`、`keybind-v0.35.png`）。
+  - 桌面版：用 Electron 包成 Windows 程式，完全離線（three.js、字型、影片都放在程式資料夾裡）。
+    - 存檔寫成檔案：`%APPDATA%\SeventhFuneral\saves`，可以直接設 Steam Auto-Cloud。
+    - 錯誤寫進 `logs\game.log`；畫面當掉會自動重開。
+    - 舊顯卡開不了 WebGL 時，改用軟體繪圖，不會黑屏。
+    - 標題選單多了「離開遊戲」。
+  - 一開就是全螢幕。F11、Alt+Enter 或設定裡切換。
+  - 手把（Xbox 配置）。選單也能用手把操作。被打到會震動，設定裡可以關。
+  - 按鍵自訂：設定 → 按鍵設定。改了之後，操作說明會跟著變。
+  - 音量分成主音量、音樂、音效三條。
+  - 切出遊戲（Alt+Tab、Steam 介面）會自動暫停。
+  - 製作群加上開放授權（three.js、Noto 字型、IBM Plex Mono）。
+  - 標題選單在 720p 也放得下了；左下角的版本字從 v0.16 改成 v0.35。
+  - 程式圖示：遺照的圓框加一個「七」（`desktop/build/icon.png`）。
+- 卡在：製作群的名字還是「（你的名字）」。Steam 介面（Shift+Tab）要實際上傳後才測得到。
+- 下週：自己打一輪全程，記下每區時間；申請 Steamworks。
+
 ## 2026-12-06（v0.34）
 - 做了：原型 v0.34，鬼神房（圖：`art/screenshots/deity-wuchang-v0.34.png`、`deity-niuma-v0.34.png`、`deity-panguan-v0.34.png`）。
   - 每一輪約一半的機率，地圖上會有一間鬼神房。房裡擺著一樣東西，不碰就不會開打，碰了門會鎖上。戰鬥房要先清完才能碰。

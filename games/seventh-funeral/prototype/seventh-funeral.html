@@ -1400,8 +1400,8 @@ function initAudio() {
   if (AC) { AC.resume(); return; }
   try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
   const comp = AC.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 4; comp.connect(AC.destination);
-  master = AC.createGain(); master.gain.value = SET.master; master.connect(comp);
-  music = AC.createGain(); music.gain.value = .6 * SET.music; music.connect(master);
+  outG = AC.createGain(); outG.gain.value = SET.master; outG.connect(comp); master = AC.createGain(); master.gain.value = SET.sfx == null ? 1 : SET.sfx; master.connect(outG);
+  music = AC.createGain(); music.gain.value = .6 * SET.music; music.connect(outG);
   rev = AC.createConvolver(); rev.buffer = impulse(2.8, 2.2); const rg = AC.createGain(); rg.gain.value = .5; rev.connect(rg); rg.connect(master);
   noiseBuf = AC.createBuffer(1, AC.sampleRate * 2, AC.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   distCurve = new Float32Array(512); for (let i = 0; i < 512; i++) { const x = i / 256 - 1; distCurve[i] = Math.tanh(2.4 * x); }
@@ -2102,7 +2102,7 @@ function updateEighth(dt) {
   const n = S.nail;
   if (n && area === 'run') {
     if (n.pull > 0) { n.pull -= dt; n.m.position.y = 1.12 + (1.6 - n.pull) * .25 + (Math.random() - .5) * .03; n.hd.position.y = n.m.position.y + .32; S.shake = Math.max(S.shake, .12); if (Math.random() < dt * 20) burst(0, 1.2, -2.2, 1, 'spark'); if (n.pull <= 0) nailDone(); }
-    if (nearNail() && S.mode === 'run') { ui.prompt.hidden = false; ui.prompt.textContent = `${coarse ? '攻' : 'E'}　拔起鎮魂釘`; }
+    if (nearNail() && S.mode === 'run') { ui.prompt.hidden = false; ui.prompt.textContent = `${coarse ? '攻' : useLabel35()}　拔起鎮魂釘`; }
   }
   if (!S.fragItem && S.fragQueue && S.fragQueue.length && area === 'run' && S.mode === 'run') { const k = S.fragQueue.length; spawnFrag(k % 2 ? -1.3 : 1.3, -.4, S.fragQueue.shift()); }
   if (S.tk) updateKitchen(dt);
@@ -2959,7 +2959,7 @@ function v19Update(dt) {
     if (sq) { sq.got = true; toast('撿到一隻小小的紅鞋。<small>回去找阿弟。</small>', 2600); } else { S.quests.shoe = {got: true, early: true}; toast('撿到一隻小小的紅鞋。<small>是小孩子穿的。上面還有溫度。</small>', 2600); } sfx.chime(); hudQuests(); }
   if (S.shoeM && Math.random() < .1) wisp(S.shoeM.x, .3, S.shoeM.z, 0xff5a4a, .2, .5, .5);
   S.rnear = null; let nd = 9; for (const n of S.rnpcs || []) { if (!n.name) continue; const d = Math.hypot(n.x - P.x, n.z - P.z); if (d < 1.6 && d < nd) { nd = d; S.rnear = n; } }
-  if (S.rnear && !S.npcFight) { ui.prompt.hidden = false; ui.prompt.textContent = `${coarse ? '攻' : 'E'}　${npcVerb(S.rnear)}`; } else if (!S.nail) ui.prompt.hidden = true;
+  if (S.rnear && !S.npcFight) { ui.prompt.hidden = false; ui.prompt.textContent = `${coarse ? '攻' : useLabel35()}　${npcVerb(S.rnear)}`; } else if (!S.nail) ui.prompt.hidden = true;
 }
 
 /* ================= v0.20：畫面重做 —— A 真的喪事現場 × B 紙紮 × C 版畫 =================
@@ -7157,6 +7157,171 @@ const roomCleared34 = roomCleared; roomCleared = function () { const R = curRoom
       if (S.mode === 'run' && n > 3) { if (!(S.rnpcs || []).some((q) => q.obj && q.R === R)) spawnObjs32(R, true); return; } setTimeout(tick, 400); }; setTimeout(tick, 400); }
   return out; };
 
+/* ================= v0.35：上架前的基本功 —— 手把、全螢幕、音效音量、按鍵自訂、桌面版存檔與錯誤紀錄 =================
+   網頁版也吃得到這些。桌面版（Electron）多一個 window.sfNative：存檔寫成檔案（給 Steam Cloud 同步）、錯誤寫進 log、離開遊戲。 */
+const NATIVE = window.sfNative || null;
+if (SET.sfx == null) SET.sfx = 1;
+if (SET.fs == null) SET.fs = !!NATIVE;
+if (!SET.keymap || typeof SET.keymap !== 'object') SET.keymap = {};
+if (SET.rumble == null) SET.rumble = true;
+
+/* ---------- 桌面版：存檔同步成檔案、錯誤寫 log ---------- */
+if (NATIVE) {
+  const set0 = Storage.prototype.setItem, rm0 = Storage.prototype.removeItem, mine = (k) => /^(seventh-funeral|sf_)/.test(k);
+  Storage.prototype.setItem = function (k, v) { set0.call(this, k, v); if (this === window.localStorage && mine(k)) try { NATIVE.save(k, String(v)); } catch (e) {} };
+  Storage.prototype.removeItem = function (k) { rm0.call(this, k); if (this === window.localStorage && mine(k)) try { NATIVE.remove(k); } catch (e) {} };
+  addEventListener('error', (e) => { try { NATIVE.log(`[error] ${e.message} @ ${e.filename}:${e.lineno}:${e.colno}\n${(e.error && e.error.stack) || ''}`); } catch (x) {} });
+  addEventListener('unhandledrejection', (e) => { try { NATIVE.log(`[promise] ${(e.reason && (e.reason.stack || e.reason.message)) || e.reason}`); } catch (x) {} });
+  try { NATIVE.log(`[start] v0.35 ${navigator.userAgent}`); } catch (e) {}
+}
+
+/* ---------- 聲音：主音量 → (音樂、音效) ---------- */
+let outG = null;
+const applySettings35 = applySettings; applySettings = function () { const out = applySettings35.apply(this, arguments);
+  if (AC && outG) { outG.gain.value = SET.master; master.gain.value = SET.sfx; }
+  fsApply35(); return out; };
+
+/* ---------- 全螢幕 ---------- */
+function fsApply35() { const want = !!SET.fs;
+  if (NATIVE) { try { NATIVE.setFullscreen(want); } catch (e) {} return; }
+  const on = !!document.fullscreenElement; if (want === on) return;
+  try { const p = want ? document.documentElement.requestFullscreen() : document.exitFullscreen(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+addEventListener('fullscreenchange', () => { if (NATIVE) return; const on = !!document.fullscreenElement; if (on !== !!SET.fs) { SET.fs = on; try { localStorage.setItem(SET_KEY, JSON.stringify(SET)); } catch (e) {} } });
+addEventListener('keydown', (e) => { if ((e.code === 'F11' || (e.code === 'Enter' && e.altKey)) && !e.repeat) { e.preventDefault(); e.stopImmediatePropagation(); SET.fs = !SET.fs; saveSettings(); } }, true);
+
+/* ---------- 按鍵自訂 ---------- */
+const ACT35 = [['up', 'KeyW', '往上'], ['down', 'KeyS', '往下'], ['left', 'KeyA', '往左'], ['right', 'KeyD', '往右'], ['atk', 'KeyJ', '攻擊'], ['dash', 'Space', '衝刺'], ['tal', 'KeyK', '定身符'], ['wail', 'KeyL', '哭喪'], ['use', 'KeyE', '互動・交談']];
+const RESERVED35 = ['Escape', 'F11', 'Enter', 'Digit1', 'Digit2', 'Digit3', 'Digit4', 'KeyR', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Minus', 'Equal', 'Tab', 'MetaLeft', 'MetaRight'];
+let KMAP35 = {}, bindWait35 = null;
+function keyName35(c) { if (!c) return '—'; const m = {Space: '空白鍵', ShiftLeft: '左 Shift', ShiftRight: '右 Shift', ControlLeft: '左 Ctrl', ControlRight: '右 Ctrl', AltLeft: '左 Alt', AltRight: '右 Alt', Backquote: '`', Semicolon: ';', Quote: "'", Comma: ',', Period: '.', Slash: '/', BracketLeft: '[', BracketRight: ']', Backslash: '\\', CapsLock: 'Caps'};
+  return m[c] || c.replace(/^Key/, '').replace(/^Digit/, '').replace(/^Numpad/, '數字鍵 '); }
+const codeOf35 = (a) => SET.keymap[a] || ACT35.find((x) => x[0] === a)[1];
+function buildKmap35() { KMAP35 = {}; const used = new Set();
+  for (const [a, d] of ACT35) { const c = SET.keymap[a]; if (c && c !== d) { KMAP35[c] = d; used.add(c); } }
+  for (const [a, d] of ACT35) { const c = SET.keymap[a]; if (c && c !== d && !used.has(d)) KMAP35[d] = null; } }
+buildKmap35();
+function remap35(e) {
+  if (e.__sf) return;
+  if (bindWait35 && e.type === 'keydown') { e.preventDefault(); e.stopImmediatePropagation(); const a = bindWait35; bindWait35 = null;
+    if (e.code !== 'Escape' && !RESERVED35.includes(e.code)) { for (const [b] of ACT35) if (b !== a && codeOf35(b) === e.code) SET.keymap[b] = codeOf35(a); SET.keymap[a] = e.code;
+      for (const [b, d] of ACT35) if (SET.keymap[b] === d) delete SET.keymap[b]; buildKmap35(); saveSettings(); }
+    keysPanelRefresh35(); return; }
+  if (bindWait35) { e.stopImmediatePropagation(); return; }
+  const to = KMAP35[e.code]; if (to === undefined) return;
+  e.preventDefault(); e.stopImmediatePropagation(); if (!to) return;
+  const ev = new KeyboardEvent(e.type, {code: to, key: e.key, repeat: e.repeat, bubbles: true}); ev.__sf = true; dispatchEvent(ev); }
+addEventListener('keydown', remap35, true); addEventListener('keyup', remap35, true);
+function keysPanel35(back) {
+  panel('CONTROLS', '按鍵設定', `<div class="keybind" id="kb35"></div><p class="setnote">點一下要改的動作，再按新的鍵。Esc 取消。方向鍵、Esc、數字 1–4、R 不能改。</p>`, back, '<button class="btn" id="kbReset">恢復預設</button>');
+  $('kbReset').onclick = () => { SET.keymap = {}; buildKmap35(); saveSettings(); keysPanelRefresh35(); }; keysPanelRefresh35(); }
+function keysPanelRefresh35() { const box = $('kb35'); if (!box) return;
+  box.innerHTML = ACT35.map(([a, , n]) => `<button class="kbrow" data-a="${a}"><span>${n}</span><kbd>${bindWait35 === a ? '按一個鍵…' : keyName35(codeOf35(a))}</kbd></button>`).join('');
+  for (const b of box.querySelectorAll('.kbrow')) b.onclick = () => { bindWait35 = b.dataset.a; keysPanelRefresh35(); };
+  const f = box.querySelector(`[data-a="${bindWait35}"]`); if (f) f.focus(); }
+
+/* ---------- 手把 ---------- */
+const GP35 = {x: 0, y: 0, prev: [], on: false, nav: {dir: 0, t: 0}, pads: 0};
+function gpLabel35(b) { return {atk: 'A', dash: 'B', use: 'X', tal: 'Y', wail: 'LB'}[b]; }
+function useLabel35() { return GP35.on ? `〔${gpLabel35('use')}〕` : keyName35(codeOf35('use')); }
+const synth35 = (type, code) => { const ev = new KeyboardEvent(type, {code, bubbles: true}); ev.__sf = true; dispatchEvent(ev); };
+const UI_LAYERS35 = ['pauseLayer', 'panelLayer', 'titleLayer', 'endLayer', 'boonLayer'];
+const PASS_LAYERS35 = ['splash', 'pressLayer', 'introLayer', 'vidLayer'];
+function gpUiLayer35() { for (const id of PASS_LAYERS35) if ($(id) && !$(id).hidden) return {pass: id}; for (const id of UI_LAYERS35) if ($(id) && !$(id).hidden) return {ui: $(id)}; return null; }
+function gpNav35(layer, dir, horiz) { const list = [...layer.querySelectorAll('button:not(:disabled), input[type=range]')].filter((el) => el.offsetParent !== null); if (!list.length) return;
+  const cur = document.activeElement, i = list.indexOf(cur);
+  if (horiz && cur && cur.type === 'range') { const st = +cur.step || .05; cur.value = clamp(+cur.value + dir * st, +cur.min, +cur.max); cur.dispatchEvent(new Event('input', {bubbles: true})); return; }
+  const n = list[i < 0 ? 0 : (i + dir + list.length) % list.length]; n.focus(); try { n.scrollIntoView({block: 'nearest'}); } catch (e) {} if (AC) tone('sine', 880, AC.currentTime, .002, .03, .06, master, .08); }
+function gpPress35(btn, ctx) {
+  if (ctx && ctx.pass) { synth35('keydown', 'Enter'); synth35('keyup', 'Enter'); return; }
+  if (ctx && ctx.ui) { const L = ctx.ui;
+    if (btn === 0) { const f = document.activeElement; if (f && L.contains(f) && f.tagName === 'BUTTON') f.click(); else gpNav35(L, 0); return; }
+    if (btn === 1 || btn === 9) { if (L.id === 'boonLayer') return; synth35('keydown', 'Escape'); synth35('keyup', 'Escape'); return; }
+    if (btn === 8 && L.id === 'boonLayer') { synth35('keydown', 'KeyR'); synth35('keyup', 'KeyR'); }
+    return; }
+  if (btn === 9) { synth35('keydown', 'Escape'); synth35('keyup', 'Escape'); }
+}
+const GP_MAP35 = {0: 'KeyJ', 1: 'Space', 2: 'KeyE', 3: 'KeyK', 4: 'KeyL', 6: 'KeyL', 5: 'Space', 7: 'Space'};
+function gpLoop35() { requestAnimationFrame(gpLoop35);
+  let pads = []; try { pads = navigator.getGamepads ? [...navigator.getGamepads()].filter(Boolean) : []; } catch (e) {}
+  const g = pads[0]; if (!g) { if (GP35.pads) { GP35.pads = 0; GP35.x = GP35.y = 0; if (S.mode === 'run' && !S.paused) pauseGame(); } return; } GP35.pads = pads.length;
+  const btn = (i) => !!(g.buttons[i] && (g.buttons[i].pressed || g.buttons[i].value > .5));
+  let ax = g.axes[0] || 0, ay = g.axes[1] || 0; const m = Math.hypot(ax, ay); if (m < .24) { ax = ay = 0; } else { const k = Math.min(1, (m - .24) / .66) / m; ax *= k; ay *= k; }
+  if (btn(14)) ax = -1; if (btn(15)) ax = 1; if (btn(12)) ay = -1; if (btn(13)) ay = 1;
+  const any = Math.abs(ax) + Math.abs(ay) > 0 || g.buttons.some((b, i) => btn(i));
+  if (any && !GP35.on) { GP35.on = true; document.body.classList.add('gp35'); }
+  if (any) { mouse.active = false; }
+  const ctx = gpUiLayer35(), inUi = !!ctx || S.mode === 'talk' && false;
+  if (ctx) { GP35.x = GP35.y = 0;
+    if (ctx.ui) { const vert = Math.abs(ay) > .55 ? Math.sign(ay) : 0, hor = Math.abs(ax) > .55 ? Math.sign(ax) : 0, dir = vert || hor, now = performance.now();
+      const horizUi = ctx.ui.id === 'boonLayer';
+      if (dir !== GP35.nav.dir) { GP35.nav.dir = dir; GP35.nav.t = now + 380; if (dir) gpNav35(ctx.ui, dir, !vert && !horizUi); }
+      else if (dir && now > GP35.nav.t) { GP35.nav.t = now + 130; gpNav35(ctx.ui, dir, !vert && !horizUi); } } }
+  else { GP35.x = ax; GP35.y = ay; GP35.nav.dir = 0; }
+  for (let i = 0; i < g.buttons.length; i++) { const now = btn(i), was = !!GP35.prev[i]; if (now === was) continue; GP35.prev[i] = now;
+    if (ctx) { if (now) gpPress35(i, ctx); continue; }
+    if (i === 9 || i === 8) { if (now) gpPress35(i, null); continue; }
+    const code = GP_MAP35[i]; if (!code) continue; synth35(now ? 'keydown' : 'keyup', code);
+    if (now && i === 0) { S.atkHeld = true; } else if (!now && i === 0) S.atkHeld = false; }
+  void inUi; }
+requestAnimationFrame(gpLoop35);
+addEventListener('keydown', (e) => { if (!e.__sf && GP35.on) { GP35.on = false; document.body.classList.remove('gp35'); } }, true);
+addEventListener('mousemove', () => { if (GP35.on) { GP35.on = false; document.body.classList.remove('gp35'); } });
+addEventListener('gamepadconnected', () => { if (!seen.gp35) { seen.gp35 = true; if (S.mode === 'run' || S.mode === 'hub') toast('接上手把了。<small>A 攻擊・B 衝刺・X 互動・Y 定身符・LB 哭喪・START 暫停</small>', 3200); } });
+const hurtPlayer35 = hurtPlayer; hurtPlayer = function () { const hp0 = P.hp; const out = hurtPlayer35.apply(this, arguments);
+  if (P.hp < hp0 && GP35.on && SET.rumble) { try { const g = [...navigator.getGamepads()].filter(Boolean)[0]; if (g && g.vibrationActuator) g.vibrationActuator.playEffect('dual-rumble', {duration: 180, strongMagnitude: .7, weakMagnitude: .4}).catch(() => {}); } catch (e) {} }
+  return out; };
+
+/* ---------- 切出去就暫停（Steam 介面、Alt+Tab） ---------- */
+addEventListener('blur', () => { if (S.mode === 'run' && !S.paused && area === 'run') pauseGame(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && S.mode === 'run' && !S.paused) pauseGame(); });
+
+/* ---------- 設定面板、說明、製作群 ---------- */
+const settingsPanel35 = settingsPanel; settingsPanel = function (back) { const out = settingsPanel35.apply(this, arguments);
+  const mus = $('sMusic') && $('sMusic').closest('.setrow');
+  if (mus) mus.insertAdjacentHTML('afterend', `<div class="setrow"><label for="sSfx">音效</label><input type="range" id="sSfx" min="0" max="1" step="0.05" value="${SET.sfx}"></div>`);
+  const last = [...document.querySelectorAll('#panelLayer .setrow')].pop();
+  const seg = (k, opts) => `<div class="seg" data-k="${k}">${opts.map(([v, t]) => `<button data-v="${v}" aria-pressed="${SET[k] === v}">${t}</button>`).join('')}</div>`;
+  if (last) last.insertAdjacentHTML('afterend', `<div class="setrow"><label>全螢幕</label>${seg('fs', [[true, '開'], [false, '關']])}<p class="setnote">F11 或 Alt+Enter 也可以切換。</p></div>
+    <div class="setrow"><label>手把震動</label>${seg('rumble', [[true, '開'], [false, '關']])}</div>
+    <div class="setrow"><label>按鍵</label><button class="btn" id="sKeys">按鍵設定</button></div>`);
+  $('sSfx').oninput = (e) => { SET.sfx = +e.target.value; saveSettings(); };
+  $('sKeys').onclick = () => keysPanel35(() => settingsPanel(back));
+  bindSegs(); return out; };
+function howto35() { const k = (a) => keyName35(codeOf35(a));
+  return `<div class="keylist"><kbd>${k('up')}${k('left')}${k('down')}${k('right')}／方向鍵</kbd><span>移動</span><kbd>${k('atk')}／滑鼠左鍵</kbd><span>攻擊（三段連擊）</span><kbd>${k('dash')}／Shift</kbd><span>衝刺（無敵）</span><kbd>${k('tal')}／滑鼠中鍵</kbd><span>定身符：定住敵人，受到的傷害 +50%</span><kbd>${k('wail')}／滑鼠右鍵</kbd><span>哭喪：範圍攻擊</span><kbd>${k('use')}</kbd><span>交談、碰房間裡的東西</span><kbd>1・2・3／R</kbd><span>選祭品／花香火重抽</span><kbd>滑鼠滾輪／− =</kbd><span>鏡頭拉近、拉遠</span><kbd>F11</kbd><span>全螢幕</span><kbd>Esc</kbd><span>暫停</span></div>
+  <h3 class="kbh">手把</h3><div class="keylist"><kbd>左搖桿／十字鍵</kbd><span>移動</span><kbd>A</kbd><span>攻擊・確定</span><kbd>B</kbd><span>衝刺・返回</span><kbd>X</kbd><span>互動・交談</span><kbd>Y</kbd><span>定身符</span><kbd>LB／LT</kbd><span>哭喪</span><kbd>RB／RT</kbd><span>衝刺</span><kbd>BACK</kbd><span>選祭品時重抽</span><kbd>START</kbd><span>暫停</span></div>
+  <p class="dim">按鍵可以在「設定 → 按鍵設定」裡改。每一章是一次葬禮，有自己的禁忌。破戒不會直接死，但會引來更糟的東西。手機：左半邊拖曳移動，右下角按鈕出手。</p>`; }
+const CREDIT_NAME = '（你的名字）';
+function credits35() { return CREDITS.replace('（你的名字）', CREDIT_NAME) + `<h3 class="kbh">使用的開放授權軟體與字型</h3><dl class="credits lic">
+  <div><dt>three.js r128</dt><dd>MIT License，© 2010–2021 three.js authors</dd></div>
+  <div><dt>Noto Serif TC、Noto Sans TC</dt><dd>SIL Open Font License 1.1，© Google LLC</dd></div>
+  <div><dt>IBM Plex Mono</dt><dd>SIL Open Font License 1.1，© IBM Corp.</dd></div>
+  ${NATIVE ? '<div><dt>Electron、Chromium</dt><dd>MIT License 與 Chromium 授權（安裝資料夾裡的 LICENSE 檔）</dd></div>' : ''}</dl>`; }
+const panel35 = panel; panel = function (eyebrow, title, html) { const a = [...arguments]; if (html === HOWTO) a[2] = howto35(); else if (html === CREDITS) a[2] = credits35(); return panel35.apply(this, a); };
+
+/* ---------- 桌面版：標題選單多一個「離開遊戲」 ---------- */
+if (NATIVE) { const mm = $('mainMenu'); if (mm && !mm.querySelector('[data-act="exit"]')) { const b = document.createElement('button'); b.dataset.act = 'exit'; b.textContent = '離開遊戲'; mm.appendChild(b); }
+  mm.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && b.dataset.act === 'exit') { e.stopImmediatePropagation(); try { writeSave(); } catch (x) {} NATIVE.quit(); } }, true); }
+
+(() => { const st = document.createElement('style'); st.textContent = `
+body.gp35 .mlist button:focus{opacity:1;letter-spacing:.4em;color:#fff;outline:none}
+body.gp35 .mlist button:focus::before{transform:scaleX(1)}
+body.gp35 .btn:focus,body.gp35 .boon:focus,body.gp35 .seg button:focus,body.gp35 .kbrow:focus,body.gp35 .chitem:focus,body.gp35 .bcard:focus,body.gp35 input[type=range]:focus,body.gp35 .boonburn:focus{outline:2px solid var(--joss);outline-offset:3px}
+body.gp35{cursor:none}
+.keybind{display:grid;gap:6px;max-width:460px}
+.kbrow{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:9px 14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);color:inherit;font:inherit;cursor:pointer;text-align:left}
+.kbrow:hover,.kbrow:focus-visible{border-color:var(--joss);outline:none}
+.kbrow kbd{min-width:84px;text-align:center}
+.kbh{margin:18px 0 8px;font-size:.95em;letter-spacing:.2em;opacity:.8}
+.credits.lic dd{font-size:.86em;opacity:.8}
+.tm-left{gap:clamp(14px,4vh,56px)}
+.logo-sm{font-size:clamp(32px,min(7vw,9vh),68px)}
+.mlist{gap:clamp(0px,.4vh,4px)}
+.mlist button{font-size:clamp(16px,min(2.6vw,3.2vh),24px);padding:clamp(4px,1.05vh,10px) 0 clamp(4px,1.05vh,10px) 28px}
+@media (max-height:860px){.mlist small{display:inline;margin:0 0 0 .9em;font-size:11px}}
+@media (max-height:760px){.tm-foot{display:none}}`; document.head.appendChild(st); })();
+{ const ft = document.querySelector('.tm-foot'); if (ft) ft.textContent = `v0.35${NATIVE ? '' : '　·　網頁試玩版'}　·　七區，每區隨機房間　·　死了回靈堂，香火會留下來`; }
+
 /* ================= menus：啟動畫面、標題選單、章節選擇、設定、暫停 ================= */
 const MENU_LAYERS = ['splash', 'pressLayer', 'titleLayer', 'panelLayer', 'introLayer', 'vidLayer', 'chapterCard', 'pauseLayer'];
 function screen(name) { for (const id of MENU_LAYERS) $(id).hidden = id !== name; const m = name && $(name).querySelector('.mlist button:not(:disabled), .chitem:not(:disabled), button'); if (m) setTimeout(() => m.focus(), 30); }
@@ -7428,7 +7593,7 @@ const hempTex = tex((() => { const c = cv(64, 10), g = c.getContext('2d');
   g.fillStyle = '#1d1922'; g.fillRect(2, 2, 60, 6); g.fillStyle = '#d9cfb4'; g.fillRect(3, 3, 58, 4); g.fillStyle = '#a89a78'; for (let x = 4; x < 60; x += 3) g.fillRect(x, 3 + (x % 2), 1, 2);
   g.fillStyle = '#d9cfb4'; for (const y of [1, 4, 8]) { g.fillRect(0, y, 3, 1); g.fillRect(61, y, 3, 1); } return c; })(), true);
 hempTex.magFilter = THREE.NearestFilter; hempTex.wrapS = hempTex.wrapT = THREE.ClampToEdgeWrapping;
-function hush(dur) { if (!AC || !master) return; const g = master.gain, t = AC.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(.0001, t + .05); g.setValueAtTime(.0001, t + dur); g.linearRampToValueAtTime(SET.master, t + dur + .6); }
+function hush(dur) { if (!AC || !outG) return; const g = outG.gain, t = AC.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(.0001, t + .05); g.setValueAtTime(.0001, t + dur); g.linearRampToValueAtTime(SET.master, t + dur + .6); }
 function mournWave(e, delay) { bhz.push({kind: 'wave', x: e.x, z: e.z, R: .3, age: -delay, sp: 6.2, max: 10, objs: []}); }
 function throwHemp(e, ang) { const ux = Math.cos(ang), uz = Math.sin(ang), m = new THREE.Sprite(new THREE.SpriteMaterial({map: hempTex, color: 0xffffff}));
   m.scale.set(1.3, .2, 1); m.material.rotation = Math.atan2(-uz * .8, ux); scene.add(m);
@@ -8320,7 +8485,7 @@ function talkTo(n) { S.reacted = S.reacted || {}; if (n.an) playAnim(n.an, n.kin
 
 /* ================= player ================= */
 function updatePlayer(dt) {
-  let mx = joy.x, mz = joy.y;
+  let mx = joy.x + GP35.x, mz = joy.y + GP35.y;
   if (keys.KeyW || keys.ArrowUp) mz -= 1; if (keys.KeyS || keys.ArrowDown) mz += 1; if (keys.KeyA || keys.ArrowLeft) mx -= 1; if (keys.KeyD || keys.ArrowRight) mx += 1;
   const len = Math.hypot(mx, mz); if (len > 1) { mx /= len; mz /= len; } if (P.drunkT > 0) { P.drunkT -= dt; mx = -mx; mz = -mz; } v27Drunk(P.drunkT > 0 && S.mode === 'run'); P.ix = mx; P.iz = mz; P.moving = len > .1;
   if (P.moving) { P.mdx = mx / (len || 1); P.mdz = mz / (len || 1); if (P.atkT <= 0 && Math.abs(mx) > .1) P.face = mx > 0 ? 1 : -1; }
@@ -8361,7 +8526,7 @@ function frame() {
     updatePlayer(dt); if (S.mode === 'run') updateTaboos(dt);
     if (S.mode === 'hub') {
       nearNpc = null; let nd = 9; for (const n of npcs) { const d = Math.hypot(n.x - P.x, n.z - P.z); if (n.name && d < (n.r || 1.5) && d < nd) { nd = d; nearNpc = n; } }
-      ui.prompt.hidden = !nearNpc; if (nearNpc) ui.prompt.textContent = `${coarse ? '攻' : 'E'}　${nearNpc.verb || '與' + nearNpc.name + '交談'}`;
+      ui.prompt.hidden = !nearNpc; if (nearNpc) ui.prompt.textContent = `${coarse ? '攻' : useLabel35()}　${nearNpc.verb || '與' + nearNpc.name + '交談'}`;
       if (P.x > 6.25 && Math.abs(P.z) < 1.15) { S.mode = 'leaving'; ui.prompt.hidden = true; startRun(); }
     } else {
       ui.prompt.hidden = true; nearNpc = null;
