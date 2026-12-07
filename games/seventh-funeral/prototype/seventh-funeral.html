@@ -293,6 +293,7 @@ body{background:var(--ink);color:var(--paper);font-family:var(--body);overflow:h
       <button data-act="pbest">怪物圖鑑</button>
       <button data-act="prelics">遺物櫃</button>
       <button data-act="phowto">操作說明</button>
+      <button data-act="pfeedback" id="pFeedback">填寫試玩回饋</button>
       <button data-act="quit">回到標題</button>
     </nav>
   </div>
@@ -7672,14 +7673,17 @@ const FEEDBACK_URL = '';
 const LINK39 = {support: String(window.__SF_SUPPORT || SUPPORT_URL || ''), feedback: String(window.__SF_FEEDBACK || FEEDBACK_URL || '')};
 // 試玩時間：遊戲畫面開著、沒暫停、在玩的時候才算
 setInterval(() => { if (document.hidden || S.paused || !['run', 'hub'].includes(S.mode)) return; BEST.playMs = (BEST.playMs || 0) + 5000; if ((BEST.playMs / 5000) % 12 === 0) bestSave(); }, 5000);
-function playInfo39() {
+function playInfo39(done) {
   let lang = 'zh-TW'; try { lang = LANG36 || lang; } catch (e) {}
   const kinds = Object.keys(BEST.seen || BEST.kills || {}).length;
-  return `v0.39${DEMO ? ' 試玩版' : ''} | ${lang} | 玩到${(curCh() || {}).no || ''} | 死了 ${S.deaths || 0} 次 | 玩了 ${Math.round((BEST.playMs || 0) / 60000)} 分鐘 | 看過 ${kinds} 種怪 | ${NATIVE ? '桌面版' : '網頁版'}`;
+  return `v0.39${DEMO ? ' 試玩版' : ''} | ${lang} | ${done ? '打完' : '玩到'}${(curCh() || {}).no || ''} | 死了 ${S.deaths || 0} 次 | 玩了 ${Math.round((BEST.playMs || 0) / 60000)} 分鐘 | 看過 ${kinds} 種怪 | ${NATIVE ? '桌面版' : '網頁版'}`;
 }
 function openLink39(url) { if (!/^https:\/\//.test(url)) return; bestSave(); try { window.open(url, '_blank', 'noopener'); } catch (e) {} }
 $('endSupport').onclick = () => openLink39(LINK39.support);
-$('endFeedback').onclick = () => openLink39(LINK39.feedback.replaceAll('{info}', encodeURIComponent(playInfo39())));
+const feedback39 = (done) => openLink39(LINK39.feedback.replaceAll('{info}', encodeURIComponent(playInfo39(done))));
+$('endFeedback').onclick = () => feedback39(true);
+// 暫停選單也放「填寫試玩回饋」：沒打完就不想玩的人，才是最需要聽的（只有試玩版、有填網址時才出現）
+if (DEMO && LINK39.feedback) $('pFeedback').onclick = () => feedback39(false); else $('pFeedback').remove();
 const demoEnd39 = demoEnd;
 demoEnd = function (c) {
   demoEnd39(c);
