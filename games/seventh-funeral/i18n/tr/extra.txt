@@ -71,3 +71,35 @@ v0.36{0}　·　七區，每區隨機房間　·　死了回靈堂，香火會�
 你沒有回頭。|You don't look back.|あなたは振り返らない。|당신은 돌아보지 않는다.
 背後站著的，是你自己。|Standing behind you was you.|背後に立っていたのは、あなた自身だった。|등 뒤에 서 있던 것은 당신 자신이었다.
 你應了三次。第三次，那個聲音不必再學娘了，它用的是你的聲音。村子裡的人都說，陳家的阿生變乖了：話很少，走路很慢，從來不回頭。|You answered three times. By the third, the voice no longer needed to sound like Ma; it used your voice. The villagers all say the Chen boy has become such a good boy: he barely speaks, he walks slowly, and he never looks back.|あなたは三度応えた。三度目には、あの声はもう母さんの真似をする必要がなかった。あなたの声を使ったのだ。村の人たちは口をそろえて言う。チェン家のアシェンはいい子になった、口数が少なく、歩くのが遅く、決して振り返らない、と。|당신은 세 번 대답했다. 세 번째에는 그 목소리가 더 이상 엄마 흉내를 낼 필요가 없었다. 당신의 목소리를 썼으니까. 마을 사람들은 모두 천씨 집 아성이 착해졌다고 말한다. 말수가 적고, 천천히 걷고, 절대 뒤돌아보지 않는다고.
+霧裡立著一座紙糊的牌樓。|A paper archway stands in the fog.|霧の中に、紙で張った牌楼が立っている。|안개 속에 종이로 바른 패루가 서 있다.
+匾上寫著「森羅殿」，有一個字多了一點。不進去也可以走。|The plaque reads "Senluo Hall." One character has an extra dot. You can leave without going in.|扁額には「森羅殿」。一文字だけ点がひとつ多い。入らずに進んでもいい。|현판에는 '삼라전'이라고 쓰여 있다. 한 글자에 점이 하나 더 찍혀 있다. 들어가지 않고 지나가도 된다.
+紙糊的牌樓|Paper Archway|紙張りの牌楼|종이 패루
+走進牌樓|Walk through the archway|牌楼をくぐる|패루 안으로 들어간다
+你走進牌樓。|You walk through the archway.|あなたは牌楼をくぐった。|당신은 패루 안으로 들어갔다.
+牌樓後面，是一座紙糊的大殿。|Behind it stands a great hall, made of paper.|その奥には、紙で張った大きな殿堂があった。|그 뒤에는 종이로 바른 큰 전각이 있다.
+紙糊的閻羅王|Paper Yama|紙紮の閻魔|종이 염라대왕
+殿上坐著的那一尊，站起來了。|The figure seated in the hall rises to its feet.|殿上に座っていた一体が、立ち上がった。|전각에 앉아 있던 그것이 일어섰다.
+冕上的珠串在晃。底下那張黑臉，是紙。|The bead strings on its crown sway. The black face beneath them is paper.|冠の珠すだれが揺れる。その下の黒い顔は、紙だ。|관의 구슬 줄이 흔들린다. 그 아래 검은 얼굴은 종이다.
+紙糊的閻羅王 · 臉破了|Paper Yama · Face Torn|紙紮の閻魔・顔が破れた|종이 염라대왕 · 얼굴이 찢어졌다
+紙臉裂開了。|The paper face splits open.|紙の顔が裂けた。|종이 얼굴이 찢어졌다.
+裡面是竹骨，和一張貼在額頭內側的符。|Inside is a bamboo frame, and a talisman pasted to the inside of the forehead.|中は竹の骨組みと、額の裏に貼られた一枚の符だった。|안에는 대나무 뼈대와, 이마 안쪽에 붙은 부적 한 장이 있다.
+地上一格一格亮起來了。|The floor lights up, square by square.|床が一マスずつ光りはじめた。|바닥이 한 칸씩 빛나기 시작했다.
+它在判。先閃一半，再閃另一半。|It is passing judgment. Dodge one half, then the other.|裁いている。まず半分をよけ、次にもう半分をよけろ。|판결을 내리고 있다. 먼저 절반을 피하고, 다음에 나머지 절반을 피해라.
+硃筆勾到你了。|The vermilion brush marked you.|朱筆にかかった。|주필에 걸렸다.
+你站的那一橫、那一直都會被塗掉。往斜的方向走。|The whole row and the whole column you stand in get blotted out. Move diagonally.|立っている横一列と縦一列が、まるごと塗りつぶされる。斜めに動け。|당신이 선 가로줄과 세로줄이 통째로 지워진다. 대각선으로 움직여라.
+它拍了一下驚堂木。|It slams its gavel block.|驚堂木をひとつ打ち鳴らした。|경당목을 한 번 내리쳤다.
+地上的紙錢站起來了。|The spirit money on the floor stands up.|床の紙銭が立ち上がった。|바닥의 지전이 일어섰다.
+驚堂木砸下去，地上會盪開一圈。|When the gavel block comes down, a ring ripples out across the floor.|驚堂木が叩きつけられると、床に輪が広がる。|경당목이 내리쳐지면 바닥에 원이 퍼져 나간다.
+看準了，用衝刺穿過去。|Time it, and dash through.|よく見て、ダッシュでくぐり抜けろ。|잘 보고 대시로 뚫고 지나가라.
+紙糊的閻羅王燒掉了。|The paper Yama has burned.|紙紮の閻魔は燃え尽きた。|종이 염라대왕이 타 버렸다.
+大殿也是紙糊的，跟著一起燒。|The hall was paper too. It burns along with it.|殿堂も紙だった。一緒に燃えていく。|전각도 종이였다. 함께 타 들어간다.
+灰裡剩一張符，摺成四折，沒有燒到。|In the ashes lies a talisman folded in four, untouched by the fire.|灰の中に、四つ折りの符が一枚、焼けずに残っていた。|재 속에 네 번 접힌 부적 한 장이 타지 않고 남아 있다.
+你把符打開。是道士的字。|You unfold it. It's the Taoist's handwriting.|符を開く。道士の字だ。|부적을 펼친다. 도사의 글씨다.
+符|Talisman|符|부적
+「判：陳阿生，留。」|"Verdict: Chen A-sheng. Stays."|「判：チェン・アシェン、留む。」|"판결: 천아성, 남는다."
+下面蓋著一個紅色的章。章上刻的名字，是鍾九。|Below it is a red seal. The name carved on the seal is Zhong Jiu.|その下に赤い印が押してある。印に彫られた名は、鍾九。|그 아래에 붉은 도장이 찍혀 있다. 도장에 새겨진 이름은 종주다.
+紙灰裡，還有一份祭品。|There is an offering among the paper ash.|紙の灰の中に、供物がひとつ残っていた。|종이 재 속에 제물이 하나 더 있다.
+三組紙糊的陰差，都燒過一次了。|You have burned all three sets of paper underworld officers.|紙紮の冥府の使い、三組すべてを一度ずつ燃やした。|종이 저승사자 세 무리를 모두 한 번씩 태웠다.
+聽說五七以後的路上，霧裡會多一座紙糊的牌樓。|They say that from the Fifth Seven on, a paper archway appears in the fog.|五七日より先の道では、霧の中に紙張りの牌楼が現れるという。|다섯 이레부터는 안개 속에 종이 패루가 하나 더 나타난다고 한다.
+廟裡的閻羅王是黑臉，額頭上一彎月。這一尊是鍾九糊的：月亮畫反了，顏料還往下滴；冕板是一片竹篾撐起來的。不是真的閻羅王，是道士照著廟裡的樣子糊出來的。|In the temple, Yama has a black face with a crescent moon on his brow. This one was made by Zhong Jiu: the moon is painted the wrong way round and the paint is still dripping; the crown board is propped up on a strip of bamboo. It is not the real Yama. It is the Taoist's copy of the one in the temple.|廟の閻魔は黒い顔で、額に三日月がある。この一体は鍾九が張ったもの。月は逆向きに描かれ、絵の具がまだ垂れている。冠の板は竹ひごで支えてあるだけ。本物の閻魔ではない。道士が廟の姿を真似て張ったものだ。|사당의 염라대왕은 검은 얼굴에 이마에 초승달이 있다. 이것은 종주가 바른 것이다. 달은 거꾸로 그려졌고 물감은 아직 흘러내린다. 관의 판은 대나무 살 하나로 받쳐 놓았다. 진짜 염라대왕이 아니다. 도사가 사당의 모습을 보고 흉내 내어 바른 것이다.
+驚堂木舉起來，你腳下就亮一圈，它整尊跳過來砸，砸完地上再盪開一圈，用衝刺穿過去。硃筆一勾，你站的那一橫、那一直都會被墨塗掉，往斜的方向走。臉破了以後，地上會像棋盤一樣一格一格判下去：先閃一半，再閃另一半。|When it raises the gavel block, a ring lights up under your feet: the whole figure leaps over to smash it, then a ring ripples out across the floor. Dash through it. When the vermilion brush strikes, the row and column you stand in are blotted with ink; move diagonally. Once its face tears, it judges the floor square by square like a chessboard: dodge one half, then the other.|驚堂木を掲げると足もとに輪が光り、全身で飛びかかって叩きつける。そのあと床に輪が広がるので、ダッシュでくぐれ。朱筆がひと振りされると、立っている横一列と縦一列が墨で塗りつぶされる。斜めに動け。顔が破れると、床を碁盤のように一マスずつ裁いていく。まず半分をよけ、次にもう半分をよけろ。|경당목을 들어 올리면 발밑에 원이 빛나고, 온몸으로 뛰어와 내리친다. 그 뒤 바닥에 원이 퍼지니 대시로 뚫고 지나가라. 주필을 한 번 그으면 당신이 선 가로줄과 세로줄이 먹으로 지워진다. 대각선으로 움직여라. 얼굴이 찢어진 뒤에는 바닥을 바둑판처럼 한 칸씩 판결한다. 먼저 절반을 피하고, 다음에 나머지 절반을 피해라.
