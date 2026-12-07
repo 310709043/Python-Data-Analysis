@@ -11,11 +11,21 @@
     "dev": "node build-app.mjs && electron . --dev",
     "dist:win": "node build-app.mjs && electron-builder --win --x64",
     "dist:linux": "node build-app.mjs && electron-builder --linux --x64",
-    "dist:win-on-linux": "node build-app.mjs && electron-builder --win --x64 -c.win.signAndEditExecutable=false"
+    "dist:win-on-linux": "node build-app.mjs && electron-builder --win --x64 -c.win.signAndEditExecutable=false",
+    "start:demo": "node build-app.mjs --demo && electron .",
+    "dist:demo-win": "node build-app.mjs --demo && electron-builder --win --x64 -c.productName=SeventhFuneralDemo -c.executableName=SeventhFuneralDemo -c.appId=tw.seventhfuneral.demo -c.directories.output=dist-demo",
+    "dist:demo-win-on-linux": "node build-app.mjs --demo && electron-builder --win --x64 -c.win.signAndEditExecutable=false -c.productName=SeventhFuneralDemo -c.executableName=SeventhFuneralDemo -c.appId=tw.seventhfuneral.demo -c.directories.output=dist-demo",
+    "dist:demo-linux": "node build-app.mjs --demo && electron-builder --linux --x64 -c.productName=SeventhFuneralDemo -c.executableName=SeventhFuneralDemo -c.appId=tw.seventhfuneral.demo -c.directories.output=dist-demo"
   },
   "devDependencies": {
     "@fontsource/ibm-plex-mono": "5.3.0",
+    "@fontsource/noto-sans-jp": "5.3.1",
+    "@fontsource/noto-sans-kr": "5.3.1",
+    "@fontsource/noto-sans-sc": "5.3.1",
     "@fontsource/noto-sans-tc": "5.3.1",
+    "@fontsource/noto-serif-jp": "5.3.1",
+    "@fontsource/noto-serif-kr": "5.3.1",
+    "@fontsource/noto-serif-sc": "5.3.1",
     "@fontsource/noto-serif-tc": "5.3.1",
     "electron": "44.11.5",
     "electron-builder": "26.18.0",
@@ -67,16 +77,10 @@
     "electronLanguages": [
       "zh-TW",
       "zh-CN",
-      "en-US"
+      "en-US",
+      "ja",
+      "ko"
     ]
   },
-  "author": "老鷹工作室",
-  "dependencies": {
-    "@fontsource/noto-sans-jp": "5.3.1",
-    "@fontsource/noto-sans-kr": "5.3.1",
-    "@fontsource/noto-sans-sc": "5.3.1",
-    "@fontsource/noto-serif-jp": "5.3.1",
-    "@fontsource/noto-serif-kr": "5.3.1",
-    "@fontsource/noto-serif-sc": "5.3.1"
-  }
+  "author": "老鷹工作室"
 }

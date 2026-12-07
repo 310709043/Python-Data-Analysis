@@ -12,3 +12,12 @@ v0.36{0}　·　七區，每區隨機房間　·　死了回靈堂，香火會�
 靈堂 · FUNERAL HALL|Mourning Hall|霊堂 · FUNERAL HALL|빈소 · FUNERAL HALL
 {0} · {1}|{0} · {1}|{0} · {1}|{0} · {1}
 走過 {0} 間|Rooms: {0}|{0}部屋通過|방 {0}개 지남
+# 試玩版（v0.36 demo）
+試玩版|DEMO|体験版|체험판
+正式版|Full game|製品版|정식판
+加入願望清單|Add to Wishlist|ウィッシュリストに追加|찜 목록에 추가
+回到靈堂，繼續守|Back to the mourning hall — keep vigil|霊堂へ戻り、通夜を続ける|빈소로 돌아가 계속 지키기
+試玩版就到這裡。|This is where the demo ends.|体験版はここまで。|체험판은 여기까지다.
+正式版還有五次葬禮：墓埕、冥婚喜堂、牽亡陣、地府渡口，最後回到你家的廚房。|The full game has five more funerals: the Grave Plaza, the Ghost Wedding Hall, the Soul-Leading Troupe, the Underworld Ferry, and at last, your family's kitchen.|製品版には、あと五つの葬儀がある。墓前の広場、冥婚の式場、牽亡陣、冥府の渡し、そして最後に、あなたの家の台所。|정식판에는 장례가 다섯 번 더 남아 있다. 묘 마당, 영혼결혼 예식장, 견망진, 저승 나루, 그리고 마지막으로 너희 집 부엌.
+試玩版的香火、圖鑑和遺物會帶到正式版。|Your incense, bestiary and relics carry over to the full game.|体験版の香火・図鑑・遺品は、製品版に引き継がれる。|체험판의 향불, 도감, 유품은 정식판으로 이어진다.
+試玩版 {0}　·　頭七、二七兩次葬禮　·　死了回靈堂，香火會留下來|Demo {0}　·　Two funerals: the First Seven and the Second Seven　·　Die and you return to the mourning hall; your incense stays|体験版 {0}　·　初七日と二七日、二つの葬儀　·　死ぬと霊堂へ戻る。香火は残る|체험판 {0}　·　첫 이레와 두 이레, 두 번의 장례　·　죽으면 빈소로 돌아가며 향불은 남는다

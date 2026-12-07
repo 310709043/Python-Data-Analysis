@@ -17,6 +17,8 @@
 - [x] 選 logo：定案 B 毛筆（2026-12-06）。A／C 留在 `art/steam/logo/` 備用
 - [ ] 看一遍預告片 `art/steam/trailer/seventh-funeral-trailer.mp4`，不喜歡的鏡頭或字卡寫下來
 - [ ] 開好 Steamworks 後，照 `art/steam/README.md` 上傳圖片和預告片（後台會檢查尺寸）
+- [ ] 開好 Steamworks 後：建立試玩版（Demo），用 `npm run dist:demo-win -- --appid=正式版的AppID` 打包上傳（步驟在 `desktop/README.md`）
+- [ ] 玩一次試玩版（`?demo` 網頁版或 `npm run start:demo`），從頭七打到二七結尾畫面；結尾的那三句話要不要改
 - [ ] 請會日文、韓文的玩家各試玩 20 分鐘，看譯文自然不自然（對照表：`i18n/glossary.md`）
 - [ ] 製作群的英文名：目前寫「Eagle Studio」（老鷹工作室），要換在 `i18n/tr/b009.txt` 的第 1386 行
 - [x] 商店頁的簡介、特色、標籤：寫英文、简中、日文、韓文版本（`store/`）
@@ -108,7 +110,7 @@
 - [x] 真結局：尾七廚房「不要應、不要出手」＋三階段最終戰＋真結局影片（v0.17）
 - [ ] 兩個壞結局：「留下來」「應了」
 - [ ] 實測兩輪（一周目＋第八次葬禮）的總時間
-- [ ] Steam 試玩版範圍：頭七＋二七（願望清單用）
+- [x] Steam 試玩版：頭七＋二七，二七打完有結尾畫面和願望清單按鈕（`npm run dist:demo-win`，見 `desktop/README.md`）
 - [ ] 上架前確認 Remotion 的授權條款
 
 ## 之後（F2 以後，先不要碰）

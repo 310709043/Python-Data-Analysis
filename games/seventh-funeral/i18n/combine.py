@@ -38,6 +38,12 @@ for x in src:
         s = s.strip()
         if s: out['zh-CN']['p' if re.search(r'\{\d+\}', s) else 'd'][s] = cc.convert(s)
 for k, v in out['en']['p'].items(): out['zh-CN']['p'][k] = cc.convert(k)
+# extra.txt 裡的整句（不是樣板）也要有简中
+for k in out['en']['d']:
+    if k not in out['zh-CN']['d']: out['zh-CN']['d'][k] = cc.convert(k)
+# OpenCC 轉不出大陸慣用說法的，在這裡手動指定
+ZHCN_FIX = {'加入願望清單': '添加到愿望单'}
+for k, v in ZHCN_FIX.items(): out['zh-CN']['d'][k] = v
 for l, v in out.items(): json.dump(v, open(f'tr/{l}.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 print('translated', len(done), '/', len(src), {l: (len(v['d']), len(v['p'])) for l, v in out.items()})
 print('\n'.join(errs[:30]) or 'no errors')

@@ -32,11 +32,11 @@
 1521|Start a new funeral?|新しい葬式をはじめる？|새 장례를 시작할까요?
 1522|Your current progress will be overwritten.|今の進行状況は上書きされる。|현재 진행 상황이 덮어써집니다.
 1523|Start Over|はじめから|처음부터
-1524|Chapter {0}|第{0}章|제{0}장
+1524|Chapter {0:n}|第{0}章|제{0:n}장
 1525|Final Seven · Surface Ending|七七日 · 表エンディング|마지막 이레 · 표면 엔딩
 1526|The paper wedding dress has burned away. Ma lies collapsed before the stove, a needle still pinched in her fingers.|紙の嫁衣は燃え尽きた。母さんはかまどの前に倒れ、指にはまだ針を一本つまんでいる。|종이 혼례복이 다 타 버렸다. 엄마는 아궁이 앞에 쓰러져 있고, 손에는 아직 바늘 하나를 쥐고 있다.
 1527|The Taoist priest places the seventh soul-binding nail in your hand: "The rule is, the seventh must be driven by blood kin. She bore you." You drive it in. The next morning, the villagers say the Chen family's A-sheng has come back to life. He walks a little like an old man. The unfinished burial robe falls to the floor, and Ma's blood runs along the black thread, finishing the last stitch on its own. Only then do you see it clearly: the eighth burial robe was sewn backward.|道士は七本目の鎮魂釘をあなたの手に置いた。「決まりでな、七本目は血を分けた者が打つ。お前はあの人が産んだ子だ」あなたは打ち込んだ。翌朝、村の者たちは、陳家のアシェンが生き返ったと言った。その歩き方は、どこか年寄りのようだった。縫いかけの死装束が床に落ち、母さんの血が黒い糸を伝って、最後のひと針をひとりでに縫い上げた。あなたはそこでようやく気づく。八着目の死装束は、裏返しに縫われていた。|도사가 일곱 번째 진혼 못을 당신 손에 쥐여 준다. "규칙이 그래. 일곱 번째는 핏줄이 박아야 해. 넌 그 사람이 낳은 자식이다." 당신은 못을 박았다. 이튿날 아침, 마을 사람들은 천씨네 아성이 살아났다고 했다. 그의 걸음걸이는 어딘가 노인 같았다. 다 깁지 못한 수의가 바닥에 떨어지고, 엄마의 피가 검은 실을 타고 흘러 마지막 한 땀을 스스로 마저 기웠다. 그제야 당신은 똑똑히 본다. 여덟 번째 수의는 거꾸로 기워져 있었다.
-1528|Chapter {0} · {1} · Done|第{0}章 · {1} · 終わった|제{0}장 · {1} · 마침
+1528|Chapter {0:n} · {1} · Done|第{0}章 · {1} · 終わった|제{0:n}장 · {1} · 마침
 1529|Next funeral: {0}　{1}. Go back to the mourning hall; the Taoist priest will tell you a little more.|次の葬式：{0}　{1}。霊堂へ戻れば、道士がもう少し話してくれる。|다음 장례: {0}　{1}. 빈소로 돌아가면 도사가 조금 더 말해 줄 것이다.
 1530|The ferryman sinks to his knees. The jar on his back cracks open.|渡し守がひざまずいた。背中の甕が割れた。|뱃사공이 무릎을 꿇었다. 등에 진 항아리가 갈라졌다.
 1531|The thing in the jar has a face exactly like yours.|甕の中のものは、あなたとそっくり同じ顔をしていた。|항아리 속 그것은 당신과 똑같은 얼굴을 하고 있다.

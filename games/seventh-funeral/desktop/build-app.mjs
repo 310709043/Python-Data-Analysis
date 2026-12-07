@@ -4,6 +4,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+// 試玩版：node build-app.mjs --demo（只開頭七、二七，影片只帶開場）
+// Steam 商店的 App ID：--appid=1234567 或環境變數 SF_APPID（有才會出現「加入願望清單」）
+const DEMO = process.argv.includes('--demo');
+const APPID = ((process.argv.find((a) => a.startsWith('--appid=')) || '').slice(8) || process.env.SF_APPID || '').replace(/\D/g, '');
 const here = path.dirname(fileURLToPath(import.meta.url));
 const src = path.join(here, '..', 'prototype');
 const out = path.join(here, 'app');
@@ -58,12 +62,16 @@ html = html.replace('</head>', '<link rel="stylesheet" href="fonts/fonts.css">\n
 html = html.replace('<head>', `<head>\n<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:">`);
 
 const left = html.match(/https?:\/\/[^"'\s)]+/g) || [];
-// fonts.googleapis.com 那一條是網頁版的語言字型備援：只有找不到 fonts/fonts.css 才會用，桌面版一定有，而且 CSP 也會擋
-const bad = left.filter((u) => !/^https?:\/\/(www\.w3\.org)/.test(u) && !u.includes('family=Noto+Serif+${GF}'));
+// 商店頁網址是「加入願望清單」用瀏覽器開的備援（主要走 steam://）。fonts.googleapis.com 那一條是網頁版的語言字型備援：只有找不到 fonts/fonts.css 才會用，桌面版一定有，而且 CSP 也會擋
+const bad = left.filter((u) => !/^https?:\/\/(www\.w3\.org|store\.steampowered\.com)/.test(u) && !u.includes('family=Noto+Serif+${GF}'));
 if (bad.length) console.warn('還有外部網址：', [...new Set(bad)].slice(0, 10));
 
+// 試玩版旗標、商店 App ID：放在遊戲程式之前
+if (DEMO || APPID) html = html.replace('</head>', `<script>${DEMO ? 'window.__SF_DEMO=1;' : ''}${APPID ? `window.__SF_APPID='${APPID}';` : ''}</script>\n</head>`);
 fs.writeFileSync(path.join(out, 'index.html'), html);
-fs.cpSync(path.join(src, 'video'), path.join(out, 'video'), { recursive: true });
+// main.js、preload.js 讀這個檔決定存檔資料夾和視窗標題
+fs.writeFileSync(path.join(out, 'build.json'), JSON.stringify({ demo: DEMO, appid: APPID || null }));
+fs.cpSync(path.join(src, 'video'), path.join(out, 'video'), { recursive: true, filter: (f) => !DEMO || fs.statSync(f).isDirectory() || path.basename(f).startsWith('opening.') });
 fs.copyFileSync(path.join(three, 'LICENSE'), path.join(out, 'vendor', 'three-LICENSE.txt'));
 const size = (d) => fs.readdirSync(d, { withFileTypes: true }).reduce((a, e) => a + (e.isDirectory() ? size(path.join(d, e.name)) : fs.statSync(path.join(d, e.name)).size), 0);
-console.log(`app/ 完成：${(size(out) / 1048576).toFixed(1)} MB`);
+console.log(`app/${DEMO ? '（試玩版）' : ''} 完成：${(size(out) / 1048576).toFixed(1)} MB`);

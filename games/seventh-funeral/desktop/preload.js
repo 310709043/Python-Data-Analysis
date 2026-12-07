@@ -9,7 +9,8 @@ function appData() {
   if (process.platform === 'darwin') return path.join(os.homedir(), 'Library', 'Application Support');
   return process.env.XDG_CONFIG_HOME || path.join(os.homedir(), '.config');
 }
-const SAVES = path.join(appData(), 'SeventhFuneral', 'saves');
+let BUILD = {}; try { BUILD = JSON.parse(fs.readFileSync(path.join(__dirname, 'app', 'build.json'), 'utf8')); } catch (e) {}
+const SAVES = path.join(appData(), BUILD.demo ? 'SeventhFuneralDemo' : 'SeventhFuneral', 'saves');
 const PREFIX = /^(seventh-funeral|sf_)/;
 const fileOf = (k) => path.join(SAVES, k.replace(/[^a-zA-Z0-9_.-]/g, '_') + '.json');
 
@@ -43,4 +44,5 @@ contextBridge.exposeInMainWorld('sfNative', {
   log: (m) => ipcRenderer.send('sf:log', String(m)),
   setFullscreen: (on) => ipcRenderer.send('sf:fullscreen', !!on),
   quit: () => ipcRenderer.send('sf:quit'),
+  openStore: (id) => ipcRenderer.send('sf:store', String(id)),
 });

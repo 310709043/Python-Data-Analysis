@@ -6,7 +6,10 @@ const { app, BrowserWindow, ipcMain, Menu, shell } = require('electron');
 const path = require('path');
 const fs = require('fs');
 
-app.setPath('userData', path.join(app.getPath('appData'), 'SeventhFuneral'));
+// app/build.json 由 build-app.mjs 產生：試玩版用另一個存檔資料夾
+let BUILD = {}; try { BUILD = JSON.parse(fs.readFileSync(path.join(__dirname, 'app', 'build.json'), 'utf8')); } catch (e) {}
+const DEMO = !!BUILD.demo;
+app.setPath('userData', path.join(app.getPath('appData'), DEMO ? 'SeventhFuneralDemo' : 'SeventhFuneral'));
 const DEV = process.argv.includes('--dev');
 const SAVES = path.join(app.getPath('userData'), 'saves');
 const LOGS = path.join(app.getPath('userData'), 'logs');
@@ -34,6 +37,19 @@ app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 
 if (!app.requestSingleInstanceLock()) { app.quit(); }
 
+// 正式版第一次開、還沒有存檔：把試玩版的存檔（香火、圖鑑、遺物、設定）搬過來
+function carryOverDemo() {
+  if (DEMO) return;
+  try {
+    const has = fs.existsSync(SAVES) && fs.readdirSync(SAVES).some((f) => f.startsWith('seventh-funeral-save') && f.endsWith('.json'));
+    const demo = path.join(app.getPath('appData'), 'SeventhFuneralDemo', 'saves');
+    if (has || !fs.existsSync(demo)) return;
+    fs.mkdirSync(SAVES, { recursive: true });
+    for (const f of fs.readdirSync(demo)) if (/^seventh-funeral.*\.json$/.test(f) && !fs.existsSync(path.join(SAVES, f))) fs.copyFileSync(path.join(demo, f), path.join(SAVES, f));
+    log('[carry] 試玩版存檔已搬到正式版');
+  } catch (e) { log(`[carry] ${e.message}`); }
+}
+
 function wantFullscreen() {
   try {
     const s = JSON.parse(fs.readFileSync(path.join(SAVES, 'seventh-funeral-settings-v1.json'), 'utf8'));
@@ -48,7 +64,7 @@ function createWindow() {
     width: 1280, height: 720, minWidth: 960, minHeight: 540,
     fullscreen: wantFullscreen(),
     backgroundColor: '#000000',
-    title: '第七次葬禮',
+    title: DEMO ? '第七次葬禮 試玩版' : '第七次葬禮',
     show: false,
     autoHideMenuBar: true,
     webPreferences: {
@@ -73,8 +89,13 @@ function createWindow() {
 
 ipcMain.on('sf:fullscreen', (e, on) => { if (win && !win.isDestroyed() && win.isFullScreen() !== !!on) win.setFullScreen(!!on); });
 ipcMain.on('sf:quit', () => app.quit());
+// 加入願望清單：先試 Steam 用戶端（有 Steam 介面會直接開商店頁），不行再用瀏覽器
+ipcMain.on('sf:store', (e, id) => {
+  id = String(id).replace(/\D/g, ''); if (!id) return;
+  shell.openExternal(`steam://store/${id}`).catch(() => shell.openExternal(`https://store.steampowered.com/app/${id}/`));
+});
 ipcMain.on('sf:log', (e, msg) => log(String(msg).slice(0, 4000)));
 
 app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
-app.whenReady().then(() => { log(`[start] ${app.getVersion()} electron ${process.versions.electron} ${process.platform}`); createWindow(); });
+app.whenReady().then(() => { log(`[start] ${app.getVersion()} electron ${process.versions.electron} ${process.platform}`); carryOverDemo(); createWindow(); });
 app.on('window-all-closed', () => app.quit());
