@@ -7669,7 +7669,7 @@ function demoEnd(c) {
    回饋網址裡寫 {info}，會換成這次試玩的紀錄（版本、語言、死了幾次、玩了幾分鐘、看過幾種怪），
    Google 表單的「預先填入連結」把某一題的答案填成 {info} 就行。 */
 const SUPPORT_URL = 'https://buymeacoffee.com/lowbatterytown';
-const FEEDBACK_URL = '';
+const FEEDBACK_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfV1geIKyHMb2WBLfPiupccXtyePNaRZQQw2F3AHMW5e1rLDQ/viewform?usp=pp_url&entry.1114742952=%7Binfo%7D';
 const LINK39 = {support: String(window.__SF_SUPPORT || SUPPORT_URL || ''), feedback: String(window.__SF_FEEDBACK || FEEDBACK_URL || '')};
 // 試玩時間：遊戲畫面開著、沒暫停、在玩的時候才算
 setInterval(() => { if (document.hidden || S.paused || !['run', 'hub'].includes(S.mode)) return; BEST.playMs = (BEST.playMs || 0) + 5000; if ((BEST.playMs / 5000) % 12 === 0) bestSave(); }, 5000);
