@@ -51,4 +51,4 @@ python3 combine.py && python3 build.py && python3 apply.py
 ## 提醒
 
 - 日文、韓文是先由 Claude 翻譯的，上架前請母語玩家看一輪，特別是對話的語氣（娘、外婆、道士說話的方式）。
-- 製作群的「老鷹工作室」英文暫時寫 Eagle Studio、韓文 이글 스튜디오，要換就改 `tr/b009.txt` 第 1386 行。
+- 製作群的「大老鷹工作室」英文暫時寫 Big Eagle Studio、韓文 빅 이글 스튜디오，要換就改 `tr/extra.txt` 裡「大老鷹工作室」那一行。

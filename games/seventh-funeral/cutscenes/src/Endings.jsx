@@ -13,7 +13,7 @@ export const SURFACE_FRAMES = S(64);
 export const TRUE_FRAMES = S(68);
 
 // ---------- 共用像素圖 ----------
-const SKIN = {h: '#d6cdbd', s: '#a59d92', d: '#6f6a63', r: '#7a1416', w: '#f2eee3', a: '#d8d2c1'};
+export const SKIN = {h: '#d6cdbd', s: '#a59d92', d: '#6f6a63', r: '#7a1416', w: '#f2eee3', a: '#d8d2c1'};
 const LIMP_HAND = [
   'rrrrrrrr........................',
   'rrrrrrrrrsshhhhhhh..............',
@@ -24,12 +24,12 @@ const LIMP_HAND = [
   'rrrrrrrrr.sshhhhhhhssssddd......',
   'rrrrrrrr....ssdddddd............',
 ];
-const OLD_HAND = [
+export const OLD_HAND = [
   'yyyyyyyyyyyyyy', 'yyyyyyyyyyyyyy', 'rrrrrrrrrrrrrr',
   '..KkkkkkkkkkK.', '..Kkkkkkkkkkkk', '..Kkkkkkkkkkkk',
   '..k.k.kk.kk.k.', '..k.k.kk.kk.k.', '..k.k..k..k.k.', '..o.o..o..o.o.',
 ];
-const OLD_PAL = {y: '#d39b3a', r: '#c4483f', k: '#8c5a4a', K: '#c98a6b', o: '#3e2a22'};
+export const OLD_PAL = {y: '#d39b3a', r: '#c4483f', k: '#8c5a4a', K: '#c98a6b', o: '#3e2a22'};
 const PALM = [
   '..h..h..h..h.......', '.hh.hh.hh.hh.......', '.hhhhhhhhhhhh......', 'hhhhhhhhhhhhhh.....',
   'hhhhhsssssshhhhwwww', 'hhhhhhhhhhhhhhhwwww', '.hhhhhhhhhhhhhwwwww', '..ssssssssssssswwww',
@@ -41,7 +41,7 @@ const FIST = [
 const Nail = ({x, y, len = 9}) => (<><P x={x} y={y + 1} w={2} h={len} c="#5f6579" /><P x={x} y={y + 1} w={1} h={len} c="#93a0b0" /><P x={x - 1} y={y} w={4} h={1} c="#443a50" /></>);
 
 // ---------- B1 廚房：灶火、燒焦的紅紙 ----------
-const B1 = () => {
+export const B1 = () => {
   const f = useCurrentFrame();
   const ember = .6 + .25 * Math.sin(f * .5) + .15 * random(`e${Math.floor(f / 2)}`);
   const scraps = Array.from({length: 16}).map((_, i) => {

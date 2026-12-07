@@ -103,3 +103,15 @@ v0.36{0}　·　七區，每區隨機房間　·　死了回靈堂，香火會�
 聽說五七以後的路上，霧裡會多一座紙糊的牌樓。|They say that from the Fifth Seven on, a paper archway appears in the fog.|五七日より先の道では、霧の中に紙張りの牌楼が現れるという。|다섯 이레부터는 안개 속에 종이 패루가 하나 더 나타난다고 한다.
 廟裡的閻羅王是黑臉，額頭上一彎月。這一尊是鍾九糊的：月亮畫反了，顏料還往下滴；冕板是一片竹篾撐起來的。不是真的閻羅王，是道士照著廟裡的樣子糊出來的。|In the temple, Yama has a black face with a crescent moon on his brow. This one was made by Zhong Jiu: the moon is painted the wrong way round and the paint is still dripping; the crown board is propped up on a strip of bamboo. It is not the real Yama. It is the Taoist's copy of the one in the temple.|廟の閻魔は黒い顔で、額に三日月がある。この一体は鍾九が張ったもの。月は逆向きに描かれ、絵の具がまだ垂れている。冠の板は竹ひごで支えてあるだけ。本物の閻魔ではない。道士が廟の姿を真似て張ったものだ。|사당의 염라대왕은 검은 얼굴에 이마에 초승달이 있다. 이것은 종주가 바른 것이다. 달은 거꾸로 그려졌고 물감은 아직 흘러내린다. 관의 판은 대나무 살 하나로 받쳐 놓았다. 진짜 염라대왕이 아니다. 도사가 사당의 모습을 보고 흉내 내어 바른 것이다.
 驚堂木舉起來，你腳下就亮一圈，它整尊跳過來砸，砸完地上再盪開一圈，用衝刺穿過去。硃筆一勾，你站的那一橫、那一直都會被墨塗掉，往斜的方向走。臉破了以後，地上會像棋盤一樣一格一格判下去：先閃一半，再閃另一半。|When it raises the gavel block, a ring lights up under your feet: the whole figure leaps over to smash it, then a ring ripples out across the floor. Dash through it. When the vermilion brush strikes, the row and column you stand in are blotted with ink; move diagonally. Once its face tears, it judges the floor square by square like a chessboard: dodge one half, then the other.|驚堂木を掲げると足もとに輪が光り、全身で飛びかかって叩きつける。そのあと床に輪が広がるので、ダッシュでくぐれ。朱筆がひと振りされると、立っている横一列と縦一列が墨で塗りつぶされる。斜めに動け。顔が破れると、床を碁盤のように一マスずつ裁いていく。まず半分をよけ、次にもう半分をよけろ。|경당목을 들어 올리면 발밑에 원이 빛나고, 온몸으로 뛰어와 내리친다. 그 뒤 바닥에 원이 퍼지니 대시로 뚫고 지나가라. 주필을 한 번 그으면 당신이 선 가로줄과 세로줄이 먹으로 지워진다. 대각선으로 움직여라. 얼굴이 찢어진 뒤에는 바닥을 바둑판처럼 한 칸씩 판결한다. 먼저 절반을 피하고, 다음에 나머지 절반을 피해라.
+二七　第二次葬禮|Second Seven　The Second Funeral|二七日　二度目の葬式|두 이레　두 번째 장례식
+三七　第三次葬禮|Third Seven　The Third Funeral|三七日　三度目の葬式|세 이레　세 번째 장례식
+四七　第四次葬禮|Fourth Seven　The Fourth Funeral|四七日　四度目の葬式|네 이레　네 번째 장례식
+五七　第五次葬禮|Fifth Seven　The Fifth Funeral|五七日　五度目の葬式|다섯 이레　다섯 번째 장례식
+六七　第六次葬禮|Sixth Seven　The Sixth Funeral|六七日　六度目の葬式|여섯 이레　여섯 번째 장례식
+尾七　第七次葬禮|Final Seven　The Seventh Funeral|七七日　七度目の葬式|마지막 이레　일곱 번째 장례식
+走到這一章後解鎖|Unlocks when you reach this chapter|この章にたどり着くと解放|이 장에 도달하면 해금
+看過這個結局後解鎖|Unlocks after you see this ending|このエンディングを見ると解放|이 엔딩을 보면 해금
+神秘關卡　判|Secret Stage　Verdict|隠しステージ　判|비밀 스테이지　판결
+打倒紙糊的閻羅王後解鎖|Unlocks after you defeat the Paper Yama|紙紮の閻魔を倒すと解放|종이 염라대왕을 쓰러뜨리면 해금
+大老鷹工作室|Big Eagle Studio|大老鷹工作室|빅 이글 스튜디오
+程式|Programming|プログラム|프로그래밍

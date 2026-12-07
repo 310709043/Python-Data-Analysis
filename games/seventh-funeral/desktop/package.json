@@ -1,7 +1,7 @@
 {
   "name": "seventh-funeral",
   "productName": "第七次葬禮",
-  "version": "0.36.0",
+  "version": "0.39.0",
   "description": "第七次葬禮：台灣喪葬恐怖 roguelite（桌面版）",
   "main": "main.js",
   "private": true,
@@ -11,11 +11,11 @@
     "dev": "node build-app.mjs && electron . --dev",
     "dist:win": "node build-app.mjs && electron-builder --win --x64",
     "dist:linux": "node build-app.mjs && electron-builder --linux --x64",
-    "dist:win-on-linux": "node build-app.mjs && electron-builder --win --x64 -c.win.signAndEditExecutable=false",
+    "dist:win-on-linux": "node build-app.mjs && electron-builder --win --x64 -c.win.signAndEditExecutable=false -c.electronFuses.enableEmbeddedAsarIntegrityValidation=false",
     "start:demo": "node build-app.mjs --demo && electron .",
-    "dist:demo-win": "node build-app.mjs --demo && electron-builder --win --x64 -c.productName=SeventhFuneralDemo -c.executableName=SeventhFuneralDemo -c.appId=tw.seventhfuneral.demo -c.directories.output=dist-demo",
-    "dist:demo-win-on-linux": "node build-app.mjs --demo && electron-builder --win --x64 -c.win.signAndEditExecutable=false -c.productName=SeventhFuneralDemo -c.executableName=SeventhFuneralDemo -c.appId=tw.seventhfuneral.demo -c.directories.output=dist-demo",
-    "dist:demo-linux": "node build-app.mjs --demo && electron-builder --linux --x64 -c.productName=SeventhFuneralDemo -c.executableName=SeventhFuneralDemo -c.appId=tw.seventhfuneral.demo -c.directories.output=dist-demo"
+    "dist:demo-win": "node build-app.mjs --demo && electron-builder --win --x64 -c.productName=SeventhFuneralDemo -c.executableName=SeventhFuneralDemo -c.appId=tw.seventhfuneral.demo -c.nsis.shortcutName=SeventhFuneralDemo -c.nsis.uninstallDisplayName=SeventhFuneralDemo -c.directories.output=dist-demo",
+    "dist:demo-win-on-linux": "node build-app.mjs --demo && electron-builder --win --x64 -c.win.signAndEditExecutable=false -c.electronFuses.enableEmbeddedAsarIntegrityValidation=false -c.productName=SeventhFuneralDemo -c.executableName=SeventhFuneralDemo -c.appId=tw.seventhfuneral.demo -c.nsis.shortcutName=SeventhFuneralDemo -c.nsis.uninstallDisplayName=SeventhFuneralDemo -c.directories.output=dist-demo",
+    "dist:demo-linux": "node build-app.mjs --demo && electron-builder --linux --x64 -c.productName=SeventhFuneralDemo -c.executableName=SeventhFuneralDemo -c.appId=tw.seventhfuneral.demo -c.nsis.shortcutName=SeventhFuneralDemo -c.nsis.uninstallDisplayName=SeventhFuneralDemo -c.directories.output=dist-demo"
   },
   "devDependencies": {
     "@fontsource/ibm-plex-mono": "5.3.0",
@@ -29,14 +29,15 @@
     "@fontsource/noto-serif-tc": "5.3.1",
     "electron": "44.11.5",
     "electron-builder": "26.18.0",
+    "terser": "5.39.0",
     "three": "0.128.0"
   },
   "build": {
     "appId": "tw.seventhfuneral.game",
     "productName": "SeventhFuneral",
     "executableName": "SeventhFuneral",
-    "copyright": "© 2026 老鷹工作室",
-    "asar": false,
+    "copyright": "© 2026 大老鷹工作室",
+    "asar": true,
     "directories": {
       "output": "dist"
     },
@@ -49,13 +50,13 @@
     "win": {
       "target": [
         {
-          "target": "dir",
+          "target": "nsis",
           "arch": [
             "x64"
           ]
         },
         {
-          "target": "zip",
+          "target": "dir",
           "arch": [
             "x64"
           ]
@@ -80,7 +81,32 @@
       "en-US",
       "ja",
       "ko"
-    ]
+    ],
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "第七次葬禮",
+      "uninstallDisplayName": "第七次葬禮 The Seventh Funeral",
+      "license": "build/eula.txt",
+      "installerLanguages": [
+        "zh_TW",
+        "en_US"
+      ],
+      "language": "1028",
+      "artifactName": "${productName}-Setup-${version}.${ext}",
+      "deleteAppDataOnUninstall": false
+    },
+    "electronFuses": {
+      "runAsNode": false,
+      "enableCookieEncryption": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    }
   },
-  "author": "老鷹工作室"
+  "author": "大老鷹工作室"
 }

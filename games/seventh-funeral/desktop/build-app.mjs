@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// 試玩版：node build-app.mjs --demo（只開頭七、二七，影片只帶開場）
+// 試玩版：node build-app.mjs --demo（只開頭七、二七，影片只帶開場和二七的章節開場）
 // Steam 商店的 App ID：--appid=1234567 或環境變數 SF_APPID（有才會出現「加入願望清單」）
 const DEMO = process.argv.includes('--demo');
 const APPID = ((process.argv.find((a) => a.startsWith('--appid=')) || '').slice(8) || process.env.SF_APPID || '').replace(/\D/g, '');
@@ -68,10 +68,22 @@ if (bad.length) console.warn('還有外部網址：', [...new Set(bad)].slice(0,
 
 // 試玩版旗標、商店 App ID：放在遊戲程式之前
 if (DEMO || APPID) html = html.replace('</head>', `<script>${DEMO ? 'window.__SF_DEMO=1;' : ''}${APPID ? `window.__SF_APPID='${APPID}';` : ''}</script>\n</head>`);
+// 防抄：把遊戲程式的變數、函式名稱縮成看不懂的短名字、拿掉註解和空白（字串和遊戲行為不變）
+// 要看得懂的版本（測試、截圖用）：node build-app.mjs --readable
+if (!process.argv.includes('--readable')) {
+  const { minify } = await import('terser');
+  const parts = html.split(/(<script>)([\s\S]*?)(<\/script>)/);
+  for (let i = 2; i < parts.length; i += 4) {
+    const r = await minify(parts[i], { compress: false, mangle: true, format: { comments: false, ascii_only: false } });
+    parts[i] = r.code;
+  }
+  const before = html.length; html = parts.join('');
+  console.log(`程式縮寫：${(before / 1e6).toFixed(2)} MB → ${(html.length / 1e6).toFixed(2)} MB`);
+}
 fs.writeFileSync(path.join(out, 'index.html'), html);
 // main.js、preload.js 讀這個檔決定存檔資料夾和視窗標題
 fs.writeFileSync(path.join(out, 'build.json'), JSON.stringify({ demo: DEMO, appid: APPID || null }));
-fs.cpSync(path.join(src, 'video'), path.join(out, 'video'), { recursive: true, filter: (f) => !DEMO || fs.statSync(f).isDirectory() || path.basename(f).startsWith('opening.') });
+fs.cpSync(path.join(src, 'video'), path.join(out, 'video'), { recursive: true, filter: (f) => !DEMO || fs.statSync(f).isDirectory() || /^(opening|ch1)\./.test(path.basename(f)) });
 fs.copyFileSync(path.join(three, 'LICENSE'), path.join(out, 'vendor', 'three-LICENSE.txt'));
 const size = (d) => fs.readdirSync(d, { withFileTypes: true }).reduce((a, e) => a + (e.isDirectory() ? size(path.join(d, e.name)) : fs.statSync(path.join(d, e.name)).size), 0);
 console.log(`app/${DEMO ? '（試玩版）' : ''} 完成：${(size(out) / 1048576).toFixed(1)} MB`);

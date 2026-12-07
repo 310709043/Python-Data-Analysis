@@ -3,9 +3,10 @@
   "private": true,
   "description": "第七次葬禮的劇情動畫（Remotion）",
   "scripts": {
-    "audio": "python3 audio/opening_audio.py && python3 audio/endings_audio.py",
+    "audio": "python3 audio/opening_audio.py && python3 audio/endings_audio.py && python3 audio/story_audio.py",
     "studio": "remotion studio src/index.js",
-    "render": "remotion render src/index.js Opening out/opening.mp4 --codec=h264 --crf=20 && remotion render src/index.js SurfaceEnding out/surface-ending.mp4 --codec=h264 --crf=20 && remotion render src/index.js TrueEnding out/true-ending.mp4 --codec=h264 --crf=20"
+    "render": "remotion render src/index.js Opening out/opening.mp4 --codec=h264 --crf=20 && remotion render src/index.js SurfaceEnding out/surface-ending.mp4 --codec=h264 --crf=20 && remotion render src/index.js TrueEnding out/true-ending.mp4 --codec=h264 --crf=20",
+    "game-videos": "bash tools/render-game-videos.sh"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.542",

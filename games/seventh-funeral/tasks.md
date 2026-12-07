@@ -11,7 +11,12 @@
 - [ ] 找 5 個沒玩過的人試玩頭七～二七（看他們玩，不要教）
 - [x] 想英文名，查中英文名有沒有撞名：**The Seventh Funeral**（`reports/2026-12-06-english-title.md`；上架前再查一次台灣和美國的商標資料庫）
 - [ ] 申請 Steamworks 帳號（100 美元、稅務表、銀行帳戶）
-- [x] 製作群上的名字：老鷹工作室（要改就在 `prototype/seventh-funeral.html` 搜尋 `CREDIT_NAME`）
+- [x] 製作群上的名字：大老鷹工作室，每一項都寫大老鷹工作室；特別感謝 Simon 湯同學（要改就在 `prototype/seventh-funeral.html` 搜尋 `CREDIT_NAME`、`const CREDITS`）
+- [x] 標題畫面左下角只寫「大老鷹工作室」（拿掉版本號和遊戲說明）
+- [ ] **把 GitHub repo 改成私人**（現在是公開的，整個遊戲誰都能下載）：repo 頁面 → Settings → Danger Zone → Change repository visibility → Make private
+- [ ] 在 Windows 上跑 `npm run dist:win`，裝一次 `dist/SeventhFuneral-Setup-0.39.0.exe`：看授權條款、捷徑、解除安裝都正常（防抄做了什麼見 `desktop/README.md`「防抄」）
+- [ ] 看一遍授權條款 `desktop/build/eula.txt`，有想加的再改
+- [ ] 看新的劇情影片（遊戲裡「劇情影像」或 `prototype/video/`）：壞結局 `bad-stay`、`bad-answer`，神秘關卡 `yanluo`，章節開場 `ch1`～`ch6`；不喜歡的鏡頭記下秒數
 - [ ] 在 Windows 電腦上照 `desktop/README.md` 跑一次 `npm install`、`npm start`，用手把打一間房
 - [ ] 換不換程式圖示（`desktop/build/icon.png`，遺照圓框加「七」）
 - [x] 選 logo：定案 B 毛筆（2026-12-06）。A／C 留在 `art/steam/logo/` 備用
@@ -20,7 +25,7 @@
 - [ ] 開好 Steamworks 後：建立試玩版（Demo），用 `npm run dist:demo-win -- --appid=正式版的AppID` 打包上傳（步驟在 `desktop/README.md`）
 - [ ] 玩一次試玩版（`?demo` 網頁版或 `npm run start:demo`），從頭七打到二七結尾畫面；結尾的那三句話要不要改
 - [ ] 請會日文、韓文的玩家各試玩 20 分鐘，看譯文自然不自然（對照表：`i18n/glossary.md`）
-- [ ] 製作群的英文名：目前寫「Eagle Studio」（老鷹工作室），要換在 `i18n/tr/b009.txt` 的第 1386 行
+- [ ] 製作群的英文名：目前寫「Big Eagle Studio」（大老鷹工作室），日文寫原名、韓文「빅 이글 스튜디오」，要換在 `i18n/tr/extra.txt` 搜尋「大老鷹工作室」
 - [x] 商店頁的簡介、特色、標籤：寫英文、简中、日文、韓文版本（`store/`）
 - [ ] 確認 `store/README.md` 裡的 AI 內容揭露草稿每一條都屬實，再貼進 Steamworks
 - [ ] 在幾台不同等級的電腦上測，填商店頁的系統需求

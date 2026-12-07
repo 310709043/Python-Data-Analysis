@@ -20,24 +20,63 @@ def reverb(x, sec=2.6, decay=3.2, mix=0.45, seed=1):
     m = len(x) + n; wet = np.fft.irfft(np.fft.rfft(x, m) * np.fft.rfft(ir, m), m)
     return np.concatenate([x, np.zeros(n)]) * (1 - mix) + wet * mix
 
+# ---- 防爆音 ----
+# 每段聲音頭尾各淡入淡出 3 毫秒：不會因為突然開始／切斷而「啪」一聲
+def _edge(s, ms=3):
+    n = min(len(s) // 2, int(SR * ms / 1000))
+    if n > 1:
+        s = np.array(s, dtype=float); r = np.linspace(0, 1, n); s[:n] *= r; s[-n:] *= r[::-1]
+    return s
+
+def _smooth_gain(g, att, rel, hop=32):
+    """g：每個樣本的目標增益（<=1）。往下（壓）快、往上（放）慢。在每 hop 個樣本取一次，最後內插回來。"""
+    c = g[::hop].copy(); a = np.exp(-hop / (SR * att)); r = np.exp(-hop / (SR * rel)); y = 1.0
+    for n in range(len(c)):
+        x = c[n]; y = a * y + (1 - a) * x if x < y else r * y + (1 - r) * x; c[n] = y
+    return np.interp(np.arange(len(g)), np.arange(len(c)) * hop, c)
+
+def master(L, R, ceil=0.5, thr_db=-14.0, ratio=3.0, target_db=-21.0):
+    """壓縮＋預看限幅：大聲的地方壓下來、峰值固定在 -6 dBFS，留空間給 AAC／Opus 編碼。"""
+    from scipy.ndimage import minimum_filter1d, uniform_filter1d
+    L = hp(L, 30); R = hp(R, 30)
+    pk = max(np.abs(L).max(), np.abs(R).max()) or 1; L = L / pk; R = R / pk
+    m = np.maximum(np.abs(L), np.abs(R))
+    env = np.sqrt(uniform_filter1d(m * m, int(SR * .03)) + 1e-12)
+    thr = 10 ** (thr_db / 20)
+    g = np.where(env > thr, (env / thr) ** (1 / ratio - 1), 1.0)
+    g = _smooth_gain(g, .006, .18)
+    L *= g; R *= g
+    # 用「大聲段落」的音量對齊（每支影片聽起來一樣大聲），而不是用最高的那一下
+    w4 = int(SR * .4); n4 = len(L) // w4
+    rms = np.sqrt(((L[:n4 * w4] ** 2 + R[:n4 * w4] ** 2) / 2).reshape(n4, w4).mean(1)) + 1e-12
+    loud = np.percentile(rms[rms > 1e-4], 90) if (rms > 1e-4).any() else rms.max()
+    k = 10 ** (target_db / 20) / loud; L = L * k; R = R * k
+    # 預看限幅：5 毫秒內有超過 ceil 的峰值，提早把增益降下來
+    m = np.maximum(np.abs(L), np.abs(R)); need = np.minimum(1, ceil / np.maximum(m, 1e-9))
+    w = int(SR * .005); need = minimum_filter1d(need, w * 2 + 1)
+    need = uniform_filter1d(need, w)
+    L *= need; R *= need
+    return np.clip(L, -ceil, ceil), np.clip(R, -ceil, ceil)
+
 class Mix:
     def __init__(self, dur):
         self.N = int(SR * dur); self.L = np.zeros(self.N); self.R = np.zeros(self.N)
     def add(self, sig, at, gain=1.0, pan=0.0):
         i = int(SR * at); j = min(self.N, i + len(sig))
         if j <= i: return
-        s = sig[:j - i] * gain
+        s = _edge(sig[:j - i] * gain)
         self.L[i:j] += s * np.sqrt(0.5 * (1 - pan)); self.R[i:j] += s * np.sqrt(0.5 * (1 + pan))
     def silence(self, a, b, fade=.4):
         i, j = int(SR * a), int(SR * b); k = np.exp(-np.arange(j - i) / (SR * fade))
         self.L[i:j] *= k; self.R[i:j] *= k
     def write(self, path, fade_out=1.5):
-        mx = max(np.abs(self.L).max(), np.abs(self.R).max()) or 1; g = .89 / mx
         fo = int(SR * fade_out); fl = np.ones(self.N); fl[-fo:] = np.linspace(1, 0, fo)
-        pcm = (np.clip(np.stack([self.L * g * fl, self.R * g * fl], 1), -1, 1) * 32767).astype('<i2')
+        L, R = master(self.L * fl, self.R * fl)
+        pcm = (np.clip(np.stack([L, R], 1), -1, 1) * 32767).astype('<i2')
         with wave.open(path, 'wb') as w:
             w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
-        print('wrote', path)
+        pk = max(np.abs(L).max(), np.abs(R).max())
+        print('wrote', path, f'peak {20 * np.log10(pk + 1e-9):.1f} dBFS')
 
 D4, E4, F4, G4, A4, B4, C5, D5, E5 = 293.66, 329.63, 349.23, 392.0, 440.0, 493.88, 523.25, 587.33, 659.25
 

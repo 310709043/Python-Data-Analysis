@@ -1,0 +1,51 @@
+﻿第七次葬禮 The Seventh Funeral
+最終使用者授權條款（EULA）
+
+© 2026 大老鷹工作室。保留所有權利。
+
+安裝或使用本遊戲，即表示你同意以下條款。不同意的話，請不要安裝。
+
+1. 本遊戲（包含程式、美術、音樂、音效、影片、劇本、文字與角色）的著作權屬於大老鷹工作室，受中華民國著作權法及國際著作權條約保護。
+
+2. 你可以在自己的電腦上安裝並遊玩本遊戲，供個人、非商業使用。
+
+3. 未經大老鷹工作室書面同意，不得：
+   (a) 複製、散布、出租、轉售本遊戲或其中任何部分；
+   (b) 反組譯、反編譯、拆解封裝檔，或修改本遊戲的程式與檔案；
+   (c) 擷取、重製、改作本遊戲的美術、音樂、影片、劇本或角色，用於其他遊戲、作品或商品；
+   (d) 移除或更改本遊戲裡的著作權標示。
+
+4. 直播、錄製遊玩影片、評論與介紹不需要另外申請，歡迎分享；請註明遊戲名稱。
+
+5. 本遊戲依「現況」提供，大老鷹工作室不保證完全沒有錯誤。在法律允許的範圍內，大老鷹工作室不負責因使用本遊戲造成的間接損害。
+
+6. 違反本條款時，你使用本遊戲的權利自動終止，大老鷹工作室保留依法追究的權利。
+
+本遊戲使用的開放授權軟體與字型（three.js、Electron、Chromium、Noto 字型、IBM Plex Mono）依各自的授權條款提供，詳見遊戲內「製作群」與安裝資料夾中的 LICENSE 檔案。
+
+----------------------------------------------------------------
+
+The Seventh Funeral
+End User License Agreement (EULA)
+
+© 2026 Big Eagle Studio (大老鷹工作室). All rights reserved.
+
+By installing or using this game you agree to these terms. If you do not agree, do not install it.
+
+1. The game, including its code, art, music, sound, video, script, text and characters, is owned by Big Eagle Studio and protected by copyright law and international treaties.
+
+2. You may install and play the game on your own computer for personal, non-commercial use.
+
+3. Without written permission from Big Eagle Studio you may not:
+   (a) copy, distribute, rent or resell the game or any part of it;
+   (b) decompile, disassemble, unpack the archive, or modify the game's code or files;
+   (c) extract, reproduce or adapt the game's art, music, video, script or characters for use in other games, works or products;
+   (d) remove or alter any copyright notice in the game.
+
+4. Streaming, recording gameplay videos, reviews and coverage are welcome without asking; please credit the game's name.
+
+5. The game is provided "as is". To the extent permitted by law, Big Eagle Studio is not liable for indirect damages arising from its use.
+
+6. If you break these terms, your right to use the game ends automatically, and Big Eagle Studio reserves all legal remedies.
+
+Open-source software and fonts used in the game (three.js, Electron, Chromium, Noto fonts, IBM Plex Mono) are provided under their own licenses; see "Credits" in the game and the LICENSE files in the install folder.

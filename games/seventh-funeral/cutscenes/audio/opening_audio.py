@@ -3,7 +3,9 @@
 """
 import numpy as np
 from scipy.signal import butter, sosfilt, lfilter
-import wave, os
+import wave, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sfx import master, _edge
 
 SR = 44100
 DUR = 55.0
@@ -19,7 +21,7 @@ def env(n, a, r, curve=4.0):
     e = np.ones(n); na = max(1, int(SR * a)); e[:na] = np.linspace(0, 1, na)
     e *= np.exp(-curve * np.arange(n) / max(1, int(SR * r))); return e
 def add(sig, at, gain=1.0, pan=0.0):
-    i = int(SR * at); j = min(N, i + len(sig)); s = sig[:j - i] * gain
+    i = int(SR * at); j = min(N, i + len(sig)); s = _edge(sig[:j - i] * gain)
     L[i:j] += s * np.sqrt(0.5 * (1 - pan)); R[i:j] += s * np.sqrt(0.5 * (1 + pan))
 def reverb(x, sec=2.6, decay=3.2, mix=0.45, seed=1):
     r = np.random.default_rng(seed); n = int(SR * sec)
@@ -156,11 +158,11 @@ s3 = suona([(A4, .5), (D5, 2.6)], 0); s3 = reverb(lp(s3, 2400), 3, 2.4, .7, 4)
 add(s3 * np.concatenate([np.ones(len(s3) - int(SR * 1.5)), np.linspace(1, 0, int(SR * 1.5))]), 51.2, .09)
 
 # ---------- 輸出 ----------
-mx = max(np.abs(L).max(), np.abs(R).max()); g = .89 / mx
 fo = int(SR * 1.5); fl = np.ones(N); fl[-fo:] = np.linspace(1, 0, fo)
-st = np.stack([L * g * fl, R * g * fl], 1)
+Lm, Rm = master(L * fl, R * fl)
+st = np.stack([Lm, Rm], 1)
 pcm = (np.clip(st, -1, 1) * 32767).astype('<i2')
 out = os.path.join(os.path.dirname(__file__), '..', 'public', 'opening.wav')
 with wave.open(out, 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
-print('wrote', os.path.abspath(out), f'{DUR}s peak-normalized x{g:.2f}')
+print('wrote', os.path.abspath(out), f'{DUR}s')
