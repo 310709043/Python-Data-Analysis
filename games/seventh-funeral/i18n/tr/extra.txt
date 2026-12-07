@@ -21,3 +21,53 @@ v0.36{0}　·　七區，每區隨機房間　·　死了回靈堂，香火會�
 正式版還有五次葬禮：墓埕、冥婚喜堂、牽亡陣、地府渡口，最後回到你家的廚房。|The full game has five more funerals: the Grave Plaza, the Ghost Wedding Hall, the Soul-Leading Troupe, the Underworld Ferry, and at last, your family's kitchen.|製品版には、あと五つの葬儀がある。墓前の広場、冥婚の式場、牽亡陣、冥府の渡し、そして最後に、あなたの家の台所。|정식판에는 장례가 다섯 번 더 남아 있다. 묘 마당, 영혼결혼 예식장, 견망진, 저승 나루, 그리고 마지막으로 너희 집 부엌.
 試玩版的香火、圖鑑和遺物會帶到正式版。|Your incense, bestiary and relics carry over to the full game.|体験版の香火・図鑑・遺品は、製品版に引き継がれる。|체험판의 향불, 도감, 유품은 정식판으로 이어진다.
 試玩版 {0}　·　頭七、二七兩次葬禮　·　死了回靈堂，香火會留下來|Demo {0}　·　Two funerals: the First Seven and the Second Seven　·　Die and you return to the mourning hall; your incense stays|体験版 {0}　·　初七日と二七日、二つの葬儀　·　死ぬと霊堂へ戻る。香火は残る|체험판 {0}　·　첫 이레와 두 이레, 두 번의 장례　·　죽으면 빈소로 돌아가며 향불은 남는다
+# 壞結局（v0.37）
+背後的聲音笑了一下。它離你近了一步。|The voice behind you laughs softly. It has come one step closer.|背後の声が小さく笑った。一歩、近づいてきた。|등 뒤의 목소리가 작게 웃었다. 한 걸음 가까워졌다.
+你又回應了。|You answered again.|また応えてしまった。|또 대답해 버렸다.
+一隻很冷的手，搭在你的肩膀上。|A very cold hand settles on your shoulder.|とても冷たい手が、肩に置かれた。|아주 차가운 손이 어깨 위에 얹혔다.
+不要再應了。|Don't answer again.|もう応えるな。|다시는 대답하지 마.
+結局　{0} ／ {1}|Endings　{0} / {1}|エンディング　{0}／{1}|엔딩　{0} / {1}
+辦完七次葬禮。|Finish all seven funerals.|七つの葬儀を終える。|일곱 번의 장례를 모두 치른다.
+第八次葬禮，七魄都找回來。|In the Eighth Funeral, recover all seven po-souls.|八度目の葬儀で、七魄をすべて取り戻す。|여덟 번째 장례에서 칠백을 모두 되찾는다.
+尾七那天，道士要你留下來。|On the Final Seven, the priest asks you to stay.|七七日、道士はあなたに残れと言う。|마지막 이레 날, 도사가 당신에게 남으라고 한다.
+尾七那天，背後有人喊你。|On the Final Seven, someone calls you from behind.|七七日、背後から誰かがあなたを呼ぶ。|마지막 이레 날, 등 뒤에서 누군가 당신을 부른다.
+壞結局　留下來|Bad Ending　Stay|バッドエンド　残る|배드 엔딩　남다
+壞結局　應了|Bad Ending　You Answered|バッドエンド　応えた|배드 엔딩　대답했다
+壞結局 · 留下來|Bad Ending · Stay|バッドエンド · 残る|배드 엔딩 · 남다
+壞結局 · 應了|Bad Ending · You Answered|バッドエンド · 応えた|배드 엔딩 · 대답했다
+棺材|Coffin|棺|관
+躺回棺材裡|Lie back down in the coffin|棺に横たわる|관에 다시 눕기
+棺材還開著。|The coffin is still open.|棺はまだ開いている。|관은 아직 열려 있다.
+道士說，不要再走出那扇門。|The priest said: don't walk out that door again.|道士は言った。もうあの戸から出るな、と。|도사가 말했다. 다시는 저 문으로 나가지 말라고.
+尾七 · 靈堂|Final Seven · Mourning Hall|七七日 · 霊堂|마지막 이레 · 빈소
+躺回去？|Lie back down?|横たわるか？|다시 누울까?
+道士說，留在這裡，陪你娘。|The priest said: stay here, keep your Ma company.|道士は言った。ここに残って、母さんのそばにいろ、と。|도사가 말했다. 여기 남아서 엄마 곁에 있으라고.
+棺材是開著的，裡面還是溫的。你很累了。|The coffin is open. It is still warm inside. You are very tired.|棺は開いている。中はまだ温かい。あなたはとても疲れている。|관이 열려 있다. 안은 아직 따뜻하다. 당신은 몹시 지쳤다.
+躺下去，這一次的葬禮就辦不完了。|If you lie down, this funeral will never be finished.|横たわれば、この葬儀は終わらない。|누우면 이번 장례는 끝나지 않는다.
+躺下去|Lie down|横たわる|눕는다
+你躺回棺材裡。|You lie back down in the coffin.|あなたは棺に横たわった。|당신은 관에 다시 누웠다.
+棺材很窄，裡面還是溫的。|It is narrow, and still warm.|棺は狭く、まだ温かい。|관은 좁고, 아직 따뜻하다.
+外面，娘在喊你：|Outside, Ma is calling you:|外で、母さんがあなたを呼んでいる。|밖에서 엄마가 당신을 부른다.
+「阿生，你不要睡。」|"A-sheng, don't fall asleep."|「アシェン、眠っちゃだめ」|"아성아, 자면 안 돼."
+你沒有應。|You don't answer.|あなたは応えなかった。|당신은 대답하지 않았다.
+道士說過，不要應。|The priest said not to.|道士が、応えるなと言ったから。|도사가 대답하지 말라고 했으니까.
+你睡著了。|You fall asleep.|あなたは眠った。|당신은 잠들었다.
+棺材蓋被推開一條縫。|The coffin lid slides open a crack.|棺の蓋が、少しだけ押し開けられた。|관 뚜껑이 조금 밀려 열렸다.
+有人躺了進來，靠著你。|Someone lies down beside you, pressed against you.|誰かが入ってきて、あなたに寄り添った。|누군가 들어와 누워서, 당신에게 기댔다.
+他很冷，身上有香灰的味道。|He is cold, and smells of incense ash.|その人は冷たく、香灰の匂いがした。|그는 차가웠고, 향재 냄새가 났다.
+他在你耳邊說：|He whispers in your ear:|その人は耳元で言った。|그가 귓가에 말했다.
+「乖。」|"Good boy."|「いい子だ」|"착하지."
+隔天早上，棺材是空的。村子裡的人說，陳家的阿生活過來了。他醒來的第一件事，是走進廚房，把娘縫的壽衣一件一件丟進灶裡。|The next morning, the coffin was empty. The villagers said the Chen boy, A-sheng, had come back to life. The first thing he did was walk into the kitchen and feed Ma's burial clothes into the stove, one by one.|翌朝、棺は空だった。村の人たちは、チェン家のアシェンが生き返ったと言った。目を覚ました彼が最初にしたのは、台所へ行き、母さんの縫った寿衣を一枚ずつかまどにくべることだった。|다음 날 아침, 관은 비어 있었다. 마을 사람들은 천씨 집 아성이 살아 돌아왔다고 했다. 깨어난 그가 가장 먼저 한 일은 부엌으로 가서, 엄마가 지은 수의를 한 벌씩 아궁이에 던져 넣는 것이었다.
+你應了第三次。|You answer a third time.|三度目、応えてしまった。|세 번째로 대답해 버렸다.
+背後站著的，是你自己。穿著你的壽衣，腳上沒有鞋。|Standing behind you is you. Wearing your burial clothes, barefoot.|背後に立っていたのは、あなた自身だった。あなたの寿衣を着て、裸足で。|등 뒤에 서 있는 것은 당신 자신이었다. 당신의 수의를 입고, 맨발로.
+他對你笑了一下。|He smiles at you.|それはあなたに、少し笑いかけた。|그가 당신을 보고 살짝 웃었다.
+背後的你|You, behind you|背後のあなた|등 뒤의 당신
+聲音是老人的。|The voice is an old man's.|声は、老人のものだった。|목소리는 노인의 것이었다.
+尾七那天晚上，出殯的隊伍走在送葬路上。|On the night of the Final Seven, the funeral procession walks the Funeral Road.|七七日の夜、葬列が野辺送りの道を進む。|마지막 이레 날 밤, 발인 행렬이 상여 길을 걷는다.
+捧著遺照走在最前面的，是你。|Walking at the front with the funeral portrait is you.|遺影を抱いて先頭を歩くのは、あなただ。|영정을 들고 맨 앞에서 걷는 사람은 당신이다.
+遺照裡的人，也是你。|The face in the portrait is yours too.|遺影の中の人も、あなただ。|영정 속 사람도 당신이다.
+娘跟在隊伍最後面，|Ma follows at the very back,|母さんは列のいちばん後ろで、|엄마는 행렬 맨 뒤에서,
+一直喊你的名字。|calling your name, over and over.|ずっとあなたの名前を呼んでいる。|계속 당신의 이름을 부른다.
+你沒有回頭。|You don't look back.|あなたは振り返らない。|당신은 돌아보지 않는다.
+背後站著的，是你自己。|Standing behind you was you.|背後に立っていたのは、あなた自身だった。|등 뒤에 서 있던 것은 당신 자신이었다.
+你應了三次。第三次，那個聲音不必再學娘了，它用的是你的聲音。村子裡的人都說，陳家的阿生變乖了：話很少，走路很慢，從來不回頭。|You answered three times. By the third, the voice no longer needed to sound like Ma; it used your voice. The villagers all say the Chen boy has become such a good boy: he barely speaks, he walks slowly, and he never looks back.|あなたは三度応えた。三度目には、あの声はもう母さんの真似をする必要がなかった。あなたの声を使ったのだ。村の人たちは口をそろえて言う。チェン家のアシェンはいい子になった、口数が少なく、歩くのが遅く、決して振り返らない、と。|당신은 세 번 대답했다. 세 번째에는 그 목소리가 더 이상 엄마 흉내를 낼 필요가 없었다. 당신의 목소리를 썼으니까. 마을 사람들은 모두 천씨 집 아성이 착해졌다고 말한다. 말수가 적고, 천천히 걷고, 절대 뒤돌아보지 않는다고.
