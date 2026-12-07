@@ -13,7 +13,7 @@
 - [ ] 申請 Steamworks 帳號（100 美元、稅務表、銀行帳戶）
 - [x] 製作群上的名字：大老鷹工作室，每一項都寫大老鷹工作室；特別感謝 Simon 湯同學（要改就在 `prototype/seventh-funeral.html` 搜尋 `CREDIT_NAME`、`const CREDITS`）
 - [x] 標題畫面左下角只寫「大老鷹工作室」（拿掉版本號和遊戲說明）
-- [ ] 開好試玩版結尾的兩個連結：Google 回饋表單、贊助頁（步驟和題目在 `store/playtest-links.md`），網址給 Claude 填進去
+- [ ] 開好試玩版結尾的兩個連結：贊助頁已填（https://buymeacoffee.com/lowbatterytown），還差 Google 回饋表單（步驟和題目在 `store/playtest-links.md`），網址給 Claude 填進去
 - [ ] **把 GitHub repo 改成私人**（現在是公開的，整個遊戲誰都能下載）：repo 頁面 → Settings → Danger Zone → Change repository visibility → Make private
 - [ ] 在 Windows 上跑 `npm run dist:win`，裝一次 `dist/SeventhFuneral-Setup-0.39.0.exe`：看授權條款、捷徑、解除安裝都正常（防抄做了什麼見 `desktop/README.md`「防抄」）
 - [ ] 看一遍授權條款 `desktop/build/eula.txt`，有想加的再改
