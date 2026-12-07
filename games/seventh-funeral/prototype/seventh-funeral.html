@@ -7680,7 +7680,8 @@ function playInfo39(done) {
 }
 function openLink39(url) { if (!/^https:\/\//.test(url)) return; bestSave(); try { window.open(url, '_blank', 'noopener'); } catch (e) {} }
 $('endSupport').onclick = () => openLink39(LINK39.support);
-const feedback39 = (done) => openLink39(LINK39.feedback.replaceAll('{info}', encodeURIComponent(playInfo39(done))));
+// Google 表單的預先填入連結會把 {info} 寫成 %7Binfo%7D，兩種都認
+const feedback39 = (done) => openLink39(LINK39.feedback.replace(/\{info\}|%7Binfo%7D/gi, () => encodeURIComponent(playInfo39(done))));
 $('endFeedback').onclick = () => feedback39(true);
 // 暫停選單也放「填寫試玩回饋」：沒打完就不想玩的人，才是最需要聽的（只有試玩版、有填網址時才出現）
 if (DEMO && LINK39.feedback) $('pFeedback').onclick = () => feedback39(false); else $('pFeedback').remove();
