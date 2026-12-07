@@ -115,3 +115,6 @@ v0.36{0}　·　七區，每區隨機房間　·　死了回靈堂，香火會�
 打倒紙糊的閻羅王後解鎖|Unlocks after you defeat the Paper Yama|紙紮の閻魔を倒すと解放|종이 염라대왕을 쓰러뜨리면 해금
 大老鷹工作室|Big Eagle Studio|大老鷹工作室|빅 이글 스튜디오
 程式|Programming|プログラム|프로그래밍
+這款遊戲是一個人做的。如果你喜歡，可以贊助它上架 Steam，或告訴我你玩起來的感覺。|This game is made by one person. If you enjoyed it, you can help fund its Steam release, or tell me how it felt to play.|このゲームは一人で作っています。気に入ったら、Steam 発売への支援や、遊んだ感想をいただけるとうれしいです。|이 게임은 한 사람이 만들고 있습니다. 마음에 드셨다면 Steam 출시를 후원하시거나, 플레이 소감을 들려주세요.
+贊助上架 Steam|Support the Steam Release|Steam 発売を支援する|Steam 출시 후원하기
+填寫試玩回饋|Send Feedback|感想を送る|플레이 소감 보내기
