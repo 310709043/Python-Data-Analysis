@@ -15,6 +15,7 @@
 - [x] 標題畫面左下角只寫「大老鷹工作室」（拿掉版本號和遊戲說明）
 - [x] 開好試玩版結尾的兩個連結：贊助頁已填（https://buymeacoffee.com/lowbatterytown），還差 Google 回饋表單（步驟和題目在 `store/playtest-links.md`），網址給 Claude 填進去
 - [ ] **把 GitHub repo 改成私人**（現在是公開的，整個遊戲誰都能下載）：repo 頁面 → Settings → Danger Zone → Change repository visibility → Make private
+- [ ] 把試玩版放上 itch.io（Windows 安裝檔、Mac dmg、網頁版放同一頁）：把 `store/itch-terminal-prompt.md` 那段貼給 terminal 版，細節在 `store/itch-page.md`
 - [ ] 拿到 Windows 安裝檔：GitHub repo → Actions → 「第七次葬禮 Windows 安裝檔」→ Artifacts 下載（不用自己有 Windows，見 `desktop/README.md`「沒有 Windows 電腦」）。找一台 Windows 電腦（朋友的、學校的）裝一次：看授權條款、捷徑、解除安裝都正常
 - [ ] 在 MacBook 上跑 `npm start`（或 `npm run dist:mac`）玩一次桌面版，用手把打一間房
 - [ ] 看一遍授權條款 `desktop/build/eula.txt`，有想加的再改
