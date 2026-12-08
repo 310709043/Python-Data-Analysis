@@ -2,3 +2,6 @@ node_modules/
 app/
 dist/
 dist-demo/
+dist-web/
+dist-web-demo/
+*-Web.zip

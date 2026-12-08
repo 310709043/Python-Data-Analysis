@@ -17,7 +17,9 @@
     "dist:demo-win-on-linux": "node build-app.mjs --demo && electron-builder --win --x64 -c.win.signAndEditExecutable=false -c.electronFuses.enableEmbeddedAsarIntegrityValidation=false -c.productName=SeventhFuneralDemo -c.executableName=SeventhFuneralDemo -c.appId=tw.seventhfuneral.demo -c.nsis.shortcutName=SeventhFuneralDemo -c.nsis.uninstallDisplayName=SeventhFuneralDemo -c.directories.output=dist-demo",
     "dist:demo-linux": "node build-app.mjs --demo && electron-builder --linux --x64 -c.productName=SeventhFuneralDemo -c.executableName=SeventhFuneralDemo -c.appId=tw.seventhfuneral.demo -c.nsis.shortcutName=SeventhFuneralDemo -c.nsis.uninstallDisplayName=SeventhFuneralDemo -c.directories.output=dist-demo",
     "dist:mac": "node build-app.mjs && electron-builder --mac --publish never",
-    "dist:demo-mac": "node build-app.mjs --demo && electron-builder --mac --publish never -c.productName=SeventhFuneralDemo -c.executableName=SeventhFuneralDemo -c.appId=tw.seventhfuneral.demo -c.directories.output=dist-demo"
+    "dist:demo-mac": "node build-app.mjs --demo && electron-builder --mac --publish never -c.productName=SeventhFuneralDemo -c.executableName=SeventhFuneralDemo -c.appId=tw.seventhfuneral.demo -c.directories.output=dist-demo",
+    "web:demo": "node build-web.mjs --demo",
+    "web": "node build-web.mjs"
   },
   "devDependencies": {
     "@fontsource/ibm-plex-mono": "5.3.0",
@@ -69,15 +71,19 @@
     "mac": {
       "target": [
         {
-          "target": "dmg"
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
         }
       ],
       "icon": "build/icon.png",
       "category": "public.app-category.games",
+      "identity": "-",
       "hardenedRuntime": false
     },
     "dmg": {
-      "artifactName": "${productName}-${version}-${arch}.${ext}"
+      "artifactName": "${productName}-${version}-Mac.${ext}"
     },
     "linux": {
       "target": [

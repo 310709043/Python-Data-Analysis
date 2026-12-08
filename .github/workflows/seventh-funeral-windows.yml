@@ -1,7 +1,7 @@
-# 第七次葬禮：在 GitHub 的雲端 Windows 上打包安裝檔（沒有 Windows 電腦也能做）
+# 第七次葬禮：在 GitHub 的雲端電腦上打包 Windows 安裝檔、Mac 安裝檔（.dmg）、itch.io 網頁版
 # 做好的檔案在 GitHub 網頁：Actions → 這次的執行 → 最下面 Artifacts，按一下就能下載。
 # 正式版只在 repo 是「私人」的時候才打包，免得完整遊戲被路人下載。試玩版每次都打包。
-name: 第七次葬禮 Windows 安裝檔
+name: 第七次葬禮 安裝檔（Windows／Mac／網頁）
 
 on:
   workflow_dispatch:
@@ -81,3 +81,86 @@ jobs:
       - name: 提醒
         if: ${{ !github.event.repository.private }}
         run: echo "::warning::repo 還是公開的，所以這次只打包試玩版。把 repo 改成私人後再跑一次，就會多一個正式版安裝檔。"
+
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: games/seventh-funeral/desktop
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: games/seventh-funeral
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: games/seventh-funeral/desktop/package-lock.json
+
+      - run: npm ci
+
+      # 沒有 Apple 開發者帳號：用臨時簽名（identity "-"），玩家第一次開要到「隱私權與安全性」按「強制打開」
+      - name: 試玩版
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: npm run dist:demo-mac
+
+      - name: 檢查簽名
+        run: |
+          app=$(ls -d dist-demo/mac-universal/*.app | head -1)
+          codesign --verify --deep --strict --verbose=2 "$app"
+          lipo -archs "$app/Contents/MacOS/SeventhFuneralDemo"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SeventhFuneralDemo-Mac
+          path: games/seventh-funeral/desktop/dist-demo/*.dmg
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: 正式版（repo 要先改成私人）
+        if: github.event.repository.private
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: npm run dist:mac
+
+      - uses: actions/upload-artifact@v4
+        if: github.event.repository.private
+        with:
+          name: SeventhFuneral-Mac
+          path: games/seventh-funeral/desktop/dist/*.dmg
+          if-no-files-found: error
+          retention-days: 14
+
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: games/seventh-funeral/desktop
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: games/seventh-funeral
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: games/seventh-funeral/desktop/package-lock.json
+
+      - run: npm ci
+
+      - run: npm run web:demo
+
+      # 下載下來就是 zip，index.html 在最上層，直接上傳 itch.io
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SeventhFuneralDemo-Web
+          path: games/seventh-funeral/desktop/dist-web-demo/
+          if-no-files-found: error
+          retention-days: 14
