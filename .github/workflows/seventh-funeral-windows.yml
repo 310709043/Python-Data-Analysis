@@ -1,0 +1,83 @@
+# 第七次葬禮：在 GitHub 的雲端 Windows 上打包安裝檔（沒有 Windows 電腦也能做）
+# 做好的檔案在 GitHub 網頁：Actions → 這次的執行 → 最下面 Artifacts，按一下就能下載。
+# 正式版只在 repo 是「私人」的時候才打包，免得完整遊戲被路人下載。試玩版每次都打包。
+name: 第七次葬禮 Windows 安裝檔
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/focused-ride-hjujc4]
+    paths:
+      - games/seventh-funeral/prototype/seventh-funeral.html
+      - games/seventh-funeral/desktop/**
+      - .github/workflows/seventh-funeral-windows.yml
+
+concurrency:
+  group: sf-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: games/seventh-funeral/desktop
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: games/seventh-funeral
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: games/seventh-funeral/desktop/package-lock.json
+
+      - run: npm ci
+
+      - name: 試玩版
+        run: npm run dist:demo-win -- --publish never
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SeventhFuneralDemo-Setup
+          path: games/seventh-funeral/desktop/dist-demo/*.exe
+          if-no-files-found: error
+          retention-days: 14
+
+      # 上傳 Steam 用的資料夾（Steam 自己會幫玩家安裝，不用安裝檔）
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SeventhFuneralDemo-SteamFolder
+          path: games/seventh-funeral/desktop/dist-demo/win-unpacked/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: 正式版（repo 要先改成私人）
+        if: github.event.repository.private
+        run: npm run dist:win -- --publish never
+
+      - uses: actions/upload-artifact@v4
+        if: github.event.repository.private
+        with:
+          name: SeventhFuneral-Setup
+          path: games/seventh-funeral/desktop/dist/*.exe
+          if-no-files-found: error
+          retention-days: 14
+
+      - uses: actions/upload-artifact@v4
+        if: github.event.repository.private
+        with:
+          name: SeventhFuneral-SteamFolder
+          path: games/seventh-funeral/desktop/dist/win-unpacked/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: 提醒
+        if: ${{ !github.event.repository.private }}
+        run: echo "::warning::repo 還是公開的，所以這次只打包試玩版。把 repo 改成私人後再跑一次，就會多一個正式版安裝檔。"

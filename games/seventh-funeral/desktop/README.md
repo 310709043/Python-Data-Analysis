@@ -1,6 +1,6 @@
 # 第七次葬禮：桌面版（Steam 用）
 
-把 `prototype/seventh-funeral.html` 包成 Windows 程式。完全離線：three.js、字型、影片都放在程式資料夾裡，不連任何網站。
+把 `prototype/seventh-funeral.html` 包成 Windows 程式（Mac 也能包，自己測試用）。完全離線：three.js、字型、影片都放在程式資料夾裡，不連任何網站。
 
 ## 需要的東西
 
@@ -33,6 +33,33 @@ npm run dist:win
 試玩版跑 `npm run dist:demo-win`，安裝檔是 `dist-demo/SeventhFuneralDemo-Setup-0.39.0.exe`。
 
 > 安裝檔一定要在 **Windows** 上打包。在 Linux 上（`dist:win-on-linux`）做不出安裝檔，也沒辦法開「防竄改」。
+
+### 沒有 Windows 電腦：讓 GitHub 幫你打包
+
+repo 裡有一個自動打包設定（`.github/workflows/seventh-funeral-windows.yml`），會在 GitHub 的雲端 Windows 上跑 `dist:demo-win` 和 `dist:win`：
+
+1. 只要改了遊戲檔或這個資料夾、push 上去，它就會自己開始打包（大約 10–15 分鐘）。
+2. 到 GitHub 的 repo 頁 → 上面的 **Actions** → 點最新那一次「第七次葬禮 Windows 安裝檔」→ 拉到最下面 **Artifacts**，按名字下載（下載下來是 zip，解開就是檔案）：
+   - `SeventhFuneralDemo-Setup`：試玩版安裝檔
+   - `SeventhFuneralDemo-SteamFolder`：試玩版上傳 Steam 用的資料夾
+   - `SeventhFuneral-Setup`、`SeventhFuneral-SteamFolder`：正式版（**repo 是私人的才會有**，公開時只做試玩版）
+3. 檔案保留 14 天，過期了就再 push 一次或在 Actions 頁按「Re-run」。
+
+私人 repo 用 GitHub Actions 有每月免費分鐘數（Windows 的分鐘數算比較多倍），一個月打包幾次用不完；實際額度以 GitHub 的 Settings → Billing 為準。這是正式的 Windows 打包，exe 有圖示，「防竄改」也有開。
+
+### Mac 版（自己在 MacBook 上玩桌面版）
+
+```bash
+npm install
+```
+
+```bash
+npm start
+```
+
+想要一個可以放進「應用程式」的 Mac 版：`npm run dist:mac`（試玩版：`npm run dist:demo-mac`），做好的 `.dmg` 在 `dist/`（試玩版在 `dist-demo/`）。這是你自己電腦做出來的，所以直接打開就行。
+
+要給別人玩的 Mac 版還需要 Apple 開發者帳號簽名（每年 99 美元），不然對方的電腦會擋。Steam 上 Mac 玩家很少，先只上 Windows 就好。
 
 每次改了 `prototype/seventh-funeral.html`，重新跑 `npm run dist:win` 就好，它會自己重新產生 `app/`。
 

@@ -15,10 +15,10 @@
 - [x] 標題畫面左下角只寫「大老鷹工作室」（拿掉版本號和遊戲說明）
 - [x] 開好試玩版結尾的兩個連結：贊助頁已填（https://buymeacoffee.com/lowbatterytown），還差 Google 回饋表單（步驟和題目在 `store/playtest-links.md`），網址給 Claude 填進去
 - [ ] **把 GitHub repo 改成私人**（現在是公開的，整個遊戲誰都能下載）：repo 頁面 → Settings → Danger Zone → Change repository visibility → Make private
-- [ ] 在 Windows 上跑 `npm run dist:win`，裝一次 `dist/SeventhFuneral-Setup-0.39.0.exe`：看授權條款、捷徑、解除安裝都正常（防抄做了什麼見 `desktop/README.md`「防抄」）
+- [ ] 拿到 Windows 安裝檔：GitHub repo → Actions → 「第七次葬禮 Windows 安裝檔」→ Artifacts 下載（不用自己有 Windows，見 `desktop/README.md`「沒有 Windows 電腦」）。找一台 Windows 電腦（朋友的、學校的）裝一次：看授權條款、捷徑、解除安裝都正常
+- [ ] 在 MacBook 上跑 `npm start`（或 `npm run dist:mac`）玩一次桌面版，用手把打一間房
 - [ ] 看一遍授權條款 `desktop/build/eula.txt`，有想加的再改
 - [ ] 看新的劇情影片（遊戲裡「劇情影像」或 `prototype/video/`）：壞結局 `bad-stay`、`bad-answer`，神秘關卡 `yanluo`，章節開場 `ch1`～`ch6`；不喜歡的鏡頭記下秒數
-- [ ] 在 Windows 電腦上照 `desktop/README.md` 跑一次 `npm install`、`npm start`，用手把打一間房
 - [ ] 換不換程式圖示（`desktop/build/icon.png`，遺照圓框加「七」）
 - [x] 選 logo：定案 B 毛筆（2026-12-06）。A／C 留在 `art/steam/logo/` 備用
 - [ ] 看一遍預告片 `art/steam/trailer/seventh-funeral-trailer.mp4`，不喜歡的鏡頭或字卡寫下來
