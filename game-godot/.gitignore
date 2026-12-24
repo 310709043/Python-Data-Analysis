@@ -1,0 +1,5 @@
+# Godot 的快取（每次開啟會自動重建）
+.godot/
+# 測試截圖與匯出的執行檔
+tests/shots/
+build/
