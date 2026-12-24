@@ -9285,6 +9285,70 @@ html[data-lang=en] .pause-in>.eyebrow,html[data-lang=ko] .pause-in>.eyebrow{lett
   updateTaboos = function () { const now = performance.now(), gap = (now - last40) / 1000; last40 = now; if (gap > 0 && gap < .5) S.runSec40 = (S.runSec40 || 0) + gap; return tab40.apply(this, arguments); };
 })();
 
+/* ================= v0.41：其他畫面也換成紅燈籠廟宇 =================
+   開始畫面（按任意鍵）、所有面板（章節、圖鑑、遺物櫃、影像、設定、操作、製作群、供桌）、
+   死亡／結局畫面、對話框、畫面中間跳出的字、選祭品的標題：暗紅漆木、金框、金字。只改外觀。 */
+(() => {
+  const G = '#d8b06a', G2 = '#a07a3a', LINE = 'rgba(216,176,106,.28)';
+  const lac = `background:repeating-linear-gradient(90deg,transparent 0 7px,rgba(0,0,0,.12) 7px 8px,transparent 8px 19px),linear-gradient(180deg,#4d0f0a,#2c0705 70%,#220504);border:2px solid ${G2};outline:1px solid rgba(216,176,106,.42);outline-offset:-8px;box-shadow:0 18px 44px rgba(0,0,0,.7),inset 0 0 40px rgba(0,0,0,.55);color:#ead8b8`;
+  const st = document.createElement('style'); st.textContent = `
+/* 開始畫面 */
+.press .logo-big{color:#e7c27a;text-shadow:0 0 30px rgba(255,120,40,.35),0 2px 0 #000;padding:clamp(12px,2.6vh,26px) clamp(20px,3vw,40px);max-width:94vw;background:linear-gradient(180deg,rgba(26,8,6,.94),rgba(12,3,2,.94));border:2px solid #a07a3a;box-shadow:0 0 0 3px #2a0a06,0 0 0 5px #a07a3a,0 18px 40px rgba(0,0,0,.7),inset 0 0 30px rgba(0,0,0,.9)}
+.press .press-any{text-shadow:0 0 12px rgba(255,150,60,.5),0 1px 0 #000}
+.press .logo-big img{display:block;height:clamp(84px,24vh,210px);width:auto;max-width:86vw;margin:0 auto;filter:sepia(1) saturate(2.2) brightness(.95) hue-rotate(-6deg) drop-shadow(0 0 14px rgba(255,150,60,.4))}
+.press .logo-big span{color:#c79a5a}
+.press .press-any{color:#e7c27a}
+.press{background:radial-gradient(ellipse at 50% 55%,rgba(120,25,10,.25),rgba(8,2,2,.85) 75%)}
+/* 面板、死亡／結局 */
+#panelLayer{background:radial-gradient(ellipse at 50% 40%,rgba(110,20,10,.22),rgba(6,2,2,.7) 80%)}
+#panelLayer .card.panel,#endLayer .card,#endLayer .card.print{${lac}}
+#endLayer .card.print{box-shadow:0 0 0 100vmax rgba(8,2,2,.6),0 18px 44px rgba(0,0,0,.7),inset 0 0 40px rgba(0,0,0,.55)}
+#panelLayer .eyebrow,#endLayer .eyebrow,#endLayer .card.print .eyebrow{color:#c79a5a}
+#panelLayer h2,#endLayer h2,#endLayer .card.print h2{color:#f0cf8a;text-shadow:0 0 14px rgba(255,150,60,.3);padding-bottom:12px;border-bottom:1px solid;border-image:linear-gradient(90deg,${G2},rgba(160,122,58,0)) 1}
+#endLayer .card.print p{color:#ead8b8}
+#panelLayer .card p.dim,#endLayer .card p.dim{color:#b39878}
+.btn{background:linear-gradient(180deg,#7e1c11,#4a0c08);color:#f3d79a;border:1px solid ${G};box-shadow:inset 0 1px 0 rgba(255,210,140,.18),0 4px 12px rgba(0,0,0,.45);text-shadow:0 0 8px rgba(255,160,70,.3)}
+.btn:hover{background:linear-gradient(180deg,#9a2617,#5c110b);color:#ffe3a8}
+.btn.ghost,#endLayer .card.print .btn{background:rgba(0,0,0,.2);color:#e7c27a;border:1px solid ${G2}}
+.btn.ghost:hover{background:rgba(190,40,20,.3)}
+.btn:focus-visible,.boon:focus-visible,body.gp35 .btn:focus{outline:2px solid ${G};outline-offset:3px}
+.chitem,.bcard,.up,.frag,.kbrow{background:rgba(0,0,0,.22);border-color:${LINE}}
+.chitem:hover:not(:disabled),.chitem:focus-visible,.bcard:hover,.bcard:focus-visible,.bcard.on,.up:hover:not(:disabled),.up:focus-visible,.kbrow:hover,.kbrow:focus-visible{border-color:${G};background:rgba(190,40,20,.28)}
+.chitem b,.up .n,.bdetail b{color:#f0dcb4}
+.chitem em,.bdetail em,.up .lv,.up .c,.bhead,.frag-zone,.credits dt{color:${G}}
+.chitem span,.up .d{color:#b8a07e}
+.bdetail{border-left-color:#c0261a}
+.seg button{border-color:rgba(216,176,106,.4);color:#ead8b8}
+.seg button[aria-pressed=true]{background:${G};color:#2a0603;border-color:${G}}
+.setrow input[type=range]{accent-color:${G}}
+.keylist kbd,.keys kbd{border-color:rgba(216,176,106,.45);color:#f0dcb4}
+.specs{background:${LINE};border-color:${LINE}}.specs div{background:rgba(20,4,3,.85)}
+/* 對話框：上面一塊寫名字的小匾 */
+.dlg{${lac};padding:24px 24px 14px;overflow:visible}
+.dlg .who{position:absolute;left:18px;top:0;transform:translateY(-55%);background:linear-gradient(180deg,#1a0806,#0c0302);border:1px solid ${G2};box-shadow:0 0 0 2px #2a0a06,0 0 0 3px ${G2};padding:3px 14px 4px;color:#e7c27a}
+.dlg .who:empty{display:none}
+.dlg p{color:#f0e2c6}
+.dlg small{color:#b39878}
+/* 畫面中間跳出的字 */
+.toast{${lac};outline-offset:-7px;color:#ecd9b6}
+.toast b{color:#f0cf8a;text-shadow:0 0 16px rgba(255,150,60,.35)}
+.toast small{color:#e8957a}
+.toast i{color:${G}}
+/* 選祭品 */
+.boonwrap .eyebrow{color:${G}}
+.boonwrap h2{color:#f0cf8a;text-shadow:0 0 16px rgba(255,140,50,.45),0 2px 0 #000}
+.cc-no{color:${G}}
+.cc-name{color:#f0dcb4;text-shadow:0 0 50px rgba(200,40,15,.55)}`;
+  document.head.appendChild(st);
+
+  // 開始畫面的標題也用毛筆字 logo（繁中），兩邊各掛一盞燈籠
+  const pl = $('pressLayer'), big = pl && pl.querySelector('.logo-big'), src = document.querySelector('.logo-sm img');
+  if (big && src && LANG36 === 'zh-TW') { const img = new Image(); img.src = src.src; img.alt = src.alt; img.draggable = false; big.textContent = ''; big.appendChild(img); }
+  const tl = $('titleLayer'), lan = tl && tl.querySelector('.lan40.l1');
+  if (pl && lan) for (const [x, rope] of [['left:clamp(16px,14vw,220px)', 60], ['right:clamp(16px,14vw,220px)', 84]]) {
+    const d = lan.cloneNode(true); d.className = 'lan40'; d.style.cssText = `--w:62px;--rope:${rope}px;${x}`; pl.appendChild(d); }
+})();
+
 applySettings(); screen('splash'); setTimeout(() => { if (!$('splash').hidden) screen('pressLayer'); }, 3300);
 requestAnimationFrame(frame);
 })();
