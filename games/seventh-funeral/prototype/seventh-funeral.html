@@ -2852,7 +2852,8 @@ const NPC_SPR = {
   crawler: pix(48, 24, (P) => { const w = '#dcd6c8', wD = '#aaa292', sk = '#b8c0b8';
     P(2, 14, w, 22, 7); P(4, 12, w, 16, 3); P(2, 19, wD, 22, 2); P(0, 17, wD, 4, 4); for (let i = 0; i < 6; i++) P(6 + i * 3, 21, wD, 2, 2);
     P(22, 6, '#07060a', 14, 13); P(20, 9, '#07060a', 4, 12); for (let i = 0; i < 7; i++) P(21 + i * 2, 18, '#07060a', 1, 3 + (i % 3) * 2);
-    P(28, 10, sk, 7, 7); P(29, 12, '#000', 2, 2); P(33, 12, '#000', 2, 2); P(30, 15, '#3a0508', 4, 2);
+    P(28, 10, sk, 7, 7); P(29, 12, '#000', 2, 2); P(33, 12, '#000', 2, 2); P(30, 12, '#ff3a30', 1, 1); P(34, 12, '#ff3a30', 1, 1); P(29, 15, '#3a0508', 6, 2); P(30, 15, '#e8e0d0', 1, 1); P(32, 15, '#e8e0d0', 1, 1); P(34, 15, '#e8e0d0', 1, 1);
+    P(10, 16, '#7a1a16', 3, 1); P(15, 18, '#7a1a16', 2, 2); P(6, 15, '#6a1410', 1, 3); P(42, 14, '#7a1a16', 1, 1); P(44, 15, '#7a1a16', 1, 1); P(46, 16, '#7a1a16', 1, 1);
     P(24, 17, sk, 12, 2); P(36, 16, sk, 6, 2); P(42, 14, sk, 1, 4); P(44, 15, sk, 1, 3); P(46, 16, sk, 1, 2); P(25, 20, sk, 10, 2); P(35, 20, sk, 7, 2); P(42, 19, sk, 1, 4); P(44, 20, sk, 2, 1); }),
   hand: pix(12, 28, (P) => { const sk = '#aeb6ae', d = '#7e867e'; P(4, 10, sk, 4, 18); P(7, 10, d, 1, 18); P(3, 6, sk, 6, 5); P(2, 0, sk, 1, 7); P(4, 0, sk, 1, 6); P(6, 1, sk, 1, 6); P(8, 2, sk, 1, 6); P(10, 5, sk, 1, 4); P(4, 16, '#3a0508', 3, 1); }),
   shoe: pix(14, 9, (P) => { P(1, 3, '#9a2420', 11, 5); P(2, 1, '#9a2420', 5, 3); P(8, 5, '#6e1814', 4, 3); P(3, 2, '#e8c860', 2, 1); P(1, 7, '#2a1a14', 12, 1); })
@@ -3806,7 +3807,11 @@ const V24ART = (() => {
     P.clipIn(() => { for (let a = 0; a < 6.28; a += .2) { const p = R(bx + Math.cos(a) * 16, by + 3 + Math.sin(a) * 6); P.dot(p[0], p[1] + 3, C.p1); }
       P.ell(...R(bx, by + 6), 15, 3, C.p1); P.ell(...R(bx, by + 8), 13, 2, C.p2);
       /* 竹骨：紙底下透出來的弧線 */
-      for (let k = -2; k <= 2; k++) { const [x0, y0] = R(bx + k * 6, by - 7), [x1, y1] = R(bx + k * 6 + 1, by + 7); P.line(x0, y0, x1, y1, C.rib, 1); } });
+      for (let k = -2; k <= 2; k++) { const [x0, y0] = R(bx + k * 6, by - 7), [x1, y1] = R(bx + k * 6 + 1, by + 7); P.line(x0, y0, x1, y1, C.rib, 1); }
+      /* v0.44 紙破了一個洞，看得到裡面的竹骨；身上一塊一塊水漬 */
+      P.ell(...R(bx - 11, by + 1), 3, 2.6, C.ink); P.line(...R(bx - 12, by - 2), ...R(bx - 12, by + 4), C.g2, 1); P.line(...R(bx - 13, by + 1), ...R(bx - 9, by + 1), C.g2, 1); P.dot(...R(bx - 9, by - 1), C.p1); P.dot(...R(bx - 8, by - 1), C.p2);
+      P.ell(...R(bx + 11, by + 3), 2.6, 2.4, C.ink); P.line(...R(bx + 10, by + 1), ...R(bx + 11, by + 6), C.g2, 1); P.dot(...R(bx + 13, by + 1), C.p2);
+      for (let k = 0; k < 12; k++) { const [x, y] = R(bx - 14 + (k * 11) % 28, by - 6 + (k * 7) % 12); P.dot(x, y, k % 3 ? C.p2 : C.p3); } });
     /* 鞍：紅布、金邊、洋紅流蘇；鞍上綁著一雙黑布鞋 */
     P.poly([R(bx - 8, by - 9), R(bx + 6, by - 9), R(bx + 7, by - 1), R(bx + 3, by + 3), R(bx - 6, by + 3), R(bx - 9, by - 1)], C.r1);
     P.poly([R(bx - 7, by - 9), R(bx + 5, by - 9), R(bx + 5, by - 6), R(bx - 7, by - 6)], C.r2);
@@ -3817,9 +3822,11 @@ const V24ART = (() => {
     for (let k = 0; k < 9; k++) { const t = k / 8, [x0, y0] = R(bx + 12 + t * 9 + hx * t * .5, by - 9 - t * 12 + hy * t * .6), L = 5 + (k % 3);
       const ang = 2.4 + mstream * .9 + Math.sin(k * 1.7 + mw) * .25; P.line(x0, y0, x0 + Math.cos(ang) * L, y0 + Math.sin(ang) * L * .7 - mstream * 2, [C.m1, C.c1, C.p0][k % 3], 1); }
     /* 臉：畫上去的眼睛（墨點，中間一點紅）、腮紅、鼻孔、紅嘴 */
-    const [ex, ey] = H(24, -18); P.rect(ex - 1, ey - 1, 3, 3, C.ink); P.dot(ex, ey, o.eyeRed ? C.r0 : C.r1); P.dot(ex - 1, ey - 2, C.ink); P.dot(ex + 1, ey - 2, C.ink);
+    const [ex, ey] = H(24, -18); P.rect(ex - 1, ey - 1, 4, 3, C.ink); P.rect(ex, ey, 2, 1, C.r1); P.dot(ex + (o.eyeRed ? 1 : 0), ey, '#ff5a40'); P.dot(ex - 1, ey - 2, C.ink); P.dot(ex + 2, ey - 2, C.ink);
+    /* v0.44 血淚：從畫上去的眼睛流下來 */ P.line(ex, ey + 2, ex, ey + 5, C.r2, 1); P.dot(ex, ey + 6, C.r1);
     const [cx2, cy2] = H(26, -14); P.rect(cx2, cy2, 2, 1, C.cheek); const [nx, ny] = H(30, -13); P.dot(nx, ny, C.ink);
-    const [mx, my] = H(27, -10); P.line(mx, my, mx + 3, my - 1, C.r1, 1);
+    const [mx, my] = H(26, -11); P.rect(mx, my, 5, 2, C.ink); P.dot(mx + 1, my, C.p0); P.dot(mx + 3, my, C.p0); P.dot(mx + 2, my + 1, C.p0); P.dot(mx + 4, my + 1, C.p0); P.line(mx, my - 1, mx + 4, my - 1, C.r1, 1);
+    if (o.eyeRed) { P.line(mx + 1, my + 2, mx + 1, my + 4, C.r1, 1); P.dot(mx + 1, my + 5, C.r2); }
     /* 額頭一張紅籤：「冥」 */
     const [fx, fy] = H(22, -23); P.rect(fx, fy, 2, 3, C.r1);
     if (!o.noLegs) { leg(1, false); leg(3, false); }
@@ -3864,7 +3871,9 @@ const V24ART = (() => {
     const dw = o.door || 0; rect(27, f1 + 4, 10, base - 8 - f1, C.r1); rect(26, f1 + 3, 12, 1, C.g1);
     if (dw > 0) { rect(28, f1 + 5, 8, base - 9 - f1, C.ink); if (dw > 1) { P.dot(...X(30, f1 + 9), C.r0); P.dot(...X(33, f1 + 9), C.r0); } if (dw > 2) { rect(30, base - 7, 4, 2, C.p0); P.dot(...X(29, base - 6), C.p0); } }
     else { P.line(...X(32, f1 + 4), ...X(32, base - 5), C.r2, 1); P.dot(...X(30, (f1 + base) / 2), C.g0); P.dot(...X(34, (f1 + base) / 2), C.g0); }
-    for (const wx of [17, 40]) { rect(wx, f1 + 5, 7, 7, C.c2); rect(wx + 1, f1 + 6, 5, 5, C.c1); P.line(...X(wx + 3.5, f1 + 6), ...X(wx + 3.5, f1 + 10), C.c2, 1); P.line(...X(wx + 1, f1 + 8), ...X(wx + 5, f1 + 8), C.c2, 1); }
+    for (const wx of [17, 40]) { rect(wx, f1 + 5, 7, 7, C.c2); rect(wx + 1, f1 + 6, 5, 5, '#16323a');
+      if ((o.face === 1 && wx > 30) || (o.face === 2 && wx < 30) || dw > 1) { P.dot(...X(wx + 2, f1 + 8), C.r0); P.dot(...X(wx + 4, f1 + 8), C.r0); } P.line(...X(wx + 3.5, f1 + 6), ...X(wx + 3.5, f1 + 10), C.c2, 1); P.line(...X(wx + 1, f1 + 8), ...X(wx + 5, f1 + 8), C.c2, 1);
+      /* v0.44 窗底下流出紅的 */ P.line(...X(wx + 2, f1 + 12), ...X(wx + 2, f1 + 15 + (wx > 30 ? 2 : 0)), C.r2, 1); P.line(...X(wx + 5, f1 + 12), ...X(wx + 5, f1 + 13), C.r2, 1); }
     /* 一樓的屋簷 */
     poly([[8, f1 + 1], [56, f1 + 1], [53, f1 - 3], [11, f1 - 3]], C.r1); poly([[8, f1 + 1], [56, f1 + 1], [56, f1 + 2], [8, f1 + 2]], C.r2);
     P.dot(...X(7, f1 - 1), C.r1); P.dot(...X(57, f1 - 1), C.r1);
@@ -3874,7 +3883,8 @@ const V24ART = (() => {
     rect(21, wy, 22, wh, C.c2); rect(22, wy + 1, 20, wh - 2, '#123a44');
     /* 窗裡躺著一個薄薄的白色人形 */
     rect(24, wy + wh - 3, 15, 1, C.p1); P.dot(...X(38, wy + wh - 4), C.p0); P.dot(...X(39, wy + wh - 4), C.p0);
-    if (o.face) { rect(o.face === 1 ? 23 : 34, wy + 1, 4, 4, C.p0); P.dot(...X(o.face === 1 ? 24 : 35, wy + 2), C.ink); P.dot(...X(o.face === 1 ? 26 : 37, wy + 2), C.ink); P.dot(...X(o.face === 1 ? 24 : 35, wy + 4), C.cheek); }
+    if (o.face) { const fx0 = o.face === 1 ? 23 : 34; rect(fx0 - 1, wy + 1, 7, wh - 1, C.ink); rect(fx0, wy + 1, 5, 5, C.p0); rect(fx0, wy + 2, 2, 2, C.ink); rect(fx0 + 3, wy + 2, 2, 2, C.ink); P.dot(...X(fx0 + 1, wy + 3), C.r0); P.dot(...X(fx0 + 3, wy + 3), C.r0); rect(fx0 + 1, wy + 5, 3, 1, C.r2); P.dot(...X(fx0, wy + 1), C.ink); P.dot(...X(fx0 + 4, wy + 1), C.ink); }
+    /* v0.44 玻璃上一個白白的手印 */ else { rect(36, wy + 3, 3, 2, C.p2); for (const [hx2, hy2] of [[36, 2], [37, 1], [38, 1], [39, 2]]) P.dot(...X(hx2, wy + hy2), C.p2); }
     for (let k = 0; k < 4; k++) P.line(...X(21 + k * 6.5, wy), ...X(21 + k * 6.5, wy + wh - 1), C.c2, 1);
     /* 屋頂：紅瓦一排一排，燕尾往上翹 */
     poly([[9, f2 + 1], [55, f2 + 1], [47, top + 3], [17, top + 3]], C.r1);
@@ -3885,7 +3895,9 @@ const V24ART = (() => {
     rect(16, top + 1, 32, 2, C.g1); P.line(...X(16, top + 2), ...X(12, top - 3), C.g1, 2); P.line(...X(48, top + 2), ...X(52, top - 3), C.g1, 2);
     P.dot(...X(11, top - 4), C.m1); P.dot(...X(53, top - 4), C.m1); rect(30, top - 2, 4, 3, C.g0); P.dot(...X(31, top - 3), C.r0);
     /* 牆上的陰影、紙的皺摺 */
-    P.clipIn(() => { for (let k = 0; k < 14; k++) P.dot(...X(15 + (k * 17) % 34, f1 + 2 + (k * 7) % (base - 8 - f1)), C.p1); });
+    P.clipIn(() => { for (let k = 0; k < 14; k++) P.dot(...X(15 + (k * 17) % 34, f1 + 2 + (k * 7) % (base - 8 - f1)), C.p1);
+      for (const x of [15, 22, 44, 49]) P.line(...X(x, f1 + 1), ...X(x, f1 + 3 + (x % 5)), C.p2, 1); for (const x of [19, 45]) P.line(...X(x, f2 + 1), ...X(x, f2 + 4), C.p2, 1);
+      /* v0.44 牆腳燒黑了 */ for (let k = 0; k < 16; k++) P.dot(...X(13 + (k * 13) % 38, base - 5 - (k % 3)), k % 2 ? C.p3 : C.p2); });
     if (o.crack) { P.line(...X(20, f2 + 2), ...X(26, f1 + 9), C.ink, 1); P.line(...X(26, f1 + 9), ...X(22, base - 6), C.ink, 1); P.line(...X(44, top + 5), ...X(38, f2), C.ink, 1); }
     P.outline(); return P.c; }
   function houseSheet() { const fr = [], add = (o) => fr.push(house(o)) - 1;
@@ -3916,12 +3928,13 @@ const V24ART = (() => {
       const [x0, y0] = R(cx + 6, ty), [x1, y1] = R(cx + 5, by + 2); P.line(x0, y0, x1, y1, C.w2, 2); });
     /* 漿糊：從桶口滿出來、往下流 */
     const [px, py] = R(cx, ty); P.ell(px, py, 11, 2.6, C.pa1); P.ell(px, py - 1, 10, 2.2, C.pa0);
-    const dr = o.drip || 0; for (const [k, L] of [[-8, 4 + dr], [-3, 7 - dr], [4, 3 + dr * 2], [8, 6]]) { const [x0, y0] = R(cx + k, ty + 1); P.line(x0, y0, x0, y0 + L, C.pa1, 2); P.dot(x0, y0 + L + 1, C.pa0); }
+    const dr = o.drip || 0; for (const [k, L] of [[-8, 4 + dr], [-3, 7 - dr], [4, 3 + dr * 2], [8, 6]]) { const [x0, y0] = R(cx + k, ty + 1), red = k === -3; P.line(x0, y0, x0, y0 + L, red ? C.r2 : C.pa1, 2); P.dot(x0, y0 + L + 1, red ? C.r1 : C.pa0); }
     /* 漿糊裡浮起來的頭：兩個黑窟窿眼睛、張開的嘴 */
     const hy = (o.head || 0), [qx, qy] = R(cx - 1, ty - 5 - hy);
     P.ell(qx, qy, 6.5, 5.5 + hy * .3, C.pa0); P.ell(qx + 2, qy + 2, 4, 3, C.pa1);
-    P.rect(qx - 4, qy - 2, 2, 2 + (o.blink ? -1 : 0), C.ink); P.rect(qx + 1, qy - 2, 2, 2 + (o.blink ? -1 : 0), C.ink);
-    const mo = o.mouth || 1; P.ell(qx - .5, qy + 2.5, 1.6, mo, C.ink); if (mo > 1.5) P.dot(qx - 1, qy + 2, C.r2);
+    P.rect(qx - 4, qy - 3, 3, o.blink ? 1 : 3, C.ink); P.rect(qx + 1, qy - 3, 3, o.blink ? 1 : 3, C.ink); if (!o.blink) { P.dot(qx - 3, qy - 2, C.r0); P.dot(qx + 2, qy - 2, C.r0); }
+    /* v0.44 漿糊從眼窩往下流 */ P.line(qx - 3, qy, qx - 3, qy + 3, C.pa3, 1); P.line(qx + 2, qy, qx + 2, qy + 2, C.pa2, 1);
+    const mo = o.mouth || 1; P.ell(qx - .5, qy + 3, 2.4, mo + .4, C.ink); const ty0 = Math.round(qy + 3 - mo); P.dot(qx - 2, ty0, C.pa0); P.dot(qx, ty0, C.pa0); P.dot(qx + 1, ty0 + 1, C.pa0); if (mo > 1.5) P.dot(qx - 1, ty0 + 2, C.r1);
     /* 插在漿糊裡的大刷子 */
     const br = o.brush || 0, [b0x, b0y] = R(cx + 5, ty - 1), b1x = b0x + 9 + br, b1y = b0y - 14 + Math.abs(br);
     P.line(b0x, b0y, b1x, b1y, C.g1, 2); P.line(b0x + 1, b0y, b1x + 1, b1y, C.g2, 1); P.rect(b0x - 2, b0y - 2, 4, 3, C.pa2);
@@ -6225,7 +6238,7 @@ const V31ART = (() => {
     b0: '#f2ecdc', b1: '#d8cfba', b2: '#ada28a', b3: '#76705e', k0: '#3a3438', k1: '#221e24', k2: '#121014',
     m0: '#e8559a', m1: '#c02a70', m2: '#7e1648', sk0: '#e6dccb', sk1: '#bdb19c', sk2: '#837866',
     br0: '#d8c48a', br1: '#a08a50', br2: '#665626', bam: '#c8b98a', bam2: '#867650', hair: '#ece8e0', 
-    joss0: '#e8d48a', joss1: '#c4a85a', joss2: '#8a7034', silver: '#c8ccd0', red: '#b0281e'};
+    joss0: '#e8d48a', joss1: '#c4a85a', joss2: '#8a7034', silver: '#c8ccd0', red: '#b0281e', eye: '#ff4a36'};
   C.hair2 = '#b4aea4';
   const mk = (F, cx, G, o) => { const P = Px(F, F), b = o.b || 0, tilt = o.tilt || 0;
     const R = (x, y) => rot(x, y + b, cx, G, tilt), L = (x0, y0, x1, y1, c, t) => P.line(...R(x0, y0), ...R(x1, y1), c, t), poly = (pts, c) => P.poly(pts.map((p) => R(...p)), c);
@@ -6241,6 +6254,7 @@ const V31ART = (() => {
     P.clipIn(() => { P.rect(...R(23, 20), 4, 25, C.b1); P.rect(...R(36, 20), 4, 25, C.b2);
       L(26, 20, 38, 40, C.m1, 2); L(27, 20, 38, 38, C.m0, 1);
       for (const y of [24, 29, 34, 39]) P.dot(...R(33, y), C.m2);
+      for (let k = 0; k < 8; k++) P.dot(...R(24 + (k * 5) % 15, 22 + (k * 7) % 21), C.b3);
       P.rect(...R(23, 42), 17, 2, C.b2); P.line(...R(30, 20), ...R(30, 44), C.b2, 1); });
     P.rect(...R(22, 20), 5, 2, C.m1); P.rect(...R(22, 20), 5, 1, C.m0);
     /* 頸子：一截竹骨露出來 */
@@ -6248,8 +6262,9 @@ const V31ART = (() => {
     /* 頭：紙糊的臉，畫上去的細眼、一點胭脂、一張很小的紅嘴 */
     const hx = 32, hy = 10;
     P.ell(...R(hx, hy), 6, 6.5, C.b0); P.clipIn(() => { P.ell(...R(hx - 3, hy + 3), 5, 4, C.b1); P.line(...R(hx - 5, hy - 2), ...R(hx - 5, hy + 5), C.b2, 1); });
-    P.line(...R(hx + 2, hy), ...R(hx + 4, hy - 1), C.k2, 1); P.dot(...R(hx + 4, hy + 2), C.m0);
-    if (blow) { P.ell(...R(hx + 4, hy + 4), 2, 1.5 + blow * .4, C.b1); } else P.rect(...R(hx + 3, hy + 4), 2, 1, C.red);
+    P.rect(...R(hx + 1, hy - 2), 4, 3, C.k2); P.dot(...R(hx + 3, hy - 1), C.eye); P.dot(...R(hx + 2, hy - 1), C.red); P.dot(...R(hx - 2, hy - 1), C.k2); P.dot(...R(hx + 4, hy + 2), C.m0);
+    /* v0.44 墨哭花了，從眼睛流到下巴 */ P.line(...R(hx + 2, hy + 1), ...R(hx + 2, hy + 6), C.k1, 1);
+    if (blow) { P.ell(...R(hx + 4, hy + 4), 2, 1.5 + blow * .4, C.b1); } else { P.line(...R(hx + 1, hy + 4), ...R(hx + 5, hy + 3), C.red, 1); P.dot(...R(hx + 3, hy + 5), C.k2); P.dot(...R(hx + 5, hy + 4), C.k2); }
     /* 樂隊帽：骨白帽頂、洋紅帽帶、黑帽簷 */
     poly([[hx - 6, hy - 4], [hx - 5, hy - 10], [hx + 6, hy - 10], [hx + 7, hy - 4]], C.b0); P.rect(...R(hx - 6, hy - 6), 13, 2, C.m1); P.rect(...R(hx + 2, hy - 4), 8, 2, C.k2); P.dot(...R(hx, hy - 9), C.br0);
     /* 手＋喇叭 */
@@ -6282,7 +6297,8 @@ const V31ART = (() => {
     const hx = 29, hy = 33;
     poly([[hx - 6, hy + 5], [hx - 5, hy - 4], [hx, hy - 8], [hx + 5, hy - 4], [hx + 6, hy + 5]], C.b1);
     P.clipIn(() => { P.rect(...R(hx - 6, hy - 8), 4, 14, C.b2); P.line(...R(hx, hy - 8), ...R(hx + 1, hy + 4), C.b2, 1); });
-    poly([[hx, hy - 1], [hx + 6, hy - 1], [hx + 6, hy + 5], [hx + 1, hy + 5]], C.k2); P.dot(...R(hx + 3, hy + 1), C.b0); P.dot(...R(hx + 5, hy + 1), C.b0);
+    poly([[hx, hy - 1], [hx + 6, hy - 1], [hx + 6, hy + 5], [hx + 1, hy + 5]], C.k2); P.dot(...R(hx + 2, hy + 1), C.eye); P.dot(...R(hx + 5, hy + 1), C.eye);
+    /* v0.44 帽沿底下的黑裡，咧著一排白牙 */ for (let k = 0; k < 4; k++) P.dot(...R(hx + 2 + k, hy + 3 + (k % 2)), C.b0);
     /* 魂幡：竹竿＋頂上一塊洋紅布頭，底下垂一大把白紙條，被風往後吹 */
     const bx = 34, by = 46, len = 40, tx = bx + Math.cos(pa) * len, ty = by + Math.sin(pa) * len;
     L(bx, by, tx, ty, C.bam2, 2); L(bx + 1, by, tx + 1, ty, C.bam, 1);
@@ -6310,7 +6326,7 @@ const V31ART = (() => {
     if (pose === 'hide') { /* 只看得到一堆紙錢，中間鼓起來一塊，露出幾根白頭髮 */
       P.ell(...R(24, G - 1), 15, 2, C.k1);
       P.ell(...R(24, 40), 11, 6, C.b2); P.clipIn(() => P.ell(...R(20, 38), 7, 4, C.b1));
-      if (o.hair) for (const x of [21, 24, 27]) L(x, 36, x + 1, 33, C.hair, 1);
+      if (o.hair) { for (const x of [21, 24, 27]) L(x, 36, x + 1, 33, C.hair, 1); P.rect(...R(22, 38), 6, 2, C.k2); P.dot(...R(23, 38), C.eye); P.dot(...R(26, 38), C.eye); }
       pile(14, o.rust || 0);
     } else {
       P.ell(...R(24, G - 1), 9, 1.8, C.k1);
@@ -6327,13 +6343,13 @@ const V31ART = (() => {
       P.rect(...R(29, hy - 1), 3, 3, gs1);
       P.ell(...R(hx, hy), 4, 4.5, gs0); P.clipIn(() => { P.ell(...R(hx - 2, hy + 1), 3, 4, gs1); });
       P.rect(...R(hx + 4, hy - 1), 1, 3, gs0); P.dot(...R(hx + 4, hy + 1), gs1);
-      P.rect(...R(hx + 1, hy - 2), 2, 2, C.k2); if (leap || o.look) P.dot(...R(hx + 2, hy - 2), C.b0);
-      P.line(...R(hx + 1, hy + 3), ...R(hx + 3, hy + 3), leap ? C.k2 : gs2, 1); if (leap) P.rect(...R(hx + 1, hy + 3), 3, 2, C.k2);
+      P.rect(...R(hx + 1, hy - 2), 2, 2, C.k2); P.dot(...R(hx + 2, hy - 2), (leap || o.look) ? C.eye : C.red); P.dot(...R(hx + 1, hy), gs2);
+      P.line(...R(hx + 1, hy + 3), ...R(hx + 3, hy + 3), leap ? C.k2 : gs2, 1); if (leap) { P.rect(...R(hx + 1, hy + 3), 3, 2, C.k2); P.dot(...R(hx + 1, hy + 3), gs0); P.dot(...R(hx + 3, hy + 3), gs0); P.dot(...R(hx + 2, hy + 4), C.red); }
       /* 白頭髮梳得很緊，後腦一個髻、插一根洋紅髮簪 */
       poly([[hx - 4, hy - 1], [hx - 3, hy - 4], [hx + 1, hy - 5], [hx + 3, hy - 3], [hx - 1, hy - 3], [hx - 2, hy + 1]], C.hair);
       P.ell(...R(hx - 5, hy - 4), 2.2, 2.2, C.hair); P.clipIn(() => P.dot(...R(hx - 6, hy - 3), C.hair2)); L(hx - 8, hy - 6, hx - 5, hy - 4, C.m1, 1); L(hx - 4, hy, hx - 6, hy + 4, C.hair, 1); L(hx - 3, hy + 1, hx - 3, hy + 5, C.hair2, 1);
       /* 手：瘦長，抓著一把紙錢；撲過來的時候兩隻手張開 */
-      if (leap) { for (const [dy, l] of [[1, 13], [5, 12]]) { L(28, by + dy, 28 + l, by + dy - 3, gs1, 2); for (let f = 0; f < 3; f++) L(28 + l, by + dy - 3, 31 + l, by + dy - 5 + f * 2, gs0, 1); } }
+      if (leap) { for (const [dy, l] of [[1, 13], [5, 12]]) { L(28, by + dy, 28 + l, by + dy - 3, gs1, 2); for (let f = 0; f < 3; f++) { L(28 + l, by + dy - 3, 31 + l, by + dy - 5 + f * 2, gs0, 1); P.dot(...R(32 + l, by + dy - 5 + f * 2), C.k2); } } }
       else { const hx2 = crouch ? 30 + (o.reach || 0) : 30, hy2 = crouch ? 41 : 34; L(27, by + 4, hx2, hy2, gs1, 2); P.rect(...R(hx2, hy2 - 1), 4, 3, C.joss0); P.dot(...R(hx2 + 1, hy2), C.red); }
       if (crouch) pile(7, 0);
     }
@@ -6891,15 +6907,17 @@ const V34ART = (() => {
     /* 白袍：上窄下寬，衣襬隨步伐擺 */
     poly([[25, 29], [38, 29], [42 + sw, G - 2], [22 + sw, G - 2]], C.w0);
     P.clipIn(() => { poly([[25, 29], [28, 29], [26 + sw, G - 2], [22 + sw, G - 2]], C.w1); poly([[35, 29], [38, 29], [42 + sw, G - 2], [38 + sw, G - 2]], C.w2);
-      for (const x of [30, 34]) L(x, 32, x + sw * .6, G - 3, C.w2, 1); P.rect(...R(20, G - 4), 26, 2, C.w2); L(24, 43, 40, 43, C.w1, 1); });
+      for (const x of [30, 34]) L(x, 32, x + sw * .6, G - 3, C.w2, 1); P.rect(...R(20, G - 4), 26, 2, C.w2); L(24, 43, 40, 43, C.w1, 1);
+      /* v0.44 衣襬沾到的紅 */ P.ell(...R(35 + sw, G - 4), 5, 2.5, C.r2); P.ell(...R(34 + sw, G - 5), 3, 1.5, C.r1); L(35, 47, 35 + sw * .5, G - 6, C.r2, 1); for (let k = 0; k < 9; k++) P.dot(...R(23 + (k * 7) % 19 + sw, G - 3 - (k % 4)), k % 2 ? C.r1 : C.r2); });
     /* 後面的袖子垂著 */
     poly([[25, 30], [22, 32], [20, 47], [24, 48]], C.w1); P.clipIn(() => P.rect(...R(19, 45), 6, 3, C.w2));
     /* 竹骨的脖子 */
     P.rect(...R(30, 25), 3, 5, C.bam); P.dot(...R(31, 27), C.bam2);
     /* 臉：慘白，細長，眼睛往下垂，舌頭一路垂到胸口 */
     const hx = 32, hy = 20; P.ell(...R(hx, hy), 5, 5.5, C.sk0); P.clipIn(() => { P.ell(...R(hx - 3, hy + 2), 4, 5, C.sk1); });
-    L(hx + 1, hy - 1, hx + 4, hy + 1, C.k2, 1); P.dot(...R(hx + 4, hy + 1), C.r1);
-    P.rect(...R(hx + 2, hy + 3), 3, 1, C.r2); poly([[hx + 2, hy + 4], [hx + 5, hy + 4], [hx + 5, hy + 14], [hx + 3, hy + 16], [hx + 2, hy + 13]], C.r0); P.clipIn(() => P.rect(...R(hx + 4, hy + 4), 2, 13, C.r1));
+    poly([[hx, hy - 2], [hx + 5, hy - 1], [hx + 5, hy + 2], [hx + 1, hy + 1]], C.k2); P.dot(...R(hx + 3, hy), C.r0); P.dot(...R(hx + 4, hy), '#ff6a50'); P.dot(...R(hx - 3, hy - 1), C.k2); P.dot(...R(hx - 3, hy), C.k2);
+    /* v0.44 墨淚 */ L(hx + 1, hy + 1, hx + 1, hy + 5, C.k1, 1);
+    P.rect(...R(hx + 2, hy + 3), 3, 1, C.r2); poly([[hx + 2, hy + 4], [hx + 5, hy + 4], [hx + 5, hy + 14], [hx + 3, hy + 16], [hx + 2, hy + 13]], C.r0); P.clipIn(() => P.rect(...R(hx + 4, hy + 4), 2, 13, C.r1)); P.dot(...R(hx + 3, hy + 18), C.r1); P.dot(...R(hx + 3, hy + 20), C.r2);
     /* 高帽：白紙糊的，很高，一欄寫錯的字 */
     poly([[hx - 6, hy - 3], [hx - 3, 2], [hx + 3, 0], [hx + 6, hy - 3]], C.w0);
     P.clipIn(() => { P.rect(...R(hx - 7, 0), 3, 20, C.w1); P.rect(...R(hx + 3, 0), 4, 20, C.w2); }); fakeText(P, R, hx, 3, 3, C.k1); P.rect(...R(hx - 6, hy - 4), 13, 2, C.w2);
@@ -6924,7 +6942,8 @@ const V34ART = (() => {
     P.rect(...R(30, 27), 4, 4, C.bam); P.dot(...R(31, 28), C.bam2);
     /* 臉：青黑，粗眉、瞪眼、嘴抿著 */
     const hx = 32, hy = 22; P.ell(...R(hx, hy), 6.5, 6, C.kb); P.clipIn(() => P.ell(...R(hx - 4, hy + 2), 4, 5, C.k0));
-    L(hx + 1, hy - 3, hx + 6, hy - 1, C.k2, 2); P.rect(...R(hx + 3, hy), 2, 2, C.w1); P.dot(...R(hx + 4, hy + 1), C.r0); L(hx + 2, hy + 4, hx + 6, hy + 4, C.k2, 1);
+    L(hx + 1, hy - 3, hx + 6, hy - 1, C.k2, 2); P.rect(...R(hx + 2, hy), 3, 2, '#d8c890'); P.dot(...R(hx + 3, hy), C.r0); P.dot(...R(hx + 3, hy + 1), C.r1);
+    /* v0.44 嘴咧開，一排牙 */ P.rect(...R(hx + 2, hy + 3), 5, 2, C.k2); P.dot(...R(hx + 3, hy + 3), C.w0); P.dot(...R(hx + 5, hy + 3), C.w0); P.dot(...R(hx + 4, hy + 4), C.w0); P.dot(...R(hx + 6, hy + 4), C.w0);
     /* 帽子：黑的，比較矮，一欄寫錯的字（白） */
     poly([[hx - 7, hy - 4], [hx - 6, hy - 14], [hx + 6, hy - 14], [hx + 7, hy - 4]], C.k1); P.clipIn(() => P.rect(...R(hx + 3, hy - 15), 5, 12, C.k2)); fakeText(P, R, hx, hy - 13, 2, C.w1); P.rect(...R(hx - 7, hy - 5), 15, 2, C.k0);
     tear(P, L, hx - 5, hy - 12);
