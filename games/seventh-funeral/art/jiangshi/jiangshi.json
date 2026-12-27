@@ -463,79 +463,110 @@
       "duration": 600
     }
   },
-  "animations": {
-    "idle": [
-      "殭屍 Jiangshi 0",
-      "殭屍 Jiangshi 1",
-      "殭屍 Jiangshi 2",
-      "殭屍 Jiangshi 3"
-    ],
-    "hop": [
-      "殭屍 Jiangshi 4",
-      "殭屍 Jiangshi 5",
-      "殭屍 Jiangshi 6",
-      "殭屍 Jiangshi 7",
-      "殭屍 Jiangshi 8",
-      "殭屍 Jiangshi 9",
-      "殭屍 Jiangshi 10",
-      "殭屍 Jiangshi 11"
-    ],
-    "hurt": [
-      "殭屍 Jiangshi 12",
-      "殭屍 Jiangshi 13",
-      "殭屍 Jiangshi 14"
-    ],
-    "death": [
-      "殭屍 Jiangshi 15",
-      "殭屍 Jiangshi 16",
-      "殭屍 Jiangshi 17",
-      "殭屍 Jiangshi 18",
-      "殭屍 Jiangshi 19",
-      "殭屍 Jiangshi 20",
-      "殭屍 Jiangshi 21"
-    ]
-  },
   "meta": {
     "app": "Pixelwright",
     "version": "1.0",
     "image": "jiangshi.png",
-    "format": "RGBA8888",
+    "format": "I8",
     "size": {
       "w": 1056,
       "h": 48
     },
     "scale": "1",
-    "animationDurations": {
-      "idle": [
-        320,
-        180,
-        320,
-        180
-      ],
-      "hop": [
-        90,
-        70,
-        70,
-        90,
-        70,
-        70,
-        90,
-        80
-      ],
-      "hurt": [
-        60,
-        90,
-        120
-      ],
-      "death": [
-        120,
-        90,
-        80,
-        70,
-        90,
-        80,
-        600
-      ]
-    }
+    "frameTags": [
+      {
+        "name": "idle",
+        "from": 0,
+        "to": 3,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "hop",
+        "from": 4,
+        "to": 11,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "hurt",
+        "from": 12,
+        "to": 14,
+        "direction": "forward",
+        "color": "#000000ff",
+        "repeat": "1"
+      },
+      {
+        "name": "death",
+        "from": 15,
+        "to": 21,
+        "direction": "forward",
+        "color": "#000000ff",
+        "repeat": "1"
+      }
+    ],
+    "layers": [
+      {
+        "name": "arm_far",
+        "opacity": 255,
+        "blendMode": "normal"
+      },
+      {
+        "name": "forearm_far",
+        "opacity": 255,
+        "blendMode": "normal"
+      },
+      {
+        "name": "thigh_far",
+        "opacity": 255,
+        "blendMode": "normal"
+      },
+      {
+        "name": "shin_far",
+        "opacity": 255,
+        "blendMode": "normal"
+      },
+      {
+        "name": "foot_far",
+        "opacity": 255,
+        "blendMode": "normal"
+      },
+      {
+        "name": "thigh",
+        "opacity": 255,
+        "blendMode": "normal"
+      },
+      {
+        "name": "shin",
+        "opacity": 255,
+        "blendMode": "normal"
+      },
+      {
+        "name": "foot",
+        "opacity": 255,
+        "blendMode": "normal"
+      },
+      {
+        "name": "torso",
+        "opacity": 255,
+        "blendMode": "normal"
+      },
+      {
+        "name": "head",
+        "opacity": 255,
+        "blendMode": "normal"
+      },
+      {
+        "name": "arm",
+        "opacity": 255,
+        "blendMode": "normal"
+      },
+      {
+        "name": "forearm",
+        "opacity": 255,
+        "blendMode": "normal"
+      }
+    ],
+    "slices": []
   }
 }

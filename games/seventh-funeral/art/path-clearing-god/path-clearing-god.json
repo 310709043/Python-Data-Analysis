@@ -694,113 +694,104 @@
       "duration": 600
     }
   },
-  "animations": {
-    "idle": [
-      "開路神 Path-Clearing God 0",
-      "開路神 Path-Clearing God 1",
-      "開路神 Path-Clearing God 2",
-      "開路神 Path-Clearing God 3"
-    ],
-    "walk": [
-      "開路神 Path-Clearing God 4",
-      "開路神 Path-Clearing God 5",
-      "開路神 Path-Clearing God 6",
-      "開路神 Path-Clearing God 7"
-    ],
-    "sweep": [
-      "開路神 Path-Clearing God 8",
-      "開路神 Path-Clearing God 9",
-      "開路神 Path-Clearing God 10",
-      "開路神 Path-Clearing God 11",
-      "開路神 Path-Clearing God 12",
-      "開路神 Path-Clearing God 13"
-    ],
-    "throw": [
-      "開路神 Path-Clearing God 14",
-      "開路神 Path-Clearing God 15",
-      "開路神 Path-Clearing God 16",
-      "開路神 Path-Clearing God 17",
-      "開路神 Path-Clearing God 18",
-      "開路神 Path-Clearing God 19"
-    ],
-    "gong": [
-      "開路神 Path-Clearing God 20",
-      "開路神 Path-Clearing God 21",
-      "開路神 Path-Clearing God 22",
-      "開路神 Path-Clearing God 23",
-      "開路神 Path-Clearing God 24",
-      "開路神 Path-Clearing God 25"
-    ],
-    "hurt": [
-      "開路神 Path-Clearing God 26",
-      "開路神 Path-Clearing God 27"
-    ],
-    "death": [
-      "開路神 Path-Clearing God 28",
-      "開路神 Path-Clearing God 29",
-      "開路神 Path-Clearing God 30",
-      "開路神 Path-Clearing God 31",
-      "開路神 Path-Clearing God 32"
-    ]
-  },
   "meta": {
     "app": "Pixelwright",
     "version": "1.0",
     "image": "path-clearing-god.png",
-    "format": "RGBA8888",
+    "format": "I8",
     "size": {
       "w": 2112,
       "h": 64
     },
     "scale": "1",
-    "animationDurations": {
-      "idle": [
-        260,
-        260,
-        260,
-        260
-      ],
-      "walk": [
-        150,
-        150,
-        150,
-        150
-      ],
-      "sweep": [
-        200,
-        260,
-        70,
-        90,
-        220,
-        160
-      ],
-      "throw": [
-        180,
-        200,
-        80,
-        120,
-        220,
-        160
-      ],
-      "gong": [
-        220,
-        260,
-        80,
-        90,
-        90,
-        200
-      ],
-      "hurt": [
-        90,
-        120
-      ],
-      "death": [
-        160,
-        160,
-        180,
-        200,
-        600
-      ]
-    }
+    "frameTags": [
+      {
+        "name": "idle",
+        "from": 0,
+        "to": 3,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "walk",
+        "from": 4,
+        "to": 7,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "sweep",
+        "from": 8,
+        "to": 13,
+        "direction": "forward",
+        "color": "#000000ff",
+        "repeat": "1"
+      },
+      {
+        "name": "throw",
+        "from": 14,
+        "to": 19,
+        "direction": "forward",
+        "color": "#000000ff",
+        "repeat": "1"
+      },
+      {
+        "name": "gong",
+        "from": 20,
+        "to": 25,
+        "direction": "forward",
+        "color": "#000000ff",
+        "repeat": "1"
+      },
+      {
+        "name": "hurt",
+        "from": 26,
+        "to": 27,
+        "direction": "forward",
+        "color": "#000000ff",
+        "repeat": "1"
+      },
+      {
+        "name": "death",
+        "from": 28,
+        "to": 32,
+        "direction": "forward",
+        "color": "#000000ff",
+        "repeat": "1"
+      }
+    ],
+    "layers": [
+      {
+        "name": "leg_back",
+        "opacity": 255,
+        "blendMode": "normal"
+      },
+      {
+        "name": "arm_back",
+        "opacity": 255,
+        "blendMode": "normal"
+      },
+      {
+        "name": "body",
+        "opacity": 255,
+        "blendMode": "normal"
+      },
+      {
+        "name": "leg_front",
+        "opacity": 255,
+        "blendMode": "normal"
+      },
+      {
+        "name": "head",
+        "opacity": 255,
+        "blendMode": "normal"
+      },
+      {
+        "name": "arm_front",
+        "opacity": 255,
+        "blendMode": "normal"
+      }
+    ],
+    "slices": []
   }
 }

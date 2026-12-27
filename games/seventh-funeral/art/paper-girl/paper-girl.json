@@ -169,43 +169,54 @@
       "duration": 1100
     }
   },
-  "animations": {
-    "idle": [
-      "玉女 Paper Girl 0",
-      "玉女 Paper Girl 1",
-      "玉女 Paper Girl 2",
-      "玉女 Paper Girl 3"
-    ],
-    "idle_painted": [
-      "玉女 Paper Girl 4",
-      "玉女 Paper Girl 5",
-      "玉女 Paper Girl 6",
-      "玉女 Paper Girl 7"
-    ]
-  },
   "meta": {
     "app": "Pixelwright",
     "version": "1.0",
     "image": "paper-girl.png",
-    "format": "RGBA8888",
+    "format": "I8",
     "size": {
       "w": 384,
       "h": 48
     },
     "scale": "1",
-    "animationDurations": {
-      "idle": [
-        2200,
-        1500,
-        2100,
-        800
-      ],
-      "idle_painted": [
-        1300,
-        1200,
-        1000,
-        1100
-      ]
-    }
+    "frameTags": [
+      {
+        "name": "idle",
+        "from": 0,
+        "to": 3,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "idle_painted",
+        "from": 4,
+        "to": 7,
+        "direction": "forward",
+        "color": "#000000ff"
+      }
+    ],
+    "layers": [
+      {
+        "name": "body",
+        "opacity": 255,
+        "blendMode": "normal"
+      },
+      {
+        "name": "arm_l",
+        "opacity": 255,
+        "blendMode": "normal"
+      },
+      {
+        "name": "arm_r",
+        "opacity": 255,
+        "blendMode": "normal"
+      },
+      {
+        "name": "head",
+        "opacity": 255,
+        "blendMode": "normal"
+      }
+    ],
+    "slices": []
   }
 }

@@ -38,7 +38,7 @@ for x in range(W):
         elif .2 < h < .45 and sat > .2: px[x, y] = ramp(RED, min(.999, l * 1.6)) + (255,)
 im.save('dl/jinzha.png'); jz = (im, anims2, loops2, fw2)
 # --- 黑貓: drawn from scratch, 48px frames
-FW = 48; frames = []; O = (8, 6, 12, 255); B = (28, 24, 34, 255); B2 = (48, 42, 58, 255); EY = (255, 214, 60, 255); PU = (20, 10, 0, 255)
+FW = 48; frames = []; O = (8, 6, 12, 255); B = (28, 24, 34, 255); B2 = (48, 42, 58, 255); EY = (230, 36, 40, 255); PU = (255, 150, 120, 255); TE = (236, 232, 220, 255); BL = (150, 14, 24, 255)
 def cat(body_y=0, legs=(0, 0, 0, 0), tail=0, stretch=0, arch=0, tilt=0, eyes=True, lie=False):
     c = Image.new('RGBA', (FW, FW)); d = ImageDraw.Draw(c)
     gy = 44
@@ -55,6 +55,8 @@ def cat(body_y=0, legs=(0, 0, 0, 0), tail=0, stretch=0, arch=0, tilt=0, eyes=Tru
         d.ellipse([hx - 1, hy, hx + 10, hy + 9], fill=B)
         d.polygon([(hx, hy + 2), (hx + 1, hy - 4), (hx + 4, hy + 1)], fill=B); d.polygon([(hx + 6, hy + 1), (hx + 9, hy - 4), (hx + 10, hy + 3)], fill=B)
         if eyes: d.rectangle([hx + 5, hy + 3, hx + 6, hy + 4], fill=EY); d.point([(hx + 6, hy + 3)], fill=PU); d.rectangle([hx + 8, hy + 3, hx + 9, hy + 4], fill=EY); d.point([(hx + 9, hy + 3)], fill=PU)
+        if eyes:
+            d.line([(hx + 4, hy + 7), (hx + 10, hy + 7)], fill=O); d.point([(hx + 5, hy + 6), (hx + 7, hy + 6), (hx + 9, hy + 6)], fill=TE); d.point([(hx + 6, hy + 8), (hx + 6, hy + 9)], fill=BL)
         tx, ty = 13 - stretch, by + 3
         pts = [(tx, ty), (tx - 4, ty - 3 - tail), (tx - 5, ty - 9 - tail), (tx - 3 + tail, ty - 13)]
         d.line(pts, fill=B, width=2)

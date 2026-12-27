@@ -652,109 +652,104 @@
       "duration": 700
     }
   },
-  "animations": {
-    "idle": [
-      "紙紮師傅 Paper Craftsman 0",
-      "紙紮師傅 Paper Craftsman 1",
-      "紙紮師傅 Paper Craftsman 2",
-      "紙紮師傅 Paper Craftsman 3"
-    ],
-    "walk": [
-      "紙紮師傅 Paper Craftsman 4",
-      "紙紮師傅 Paper Craftsman 5",
-      "紙紮師傅 Paper Craftsman 6",
-      "紙紮師傅 Paper Craftsman 7"
-    ],
-    "spit": [
-      "紙紮師傅 Paper Craftsman 8",
-      "紙紮師傅 Paper Craftsman 9",
-      "紙紮師傅 Paper Craftsman 10",
-      "紙紮師傅 Paper Craftsman 11",
-      "紙紮師傅 Paper Craftsman 12"
-    ],
-    "brush": [
-      "紙紮師傅 Paper Craftsman 13",
-      "紙紮師傅 Paper Craftsman 14",
-      "紙紮師傅 Paper Craftsman 15",
-      "紙紮師傅 Paper Craftsman 16",
-      "紙紮師傅 Paper Craftsman 17",
-      "紙紮師傅 Paper Craftsman 18"
-    ],
-    "rip": [
-      "紙紮師傅 Paper Craftsman 19",
-      "紙紮師傅 Paper Craftsman 20",
-      "紙紮師傅 Paper Craftsman 21",
-      "紙紮師傅 Paper Craftsman 22",
-      "紙紮師傅 Paper Craftsman 23",
-      "紙紮師傅 Paper Craftsman 24"
-    ],
-    "hurt": [
-      "紙紮師傅 Paper Craftsman 25",
-      "紙紮師傅 Paper Craftsman 26"
-    ],
-    "death": [
-      "紙紮師傅 Paper Craftsman 27",
-      "紙紮師傅 Paper Craftsman 28",
-      "紙紮師傅 Paper Craftsman 29",
-      "紙紮師傅 Paper Craftsman 30"
-    ]
-  },
   "meta": {
     "app": "Pixelwright",
     "version": "1.0",
     "image": "paper-craftsman.png",
-    "format": "RGBA8888",
+    "format": "I8",
     "size": {
       "w": 1984,
       "h": 64
     },
     "scale": "1",
-    "animationDurations": {
-      "idle": [
-        280,
-        280,
-        280,
-        280
-      ],
-      "walk": [
-        170,
-        170,
-        170,
-        170
-      ],
-      "spit": [
-        200,
-        240,
-        80,
-        220,
-        180
-      ],
-      "brush": [
-        200,
-        260,
-        70,
-        90,
-        260,
-        160
-      ],
-      "rip": [
-        200,
-        260,
-        70,
-        100,
-        240,
-        160
-      ],
-      "hurt": [
-        90,
-        120
-      ],
-      "death": [
-        160,
-        170,
-        180,
-        700
-      ]
-    }
+    "frameTags": [
+      {
+        "name": "idle",
+        "from": 0,
+        "to": 3,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "walk",
+        "from": 4,
+        "to": 7,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "spit",
+        "from": 8,
+        "to": 12,
+        "direction": "forward",
+        "color": "#000000ff",
+        "repeat": "1"
+      },
+      {
+        "name": "brush",
+        "from": 13,
+        "to": 18,
+        "direction": "forward",
+        "color": "#000000ff",
+        "repeat": "1"
+      },
+      {
+        "name": "rip",
+        "from": 19,
+        "to": 24,
+        "direction": "forward",
+        "color": "#000000ff",
+        "repeat": "1"
+      },
+      {
+        "name": "hurt",
+        "from": 25,
+        "to": 26,
+        "direction": "forward",
+        "color": "#000000ff",
+        "repeat": "1"
+      },
+      {
+        "name": "death",
+        "from": 27,
+        "to": 30,
+        "direction": "forward",
+        "color": "#000000ff",
+        "repeat": "1"
+      }
+    ],
+    "layers": [
+      {
+        "name": "leg_back",
+        "opacity": 255,
+        "blendMode": "normal"
+      },
+      {
+        "name": "arm_back",
+        "opacity": 255,
+        "blendMode": "normal"
+      },
+      {
+        "name": "body",
+        "opacity": 255,
+        "blendMode": "normal"
+      },
+      {
+        "name": "leg_front",
+        "opacity": 255,
+        "blendMode": "normal"
+      },
+      {
+        "name": "head",
+        "opacity": 255,
+        "blendMode": "normal"
+      },
+      {
+        "name": "arm_front",
+        "opacity": 255,
+        "blendMode": "normal"
+      }
+    ],
+    "slices": []
   }
 }

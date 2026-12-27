@@ -568,105 +568,100 @@
       "duration": 600
     }
   },
-  "animations": {
-    "idle": [
-      "未點睛的紙人 Unpainted Effigy 0",
-      "未點睛的紙人 Unpainted Effigy 1",
-      "未點睛的紙人 Unpainted Effigy 2",
-      "未點睛的紙人 Unpainted Effigy 3"
-    ],
-    "creep": [
-      "未點睛的紙人 Unpainted Effigy 4",
-      "未點睛的紙人 Unpainted Effigy 5",
-      "未點睛的紙人 Unpainted Effigy 6",
-      "未點睛的紙人 Unpainted Effigy 7"
-    ],
-    "grab": [
-      "未點睛的紙人 Unpainted Effigy 8",
-      "未點睛的紙人 Unpainted Effigy 9",
-      "未點睛的紙人 Unpainted Effigy 10"
-    ],
-    "hurt": [
-      "未點睛的紙人 Unpainted Effigy 11",
-      "未點睛的紙人 Unpainted Effigy 12"
-    ],
-    "death": [
-      "未點睛的紙人 Unpainted Effigy 13",
-      "未點睛的紙人 Unpainted Effigy 14",
-      "未點睛的紙人 Unpainted Effigy 15"
-    ],
-    "creep_dotted": [
-      "未點睛的紙人 Unpainted Effigy 16",
-      "未點睛的紙人 Unpainted Effigy 17",
-      "未點睛的紙人 Unpainted Effigy 18",
-      "未點睛的紙人 Unpainted Effigy 19"
-    ],
-    "grab_dotted": [
-      "未點睛的紙人 Unpainted Effigy 20",
-      "未點睛的紙人 Unpainted Effigy 21",
-      "未點睛的紙人 Unpainted Effigy 22"
-    ],
-    "idle_dotted": [
-      "未點睛的紙人 Unpainted Effigy 23",
-      "未點睛的紙人 Unpainted Effigy 24",
-      "未點睛的紙人 Unpainted Effigy 25",
-      "未點睛的紙人 Unpainted Effigy 26"
-    ]
-  },
   "meta": {
     "app": "Pixelwright",
     "version": "1.0",
     "image": "unpainted-effigy.png",
-    "format": "RGBA8888",
+    "format": "I8",
     "size": {
       "w": 1296,
       "h": 48
     },
     "scale": "1",
-    "animationDurations": {
-      "idle": [
-        1400,
-        90,
-        900,
-        90
-      ],
-      "creep": [
-        90,
-        90,
-        90,
-        90
-      ],
-      "grab": [
-        140,
-        200,
-        260
-      ],
-      "hurt": [
-        80,
-        110
-      ],
-      "death": [
-        120,
-        140,
-        600
-      ],
-      "creep_dotted": [
-        90,
-        90,
-        90,
-        90
-      ],
-      "grab_dotted": [
-        140,
-        200,
-        260
-      ],
-      "idle_dotted": [
-        600,
-        600,
-        600,
-        600
-      ]
-    }
+    "frameTags": [
+      {
+        "name": "idle",
+        "from": 0,
+        "to": 3,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "creep",
+        "from": 4,
+        "to": 7,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "grab",
+        "from": 8,
+        "to": 10,
+        "direction": "forward",
+        "color": "#000000ff",
+        "repeat": "1"
+      },
+      {
+        "name": "hurt",
+        "from": 11,
+        "to": 12,
+        "direction": "forward",
+        "color": "#000000ff",
+        "repeat": "1"
+      },
+      {
+        "name": "death",
+        "from": 13,
+        "to": 15,
+        "direction": "forward",
+        "color": "#000000ff",
+        "repeat": "1"
+      },
+      {
+        "name": "creep_dotted",
+        "from": 16,
+        "to": 19,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "grab_dotted",
+        "from": 20,
+        "to": 22,
+        "direction": "forward",
+        "color": "#000000ff",
+        "repeat": "1"
+      },
+      {
+        "name": "idle_dotted",
+        "from": 23,
+        "to": 26,
+        "direction": "forward",
+        "color": "#000000ff"
+      }
+    ],
+    "layers": [
+      {
+        "name": "armback",
+        "opacity": 255,
+        "blendMode": "normal"
+      },
+      {
+        "name": "body",
+        "opacity": 255,
+        "blendMode": "normal"
+      },
+      {
+        "name": "head",
+        "opacity": 255,
+        "blendMode": "normal"
+      },
+      {
+        "name": "armfront",
+        "opacity": 255,
+        "blendMode": "normal"
+      }
+    ],
+    "slices": []
   }
 }

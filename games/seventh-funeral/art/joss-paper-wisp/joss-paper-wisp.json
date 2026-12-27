@@ -253,59 +253,61 @@
       "duration": 90
     }
   },
-  "animations": {
-    "fly": [
-      "紙錢鬼 Joss-Paper Wisp 0",
-      "紙錢鬼 Joss-Paper Wisp 1",
-      "紙錢鬼 Joss-Paper Wisp 2",
-      "紙錢鬼 Joss-Paper Wisp 3"
-    ],
-    "dive": [
-      "紙錢鬼 Joss-Paper Wisp 4",
-      "紙錢鬼 Joss-Paper Wisp 5",
-      "紙錢鬼 Joss-Paper Wisp 6"
-    ],
-    "death": [
-      "紙錢鬼 Joss-Paper Wisp 7",
-      "紙錢鬼 Joss-Paper Wisp 8",
-      "紙錢鬼 Joss-Paper Wisp 9"
-    ],
-    "hurt": [
-      "紙錢鬼 Joss-Paper Wisp 10",
-      "紙錢鬼 Joss-Paper Wisp 11"
-    ]
-  },
   "meta": {
     "app": "Pixelwright",
     "version": "1.0",
     "image": "joss-paper-wisp.png",
-    "format": "RGBA8888",
+    "format": "I8",
     "size": {
       "w": 384,
       "h": 32
     },
     "scale": "1",
-    "animationDurations": {
-      "fly": [
-        110,
-        110,
-        110,
-        110
-      ],
-      "dive": [
-        160,
-        200,
-        120
-      ],
-      "death": [
-        90,
-        110,
-        140
-      ],
-      "hurt": [
-        80,
-        90
-      ]
-    }
+    "frameTags": [
+      {
+        "name": "fly",
+        "from": 0,
+        "to": 3,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "dive",
+        "from": 4,
+        "to": 6,
+        "direction": "forward",
+        "color": "#000000ff",
+        "repeat": "1"
+      },
+      {
+        "name": "death",
+        "from": 7,
+        "to": 9,
+        "direction": "forward",
+        "color": "#000000ff",
+        "repeat": "1"
+      },
+      {
+        "name": "hurt",
+        "from": 10,
+        "to": 11,
+        "direction": "forward",
+        "color": "#000000ff",
+        "repeat": "1"
+      }
+    ],
+    "layers": [
+      {
+        "name": "tail",
+        "opacity": 255,
+        "blendMode": "normal"
+      },
+      {
+        "name": "body",
+        "opacity": 255,
+        "blendMode": "normal"
+      }
+    ],
+    "slices": []
   }
 }

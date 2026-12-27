@@ -946,133 +946,126 @@
       "duration": 150
     }
   },
-  "animations": {
-    "idle": [
-      "送葬人偶 Funeral Puppet 0",
-      "送葬人偶 Funeral Puppet 1",
-      "送葬人偶 Funeral Puppet 2",
-      "送葬人偶 Funeral Puppet 3",
-      "送葬人偶 Funeral Puppet 4",
-      "送葬人偶 Funeral Puppet 5",
-      "送葬人偶 Funeral Puppet 6",
-      "送葬人偶 Funeral Puppet 7",
-      "送葬人偶 Funeral Puppet 8",
-      "送葬人偶 Funeral Puppet 9",
-      "送葬人偶 Funeral Puppet 10"
-    ],
-    "walk": [
-      "送葬人偶 Funeral Puppet 11",
-      "送葬人偶 Funeral Puppet 12",
-      "送葬人偶 Funeral Puppet 13",
-      "送葬人偶 Funeral Puppet 14",
-      "送葬人偶 Funeral Puppet 15",
-      "送葬人偶 Funeral Puppet 16",
-      "送葬人偶 Funeral Puppet 17",
-      "送葬人偶 Funeral Puppet 18",
-      "送葬人偶 Funeral Puppet 19",
-      "送葬人偶 Funeral Puppet 20",
-      "送葬人偶 Funeral Puppet 21"
-    ],
-    "windup": [
-      "送葬人偶 Funeral Puppet 22",
-      "送葬人偶 Funeral Puppet 23"
-    ],
-    "lunge": [
-      "送葬人偶 Funeral Puppet 24",
-      "送葬人偶 Funeral Puppet 25"
-    ],
-    "hurt": [
-      "送葬人偶 Funeral Puppet 26",
-      "送葬人偶 Funeral Puppet 27",
-      "送葬人偶 Funeral Puppet 28"
-    ],
-    "death": [
-      "送葬人偶 Funeral Puppet 29",
-      "送葬人偶 Funeral Puppet 30",
-      "送葬人偶 Funeral Puppet 31",
-      "送葬人偶 Funeral Puppet 32",
-      "送葬人偶 Funeral Puppet 33",
-      "送葬人偶 Funeral Puppet 34",
-      "送葬人偶 Funeral Puppet 35",
-      "送葬人偶 Funeral Puppet 36",
-      "送葬人偶 Funeral Puppet 37",
-      "送葬人偶 Funeral Puppet 38",
-      "送葬人偶 Funeral Puppet 39",
-      "送葬人偶 Funeral Puppet 40",
-      "送葬人偶 Funeral Puppet 41",
-      "送葬人偶 Funeral Puppet 42",
-      "送葬人偶 Funeral Puppet 43",
-      "送葬人偶 Funeral Puppet 44"
-    ]
-  },
   "meta": {
     "app": "Pixelwright",
     "version": "1.0",
     "image": "funeral-puppet.png",
-    "format": "RGBA8888",
+    "format": "I8",
     "size": {
       "w": 2160,
       "h": 48
     },
     "scale": "1",
-    "animationDurations": {
-      "idle": [
-        121,
-        121,
-        121,
-        121,
-        121,
-        121,
-        121,
-        121,
-        121,
-        121,
-        121
-      ],
-      "walk": [
-        121,
-        121,
-        121,
-        121,
-        121,
-        121,
-        121,
-        121,
-        121,
-        121,
-        121
-      ],
-      "windup": [
-        150,
-        350
-      ],
-      "lunge": [
-        90,
-        130
-      ],
-      "hurt": [
-        111,
-        111,
-        111
-      ],
-      "death": [
-        150,
-        150,
-        150,
-        150,
-        150,
-        150,
-        150,
-        150,
-        150,
-        150,
-        150,
-        150,
-        150,
-        150,
-        150,
-        150
-      ]
-    }
+    "frameTags": [
+      {
+        "name": "idle",
+        "from": 0,
+        "to": 10,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "walk",
+        "from": 11,
+        "to": 21,
+        "direction": "forward",
+        "color": "#000000ff"
+      },
+      {
+        "name": "windup",
+        "from": 22,
+        "to": 23,
+        "direction": "forward",
+        "color": "#000000ff",
+        "repeat": "1"
+      },
+      {
+        "name": "lunge",
+        "from": 24,
+        "to": 25,
+        "direction": "forward",
+        "color": "#000000ff",
+        "repeat": "1"
+      },
+      {
+        "name": "hurt",
+        "from": 26,
+        "to": 28,
+        "direction": "forward",
+        "color": "#000000ff",
+        "repeat": "1"
+      },
+      {
+        "name": "death",
+        "from": 29,
+        "to": 44,
+        "direction": "forward",
+        "color": "#000000ff",
+        "repeat": "1"
+      }
+    ],
+    "layers": [
+      {
+        "name": "arm_far",
+        "opacity": 255,
+        "blendMode": "normal"
+      },
+      {
+        "name": "forearm_far",
+        "opacity": 255,
+        "blendMode": "normal"
+      },
+      {
+        "name": "thigh_far",
+        "opacity": 255,
+        "blendMode": "normal"
+      },
+      {
+        "name": "shin_far",
+        "opacity": 255,
+        "blendMode": "normal"
+      },
+      {
+        "name": "foot_far",
+        "opacity": 255,
+        "blendMode": "normal"
+      },
+      {
+        "name": "thigh",
+        "opacity": 255,
+        "blendMode": "normal"
+      },
+      {
+        "name": "shin",
+        "opacity": 255,
+        "blendMode": "normal"
+      },
+      {
+        "name": "foot",
+        "opacity": 255,
+        "blendMode": "normal"
+      },
+      {
+        "name": "torso",
+        "opacity": 255,
+        "blendMode": "normal"
+      },
+      {
+        "name": "head",
+        "opacity": 255,
+        "blendMode": "normal"
+      },
+      {
+        "name": "arm",
+        "opacity": 255,
+        "blendMode": "normal"
+      },
+      {
+        "name": "forearm",
+        "opacity": 255,
+        "blendMode": "normal"
+      }
+    ],
+    "slices": []
   }
 }
