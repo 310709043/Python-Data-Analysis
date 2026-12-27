@@ -9349,6 +9349,120 @@ html[data-lang=en] .pause-in>.eyebrow,html[data-lang=ko] .pause-in>.eyebrow{lett
     const d = lan.cloneNode(true); d.className = 'lan40'; d.style.cssText = `--w:62px;--rope:${rope}px;${x}`; pl.appendChild(d); }
 })();
 
+/* ================= v0.42：黑暗＋紅眼 =================
+   跑圖的房間變暗：阿生身邊只有一小圈暖光，燈籠旁邊也亮。
+   怪物離光遠，身體就沉進黑裡，只剩兩點紅眼睛；走進光裡身體才出來，眼睛也跟著淡掉。
+   眼睛位置從每隻怪的待機圖自己找（頭那一列的中間偏前），不用一隻一隻手調。
+   設定裡可以關掉（關掉＝跟 v0.41 一樣亮）。 */
+(() => {
+  if (SET.dark === undefined) SET.dark = true;
+  const on42 = () => SET.dark !== false && area === 'run';
+  const sm = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+
+  /* 阿生身上的光：一盞跟著走的小燈 */
+  const pl = new THREE.PointLight(0xffc58a, 0, 6.4, 2); pl.position.set(0, -50, 0); scene.add(pl);
+
+  /* 進房間時把月光、天光壓暗，霧加一點 */
+  const enterRoom42 = enterRoom; enterRoom = function () { const out = enterRoom42.apply(this, arguments);
+    if (on42()) { ambient.intensity *= .42; hemi.intensity *= .4; moon.intensity *= .38; scene.fog.density *= 1.12;
+      if (weather) weather.base = [ambient.intensity, hemi.intensity, moon.intensity]; }
+    return out; };
+
+  /* 某個位置有多亮：0＝全黑，1＝在光裡 */
+  function lightAt(x, z) {
+    let L = 1 - sm(1.7, 3.9, Math.hypot(x - P.x, z - P.z));
+    for (const o of lights) { const l = o.l; if (!l || l.intensity < .25 || l.position.y < -10) continue;
+      const r = l.distance || 6, d = Math.hypot(x - l.position.x, z - l.position.z); if (d >= r) continue;
+      L = Math.max(L, (1 - sm(r * .14, r * .36, d)) * Math.min(1, l.intensity / 1.3)); }
+    return L; }
+
+  /* 眼睛：每張圖找一次頭的位置 */
+  const EYE_C = new Map();
+  function eyeSpot(src, fx, fw, fh) {
+    const key = (src.src ? src.src.length + ':' + src.src.slice(-40) : src) + '|' + fx; if (EYE_C.has(key)) return EYE_C.get(key);
+    let res = null;
+    try { const c = cv(fw, fh), g = c.getContext('2d'); g.drawImage(src, fx, 0, fw, fh, 0, 0, fw, fh); const d = g.getImageData(0, 0, fw, fh).data, A = (x, y) => d[(y * fw + x) * 4 + 3] > 128;
+      let t = fh, b = -1, l = fw, r = -1; for (let y = 0; y < fh; y++) for (let x = 0; x < fw; x++) if (A(x, y)) { if (y < t) t = y; if (y > b) b = y; if (x < l) l = x; if (x > r) r = x; }
+      if (b >= 0) { const H = b - t + 1, W = r - l + 1;
+        if (W > H * 1.3) res = {x: r - W * .16, y: t + H * .32, s: Math.max(1.2, H * .12)};                      // 趴著、四隻腳的：眼睛在前端
+        else { const y = Math.round(t + H * .2); let best = [0, 0], a = -1;                                        // 站著的：頭那一列最長的一段
+          for (let x = 0; x <= fw; x++) { const o = x < fw && A(x, y); if (o && a < 0) a = x; if (!o && a >= 0) { if (x - a > best[1] - best[0]) best = [a, x]; a = -1; } }
+          const hw = Math.max(3, best[1] - best[0]); res = {x: (best[0] + best[1]) / 2 + hw * .12, y, s: Math.max(1.2, Math.min(4, hw * .2))}; } } } catch (e) { res = null; }
+    EYE_C.set(key, res); return res; }
+
+  function makeEyes(e) {
+    const T0 = ETYPES[e.type] || {}, m = e.mesh; let src, fx = 0, fw, fh, w, h, pad;
+    if (e.an) { const sh = e.an.sh; if (!sh.ready || !sh.img.width) return null; src = sh.img; fw = sh.fw; fh = sh.img.height; fx = (sh.anims[sh.idle] || Object.values(sh.anims)[0])[0][0]; w = h = sh.size; pad = sh.pad || 0; }
+    else { const t = T0.spr && T0.spr.tex; src = t && t.image; if (!src || !src.width) return false; fw = src.width; fh = src.height; w = T0.w; h = T0.h; pad = 0; }
+    const sp = eyeSpot(src, fx, fw, fh); if (!sp) return false;
+    const px = w / fw, ex = (sp.x + .5) * px - w / 2, ey = h - pad - (sp.y + .5) * (h / fh), gap = sp.s * px;
+    const dots = [-1, 1].map((k) => { const o = new THREE.Object3D(); o.position.set(ex + k * gap, ey, .03); m.add(o); return o; });
+    return {dots, px, op: 0, blink: 1.5 + Math.random() * 4, ph: Math.random() * 6}; }
+
+  /* 黑幕：蓋在畫面上（介面在它上面），阿生身邊、燈籠、火球挖洞；紅眼睛畫在最上面 */
+  const ov = document.createElement('canvas'); ov.id = 'dark42'; ov.setAttribute('aria-hidden', 'true');
+  ov.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;display:none';
+  canvas.insertAdjacentElement('afterend', ov); const og = ov.getContext('2d'); const OS = .5;
+  const V = new THREE.Vector3(), V2 = new THREE.Vector3(); let fade = 0, holeR = 0;
+  function scr(x, y, z, out) { V.set(x, y, z).project(camera); out.x = (V.x * .5 + .5) * ov.width; out.y = (-V.y * .5 + .5) * ov.height; out.z = V.z; return out; }
+  const sA = {}, sB = {};
+  function pxR(x, y, z, r) { scr(x, y, z, sA); scr(x + r, y, z, sB); return Math.hypot(sB.x - sA.x, sB.y - sA.y); }
+  function hole(x, y, z, r, k) { scr(x, y, z, sA); if (sA.z > 1) return; const R = pxR(x, y, z, r); if (R < 1) return;
+    const gr = og.createRadialGradient(sA.x, sA.y, 0, sA.x, sA.y, R); gr.addColorStop(0, `rgba(0,0,0,${k})`); gr.addColorStop(.32, `rgba(0,0,0,${k * .88})`); gr.addColorStop(.7, `rgba(0,0,0,${k * .38})`); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    og.fillStyle = gr; og.fillRect(sA.x - R, sA.y - R, R * 2, R * 2); }
+  function drawOverlay() {
+    const W = Math.max(2, Math.round(innerWidth * OS)), H = Math.max(2, Math.round(innerHeight * OS)); if (ov.width !== W || ov.height !== H) { ov.width = W; ov.height = H; }
+    const boss = enemies.some((e) => e.alive && (e.isBoss || e.unique));
+    const want = on42() && S.mode !== 'leaving' ? (boss ? .55 : .9) : 0; fade += (want - fade) * .12; if (Math.abs(want - fade) < .004) fade = want;
+    if (fade <= .003) { if (ov.style.display !== 'none') ov.style.display = 'none'; return; } if (ov.style.display === 'none') ov.style.display = 'block';
+    og.globalCompositeOperation = 'source-over'; og.clearRect(0, 0, W, H); og.fillStyle = `rgba(3,2,5,${fade})`; og.fillRect(0, 0, W, H);
+    og.globalCompositeOperation = 'destination-out';
+    holeR += ((P.lightR42 || 4.6) - holeR) * .1; hole(P.x, .9, P.z, holeR, 1);
+    for (const o of lights) { const l = o.l; if (!l || !(l.intensity >= .25) || l.position.y < -10) continue; hole(l.position.x, .4, l.position.z, Math.min(3.4, (l.distance || 6) * .38), Math.min(1, l.intensity / 1.3) * .85); }
+    for (const q of eProj) hole(q.x, .8, q.z, 1, .85);
+    for (const z of bhz) if (z && isFinite(z.x)) hole(z.x, .1, z.z, (z.r || 1) + .8, .8);
+    og.globalCompositeOperation = 'lighter';
+    for (const e of enemies) { const ey = e.eye42; if (!ey || !ey.show || ey.op < .02) continue;
+      for (const d of ey.dots) { d.getWorldPosition(V2); scr(V2.x, V2.y, V2.z, sA); if (sA.z > 1 || sA.x < -20 || sA.y < -20 || sA.x > W + 20 || sA.y > H + 20) continue;
+        const r = Math.max(1.6, pxR(V2.x, V2.y, V2.z, ey.px * 1.1)), R = r * 3.6, a = ey.op;
+        const gr = og.createRadialGradient(sA.x, sA.y, 0, sA.x, sA.y, R); gr.addColorStop(0, `rgba(255,238,215,${a})`); gr.addColorStop(.22, `rgba(255,62,36,${a})`); gr.addColorStop(.5, `rgba(190,0,0,${a * .42})`); gr.addColorStop(1, 'rgba(110,0,0,0)');
+        og.fillStyle = gr; og.fillRect(sA.x - R, sA.y - R, R * 2, R * 2); } }
+    og.globalCompositeOperation = 'source-over'; }
+  const composerRender42 = composer.render; composer.render = function () { const out = composerRender42.apply(this, arguments); try { drawOverlay(); } catch (err) { } return out; };
+
+  function frame42(dt) {
+    const on = on42();
+    const want = on ? 1.55 : 0; pl.intensity += (want - pl.intensity) * Math.min(1, dt * 6); pl.position.set(P.x, 1.6, P.z + .5); if (pl.intensity < .01) pl.position.y = -50;
+    for (const e of enemies) { const m = e.mesh; if (!m || !m.material) continue;
+      if (e.eye42 === undefined || e.eye42 === null) e.eye42 = e.isBoss || e.unique ? false : makeEyes(e);
+      let L = on && isFinite(e.x) && isFinite(e.z) ? lightAt(e.x, e.z) : 1; if (!isFinite(L)) L = 1;
+      const mat = m.material, boss = e.isBoss || e.unique;
+      /* 身體：自己發的光照距離調；updateEnemy 每格會重設，沒重設的也不會越乘越暗 */
+      if (mat.emissiveIntensity !== e.emW42) e.emB42 = mat.emissiveIntensity;
+      if (typeof e.emB42 === 'number' && isFinite(e.emB42)) { const f = !on || e.flash > 0 || !e.alive ? 1 : (boss ? .35 : .05) + (boss ? .65 : .95) * L; mat.emissiveIntensity = e.emW42 = e.emB42 * f; }
+      const ey = e.eye42; if (!ey) continue;
+      ey.show = on && e.alive && m.visible && !e.hid && e.state !== 'spawn' && !(e.sealed > 0); if (!ey.show) continue;
+      ey.blink -= dt; let k = 1; if (ey.blink < 0) { k = 0; if (ey.blink < -.13) ey.blink = 2 + Math.random() * 5; }
+      ey.op = k * (.22 + .78 * (1 - L)) * (.86 + .14 * Math.sin(T * 2.3 + ey.ph)); } }
+
+  const drawPlayer42 = drawPlayer; drawPlayer = function (dt) { drawPlayer42.apply(this, arguments); frame42(Math.min(.05, Math.max(0, dt || 0))); };
+
+  /* 設定：黑暗 開／關 */
+  const settingsPanel42 = settingsPanel; settingsPanel = function (back) { const out = settingsPanel42.apply(this, arguments);
+    const fl = document.querySelector('#panelLayer .seg[data-k="flash"]'), row = fl && fl.closest('.setrow');
+    if (row && !document.querySelector('#panelLayer .seg[data-k="dark"]')) {
+      row.insertAdjacentHTML('afterend', `<div class="setrow"><label>黑暗</label><div class="seg" data-k="dark">${[[true, '開'], [false, '關']].map(([v, t]) => `<button data-v="${v}" aria-pressed="${SET.dark === v}">${t}</button>`).join('')}</div><p class="setnote">暗處只看得到怪物的紅眼睛。看不清楚可以關掉。</p></div>`);
+      bindSegs(); }
+    return out; };
+  if (I18N36 && I18N36.d) Object.assign(I18N36.d, ({
+    en: {'黑暗': 'Darkness', '暗處只看得到怪物的紅眼睛。看不清楚可以關掉。': 'In the dark you only see their red eyes. Turn it off if it is too hard to see.'},
+    'zh-CN': {'黑暗': '黑暗', '暗處只看得到怪物的紅眼睛。看不清楚可以關掉。': '暗处只看得到怪物的红眼睛。看不清楚可以关掉。'},
+    ja: {'黑暗': '暗闇', '暗處只看得到怪物的紅眼睛。看不清楚可以關掉。': '暗がりでは怪物の赤い目しか見えません。見えにくい時はオフにしてください。'},
+    ko: {'黑暗': '어둠', '暗處只看得到怪物的紅眼睛。看不清楚可以關掉。': '어두운 곳에서는 괴물의 붉은 눈만 보입니다. 잘 안 보이면 끄세요.'},
+  })[LANG36] || {});
+  window.__dark42 = {pl, lightAt, EYE_C, ov, eyeSpot, get fade() { return fade; }};
+})();
+
 applySettings(); screen('splash'); setTimeout(() => { if (!$('splash').hidden) screen('pressLayer'); }, 3300);
 requestAnimationFrame(frame);
 })();
