@@ -15,16 +15,21 @@ import re
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
-from director import VIDEO_NAME, Director
+from director import Director
+from shop import VIDEO_NAME, Shop
 from voice import make_voice
 
 ROOT = Path(__file__).resolve().parent
 PAGES = {
     "/": ("panel.html", "text/html"),
     "/overlay": ("overlay.html", "text/html"),
+    "/products": ("products.html", "text/html"),
+    "/panel.css": ("panel.css", "text/css"),
+    "/common.js": ("common.js", "text/javascript"),
     "/panel.js": ("panel.js", "text/javascript"),
+    "/products.js": ("products.js", "text/javascript"),
     "/overlay.js": ("overlay.js", "text/javascript"),
 }
 
@@ -82,6 +87,8 @@ class Handler(SimpleHTTPRequestHandler):
             return self._send(200, (ROOT / "static" / name).read_bytes(), kind)
         if path == "/api/state":
             return self._json(200, director.snapshot())
+        if path == "/api/products":
+            return self._json(200, self.server.shop.listing())
         if path == "/api/script":
             script = director.data_dir / "talk_script.txt"
             return self._json(200, {"text": script.read_text("utf-8") if script.exists() else ""})
@@ -150,7 +157,24 @@ class Handler(SimpleHTTPRequestHandler):
             self.server.director.unsubscribe(q)
             self.close_connection = True
 
+    def _upload(self) -> None:
+        """照片和影片直接把檔案當內容送來。這種內容類型，其他網站的頁面沒辦法偷偷送出。"""
+        self.close_connection = True  # 被退回時剩下的內容不讀了
+        try:
+            q = parse_qs(urlparse(self.path).query)
+            size = int(self.headers.get("Content-Length", 0))
+            warning = self.server.shop.upload(q["key"][0], q["kind"][0], self.rfile, size)
+            self.server.director.reload()
+        except (ValueError, KeyError) as e:
+            return self._json(400, {"error": f"缺少欄位 {e}" if isinstance(e, KeyError) else str(e)})
+        except OSError as e:
+            return self._json(500, {"error": f"檔案存不進去：{e.strerror or e}"})
+        self._json(200, {"ok": True, "warning": warning})
+
     def do_POST(self) -> None:  # noqa: N802
+        if self._local() and urlparse(self.path).path == "/api/upload" \
+                and self.headers.get("Content-Type") == "application/octet-stream":
+            return self._upload()
         if not self._local() or "application/json" not in self.headers.get("Content-Type", ""):
             self.close_connection = True
             return self._json(403, {"error": "只允許本機使用"})
@@ -184,9 +208,22 @@ class Handler(SimpleHTTPRequestHandler):
             "/api/youtube": lambda: d.connect_youtube(b["url"], self.server.youtube_key)
             if b.get("url") else d.disconnect_youtube(),
         }
-        if path not in actions:
+        if path in actions:
+            actions[path]()
+            return True
+        shop = self.server.shop
+        edits = {
+            "/api/products/save": lambda: shop.save(b.get("key"), b["fields"], d.running and d.mode == "sell"),
+            "/api/products/move": lambda: shop.move(b["key"], int(b["by"])),
+            "/api/products/delete": lambda: shop.delete(b["key"]),
+            "/api/products/delete_video": lambda: shop.delete_video(b["key"], b["name"]),
+            "/api/trial": lambda: shop.set_trial(b["value"] is True),
+            "/api/faq": lambda: shop.save_faq(b["faq"]),
+        }
+        if path not in edits:
             return False
-        actions[path]()
+        edits[path]()
+        d.reload()  # 存檔後直播立刻用新資料
         return True
 
 
@@ -196,6 +233,7 @@ class LiveServer(ThreadingHTTPServer):
     def __init__(self, port: int, director: Director, youtube_key: str = "") -> None:
         super().__init__(("127.0.0.1", port), Handler)
         self.director = director
+        self.shop = Shop(director.data_dir)
         self.youtube_key = youtube_key
 
 

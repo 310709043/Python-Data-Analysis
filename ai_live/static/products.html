@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>商品管理</title>
+<link rel="stylesheet" href="/panel.css">
+<style>
+  main { grid-template-columns:minmax(0,1fr); max-width:1040px }
+  .bar { display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap }
+  #trial.on { background:light-dark(#fff3c4,#3b3413) }
+  .item { display:grid; grid-template-columns:88px minmax(0,1fr) auto; gap:6px 16px; align-items:center; padding:14px 0 }
+  .item.off .thumb, .item.off h3 { opacity:.5 }
+  .thumb { width:88px; height:88px; object-fit:cover; border-radius:8px; background:var(--bg); display:grid; place-items:center }
+  h3 { font-size:16px; margin:0 } h3 small { color:var(--soft); font-weight:400 }
+  .nums { display:flex; gap:10px 16px; flex-wrap:wrap; margin-top:8px }
+  .nums input { width:104px }
+  .acts { display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end; max-width:320px }
+  dialog { width:min(720px,calc(100vw - 24px)); max-height:calc(100dvh - 24px); border:1px solid var(--line); border-radius:12px; padding:0; background:var(--box); color:var(--ink) }
+  dialog::backdrop { background:#0008 }
+  dialog form { padding:20px; display:grid; gap:14px }
+  .pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:14px }
+  .field { display:grid; gap:4px; align-content:start } .field input { width:100% }
+  .field > span:first-child { font-weight:700 }
+  .files { display:flex; gap:10px; flex-wrap:wrap }
+  .files figure { margin:0; width:150px; display:grid; gap:6px } .files video, .files img { width:150px; height:100px; object-fit:contain; background:var(--bg); border-radius:8px }
+  .foot { position:sticky; bottom:0; background:var(--box); border-top:1px solid var(--line); margin:0 -20px -20px; padding:14px 20px; display:flex; gap:8px; align-items:center }
+  .danger { color:var(--bad); margin-left:auto }
+  .qa { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr) auto; gap:8px; align-items:start }
+  @media (max-width:640px) { .item { grid-template-columns:64px minmax(0,1fr) } .thumb { width:64px; height:64px } .acts { grid-column:1/-1; justify-content:flex-start; max-width:none } .qa { grid-template-columns:minmax(0,1fr) } }
+</style>
+<main>
+  <header>
+    <h1>商品管理</h1>
+    <nav><a href="/">直播</a><a href="/products" aria-current="page">商品管理</a><a href="/overlay" target="_blank">開啟直播畫面</a></nav>
+    <span class="soft" id="saved" role="status"></span>
+  </header>
+  <p id="message" class="bad" role="alert" hidden></p>
+  <section id="trial" class="bar" hidden></section>
+  <section>
+    <div class="bar"><h2 id="count">商品</h2><button class="main" id="add">新增商品</button></div>
+    <ul id="list"></ul>
+  </section>
+  <section>
+    <h2>常見問答</h2>
+    <p class="soft">觀眾留言裡出現任何一個關鍵字，主播就說這個回答。會比商品資料優先，請避免用「多少錢」這類太常見的字。</p>
+    <ul id="faq"></ul>
+    <div class="row"><button id="addqa">新增問答</button><button class="main" id="saveqa">儲存問答</button></div>
+  </section>
+</main>
+<dialog id="dialog" aria-labelledby="title">
+  <form id="form" novalidate>
+    <h2 id="title"></h2>
+    <p id="formerror" class="bad" role="alert" hidden></p>
+    <div class="pair">
+      <label class="field"><span>款號</span><input name="code" type="text" maxlength="20" autocomplete="off"><span class="soft" id="codehelp">建立後不能改</span></label>
+      <label class="field"><span>品名</span><input name="name" type="text" maxlength="40" autocomplete="off"></label>
+    </div>
+    <div class="pair">
+      <label class="field"><span>售價</span><input name="price" type="number" min="1" step="1" inputmode="numeric"></label>
+      <label class="field"><span>原價</span><input name="original_price" type="number" min="1" step="1" inputmode="numeric"><span class="soft">沒特價就留空</span></label>
+      <label class="field"><span>庫存</span><input name="stock" type="number" min="0" step="1" inputmode="numeric"><span class="soft">0 會自動跳過不介紹</span></label>
+      <label class="field"><span>單位</span><input name="unit" type="text" maxlength="4"></label>
+    </div>
+    <label class="field"><span>規格</span><textarea name="specs" rows="3" placeholder="尺寸：M、L、XL&#10;材質：棉 80%、聚酯纖維 20%"></textarea><span class="soft">一行一項，用冒號分開。請照吊牌或廠商資料填</span></label>
+    <label class="field"><span>運送方式</span><input name="shipping" type="text" maxlength="100" placeholder="超商取貨 60 元，滿 1000 元免運"></label>
+    <label class="field"><span>介紹稿</span><textarea name="selling_points" rows="4"></textarea><span class="soft">一行說一段。不用寫款號、品名和價格，主播會自動說</span></label>
+    <label class="field"><span>別名</span><input name="aliases" type="text" placeholder="3號、三號、黑色蕾絲"><span class="soft">觀眾可能怎麼稱呼這款，用頓號分開</span></label>
+    <div class="field" id="files">
+      <span>照片和實拍影片</span>
+      <div class="files" id="media"></div>
+      <div class="row"><button type="button" id="pickimage">換照片</button><button type="button" id="pickvideo">加影片</button><span class="soft" id="progress" role="status"></span></div>
+      <span class="soft">選好就會直接上傳。照片 15 MB、影片 500 MB 以內</span>
+      <input type="file" id="image" accept="image/jpeg,image/png,image/webp" hidden><input type="file" id="video" accept="video/mp4,video/quicktime,video/webm" multiple hidden>
+    </div>
+    <div class="foot"><button class="main" id="save">儲存</button><button type="button" id="close">關閉</button><button type="button" class="danger" id="remove">刪除商品</button></div>
+  </form>
+</dialog>
+<script src="/common.js"></script>
+<script src="/products.js"></script>
+</html>

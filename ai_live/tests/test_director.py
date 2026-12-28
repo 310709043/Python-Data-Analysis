@@ -190,7 +190,7 @@ def test_next_line_is_ready_before_current_ends(make):
 
 
 def test_product_videos_follow_the_code(tmp_path):
-    from director import product_videos
+    from shop import product_videos
     codes = {"03", "3", "03-9", ""}
     assert product_videos(tmp_path / "none", {"code": "03"}, codes) == []
     for name in ("03-10.mp4", "03-2.mp4", "03-1.MP4", "3.webm", "030.mp4", "03-9.mp4", "03.txt", "03 (1).mp4"):

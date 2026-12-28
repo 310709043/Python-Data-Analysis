@@ -86,6 +86,7 @@ class Brain:
         self.data_dir = data_dir
         self.llm = LLM(cfg.get("llm", {}))
         self.blocked = [w.lower() for w in cfg.get("blocked_words", []) if w]
+        self.version = 0
         self.reload()
 
     def reload(self) -> None:
@@ -104,9 +105,11 @@ class Brain:
         faq = raw.get("faq", [])
         if any(not f.get("answer") or not isinstance(f.get("keywords"), list) for f in faq):
             raise ValueError("products.json：每則常見問答都要有 keywords 清單和 answer")
-        self.products: list[dict[str, Any]] = products
+        self.products: list[dict[str, Any]] = [p for p in products if not p.get("hidden")]
+        self.hidden: list[dict[str, Any]] = [p for p in products if p.get("hidden")]
         self.faq: list[dict[str, Any]] = faq
         self.trial = bool(raw.get("trial"))  # 試播：價格是假的，畫面和語音都要標明
+        self.version += 1  # 準備好但還沒說的台詞，靠這個知道資料改過了
 
     def is_blocked(self, text: str) -> bool:
         low = text.lower()
@@ -156,7 +159,7 @@ class Brain:
     def _find_product(self, text: str, current: Optional[dict[str, Any]]) -> Optional[dict[str, Any]]:
         low = text.lower()
         best, size = current, 0
-        for p in self.products:
+        for p in [*self.products, *self.hidden]:
             for word in [self.spoken_name(p), *p.get("aliases", [])]:
                 if word and word.lower() in low and len(word) > size:
                     best, size = p, len(word)
@@ -172,6 +175,8 @@ class Brain:
         if not p:
             return None
         name = self.spoken_name(p)
+        if p.get("hidden"):  # 不能拿正在介紹的那一款來回答
+            return Reply(f"{name}目前沒有販售。", "product")
         # 運費要先判斷，不然「運費多少錢」會被當成問價格
         if SHIPPING.search(text):
             return Reply(f"{name}的運送方式：{p['shipping']}。", "product", p) if p.get("shipping") else None

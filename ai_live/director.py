@@ -16,10 +16,11 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from collections import OrderedDict, deque
 from pathlib import Path
-from typing import Any, Iterator, Optional
+from typing import Any, Generator, Optional
 
 from brain import Brain, Reply, is_question
 from host import Host
+from shop import key_of, product_videos
 from voice import SilentVoice
 from youtube_chat import YouTubeChat, parse_video_id
 
@@ -33,7 +34,6 @@ MAX_ANSWERS_IN_A_ROW = 3
 PENDING_SECONDS = 180
 REPEAT_SECONDS = 45
 FEED_SECONDS = 1800
-VIDEO_NAME = re.compile(r"[A-Za-z0-9_-]+\.(mp4|webm|mov)", re.IGNORECASE)
 
 
 def split_text(text: str, limit: int = 110) -> list[str]:
@@ -50,21 +50,6 @@ def split_text(text: str, limit: int = 110) -> list[str]:
         if buf:
             out.append(buf)
     return out
-
-
-def product_videos(folder: Path, product: Optional[dict[str, Any]], codes: set[str]) -> list[str]:
-    """款號 03 的影片是 03.mp4，或依序播放的 03-1.mp4、03-2.mp4。"""
-    code = str((product or {}).get("code") or "")
-    if not code or not folder.is_dir():
-        return []
-    # 另一款的款號剛好是 03-1 時，那支影片算它的
-    others = tuple(c for c in codes if c.startswith(code + "-"))
-    names = [
-        f.name for f in folder.iterdir()
-        if VIDEO_NAME.fullmatch(f.name) and (f.stem == code or f.stem.startswith(code + "-"))
-        and not any(f.stem == c or f.stem.startswith(c + "-") for c in others)
-    ]
-    return sorted(names, key=lambda n: (len(n), n))  # 03-2 要排在 03-10 前面
 
 
 def read_feed(url: str, limit: int = 8) -> list[str]:
@@ -123,8 +108,9 @@ class Director:
         self.headlines: list[str] = []
         self.feeds_at = float("-inf")
 
-        self.script: Optional[Iterator[tuple[str, Optional[dict[str, Any]]]]] = None
+        self.script: Optional[Generator[tuple[str, Optional[dict[str, Any]]], Optional[bool], None]] = None
         self.upcoming: Optional[tuple[str, Optional[dict[str, Any]]]] = None
+        self.upcoming_version = 0
         self.script_lock = threading.Lock()
         self.synth_lock = threading.Lock()
 
@@ -147,7 +133,7 @@ class Director:
             product = None
             if self.running and self.mode == "sell":
                 product = (self.current or {}).get("product") or self.product
-            codes = {str(p.get("code") or "") for p in self.brain.products}
+            codes = {str(p.get("code") or "") for p in [*self.brain.products, *self.brain.hidden]}
             return {
                 "host_name": self.cfg.get("host_name", ""),
                 "trial": self.brain.trial,
@@ -259,11 +245,30 @@ class Director:
             self._changed()
 
     def reload(self) -> None:
+        """重新讀商店資料。直播中也能用：還沒說出口的舊價格、舊答案都會換掉。"""
         self.brain.reload()
         self.host.reload()
         with self.lock:
             self.feeds_at = float("-inf")
+            self.product = self._fresh(self.product)
+            if self.current and self.current.get("product"):
+                self.current["product"] = self._fresh(self.current["product"])
+            for entry in [e for e in self.answers if e["question"] and e["source"] != "llm"]:
+                reply = self.brain.rule_reply(entry["question"]["text"], self.product)
+                if reply:
+                    entry.update(text=reply.text, product=reply.product)
+                else:
+                    self.answers.remove(entry)
+                    self._mark(entry, "資料改了，請真人回覆")
+            for queue_ in (self.answers, self.pending):  # AI 照舊資料寫的數字不能再用
+                for entry in [e for e in queue_ if e["source"] == "llm" and re.search(r"\d", e["text"])]:
+                    queue_.remove(entry)
+                    self._mark(entry, "資料改了，請重新回答")
             self._changed()
+
+    def _fresh(self, product: Optional[dict[str, Any]]) -> Optional[dict[str, Any]]:
+        """同一款商品的最新資料；下架或刪除了就是 None。"""
+        return product and next((p for p in self.brain.products if key_of(p) == key_of(product)), None)
 
     def say(self, text: str) -> None:
         text = str(text).strip()[:300]
@@ -430,19 +435,20 @@ class Director:
 
     # ---- 說話 ----
 
-    def _script(self, mode: str) -> Iterator[tuple[str, Optional[dict[str, Any]]]]:
+    def _script(self, mode: str) -> Generator[tuple[str, Optional[dict[str, Any]]], Optional[bool], None]:
         """無限輪播的講稿。每一輪重新讀檔，直播中改內容下一輪就生效。"""
         yield self.brain.opening(video=bool(self.host.idle)), None
         while True:
             if mode == "sell":
                 for product in list(self.brain.products):
-                    if product.get("stock") == 0:
-                        continue
-                    show = product.get("show")
-                    if show and self.host.show(show["text"], product):
-                        yield show["text"], product
-                    for part in self.brain.pitch(product):
-                        yield part, product
+                    i = 0
+                    # 每段都重新拿資料：介紹到一半改價、下架或賣完，下一段就會反映
+                    while (product := self._fresh(product)) and product.get("stock") != 0:
+                        parts = self._parts(product)
+                        if i >= len(parts):
+                            break
+                        again = yield parts[i], product
+                        i += not again
             else:
                 self._refresh_feeds()
                 for title in self.headlines:
@@ -451,6 +457,11 @@ class Director:
                     for part in split_text(path.read_text("utf-8")):
                         yield part, None
             yield "", None  # 一輪結束；內容全空時也不會卡死
+
+    def _parts(self, product: dict[str, Any]) -> list[str]:
+        show = product.get("show")
+        first = [show["text"]] if show and self.host.show(show["text"], product) else []
+        return first + self.brain.pitch(product)
 
     def _refresh_feeds(self) -> None:
         if time.monotonic() - self.feeds_at < FEED_SECONDS:
@@ -469,9 +480,19 @@ class Director:
         with self.script_lock:
             self.script, self.upcoming = self._script(mode), None
 
+    def _peek(self) -> tuple[str, Optional[dict[str, Any]]]:
+        """下一段要說的。先準備好之後資料又改了，就請講稿重寫同一段。"""
+        version = self.brain.version
+        if self.upcoming is None:
+            self.upcoming = next(self.script)
+        elif self.upcoming[1] and version != self.upcoming_version:
+            self.upcoming = self.script.send(True)
+        self.upcoming_version = version
+        return self.upcoming
+
     def _next_segment(self) -> tuple[str, Optional[dict[str, Any]]]:
         with self.script_lock:
-            segment, self.upcoming = self.upcoming or next(self.script), None
+            segment, self.upcoming = self._peek(), None
             return segment
 
     def _prepare_loop(self) -> None:
@@ -483,9 +504,7 @@ class Director:
                 continue
             try:
                 with self.script_lock:
-                    if self.upcoming is None:
-                        self.upcoming = next(self.script)
-                    ahead, product = self.upcoming
+                    ahead, product = self._peek()
                     texts = [] if self.host.show(ahead, product) else [ahead]
                 with self.lock:
                     texts = [a["text"] for a in list(self.answers)[:2]] + texts

@@ -1,30 +1,6 @@
-const $ = (s) => document.querySelector(s);
 const NAMES = { youtube: "YouTube", tiktok: "TikTok", facebook: "Facebook", instagram: "Instagram", shopee: "蝦皮", manual: "測試" };
 let state = null;
 
-function el(tag, props = {}, ...kids) {
-  const node = Object.assign(document.createElement(tag), props);
-  node.append(...kids);
-  return node;
-}
-let hideTimer;
-function message(text) {
-  $("#message").textContent = text;
-  $("#message").hidden = !text;
-  clearTimeout(hideTimer);
-  if (text) hideTimer = setTimeout(() => message(""), 12000);
-}
-async function post(path, body = {}) {
-  try {
-    const res = await fetch("/api/" + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-    if (!res.ok) throw new Error((await res.json()).error);
-    message("");
-    return true;
-  } catch (e) {
-    message(e instanceof TypeError ? "連不到控制台程式，請確認終端機還開著" : e.message);
-    return false;
-  }
-}
 const mode = () => $("[name=mode]:checked")?.value;
 const platforms = () => [...document.querySelectorAll("#platforms input:checked")].map((i) => i.value);
 
