@@ -17,6 +17,7 @@ function clauses(text) {
 
 function stop() {
   if (playing?.audio) playing.audio.pause();
+  $("#talk").classList.remove("on");
   playing = null;
 }
 
@@ -24,6 +25,21 @@ function play(cur) {
   stop();
   const parts = clauses(cur.text);
   playing = { id: cur.id, start: performance.now() - cur.elapsed * 1000, seconds: cur.seconds, parts, level: null };
+  if (cur.video) {
+    const talk = $("#talk"), mine = playing;
+    talk.muted = muted;
+    talk.src = cur.video;
+    if (cur.elapsed > 0.5) talk.currentTime = cur.elapsed;
+    talk.onplaying = () => playing === mine && talk.classList.add("on");
+    mine.audio = talk; // 停止時一起暫停
+    talk.play().catch(() => {
+      if (playing !== mine) return;
+      talk.muted = true; // 一般瀏覽器先靜音播放，點一下才出聲
+      talk.play().catch(() => {});
+      document.addEventListener("click", () => { if (playing === mine) talk.muted = muted; }, { once: true });
+    });
+    return;
+  }
   if (!cur.audio || muted) return;
   const me = playing;
   const audio = (me.audio = new Audio(cur.audio));
@@ -48,7 +64,18 @@ function setText(el, text) { if (el.textContent !== text) el.textContent = text;
 
 function render(s) {
   document.body.className = s.mode === "assist" ? "assist" : s.product ? "" : "plain";
-  setText($("#badge"), `AI 主播 ${s.host_name}｜語音由 AI 產生`);
+  document.body.classList.toggle("video", !!s.idle);
+  setText($("#badge"), `AI ${s.idle ? "虛擬" : ""}主播 ${s.host_name}｜${s.idle ? "影像與" : ""}語音由 AI 產生`);
+  $("#live").hidden = !s.idle;
+  if (s.idle) {
+    const moving = /\.(mp4|webm)$/.test(s.idle), show = $(moving ? "#idle" : "#still");
+    $("#idle").hidden = !moving;
+    $("#still").hidden = moving;
+    if (show.getAttribute("src") !== s.idle) {
+      show.src = s.idle;
+      if (moving) show.play().catch(() => {});
+    }
+  }
 
   for (const key of ["wall", "floor", "ink", "paper", "accent"]) {
     if (s.theme[key]) document.documentElement.style.setProperty("--" + key, s.theme[key]);

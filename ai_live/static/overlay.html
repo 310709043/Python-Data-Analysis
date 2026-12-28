@@ -27,9 +27,14 @@
   #question { background:var(--ink); color:var(--paper); border-radius:.8em; padding:.9em 1.2em; font-size:1.25em; line-height:1.45; overflow-wrap:anywhere }
   #question b { display:block; font-size:.8em; opacity:.8 }
   #caption { position:absolute; left:50%; bottom:4vh; transform:translateX(-50%); width:max-content; max-width:90vw; background:var(--paper); border-radius:.5em; padding:.45em .9em; font-size:2em; font-weight:700; line-height:1.4; text-align:center }
+  #live { position:absolute; inset:0 }
+  #live > * { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:18% 50% }
+  #talk { opacity:0; transition:opacity .15s }
+  #talk.on { opacity:1 }
+  .video #set, .video #host, .assist #live { display:none }
   .assist #set, .assist #host, .assist #badge, .assist #card { display:none }
   .plain #card { display:none }
-  .plain #host { left:50%; transform:translateX(-50%) }
+  .plain:not(.video) #host { left:50%; transform:translateX(-50%) }
   .plain #side { width:32vw }
   .assist #side { top:auto; bottom:27vh }
   @media (orientation:portrait) {
@@ -37,11 +42,13 @@
     #host { height:43vh; left:50%; transform:translateX(-50%); bottom:9vh }
     #side, .plain #side { left:5vw; right:5vw; width:auto; gap:1.5vh }
     #card { font-size:1.2em }
+    .video #side { top:auto; bottom:20vh }
     #caption { bottom:6vh }
   }
 </style>
 <body class="plain">
   <div id="set"></div>
+  <div id="live" hidden><img id="still" alt="" hidden><video id="idle" loop muted playsinline hidden></video><video id="talk" playsinline></video></div>
   <div id="host" aria-hidden="true">
     <svg viewBox="0 0 400 500">
       <path d="M60 500c0-105 50-150 140-150s140 45 140 150z" fill="var(--accent)"/>

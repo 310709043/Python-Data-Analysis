@@ -105,6 +105,22 @@ class Brain:
         low = text.lower()
         return any(w in low for w in self.blocked)
 
+    def opening(self, video: bool) -> str:
+        what = "影像、聲音和回答" if video else "聲音和回答"
+        return f"大家好，我是 AI 主播{self.cfg.get('host_name', '')}，我的{what}都是自動產生的。"
+
+    def fixed_lines(self) -> list[str]:
+        """帶貨時會重複說的台詞。庫存一直在變，不列入。"""
+        lines = [self.opening(video=True)]
+        for p in self.products:
+            if p["price"] is None:
+                raise ValueError(f"{p['name']}還沒填價格")
+            lines += self.pitch(p)
+            asks = ["多少錢", "運費", *p.get("specs", {})]
+            lines += [r.text for r in (self.rule_reply(f"{self.spoken_name(p)}{a}", p) for a in asks) if r]
+        lines += [item["answer"] for item in self.faq]
+        return list(dict.fromkeys(lines))
+
     # ---- 商品 ----
 
     @staticmethod

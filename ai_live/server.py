@@ -30,6 +30,7 @@ PAGES = {
 
 
 IMAGE_TYPES = {"webp": "image/webp", "png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg"}
+HOST_TYPES = {**IMAGE_TYPES, "mp4": "video/mp4", "webm": "video/webm"}
 
 
 def load_config(path: Path) -> dict[str, Any]:
@@ -51,7 +52,7 @@ class Handler(SimpleHTTPRequestHandler):
 
     def _send(self, code: int, body: bytes, kind: str) -> None:
         self.send_response(code)
-        self.send_header("Content-Type", kind + ("" if kind.startswith(("audio", "image")) else "; charset=utf-8"))
+        self.send_header("Content-Type", kind + ("" if kind.startswith(("audio", "image", "video")) else "; charset=utf-8"))
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
         self.end_headers()
@@ -87,6 +88,10 @@ class Handler(SimpleHTTPRequestHandler):
             image = director.data_dir / "images" / m.group(1)
             if image.is_file():
                 return self._send(200, image.read_bytes(), IMAGE_TYPES[m.group(2)])
+        if m := re.fullmatch(r"/host/([\w-]+\.(webp|png|jpg|mp4|webm))", path):
+            media = director.data_dir / "host" / m.group(1)
+            if media.is_file():
+                return self._media(media.read_bytes(), HOST_TYPES[m.group(2)])
         if path == "/events":
             return self._events()
         if m := re.fullmatch(r"/audio/(\d+)\.wav", path):
@@ -94,6 +99,22 @@ class Handler(SimpleHTTPRequestHandler):
             if clip:
                 return self._send(200, clip, "audio/wav")
         self._json(404, {"error": "找不到"})
+
+    def _media(self, data: bytes, kind: str) -> None:
+        """支援分段讀取，瀏覽器才能從影片中間開始播。"""
+        m = re.fullmatch(r"bytes=(\d+)-(\d*)", self.headers.get("Range", ""))
+        if not m or int(m.group(1)) >= len(data):
+            return self._send(200, data, kind)
+        start = int(m.group(1))
+        end = min(int(m.group(2) or len(data) - 1), len(data) - 1)
+        body = data[start : end + 1]
+        self.send_response(206)
+        self.send_header("Content-Type", kind)
+        self.send_header("Content-Range", f"bytes {start}-{end}/{len(data)}")
+        self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
 
     def _events(self) -> None:
         self.send_response(200)

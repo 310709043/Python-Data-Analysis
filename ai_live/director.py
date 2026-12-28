@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any, Iterator, Optional
 
 from brain import Brain, Reply, is_question
+from host import Host
 from voice import SilentVoice
 from youtube_chat import YouTubeChat, parse_video_id
 
@@ -70,6 +71,7 @@ class Director:
         self.cfg = cfg
         self.data_dir = data_dir
         self.brain = Brain(cfg, data_dir)
+        self.host = Host(data_dir / "host")
         self.voice = voice or SilentVoice()
         self.gap = float(cfg.get("gap_seconds", 1.5))
         self.lock = threading.RLock()
@@ -129,6 +131,7 @@ class Director:
             return {
                 "host_name": self.cfg.get("host_name", ""),
                 "trial": self.brain.trial,
+                "idle": f"/host/{self.host.idle}" if self.host.idle else None,
                 "theme": self.cfg.get("theme", {}),
                 "running": self.running,
                 "mode": self.mode,
@@ -237,6 +240,7 @@ class Director:
 
     def reload(self) -> None:
         self.brain.reload()
+        self.host.reload()
         with self.lock:
             self.feeds_at = float("-inf")
             self._changed()
@@ -408,8 +412,7 @@ class Director:
 
     def _script(self, mode: str) -> Iterator[tuple[str, Optional[dict[str, Any]]]]:
         """無限輪播的講稿。每一輪重新讀檔，直播中改內容下一輪就生效。"""
-        name = self.cfg.get("host_name", "")
-        yield f"大家好，我是 AI 主播{name}，我的聲音和回答都是自動產生的。", None
+        yield self.brain.opening(video=bool(self.host.idle)), None
         while True:
             if mode == "sell":
                 for product in list(self.brain.products):
@@ -462,7 +465,7 @@ class Director:
                     texts = [self.upcoming[0]]
                 with self.lock:
                     texts = [a["text"] for a in list(self.answers)[:2]] + texts
-                text = next((t for t in texts if t and t not in self.audio), "")
+                text = next((t for t in texts if t and t not in self.audio and not self.host.clip(t)), "")
                 if text and text != tried:
                     tried = text
                     self._synth(text)
@@ -524,7 +527,8 @@ class Director:
             return result
 
     def _speak(self, epoch: int, entry: dict[str, Any]) -> None:
-        data, seconds = self._synth(entry["text"])
+        video = self.host.clip(entry["text"])
+        data, seconds = (None, video[1]) if video else self._synth(entry["text"])
         with self.wake:
             if epoch != self.epoch:
                 return
@@ -537,6 +541,7 @@ class Director:
             self._mark(entry, "已回答")
             self.current = {
                 **entry, "id": clip, "audio": f"/audio/{clip}.wav" if data else None,
+                "video": f"/host/{video[0]}" if video else None,
                 "seconds": round(seconds, 2), "started": time.monotonic(),
             }
             self._changed()
