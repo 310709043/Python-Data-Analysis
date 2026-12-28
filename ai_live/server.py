@@ -29,6 +29,9 @@ PAGES = {
 }
 
 
+IMAGE_TYPES = {"webp": "image/webp", "png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg"}
+
+
 def load_config(path: Path) -> dict[str, Any]:
     cfg = json.loads((ROOT / "config.example.json").read_text("utf-8"))
     if path.exists():
@@ -48,7 +51,7 @@ class Handler(SimpleHTTPRequestHandler):
 
     def _send(self, code: int, body: bytes, kind: str) -> None:
         self.send_response(code)
-        self.send_header("Content-Type", kind + ("; charset=utf-8" if not kind.startswith("audio") else ""))
+        self.send_header("Content-Type", kind + ("" if kind.startswith(("audio", "image")) else "; charset=utf-8"))
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
         self.end_headers()
@@ -78,7 +81,12 @@ class Handler(SimpleHTTPRequestHandler):
         if path == "/api/state":
             return self._json(200, director.snapshot())
         if path == "/api/script":
-            return self._json(200, {"text": (director.data_dir / "talk_script.txt").read_text("utf-8")})
+            script = director.data_dir / "talk_script.txt"
+            return self._json(200, {"text": script.read_text("utf-8") if script.exists() else ""})
+        if m := re.fullmatch(r"/images/([\w-]+\.(webp|png|jpe?g))", path):
+            image = director.data_dir / "images" / m.group(1)
+            if image.is_file():
+                return self._send(200, image.read_bytes(), IMAGE_TYPES[m.group(2)])
         if path == "/events":
             return self._events()
         if m := re.fullmatch(r"/audio/(\d+)\.wav", path):
@@ -159,8 +167,10 @@ class LiveServer(ThreadingHTTPServer):
 def main() -> None:
     parser = argparse.ArgumentParser(description="AI 直播控制台")
     parser.add_argument("--port", type=int, default=8770)
-    parser.add_argument("--config", type=Path, default=ROOT / "config.json")
-    parser.add_argument("--data", type=Path, default=ROOT / "data")
+    shop = ROOT / "my_shop"  # 你自己的商店資料，不會進 git；沒有就用範例
+    has_shop = (shop / "products.json").exists()
+    parser.add_argument("--config", type=Path, default=(shop if has_shop else ROOT) / "config.json")
+    parser.add_argument("--data", type=Path, default=shop if has_shop else ROOT / "data")
     args = parser.parse_args()
 
     try:
@@ -178,6 +188,7 @@ def main() -> None:
             print(f"YouTube 沒有連上：{e}")
     print(f"控制台：http://127.0.0.1:{args.port}")
     print(f"OBS 瀏覽器來源：http://127.0.0.1:{args.port}/overlay")
+    print(f"商店資料：{args.data}")
     print(f"語音：{voice.name}　{notice}")
     try:
         server.serve_forever()

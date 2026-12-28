@@ -50,12 +50,24 @@ function render(s) {
   document.body.className = s.mode === "assist" ? "assist" : s.product ? "" : "plain";
   setText($("#badge"), `AI 主播 ${s.host_name}｜語音由 AI 產生`);
 
+  for (const key of ["wall", "floor", "ink", "paper", "accent"]) {
+    if (s.theme[key]) document.documentElement.style.setProperty("--" + key, s.theme[key]);
+  }
+  if (s.theme.background && !$("#set").style.backgroundImage) {
+    $("#set").style.backgroundImage = `url("/images/${encodeURIComponent(s.theme.background)}")`;
+  }
+
   const p = s.product;
   $("#card").hidden = !p;
   if (p) {
     setText($("#card h1"), p.name);
+    setText($("#code"), p.code ? `No. ${p.code}` : "");
+    const src = p.image ? `/images/${encodeURIComponent(p.image)}` : "";
+    $("#card").classList.toggle("photo", !!src);
+    $("#photo").hidden = !src;
+    if (src && $("#photo").getAttribute("src") !== src) $("#photo").src = src;
     const price = $("#price");
-    price.textContent = `$${p.price.toLocaleString()}`;
+    price.textContent = p.price == null ? "" : `$${p.price.toLocaleString()}`;
     if (p.original_price > p.price) {
       const old = document.createElement("s");
       old.textContent = `$${p.original_price.toLocaleString()}`;

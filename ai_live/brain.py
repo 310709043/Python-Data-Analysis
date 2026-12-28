@@ -15,7 +15,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Optional
 
-QUESTION = re.compile(r"[?？]|嗎|呢$|多[少大久重長高遠]|怎麼|如何|幾|有沒有|可不可以|能不能|什麼|哪|為什麼|誰")
+QUESTION = re.compile(r"[?？]|嗎|呢$|多[少大久重長高遠]|怎麼|如何|幾|有沒有|可不可以|能不能|什麼|哪|為什麼|誰|尺寸|尺碼|材質|顏色|規格")
 SHIPPING = re.compile(r"運費|免運|寄送|出貨|到貨|宅配|超商取")
 STOCK = re.compile(r"庫存|有貨|現貨|還有嗎|賣完|剩多少|剩幾")
 PRICE = re.compile(r"多少錢|價格|價錢|售價|怎麼賣|幾元|幾塊|多少元|特價|原價")
@@ -92,8 +92,8 @@ class Brain:
         raw = json.loads((self.data_dir / "products.json").read_text("utf-8"))
         products = raw.get("products", [])
         for p in products:
-            if not p.get("name") or not isinstance(p.get("price"), (int, float)):
-                raise ValueError("products.json：每個商品都要有 name，price 要是數字")
+            if not p.get("name") or not isinstance(p.get("price"), (int, float, type(None))):
+                raise ValueError("products.json：每個商品都要有 name，price 要是數字，還沒決定就填 null")
         faq = raw.get("faq", [])
         if any(not f.get("answer") or not isinstance(f.get("keywords"), list) for f in faq):
             raise ValueError("products.json：每則常見問答都要有 keywords 清單和 answer")
@@ -113,7 +113,8 @@ class Brain:
     def pitch(self, p: dict[str, Any]) -> list[str]:
         """一個商品的介紹，拆成幾段，段落之間可以插入留言回答。"""
         name = self.spoken_name(p)
-        parts = [f"接下來介紹{name}。" + "".join(p.get("selling_points", [])[:1])]
+        code = f"{int(p['code'])} 號款，" if str(p.get("code", "")).isdigit() else ""
+        parts = [f"接下來介紹{code}{name}。" + "".join(p.get("selling_points", [])[:1])]
         parts += p.get("selling_points", [])[1:]
         if p.get("specs"):
             parts.append("規格的部分，" + "，".join(f"{k}是{v}" for k, v in p["specs"].items()) + "。")
@@ -157,8 +158,8 @@ class Brain:
                 return None
             if p["stock"] <= 0:
                 return Reply(f"{name}目前賣完了。", "product", p)
-            return Reply(f"{name}目前還有 {p['stock']} 組。", "product", p)
-        if PRICE.search(text):
+            return Reply(f"{name}目前還有 {p['stock']} {p.get('unit', '組')}。", "product", p)
+        if PRICE.search(text) and p["price"] is not None:
             return Reply(self._price(p), "product", p)
         return None
 

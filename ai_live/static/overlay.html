@@ -3,20 +3,23 @@
 <meta charset="utf-8">
 <title>直播畫面</title>
 <style>
-  :root { --ink:#17332f; --wall:#cfe3d6; --floor:#e9b872; --paper:#fffaf0; --red:#d8452e; }
+  :root { --ink:#17332f; --wall:#cfe3d6; --floor:#e9b872; --paper:#fffaf0; --accent:#d8452e; }
   * { box-sizing:border-box; margin:0 }
   html,body { height:100%; overflow:hidden; font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","WenQuanYi Zen Hei",sans-serif; color:var(--ink) }
   /* 尺寸全部跟著畫面短邊走，橫式直式共用 */
   body { font-size:2.6vmin }
   [hidden] { display:none !important }
-  #set { position:absolute; inset:0; background:linear-gradient(var(--wall) 0 78%, var(--floor) 78%) }
+  #set { position:absolute; inset:0; background-size:cover; background-position:center; background-image:linear-gradient(var(--wall) 0 78%, var(--floor) 78%) }
   #host { position:absolute; left:6vw; bottom:0; height:74vh; aspect-ratio:4/5 }
   #host svg { width:100%; height:100%; display:block }
   #badge { position:absolute; top:3.2vmin; left:3.2vmin; background:var(--ink); color:var(--paper); padding:.5em .9em; border-radius:.4em; font-weight:700 }
   #side { position:absolute; right:5vw; top:8vh; width:44vw; display:grid; gap:3vh }
   #card { background:var(--paper); border-radius:.8em; padding:1.3em 1.5em }
   #card h1 { font-size:2em; line-height:1.25; text-wrap:balance }
-  #price { font-size:3.6em; font-weight:800; color:var(--red); font-variant-numeric:tabular-nums; line-height:1.2 }
+  #card.photo { display:grid; grid-template-columns:38% 1fr; gap:0 1.2em; padding:1em; align-items:center }
+  #photo { width:100%; aspect-ratio:1; object-fit:cover; border-radius:.5em; display:block }
+  #code { font-size:1.1em; font-weight:700; color:var(--accent) }
+  #price { font-size:3.6em; font-weight:800; color:var(--accent); font-variant-numeric:tabular-nums; line-height:1.2 }
   #price s { font-size:.38em; color:var(--ink); opacity:.65; font-weight:400; margin-left:.6em }
   #specs { margin-top:.5em; font-size:1.15em; line-height:1.6 }
   #specs span { display:inline-block; margin-right:1em }
@@ -39,7 +42,7 @@
   <div id="set"></div>
   <div id="host" aria-hidden="true">
     <svg viewBox="0 0 400 500">
-      <path d="M60 500c0-105 50-150 140-150s140 45 140 150z" fill="#d8452e"/>
+      <path d="M60 500c0-105 50-150 140-150s140 45 140 150z" fill="var(--accent)"/>
       <path d="M160 310h80v62c0 26-80 26-80 0z" fill="#e9b48c"/>
       <path d="M145 362l55 42 55-42 18 14-73 66-73-66z" fill="#fffaf0"/>
       <g id="head">
@@ -49,14 +52,14 @@
         <g id="eyes" fill="#2b2523"><ellipse cx="160" cy="232" rx="10" ry="14"/><ellipse cx="240" cy="232" rx="10" ry="14"/></g>
         <circle cx="136" cy="268" r="14" fill="#ee9c84"/><circle cx="264" cy="268" r="14" fill="#ee9c84"/>
         <ellipse id="mouth" cx="200" cy="288" rx="20" ry="3" fill="#8c2f23"/>
-        <path d="M100 235c-14 0-20 12-20 26s8 26 20 26zM300 235c14 0 20 12 20 26s-8 26-20 26z" fill="#17332f"/>
-        <path d="M92 235c0-90 50-145 108-145s108 55 108 145" fill="none" stroke="#17332f" stroke-width="10"/>
+        <path d="M100 235c-14 0-20 12-20 26s8 26 20 26zM300 235c14 0 20 12 20 26s-8 26-20 26z" fill="var(--ink)"/>
+        <path d="M92 235c0-90 50-145 108-145s108 55 108 145" fill="none" stroke="var(--ink)" stroke-width="10"/>
       </g>
     </svg>
   </div>
   <div id="badge"></div>
   <div id="side">
-  <div id="card" hidden><h1></h1><div id="price"></div><div id="specs"></div></div>
+  <div id="card" hidden><img id="photo" alt="" hidden><div><div id="code"></div><h1></h1><div id="price"></div><div id="specs"></div></div></div>
   <div id="question" hidden><b></b><span></span></div>
   </div>
   <div id="caption" hidden></div>

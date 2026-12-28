@@ -40,8 +40,10 @@ class SherpaVoice:
 
     def __init__(self, model_dir: Path = MODEL_DIR, speed: float = 1.0) -> None:
         import sherpa_onnx
+        from opencc import OpenCC
 
         m = str(model_dir)
+        self._simplify = OpenCC("tw2s").convert  # 模型以簡體訓練，直接唸繁體時多音字（如「乾燥」）會唸錯
         self.speed = speed
         self._lock = threading.Lock()
         self._tts = sherpa_onnx.OfflineTts(
@@ -63,7 +65,7 @@ class SherpaVoice:
         import array
 
         with self._lock:
-            audio = self._tts.generate(text, sid=0, speed=self.speed)
+            audio = self._tts.generate(self._simplify(text), sid=0, speed=self.speed)
         if len(audio.samples) == 0:
             raise RuntimeError("語音引擎沒有產生聲音")
         pcm = array.array("h", (int(max(-1.0, min(1.0, s)) * 32767) for s in audio.samples))
@@ -103,7 +105,7 @@ def make_voice(cfg: dict[str, Any]) -> tuple[Any, str]:
             try:
                 return SherpaVoice(speed=float(cfg.get("voice_speed", 1.0))), ""
             except ImportError:
-                problem = "找不到 sherpa-onnx 套件，請執行 pip install sherpa-onnx"
+                problem = "缺少語音套件，請執行 python3 -m pip install sherpa-onnx opencc-python-reimplemented"
         else:
             problem = "還沒下載語音模型，請執行 python3 ai_live/setup_voice.py"
         if kind == "sherpa":

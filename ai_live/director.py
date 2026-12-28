@@ -123,6 +123,7 @@ class Director:
                 cur["elapsed"] = round(now - self.current["started"], 2)
             return {
                 "host_name": self.cfg.get("host_name", ""),
+                "theme": self.cfg.get("theme", {}),
                 "running": self.running,
                 "mode": self.mode,
                 "platforms": self.platforms,
@@ -177,7 +178,10 @@ class Director:
         if mode != "assist" and "tiktok" in platforms:
             raise ValueError(TIKTOK_RULE)
         if mode == "sell" and not self.brain.products:
-            raise ValueError("還沒有商品，請先編輯 ai_live/data/products.json")
+            raise ValueError("還沒有商品，請先編輯 products.json")
+        missing = [p["name"] for p in self.brain.products if p["price"] is None]
+        if mode == "sell" and missing:
+            raise ValueError(f"這些商品還沒填價格，不能開播：{'、'.join(missing)}")
         with self.wake:
             self._reset()
             self.mode, self.platforms, self.running, self.error = mode, platforms, True, ""

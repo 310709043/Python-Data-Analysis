@@ -156,3 +156,12 @@ def test_split_text():
 def test_feed_rejects_local_files():
     with pytest.raises(ValueError):
         read_feed("file:///etc/passwd")
+
+
+def test_missing_price_blocks_selling(make):
+    d = make()
+    d.brain.products[1]["price"] = None
+    assert d.brain.rule_reply("馬克杯多少錢", None) is None
+    with pytest.raises(ValueError, match="陶瓷馬克杯"):
+        d.start("sell", ["youtube"])
+    d.start("assist", ["youtube"])

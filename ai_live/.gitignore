@@ -2,3 +2,4 @@ config.json
 models/
 __pycache__/
 .pytest_cache/
+my_shop/

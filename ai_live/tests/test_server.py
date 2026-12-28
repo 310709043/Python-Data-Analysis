@@ -52,3 +52,15 @@ def test_no_file_serving(panel, path):
 ])
 def test_bad_requests(panel, path, body):
     assert call(panel[1], "POST", path, body)[0] == 400
+
+
+def test_product_images(panel, tmp_path):
+    d, port = panel
+    (tmp_path / "images").mkdir()
+    (tmp_path / "images" / "a-1.webp").write_bytes(b"img")
+    (tmp_path / "secret.png").write_bytes(b"no")
+    d.data_dir = tmp_path
+    assert call(port, "GET", "/images/a-1.webp") == (200, b"img")
+    for path in ("/images/../secret.png", "/images/%2e%2e/secret.png", "/images/none.png", "/images/a.txt"):
+        assert call(port, "GET", path)[0] == 404
+    assert call(port, "GET", "/api/script") == (200, b'{"text": ""}')

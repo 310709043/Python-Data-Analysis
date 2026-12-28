@@ -32,6 +32,7 @@ def llm(brain, web, answer):
         ("還有現貨嗎", "50 組"),
         ("杯子容量多大", "350 毫升"),
         ("容量？", "600 毫升"),
+        ("馬克杯顏色", "霧藍"),
         ("可以退貨嗎", "7 天鑑賞期"),
         ("你是真人嗎", "AI 主播"),
     ],
@@ -79,6 +80,6 @@ def test_thousands_separator():
 
 
 def test_bad_product_file(cfg, tmp_path):
-    (tmp_path / "products.json").write_text('{"products":[{"name":"杯子","price":"100"}]}', "utf-8")
+    (tmp_path / "products.json").write_text('{"products":[{"name":"杯子","price":"100元"}]}', "utf-8")
     with pytest.raises(ValueError, match="price"):
         Brain(cfg, tmp_path)
