@@ -8,6 +8,7 @@ none  ：不出聲，只有字幕。
 from __future__ import annotations
 
 import io
+import math
 import subprocess
 import sys
 import tempfile
@@ -21,6 +22,16 @@ MODEL_DIR = Path(__file__).resolve().parent / "models" / "vits-melo-tts-zh_en"
 
 def estimate_seconds(text: str) -> float:
     return max(1.5, len(text) / 4.5)
+
+
+def louder(samples: Any, rms: float = 0.13, peak: float = 0.9) -> list[float]:
+    """模型輸出偏小聲，統一調到適合直播的音量，且不破音。"""
+    top = max((abs(s) for s in samples), default=0.0)
+    if top < 1e-4:
+        return list(samples)
+    level = math.sqrt(sum(s * s for s in samples) / len(samples))
+    gain = min(rms / level, peak / top)
+    return [s * gain for s in samples]
 
 
 def wav_seconds(data: bytes) -> float:
@@ -68,7 +79,7 @@ class SherpaVoice:
             audio = self._tts.generate(self._simplify(text), sid=0, speed=self.speed)
         if len(audio.samples) == 0:
             raise RuntimeError("語音引擎沒有產生聲音")
-        pcm = array.array("h", (int(max(-1.0, min(1.0, s)) * 32767) for s in audio.samples))
+        pcm = array.array("h", (int(max(-1.0, min(1.0, s)) * 32767) for s in louder(audio.samples)))
         if sys.byteorder == "big":
             pcm.byteswap()
         buf = io.BytesIO()

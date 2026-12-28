@@ -438,6 +438,9 @@ class Director:
                 for product in list(self.brain.products):
                     if product.get("stock") == 0:
                         continue
+                    show = product.get("show")
+                    if show and self.host.show(show["text"], product):
+                        yield show["text"], product
                     for part in self.brain.pitch(product):
                         yield part, product
             else:
@@ -482,7 +485,8 @@ class Director:
                 with self.script_lock:
                     if self.upcoming is None:
                         self.upcoming = next(self.script)
-                    texts = [self.upcoming[0]]
+                    ahead, product = self.upcoming
+                    texts = [] if self.host.show(ahead, product) else [ahead]
                 with self.lock:
                     texts = [a["text"] for a in list(self.answers)[:2]] + texts
                 text = next((t for t in texts if t and t not in self.audio and not self.host.clip(t)), "")
@@ -547,7 +551,8 @@ class Director:
             return result
 
     def _speak(self, epoch: int, entry: dict[str, Any]) -> None:
-        video = self.host.clip(entry["text"])
+        show = self.host.show(entry["text"], self.product) if entry["source"] == "script" else None
+        video = show or self.host.clip(entry["text"])
         data, seconds = (None, video[1]) if video else self._synth(entry["text"])
         with self.wake:
             if epoch != self.epoch:
@@ -562,6 +567,7 @@ class Director:
             self.current = {
                 **entry, "id": clip, "audio": f"/audio/{clip}.wav" if data else None,
                 "video": f"/host/{video[0]}" if video else None,
+                "show": bool(show),
                 "seconds": round(seconds, 2), "started": time.monotonic(),
             }
             self._changed()

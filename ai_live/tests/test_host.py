@@ -73,3 +73,45 @@ def test_media_ranges(panel, shop):
     assert call(port, "GET", f"/host/{name}.webm", Range="bytes=2-3") == (206, b"23")
     assert call(port, "GET", "/host/lines.json")[0] == 404
     assert call(port, "GET", "/host/../products.json")[0] == 404
+
+
+def add_show(shop, **show):
+    raw = json.loads((shop / "products.json").read_text("utf-8"))
+    raw["products"][0]["show"] = {"video": "show-1.mp4", "text": "我拿起來給你們看。", "seconds": 0.3, **show}
+    (shop / "products.json").write_text(json.dumps(raw), "utf-8")
+
+
+def test_show_plays_before_the_pitch(make, shop):
+    add_show(shop)
+    (shop / "host" / "show-1.mp4").write_bytes(b"v")
+    d = make(shop)
+    d.start("sell", ["youtube"])
+    until(lambda: d.current and d.current["show"], 5)
+    snap = d.snapshot()
+    assert snap["current"]["video"] == "/host/show-1.mp4" and snap["current"]["audio"] is None
+    assert snap["product"]["name"] == d.brain.products[0]["name"]
+    until(lambda: d.current and "接下來介紹" in d.current["text"], 5)
+    assert not d.snapshot()["current"]["show"]
+
+
+def test_missing_show_is_skipped(make, shop):
+    add_show(shop)
+    d = make(shop)
+    d.start("sell", ["youtube"])
+    until(lambda: len(d.spoken) > 3, 5)
+    assert all("拿起來" not in e["text"] for e in d.spoken)
+
+
+@pytest.mark.parametrize("bad", [{"video": "../x.mp4"}, {"video": "a.exe"}, {"text": ""}, {"seconds": 0}, {"seconds": "12"}])
+def test_bad_show_is_rejected(cfg, shop, bad):
+    add_show(shop, **bad)
+    with pytest.raises(ValueError, match="show"):
+        Brain(cfg, shop)
+
+
+def test_quiet_voice_is_raised_without_clipping():
+    from voice import louder
+    out = louder([0.02, -0.02, 0.02, -0.02])
+    assert max(map(abs, out)) == pytest.approx(0.13)
+    assert max(map(abs, louder([0.01] * 99 + [0.5]))) == pytest.approx(0.9)
+    assert louder([0.0, 0.0]) == [0.0, 0.0]

@@ -44,10 +44,16 @@
   .plain:not(.video) #host { left:50%; transform:translateX(-50%) }
   .plain #side { width:32vw }
   .assist #side { top:auto; bottom:27vh }
+  /* 主播自己拿著商品時，卡片只留款號和價格，不擋住她 */
+  .showing #film, .showing #photo { display:none }
+  .showing #card.photo { display:block }
+  .showing #side { left:auto; right:3vw; width:33vw }
   @media (orientation:portrait) {
     #trial { top:auto; bottom:0; border-radius:.4em .4em 0 0 }
     #host { height:43vh; left:50%; transform:translateX(-50%); bottom:9vh }
     #side, .plain #side { left:5vw; right:5vw; width:auto; gap:1.5vh }
+    .showing #side { left:5vw; right:5vw; width:auto }
+    .video.showing #live > #talk { height:72vh; object-position:28% 50% }
     #card { font-size:1.2em }
     .video #side { top:auto; bottom:20vh }
     /* 主播固定在上半部，商品影片才不會擋住嘴巴 */

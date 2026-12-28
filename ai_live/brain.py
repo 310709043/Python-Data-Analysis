@@ -94,6 +94,13 @@ class Brain:
         for p in products:
             if not p.get("name") or not isinstance(p.get("price"), (int, float, type(None))):
                 raise ValueError("products.json：每個商品都要有 name，price 要是數字，還沒決定就填 null")
+            show = p.get("show")
+            if show is not None and not (
+                isinstance(show, dict) and isinstance(show.get("text"), str) and show["text"]
+                and re.fullmatch(r"[\w-]+\.(mp4|webm)", str(show.get("video")))
+                and isinstance(show.get("seconds"), (int, float)) and show["seconds"] > 0
+            ):
+                raise ValueError(f"products.json：{p['name']}的 show 要有 video（檔名）、text（台詞）、seconds（秒數）")
         faq = raw.get("faq", [])
         if any(not f.get("answer") or not isinstance(f.get("keywords"), list) for f in faq):
             raise ValueError("products.json：每則常見問答都要有 keywords 清單和 answer")

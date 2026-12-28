@@ -9,7 +9,7 @@ function clauses(text) {
   const parts = [];
   for (const piece of raw) {
     const last = parts.length - 1;
-    if (last >= 0 && (parts[last] + piece).length <= 18) parts[last] += piece;
+    if (last >= 0 && !/[。！？!?]$/.test(parts[last]) && (parts[last] + piece).length <= 18) parts[last] += piece;
     else parts.push(piece);
   }
   return parts;
@@ -96,6 +96,7 @@ function render(s) {
   latest = s;
   document.body.className = s.mode === "assist" ? "assist" : s.product ? "" : "plain";
   document.body.classList.toggle("video", !!s.idle);
+  document.body.classList.toggle("showing", !!s.current?.show);
   setText($("#badge"), `AI ${s.idle ? "虛擬" : ""}主播 ${s.host_name}｜${s.idle ? "影像與" : ""}語音由 AI 產生`);
   $("#live").hidden = !s.idle;
   if (s.idle) {
