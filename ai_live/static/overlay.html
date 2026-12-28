@@ -16,6 +16,7 @@
   #side { position:absolute; right:5vw; top:8vh; width:44vw; display:grid; gap:3vh }
   #card { background:var(--paper); border-radius:.8em; padding:1.3em 1.5em }
   #card h1 { font-size:2em; line-height:1.25; text-wrap:balance }
+  #trial { position:absolute; top:0; left:50%; transform:translateX(-50%); background:#ffd84d; color:#222; font-weight:700; font-size:1.3em; padding:.35em 1.2em; border-radius:0 0 .4em .4em; white-space:nowrap }
   #card.photo { display:grid; grid-template-columns:38% 1fr; gap:0 1.2em; padding:1em; align-items:center }
   #photo { width:100%; aspect-ratio:1; object-fit:cover; border-radius:.5em; display:block }
   #code { font-size:1.1em; font-weight:700; color:var(--accent) }
@@ -32,6 +33,7 @@
   .plain #side { width:32vw }
   .assist #side { top:auto; bottom:27vh }
   @media (orientation:portrait) {
+    #trial { top:auto; bottom:0; border-radius:.4em .4em 0 0 }
     #host { height:43vh; left:50%; transform:translateX(-50%); bottom:9vh }
     #side, .plain #side { left:5vw; right:5vw; width:auto; gap:1.5vh }
     #card { font-size:1.2em }
@@ -58,6 +60,7 @@
     </svg>
   </div>
   <div id="badge"></div>
+  <div id="trial" hidden>試播中，價格非實際售價</div>
   <div id="side">
   <div id="card" hidden><img id="photo" alt="" hidden><div><div id="code"></div><h1></h1><div id="price"></div><div id="specs"></div></div></div>
   <div id="question" hidden><b></b><span></span></div>

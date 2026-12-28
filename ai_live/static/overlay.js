@@ -57,6 +57,8 @@ function render(s) {
     $("#set").style.backgroundImage = `url("/images/${encodeURIComponent(s.theme.background)}")`;
   }
 
+  $("#trial").hidden = !s.trial;
+
   const p = s.product;
   $("#card").hidden = !p;
   if (p) {

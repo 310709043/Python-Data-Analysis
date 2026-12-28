@@ -105,7 +105,12 @@ class Director:
         self.headlines: list[str] = []
         self.feeds_at = float("-inf")
 
-        for target in (self._speak_loop, self._think_loop):
+        self.script: Optional[Iterator[tuple[str, Optional[dict[str, Any]]]]] = None
+        self.upcoming: Optional[tuple[str, Optional[dict[str, Any]]]] = None
+        self.script_lock = threading.Lock()
+        self.synth_lock = threading.Lock()
+
+        for target in (self._speak_loop, self._think_loop, self._prepare_loop):
             threading.Thread(target=target, daemon=True).start()
 
     # ---- 對外狀態 ----
@@ -123,6 +128,7 @@ class Director:
                 cur["elapsed"] = round(now - self.current["started"], 2)
             return {
                 "host_name": self.cfg.get("host_name", ""),
+                "trial": self.brain.trial,
                 "theme": self.cfg.get("theme", {}),
                 "running": self.running,
                 "mode": self.mode,
@@ -433,15 +439,46 @@ class Director:
                 self.error = f"讀不到新聞來源 {feed.get('name', '')}（{type(e).__name__}）"
         self.headlines = lines
 
+    def _new_script(self, mode: str) -> None:
+        with self.script_lock:
+            self.script, self.upcoming = self._script(mode), None
+
+    def _next_segment(self) -> tuple[str, Optional[dict[str, Any]]]:
+        with self.script_lock:
+            segment, self.upcoming = self.upcoming or next(self.script), None
+            return segment
+
+    def _prepare_loop(self) -> None:
+        """趁主播說話時先合成接下來要說的，段落之間才不會冷場。"""
+        tried = ""
+        while not self.closing:
+            time.sleep(0.1)
+            if not self.current:
+                continue
+            try:
+                with self.script_lock:
+                    if self.upcoming is None:
+                        self.upcoming = next(self.script)
+                    texts = [self.upcoming[0]]
+                with self.lock:
+                    texts = [a["text"] for a in list(self.answers)[:2]] + texts
+                text = next((t for t in texts if t and t not in self.audio), "")
+                if text and text != tried:
+                    tried = text
+                    self._synth(text)
+            except Exception as e:
+                self.error = f"準備下一段時出錯（{type(e).__name__}: {e}）"
+
     def _speak_loop(self) -> None:
-        epoch, script, in_a_row, empty = -1, None, 0, 0
+        epoch, in_a_row, empty = -1, 0, 0
         while not self.closing:
             with self.wake:
                 if not self.running or self.mode == "assist":
                     self.wake.wait(1)
                     continue
                 if epoch != self.epoch:
-                    epoch, script, in_a_row, empty = self.epoch, self._script(self.mode), 0, 0
+                    epoch, in_a_row, empty = self.epoch, 0, 0
+                    self._new_script(self.mode)
                 for old in [p for p in self.pending if time.monotonic() - p["at"] >= PENDING_SECONDS]:
                     self.pending.remove(old)
                     self._mark(old, "審核逾時，沒有回答")
@@ -452,7 +489,7 @@ class Director:
             try:
                 if entry is None:
                     in_a_row = 0
-                    text, product = next(script)
+                    text, product = self._next_segment()
                     if not text:
                         empty += 1
                         if empty > 1:
@@ -468,23 +505,23 @@ class Director:
                 with self.lock:
                     self.error = f"播出時出錯，已自動重試（{type(e).__name__}: {e}）"
                     self._changed()
-                script = self._script(self.mode)
+                self._new_script(self.mode)
                 self._wait(epoch, 5)
 
     def _synth(self, text: str) -> tuple[Optional[bytes], float]:
-        if text in self.audio:
-            self.audio.move_to_end(text)
-            return self.audio[text]
-        try:
-            result = self.voice.synth(text)
-        except Exception as e:
-            with self.lock:
+        with self.synth_lock:
+            if text in self.audio:
+                self.audio.move_to_end(text)
+                return self.audio[text]
+            try:
+                result = self.voice.synth(text)
+            except Exception as e:
                 self.error = f"語音合成失敗，這一段只有字幕（{type(e).__name__}: {e}）"
-            return SilentVoice().synth(text)
-        self.audio[text] = result
-        while len(self.audio) > 32:
-            self.audio.popitem(last=False)
-        return result
+                return SilentVoice().synth(text)
+            self.audio[text] = result
+            while len(self.audio) > 32:
+                self.audio.popitem(last=False)
+            return result
 
     def _speak(self, epoch: int, entry: dict[str, Any]) -> None:
         data, seconds = self._synth(entry["text"])

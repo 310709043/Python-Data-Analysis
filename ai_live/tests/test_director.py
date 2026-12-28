@@ -165,3 +165,25 @@ def test_missing_price_blocks_selling(make):
     with pytest.raises(ValueError, match="陶瓷馬克杯"):
         d.start("sell", ["youtube"])
     d.start("assist", ["youtube"])
+
+
+def test_next_line_is_ready_before_current_ends(make):
+    d = make()
+
+    def slow(text):
+        time.sleep(0.2)
+        return b"x", 0.6
+
+    d.voice.synth = slow
+    d.start("sell", ["youtube"])
+    until(lambda: d.current)
+    d.comment("小明", "馬克杯多少錢？")
+    starts = []
+    end = time.monotonic() + 3
+    while time.monotonic() < end:
+        cur = d.current
+        if cur and cur["started"] not in starts:
+            starts.append(cur["started"])
+        time.sleep(0.01)
+    gaps = [b - a - 0.6 for a, b in zip(starts, starts[1:])]
+    assert len(gaps) >= 3 and max(gaps) < 0.1

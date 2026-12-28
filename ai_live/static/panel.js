@@ -84,7 +84,7 @@ function render(s) {
   }
   state = s;
   $("#status").textContent = s.running ? "進行中" : "已停止";
-  $("#engines").textContent = [s.notice, s.llm ? `AI：${s.llm}` : "AI 自由回答未開啟，只回答商品資料和常見問答", s.error].filter(Boolean).join("　");
+  $("#engines").textContent = [s.trial && "試播中：目前是測試價，不能正式開播", s.notice, s.llm ? `AI：${s.llm}` : "AI 自由回答未開啟，只回答商品資料和常見問答", s.error].filter(Boolean).join("　");
   $("#stop").disabled = !s.running;
   $("#skip").disabled = !s.current;
   $("#start").textContent = s.running ? "套用並重新開始" : "開始";

@@ -99,6 +99,7 @@ class Brain:
             raise ValueError("products.json：每則常見問答都要有 keywords 清單和 answer")
         self.products: list[dict[str, Any]] = products
         self.faq: list[dict[str, Any]] = faq
+        self.trial = bool(raw.get("trial"))  # 試播：價格是假的，畫面和語音都要標明
 
     def is_blocked(self, text: str) -> bool:
         low = text.lower()
@@ -113,7 +114,7 @@ class Brain:
     def pitch(self, p: dict[str, Any]) -> list[str]:
         """一個商品的介紹，拆成幾段，段落之間可以插入留言回答。"""
         name = self.spoken_name(p)
-        code = f"{int(p['code'])} 號款，" if str(p.get("code", "")).isdigit() else ""
+        code = f" {int(p['code'])} 號款，" if str(p.get("code", "")).isdigit() else ""
         parts = [f"接下來介紹{code}{name}。" + "".join(p.get("selling_points", [])[:1])]
         parts += p.get("selling_points", [])[1:]
         if p.get("specs"):
@@ -123,7 +124,7 @@ class Brain:
 
     def _price(self, p: dict[str, Any]) -> str:
         each = f"一{p['unit']}" if p.get("unit") else "是"
-        text = f"{self.spoken_name(p)}現在{each} {p['price']:g} 元"
+        text = f"{self.spoken_name(p)}現在{each}{'測試價' if self.trial else ''} {p['price']:g} 元"
         original = p.get("original_price")
         if original and original > p["price"]:
             text += f"，原價 {original:g} 元"

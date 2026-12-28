@@ -88,3 +88,8 @@ def test_bad_product_file(cfg, tmp_path):
 def test_price_says_what_unit_it_covers(brain):
     p = {**brain.products[0], "unit": "件"}
     assert "現在一件 890 元" in brain.rule_reply("多少錢", p).text
+
+
+def test_trial_prices_are_labelled(brain):
+    brain.trial = True
+    assert "測試價 890 元" in brain.rule_reply("多少錢", brain.products[0]).text

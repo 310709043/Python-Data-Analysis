@@ -45,7 +45,7 @@ python3 ai_live/server.py
 
 | 檔案 | 內容 |
 | --- | --- |
-| `products.json` | 商品、價格、庫存、運費、規格、常見問答。價格還沒決定先填 `null`，填齊才能開播 |
+| `products.json` | 商品、價格、庫存、運費、規格、常見問答。價格還沒決定先填 `null`，填齊才能開播。最外層加 `"trial": true` 就是試播，畫面和語音會標明測試價 |
 | `images/` | 商品圖，在商品裡寫 `"image": "檔名.webp"`（支援 webp、png、jpg） |
 | `content/*.txt` | 自動內容台的文章，空一行就是一段，照檔名順序播 |
 | `talk_script.txt` | 真人模式的提詞機 |
