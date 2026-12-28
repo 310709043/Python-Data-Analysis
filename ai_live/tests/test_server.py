@@ -1,0 +1,54 @@
+import http.client
+import json
+
+import pytest
+from conftest import until
+
+
+def call(port, method, path, body=None, **headers):
+    conn = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
+    headers = {"Content-Type": "application/json", **{k.replace("_", "-"): v for k, v in headers.items()}}
+    conn.request(method, path, json.dumps(body) if body is not None else None, headers)
+    res = conn.getresponse()
+    data = res.read()
+    conn.close()
+    return res.status, data
+
+
+def test_pages_and_flow(panel):
+    d, port = panel
+    for path in ("/", "/overlay", "/panel.js", "/overlay.js", "/api/state", "/api/script"):
+        assert call(port, "GET", path)[0] == 200, path
+    assert call(port, "POST", "/api/start", {"mode": "sell", "platforms": ["youtube"]})[0] == 200
+    cur = until(lambda: json.loads(call(port, "GET", "/api/state")[1])["current"])
+    assert call(port, "GET", cur["audio"])[0] == 200
+    assert call(port, "POST", "/api/stop", {})[0] == 200
+    assert not d.running
+
+
+def test_tiktok_error_reaches_panel(panel):
+    code, data = call(panel[1], "POST", "/api/start", {"mode": "sell", "platforms": ["tiktok"]})
+    assert code == 400 and "TikTok" in json.loads(data)["error"]
+
+
+@pytest.mark.parametrize("headers", [
+    {"Origin": "https://evil.example"}, {"Host": "evil.example"}, {"Content_Type": "text/plain"},
+])
+def test_other_sites_cannot_control(panel, headers):
+    d, port = panel
+    assert call(port, "POST", "/api/start", {"mode": "sell", "platforms": []}, **headers)[0] == 403
+    assert not d.running
+
+
+@pytest.mark.parametrize("path", ["/config.json", "/../server.py", "/static/panel.html", "/audio/1.wav", "/audio/x"])
+def test_no_file_serving(panel, path):
+    assert call(panel[1], "GET", path)[0] == 404
+
+
+@pytest.mark.parametrize("path, body", [
+    ("/api/start", {}), ("/api/start", {"mode": "x", "platforms": []}), ("/api/start", {"mode": "sell", "platforms": 3}),
+    ("/api/start", []), ("/api/say", {"text": "hi"}), ("/api/answer", {"id": 999}),
+    ("/api/youtube", {"url": "abcdefghijk"}), ("/api/chat", {}),
+])
+def test_bad_requests(panel, path, body):
+    assert call(panel[1], "POST", path, body)[0] == 400

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<title>直播畫面</title>
+<style>
+  :root { --ink:#17332f; --wall:#cfe3d6; --floor:#e9b872; --paper:#fffaf0; --red:#d8452e; }
+  * { box-sizing:border-box; margin:0 }
+  html,body { height:100%; overflow:hidden; font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","WenQuanYi Zen Hei",sans-serif; color:var(--ink) }
+  /* 尺寸全部跟著畫面短邊走，橫式直式共用 */
+  body { font-size:2.6vmin }
+  [hidden] { display:none !important }
+  #set { position:absolute; inset:0; background:linear-gradient(var(--wall) 0 78%, var(--floor) 78%) }
+  #host { position:absolute; left:6vw; bottom:0; height:74vh; aspect-ratio:4/5 }
+  #host svg { width:100%; height:100%; display:block }
+  #badge { position:absolute; top:3.2vmin; left:3.2vmin; background:var(--ink); color:var(--paper); padding:.5em .9em; border-radius:.4em; font-weight:700 }
+  #side { position:absolute; right:5vw; top:8vh; width:44vw; display:grid; gap:3vh }
+  #card { background:var(--paper); border-radius:.8em; padding:1.3em 1.5em }
+  #card h1 { font-size:2em; line-height:1.25; text-wrap:balance }
+  #price { font-size:3.6em; font-weight:800; color:var(--red); font-variant-numeric:tabular-nums; line-height:1.2 }
+  #price s { font-size:.38em; color:var(--ink); opacity:.65; font-weight:400; margin-left:.6em }
+  #specs { margin-top:.5em; font-size:1.15em; line-height:1.6 }
+  #specs span { display:inline-block; margin-right:1em }
+  #question { background:var(--ink); color:var(--paper); border-radius:.8em; padding:.9em 1.2em; font-size:1.25em; line-height:1.45; overflow-wrap:anywhere }
+  #question b { display:block; font-size:.8em; opacity:.8 }
+  #caption { position:absolute; left:50%; bottom:4vh; transform:translateX(-50%); width:max-content; max-width:90vw; background:var(--paper); border-radius:.5em; padding:.45em .9em; font-size:2em; font-weight:700; line-height:1.4; text-align:center }
+  .assist #set, .assist #host, .assist #badge, .assist #card { display:none }
+  .plain #card { display:none }
+  .plain #host { left:50%; transform:translateX(-50%) }
+  .plain #side { width:32vw }
+  .assist #side { top:auto; bottom:27vh }
+  @media (orientation:portrait) {
+    #host { height:43vh; left:50%; transform:translateX(-50%); bottom:9vh }
+    #side, .plain #side { left:5vw; right:5vw; width:auto; gap:1.5vh }
+    #card { font-size:1.2em }
+    #caption { bottom:6vh }
+  }
+</style>
+<body class="plain">
+  <div id="set"></div>
+  <div id="host" aria-hidden="true">
+    <svg viewBox="0 0 400 500">
+      <path d="M60 500c0-105 50-150 140-150s140 45 140 150z" fill="#d8452e"/>
+      <path d="M160 310h80v62c0 26-80 26-80 0z" fill="#e9b48c"/>
+      <path d="M145 362l55 42 55-42 18 14-73 66-73-66z" fill="#fffaf0"/>
+      <g id="head">
+        <path d="M78 215C70 95 135 45 200 45s130 50 122 170c-2 60-12 110-30 125H108c-18-15-28-65-30-125z" fill="#2b2523"/>
+        <ellipse cx="200" cy="225" rx="96" ry="112" fill="#f6cba6"/>
+        <path d="M100 205c10-75 55-105 100-105s92 32 100 105c-40-8-70-30-92-62-20 32-58 54-108 62z" fill="#2b2523"/>
+        <g id="eyes" fill="#2b2523"><ellipse cx="160" cy="232" rx="10" ry="14"/><ellipse cx="240" cy="232" rx="10" ry="14"/></g>
+        <circle cx="136" cy="268" r="14" fill="#ee9c84"/><circle cx="264" cy="268" r="14" fill="#ee9c84"/>
+        <ellipse id="mouth" cx="200" cy="288" rx="20" ry="3" fill="#8c2f23"/>
+        <path d="M100 235c-14 0-20 12-20 26s8 26 20 26zM300 235c14 0 20 12 20 26s-8 26-20 26z" fill="#17332f"/>
+        <path d="M92 235c0-90 50-145 108-145s108 55 108 145" fill="none" stroke="#17332f" stroke-width="10"/>
+      </g>
+    </svg>
+  </div>
+  <div id="badge"></div>
+  <div id="side">
+  <div id="card" hidden><h1></h1><div id="price"></div><div id="specs"></div></div>
+  <div id="question" hidden><b></b><span></span></div>
+  </div>
+  <div id="caption" hidden></div>
+  <script src="/overlay.js"></script>
+</body>
+</html>

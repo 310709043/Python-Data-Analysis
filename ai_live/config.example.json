@@ -1,0 +1,22 @@
+{
+  "host_name": "小晴",
+  "mode": "sell",
+  "platforms": ["youtube"],
+  "planned_hours": 3,
+  "gap_seconds": 1.5,
+  "approve_ai_replies": true,
+  "blocked_words": ["治療", "療效", "根治", "保證獲利", "穩賺", "加賴", "幹你"],
+  "voice": "auto",
+  "voice_speed": 1.0,
+  "llm": {
+    "enabled": false,
+    "base_url": "http://127.0.0.1:11434/v1",
+    "model": "qwen3:4b",
+    "api_key_env": ""
+  },
+  "youtube": {
+    "api_key_env": "YOUTUBE_API_KEY",
+    "video_id": ""
+  },
+  "feeds": []
+}

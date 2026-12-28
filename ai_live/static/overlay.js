@@ -1,0 +1,102 @@
+// 觀眾留言一律用 textContent 放進畫面，不會被當成 HTML 執行。
+const $ = (s) => document.querySelector(s);
+const muted = new URLSearchParams(location.search).has("mute");
+let playing = null; // {id, start, seconds, parts, level()}
+let audioCtx = null;
+
+function clauses(text) {
+  const raw = text.match(/[^，。！？!?；]+[，。！？!?；]*/g) || [text];
+  const parts = [];
+  for (const piece of raw) {
+    const last = parts.length - 1;
+    if (last >= 0 && (parts[last] + piece).length <= 18) parts[last] += piece;
+    else parts.push(piece);
+  }
+  return parts;
+}
+
+function stop() {
+  if (playing?.audio) playing.audio.pause();
+  playing = null;
+}
+
+function play(cur) {
+  stop();
+  const parts = clauses(cur.text);
+  playing = { id: cur.id, start: performance.now() - cur.elapsed * 1000, seconds: cur.seconds, parts, level: null };
+  if (!cur.audio || muted) return;
+  const me = playing;
+  const audio = (me.audio = new Audio(cur.audio));
+  if (cur.elapsed > 0.5) audio.currentTime = cur.elapsed;
+  audio.play().then(() => {
+    audioCtx ||= new AudioContext();
+    const analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 512;
+    audioCtx.createMediaElementSource(audio).connect(analyser).connect(audioCtx.destination);
+    const buf = new Float32Array(analyser.fftSize);
+    me.level = () => {
+      analyser.getFloatTimeDomainData(buf);
+      return Math.min(1, Math.sqrt(buf.reduce((s, v) => s + v * v, 0) / buf.length) * 6);
+    };
+  }).catch(() => {
+    // 一般瀏覽器要先點一下頁面才准出聲；OBS 不受影響
+    document.addEventListener("click", () => playing === me && me.audio.play(), { once: true });
+  });
+}
+
+function setText(el, text) { if (el.textContent !== text) el.textContent = text; }
+
+function render(s) {
+  document.body.className = s.mode === "assist" ? "assist" : s.product ? "" : "plain";
+  setText($("#badge"), `AI 主播 ${s.host_name}｜語音由 AI 產生`);
+
+  const p = s.product;
+  $("#card").hidden = !p;
+  if (p) {
+    setText($("#card h1"), p.name);
+    const price = $("#price");
+    price.textContent = `$${p.price.toLocaleString()}`;
+    if (p.original_price > p.price) {
+      const old = document.createElement("s");
+      old.textContent = `$${p.original_price.toLocaleString()}`;
+      price.append(old);
+    }
+    $("#specs").replaceChildren(...Object.entries(p.specs || {}).map(([k, v]) => {
+      const spec = document.createElement("span");
+      spec.textContent = `${k}：${v}`;
+      return spec;
+    }));
+  }
+
+  const q = s.shown || s.current?.question;
+  $("#question").hidden = !q;
+  if (q) { setText($("#question b"), q.author); setText($("#question span"), q.text); }
+
+  if (!s.current) stop();
+  else if (s.current.id !== playing?.id) play(s.current);
+  liveCaption = s.mode === "assist" ? s.caption : "";
+}
+
+let liveCaption = "";
+let nextBlink = 2000;
+function frame(now) {
+  let text = liveCaption, open = 0;
+  if (playing) {
+    const t = Math.min(1, (now - playing.start) / 1000 / playing.seconds);
+    const total = playing.parts.reduce((n, c) => n + c.length, 0);
+    let seen = 0;
+    text = playing.parts.find((c) => (seen += c.length) / total >= t) || playing.parts.at(-1);
+    open = t >= 1 ? 0 : playing.level ? playing.level() : 0.35 + 0.35 * Math.sin(now / 70);
+  }
+  text = text.replace(/[，；]$/, "");
+  $("#caption").hidden = !text;
+  setText($("#caption"), text);
+  $("#mouth").setAttribute("ry", 3 + open * 20);
+  $("#head").setAttribute("transform", `translate(0 ${Math.sin(now / 900) * 4}) rotate(${Math.sin(now / 1700) * 1.5} 200 340)`);
+  if (now > nextBlink + 130) nextBlink = now + 2000 + Math.random() * 3000;
+  const shut = now > nextBlink;
+  $("#eyes").setAttribute("transform", shut ? "translate(0 209) scale(1 .1)" : "");
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+new EventSource("/events").onmessage = (e) => render(JSON.parse(e.data));

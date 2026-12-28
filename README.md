@@ -25,6 +25,16 @@ python agent_office/server.py --demo
 
 詳細用法（如何讓你的 agent 回報狀態、接上 Claude Code）見 [agent_office/README.md](agent_office/README.md)。
 
+## AI 直播
+
+`ai_live/` 可以在自己的電腦上做 AI 帶貨、自動內容台，或當真人直播的 AI 助手，使用免費的開源語音，搭配 OBS 開播：
+
+```bash
+python3 ai_live/server.py
+```
+
+安裝與設定見 [ai_live/README.md](ai_live/README.md)。
+
 ## 快速開始
 
 ```bash
