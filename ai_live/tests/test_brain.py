@@ -83,3 +83,8 @@ def test_bad_product_file(cfg, tmp_path):
     (tmp_path / "products.json").write_text('{"products":[{"name":"杯子","price":"100元"}]}', "utf-8")
     with pytest.raises(ValueError, match="price"):
         Brain(cfg, tmp_path)
+
+
+def test_price_says_what_unit_it_covers(brain):
+    p = {**brain.products[0], "unit": "件"}
+    assert "現在一件 890 元" in brain.rule_reply("多少錢", p).text

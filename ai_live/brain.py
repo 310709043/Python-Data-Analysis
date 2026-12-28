@@ -122,7 +122,8 @@ class Brain:
         return parts
 
     def _price(self, p: dict[str, Any]) -> str:
-        text = f"{self.spoken_name(p)}現在是 {p['price']:g} 元"
+        each = f"一{p['unit']}" if p.get("unit") else "是"
+        text = f"{self.spoken_name(p)}現在{each} {p['price']:g} 元"
         original = p.get("original_price")
         if original and original > p["price"]:
             text += f"，原價 {original:g} 元"
