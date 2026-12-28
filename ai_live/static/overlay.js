@@ -60,9 +60,40 @@ function play(cur) {
   });
 }
 
+// 商品實拍影片：一律靜音，多支輪流播；播不出來的跳過，全部不行就退回照片
+let films = { key: "", list: [], at: 0 };
+function playFilm() {
+  const film = $("#film");
+  film.src = films.list[films.at];
+  film.loop = films.list.length === 1;
+  film.play().catch(() => {});
+}
+function showFilms(list) {
+  const key = list.join();
+  if (key !== films.key) {
+    films = { key, list: [...list], at: 0 };
+    if (list.length) playFilm();
+    else { $("#film").removeAttribute("src"); $("#film").load(); }
+  }
+  const on = films.list.length > 0;
+  $("#film").hidden = !on;
+  $("#card").classList.toggle("film", on);
+  return on;
+}
+$("#film").onended = () => { films.at = (films.at + 1) % films.list.length; playFilm(); };
+$("#film").onerror = () => {
+  if (!films.list.length) return;
+  films.list.splice(films.at, 1);
+  films.at %= films.list.length || 1;
+  if (films.list.length) playFilm();
+  else if (latest) render(latest);
+};
+
+let latest = null;
 function setText(el, text) { if (el.textContent !== text) el.textContent = text; }
 
 function render(s) {
+  latest = s;
   document.body.className = s.mode === "assist" ? "assist" : s.product ? "" : "plain";
   document.body.classList.toggle("video", !!s.idle);
   setText($("#badge"), `AI ${s.idle ? "虛擬" : ""}主播 ${s.host_name}｜${s.idle ? "影像與" : ""}語音由 AI 產生`);
@@ -87,11 +118,12 @@ function render(s) {
   $("#trial").hidden = !s.trial;
 
   const p = s.product;
+  const filming = showFilms(p ? s.videos : []);
   $("#card").hidden = !p;
   if (p) {
     setText($("#card h1"), p.name);
     setText($("#code"), p.code ? `No. ${p.code}` : "");
-    const src = p.image ? `/images/${encodeURIComponent(p.image)}` : "";
+    const src = p.image && !filming ? `/images/${encodeURIComponent(p.image)}` : "";
     $("#card").classList.toggle("photo", !!src);
     $("#photo").hidden = !src;
     if (src && $("#photo").getAttribute("src") !== src) $("#photo").src = src;

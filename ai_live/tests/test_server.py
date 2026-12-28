@@ -64,3 +64,16 @@ def test_product_images(panel, tmp_path):
     for path in ("/images/../secret.png", "/images/%2e%2e/secret.png", "/images/none.png", "/images/a.txt"):
         assert call(port, "GET", path)[0] == 404
     assert call(port, "GET", "/api/script") == (200, b'{"text": ""}')
+
+
+def test_product_videos(panel, tmp_path):
+    d, port = panel
+    d.data_dir = tmp_path
+    (tmp_path / "videos").mkdir()
+    (tmp_path / "videos" / "A1.MOV").write_bytes(bytes(range(100)))
+    (tmp_path / "videos" / "note.txt").write_text("x")
+    assert call(port, "GET", "/videos/A1.MOV") == (200, bytes(range(100)))
+    assert call(port, "GET", "/videos/A1.MOV", Range="bytes=10-19") == (206, bytes(range(10, 20)))
+    assert call(port, "GET", "/videos/A1.MOV", Range="bytes=90-") == (206, bytes(range(90, 100)))
+    for path in ("/videos/../products.json", "/videos/%2e%2e/a.mp4", "/videos/none.mp4", "/videos/note.txt", "/videos/"):
+        assert call(port, "GET", path)[0] == 404, path

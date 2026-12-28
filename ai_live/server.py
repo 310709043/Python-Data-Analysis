@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
-from director import Director
+from director import VIDEO_NAME, Director
 from voice import make_voice
 
 ROOT = Path(__file__).resolve().parent
@@ -31,6 +31,7 @@ PAGES = {
 
 IMAGE_TYPES = {"webp": "image/webp", "png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg"}
 HOST_TYPES = {**IMAGE_TYPES, "mp4": "video/mp4", "webm": "video/webm"}
+VIDEO_TYPES = {"mp4": "video/mp4", "mov": "video/mp4", "webm": "video/webm"}
 
 
 def load_config(path: Path) -> dict[str, Any]:
@@ -91,7 +92,11 @@ class Handler(SimpleHTTPRequestHandler):
         if m := re.fullmatch(r"/host/([\w-]+\.(webp|png|jpg|mp4|webm))", path):
             media = director.data_dir / "host" / m.group(1)
             if media.is_file():
-                return self._media(media.read_bytes(), HOST_TYPES[m.group(2)])
+                return self._media(media, HOST_TYPES[m.group(2)])
+        if path.startswith("/videos/") and (m := VIDEO_NAME.fullmatch(path[8:])):
+            media = director.data_dir / "videos" / m.group(0)
+            if media.is_file():
+                return self._media(media, VIDEO_TYPES[m.group(1).lower()])
         if path == "/events":
             return self._events()
         if m := re.fullmatch(r"/audio/(\d+)\.wav", path):
@@ -100,21 +105,30 @@ class Handler(SimpleHTTPRequestHandler):
                 return self._send(200, clip, "audio/wav")
         self._json(404, {"error": "找不到"})
 
-    def _media(self, data: bytes, kind: str) -> None:
-        """支援分段讀取，瀏覽器才能從影片中間開始播。"""
+    def _media(self, file: Path, kind: str) -> None:
+        """支援分段讀取，瀏覽器才能從影片中間開始播；邊讀邊送，手機拍的大檔案也不會塞滿記憶體。"""
+        size = file.stat().st_size
         m = re.fullmatch(r"bytes=(\d+)-(\d*)", self.headers.get("Range", ""))
-        if not m or int(m.group(1)) >= len(data):
-            return self._send(200, data, kind)
-        start = int(m.group(1))
-        end = min(int(m.group(2) or len(data) - 1), len(data) - 1)
-        body = data[start : end + 1]
-        self.send_response(206)
+        partial = bool(m) and int(m.group(1)) < size
+        start = int(m.group(1)) if partial else 0
+        end = min(int(m.group(2) or size - 1), size - 1) if partial else size - 1
+        left = max(0, end - start + 1)
+        self.send_response(206 if partial else 200)
         self.send_header("Content-Type", kind)
-        self.send_header("Content-Range", f"bytes {start}-{end}/{len(data)}")
+        if partial:
+            self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
         self.send_header("Accept-Ranges", "bytes")
-        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Content-Length", str(left))
+        self.send_header("Cache-Control", "no-store")
         self.end_headers()
-        self.wfile.write(body)
+        try:
+            with file.open("rb") as f:
+                f.seek(start)
+                while left and (chunk := f.read(min(left, 256 * 1024))):
+                    self.wfile.write(chunk)
+                    left -= len(chunk)
+        except ConnectionError:  # 換下一支影片時，瀏覽器會中途斷線
+            self.close_connection = True
 
     def _events(self) -> None:
         self.send_response(200)

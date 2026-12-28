@@ -19,6 +19,13 @@
   #trial { position:absolute; top:0; left:50%; transform:translateX(-50%); background:#ffd84d; color:#222; font-weight:700; font-size:1.3em; padding:.35em 1.2em; border-radius:0 0 .4em .4em; white-space:nowrap }
   #card.photo { display:grid; grid-template-columns:38% 1fr; gap:0 1.2em; padding:1em; align-items:center }
   #photo { width:100%; aspect-ratio:1; object-fit:cover; border-radius:.5em; display:block }
+  #film { width:100%; aspect-ratio:16/9; object-fit:contain; background:var(--ink); border-radius:.5em; display:block }
+  #card.film { padding:.9em; display:block }
+  #card.film #info { display:grid; grid-template-columns:1fr auto; align-items:center; gap:0 1em; padding:.5em .4em 0 }
+  #card.film h1 { font-size:1.7em; grid-column:1 }
+  #card.film #price { font-size:2.8em; grid-column:2; grid-row:1 / span 2 }
+  #card.film #specs { grid-column:1 / -1 }
+  #card.film #specs:empty { display:none }
   #code { font-size:1.1em; font-weight:700; color:var(--accent) }
   #price { font-size:3.6em; font-weight:800; color:var(--accent); font-variant-numeric:tabular-nums; line-height:1.2 }
   #price s { font-size:.38em; color:var(--ink); opacity:.65; font-weight:400; margin-left:.6em }
@@ -43,6 +50,9 @@
     #side, .plain #side { left:5vw; right:5vw; width:auto; gap:1.5vh }
     #card { font-size:1.2em }
     .video #side { top:auto; bottom:20vh }
+    /* 主播固定在上半部，商品影片才不會擋住嘴巴 */
+    .video #live { background:var(--ink) }
+    .video #live > * { height:52vh; -webkit-mask-image:linear-gradient(#000 80%, transparent); mask-image:linear-gradient(#000 80%, transparent) }
     #caption { bottom:6vh }
   }
 </style>
@@ -69,7 +79,7 @@
   <div id="badge"></div>
   <div id="trial" hidden>試播中，價格非實際售價</div>
   <div id="side">
-  <div id="card" hidden><img id="photo" alt="" hidden><div><div id="code"></div><h1></h1><div id="price"></div><div id="specs"></div></div></div>
+  <div id="card" hidden><video id="film" muted playsinline hidden></video><img id="photo" alt="" hidden><div id="info"><div id="code"></div><h1></h1><div id="price"></div><div id="specs"></div></div></div>
   <div id="question" hidden><b></b><span></span></div>
   </div>
   <div id="caption" hidden></div>

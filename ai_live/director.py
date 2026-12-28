@@ -33,6 +33,7 @@ MAX_ANSWERS_IN_A_ROW = 3
 PENDING_SECONDS = 180
 REPEAT_SECONDS = 45
 FEED_SECONDS = 1800
+VIDEO_NAME = re.compile(r"[A-Za-z0-9_-]+\.(mp4|webm|mov)", re.IGNORECASE)
 
 
 def split_text(text: str, limit: int = 110) -> list[str]:
@@ -49,6 +50,21 @@ def split_text(text: str, limit: int = 110) -> list[str]:
         if buf:
             out.append(buf)
     return out
+
+
+def product_videos(folder: Path, product: Optional[dict[str, Any]], codes: set[str]) -> list[str]:
+    """款號 03 的影片是 03.mp4，或依序播放的 03-1.mp4、03-2.mp4。"""
+    code = str((product or {}).get("code") or "")
+    if not code or not folder.is_dir():
+        return []
+    # 另一款的款號剛好是 03-1 時，那支影片算它的
+    others = tuple(c for c in codes if c.startswith(code + "-"))
+    names = [
+        f.name for f in folder.iterdir()
+        if VIDEO_NAME.fullmatch(f.name) and (f.stem == code or f.stem.startswith(code + "-"))
+        and not any(f.stem == c or f.stem.startswith(c + "-") for c in others)
+    ]
+    return sorted(names, key=lambda n: (len(n), n))  # 03-2 要排在 03-10 前面
 
 
 def read_feed(url: str, limit: int = 8) -> list[str]:
@@ -128,6 +144,10 @@ class Director:
             if self.current:
                 cur = {k: v for k, v in self.current.items() if k != "started"}
                 cur["elapsed"] = round(now - self.current["started"], 2)
+            product = None
+            if self.running and self.mode == "sell":
+                product = (self.current or {}).get("product") or self.product
+            codes = {str(p.get("code") or "") for p in self.brain.products}
             return {
                 "host_name": self.cfg.get("host_name", ""),
                 "trial": self.brain.trial,
@@ -142,8 +162,8 @@ class Director:
                 "notice": self.notice,
                 "error": self.error,
                 "current": cur,
-                "product": ((self.current or {}).get("product") or self.product)
-                if self.running and self.mode == "sell" else None,
+                "product": product,
+                "videos": [f"/videos/{n}" for n in product_videos(self.data_dir / "videos", product, codes)],
                 "shown": self.shown,
                 "caption": self.caption,
                 "chat": list(self.chat)[-60:],

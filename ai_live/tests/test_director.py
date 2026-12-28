@@ -187,3 +187,16 @@ def test_next_line_is_ready_before_current_ends(make):
         time.sleep(0.01)
     gaps = [b - a - 0.6 for a, b in zip(starts, starts[1:])]
     assert len(gaps) >= 3 and max(gaps) < 0.1
+
+
+def test_product_videos_follow_the_code(tmp_path):
+    from director import product_videos
+    codes = {"03", "3", "03-9", ""}
+    assert product_videos(tmp_path / "none", {"code": "03"}, codes) == []
+    for name in ("03-10.mp4", "03-2.mp4", "03-1.MP4", "3.webm", "030.mp4", "03-9.mp4", "03.txt", "03 (1).mp4"):
+        (tmp_path / name).write_bytes(b"v")
+    assert product_videos(tmp_path, {"code": "03"}, codes) == ["03-1.MP4", "03-2.mp4", "03-10.mp4"]
+    assert product_videos(tmp_path, {"code": "3"}, codes) == ["3.webm"]
+    assert product_videos(tmp_path, {"code": "03-9"}, codes) == ["03-9.mp4"]
+    assert product_videos(tmp_path, {"name": "沒款號"}, codes) == []
+    assert product_videos(tmp_path, None, codes) == []
