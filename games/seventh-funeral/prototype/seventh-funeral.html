@@ -9617,6 +9617,58 @@ html[data-lang=en] .pause-in>.eyebrow,html[data-lang=ko] .pause-in>.eyebrow{lett
     return out; };
   window.__fake48 = {get cur() { return F48; }, build: build48};
 }
+/* ================= v0.49 跟在後面的腳印：怪都清完了，還有人在走 =================
+   沒有怪的時候，阿生走過的地方會多出一排香灰色的赤腳印，隔一段距離跟著他，有踩地的聲音。
+   他停下來，它會多走兩步才停；每停一次就跟得更近。會一路跟到下一間房。
+   跟到背後時燈光縮小，再亮起來，它就站在那裡，一下子就不見。不扣血，一張地圖只有一次。 */
+{
+  const STEP = .62, GAPS = [3, 2.1, 1.25], LIFE = 16; let F = null, live = [], stop = 0, footTex = null, figTex = null;
+  function foot() { if (footTex) return footTex; const rows = ['.....11.', '...1.11.', '.1.1....', '.1...11.', '...1111.', '..11111.', '..11111.', '..1111..', '...11...', '...11...', '..111...', '..1111..', '..1111..', '...11...'];
+    const c = cv(8, 14), g = c.getContext('2d'); g.fillStyle = '#fff'; rows.forEach((r, y) => { for (let x = 0; x < 8; x++) if (r[x] === '1') { g.globalAlpha = .7 + ((x * 7 + y * 5) % 4) * .1; g.fillRect(x, y, 1, 1); } });
+    footTex = new THREE.CanvasTexture(c); footTex.magFilter = footTex.minFilter = THREE.NearestFilter; footTex.generateMipmaps = false; return footTex; }
+  function fig() { if (figTex) return figTex; const sh = SHEETS.hanged; if (!sh || !sh.ready) return null; const c = cv(48, 48), g = c.getContext('2d'); g.drawImage(sh.img, 0, 0, 48, 48, 0, 0, 48, 48); g.clearRect(0, 0, 48, 7); /* 不要繩子 */
+    figTex = new THREE.CanvasTexture(c); figTex.magFilter = figTex.minFilter = THREE.NearestFilter; figTex.generateMipmaps = false; figTex.encoding = THREE.sRGBEncoding; return figTex; }
+  const footGeo = new THREE.PlaneGeometry(.24, .36); footGeo.rotateX(-Math.PI / 2);
+  function print49(x, z, dx, dz, side, vol) {
+    const px = x - dz * side * .13, pz = z + dx * side * .13; if (!inWater(px, pz)) { const mat = new THREE.MeshBasicMaterial({map: foot(), color: 0xc9c4b8, transparent: true, opacity: 0, depthWrite: false}), m = new THREE.Mesh(footGeo.clone(), mat);
+      m.position.set(px, .035, pz); m.rotation.y = Math.atan2(-dx, -dz); m.scale.x = side; mat.side = THREE.DoubleSide; add(m); live.push({m, t: 0}); }
+    if (AC) { const t = AC.currentTime; noise(t, 'lowpass', 240, 1.2, .5 * vol, .004, .1, master, .25, 90); noise(t + .02, 'bandpass', 1500, 1.4, .07 * vol, .01, .07, master, .3, 700); } }
+  function fade49(dt) { for (let i = live.length - 1; i >= 0; i--) { const q = live[i]; q.t += dt; q.m.material.opacity = .46 * Math.min(1, q.t / .12) * clamp((LIFE - q.t) / 5, 0, 1); if (q.t >= LIFE) { areaGroup.remove(q.m); q.m.geometry.dispose(); q.m.material.dispose(); live.splice(i, 1); } } }
+  const okRoom = (R) => isMapRoom(R) && !R.boss && !R.final && !R.rest && !R.nail && !(R.yin34 && !R.yinDone) && (R.type === 'combat' || R.type === 'explore' || R.start);
+  const calm = () => S.cleared && !S.fin && !S.tk && !S.npcFight && !S.calling && !V21.crawl && !enemies.some((e) => e.alive);
+  const planRun49 = planRun; planRun = function () { const out = planRun49.apply(this, arguments); end49(); S.fo49 = {on: false, done: false, stage: 0, rooms: 0, from: 2 + (Math.random() * 2 | 0)}; return out; };
+  function end49() { if (F && F.m) { areaGroup.remove(F.m); F.m.material.dispose(); F.m.geometry.dispose(); } F = null; P.lightR42 = 0; }
+  /* 走過的路記下來，它踩著同一條路走 */
+  function start49() { F = {tr: [{x: P.x, z: P.z, s: 0}], s: 0, at: 0, side: 1, cd: .5, still: 0, stopped: false, since: 0, ph: 'walk', t: 0}; }
+  function at49(s) { const L = F.tr; let i = L.length - 1; while (i > 0 && L[i - 1].s >= s) i--; const b = L[i], a = L[Math.max(0, i - 1)], k = b.s > a.s ? clamp((s - a.s) / (b.s - a.s), 0, 1) : 1, d = Math.hypot(b.x - a.x, b.z - a.z) || 1; return {x: a.x + (b.x - a.x) * k, z: a.z + (b.z - a.z) * k, dx: (b.x - a.x) / d, dz: (b.z - a.z) / d}; }
+  function tick49(dt) { fade49(dt); const Q = S.fo49; if (!Q || Q.done || !Q.on || S.mode !== 'run' || area !== 'run') { if (F && Q && Q.done) end49(); return; }
+    if (!okRoom(curRoom()) || !calm()) { if (F) end49(); return; }
+    if (!F) { start49(); return; }
+    if (F.ph !== 'walk') return show49(dt);
+    const L = F.tr, e = L[L.length - 1], mv = Math.hypot(P.x - e.x, P.z - e.z); if (mv > .1) { F.s += mv; L.push({x: P.x, z: P.z, s: F.s}); F.since += mv; while (L.length > 2 && L[1].s < F.at - 1) L.shift(); }
+    F.still = P.moving || P.dashT > 0 ? 0 : F.still + dt; if (!F.still) F.stopped = false;
+    if (F.still > .35 && !F.stopped) { F.stopped = true; if (F.since > 2.4) { F.since = 0; Q.stage++; } }
+    if (F.since > 11) { F.since = 0; Q.stage++; }
+    const last = Q.stage >= 3, want = last ? 1.1 : GAPS[Math.min(2, Q.stage)], gap = F.s - F.at; F.cd -= dt;
+    if (gap > want + (F.stopped ? .2 : STEP) && F.cd <= 0 && gap > STEP) { F.at += STEP; const q = at49(F.at); F.side *= -1; if (q.dx || q.dz) print49(q.x, q.z, q.dx, q.dz, F.side, clamp(1.15 - gap / 5, .35, 1)); F.cd = F.stopped ? .52 : gap > want + 1.8 ? .15 : .29; }
+    /* 已經在背後了 */
+    if (last && F.at > 0 && gap <= want + STEP && F.still > .9) { F.ph = 'dim'; F.t = 0; sfx.whisper(); } }
+  function show49(dt) { const Q = S.fo49; F.t += dt;
+    if (SET.scare === 'off') { Q.done = true; return; }
+    if (F.ph === 'dim') { P.lightR42 = 1.35; if (F.t < 1.3) return;
+      const t = fig(); if (!t) { Q.done = true; return; } const q = at49(F.at), d = Math.hypot(q.x - P.x, q.z - P.z) || 1, k = 1.25 / d; let x = d > .2 ? P.x + (q.x - P.x) * k : P.x - P.face * 1.25, z = d > .2 ? P.z + (q.z - P.z) * k : P.z; x = clamp(x, bounds.minX + .5, bounds.maxX - .5); z = clamp(z, bounds.minZ + .5, P.z - .1);
+      F.m = spriteMesh(t, 2.1, 2.9); F.m.material.color.setHex(0x9aa0aa); F.m.material.emissiveIntensity = .5; F.m.position.set(x, 0, z); add(F.m); F.x = x; F.z = z; F.ph = 'stand'; F.t = 0; P.lightR42 = 4.6; V21.lastScare = now21(); sfx.crack(); if (SET.scare !== 'soft') { sfx.scare(.45); S.shake = Math.max(S.shake, .22); } return; }
+    F.m.position.x = F.x + (Math.floor(F.t / .05) % 2 ? .02 : -.02);
+    if (F.t > .75) { burst(F.x, .9, F.z, 10, 'smoke'); Q.done = true; end49(); } }
+  const updateHazards49 = updateHazards; updateHazards = function (dt) { const out = updateHazards49.apply(this, arguments); try { tick49(dt); } catch (err) { console.warn(err); if (S.fo49) S.fo49.done = true; end49(); } return out; };
+  const enterRoom49 = enterRoom; enterRoom = function () { const Q = S.fo49, was = Q && Q.on && !Q.done && !!F; end49(); live = []; stop++; const out = enterRoom49.apply(this, arguments);
+    try { const R = curRoom(); if (!Q || Q.done || area !== 'run' || !isMapRoom(R)) return out; Q.rooms++; if (Q.rooms > Q.from) Q.on = true;
+      /* 上一間跟著你的，也走進這一間 */
+      if (was && okRoom(R)) { const k = S.enterFrom || 's', dx = k === 'w' ? 1 : k === 'e' ? -1 : 0, dz = k === 's' ? -1 : k === 'n' ? 1 : 0, x0 = P.x, z0 = P.z, id = stop;
+        for (let i = 0; i < 3; i++) setTimeout(() => { if (stop === id && area === 'run' && S.mode === 'run' && curRoom() === R) print49(x0 - dx * (1 - i * .6), z0 - dz * (1 - i * .6), dx, dz, i % 2 ? 1 : -1, .9); }, 1300 + i * 480); } } catch (err) { console.warn(err); }
+    return out; };
+  window.__follow49 = {get cur() { return F; }, get prints() { return live.length; }};
+}
 applySettings(); screen('splash'); setTimeout(() => { if (!$('splash').hidden) screen('pressLayer'); }, 3300);
 requestAnimationFrame(frame);
 })();
